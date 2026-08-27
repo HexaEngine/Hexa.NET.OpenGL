@@ -36,12 +36,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteTransformFeedbacksNVNative(int n, uint* ids)
+		internal void DeleteTransformFeedbacksNVNative(uint n, uint* ids)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[1])(n, ids);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[1])(n, ids);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[1])(n, (nint)ids);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[1])(n, (nint)ids);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback2</remarks>
-		public void DeleteTransformFeedbacksNV(int n, uint* ids)
+		public void DeleteTransformFeedbacksNV(uint n, uint* ids)
 		{
 			DeleteTransformFeedbacksNVNative(n, ids);
 		}
@@ -58,16 +58,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback2</remarks>
-		public void DeleteTransformFeedbacksN(uint id)
-		{
-			DeleteTransformFeedbacksNVNative(1, &id);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback2</remarks>
-		public void DeleteTransformFeedbacksNV(int n, Span<uint> ids)
+		public void DeleteTransformFeedbacksNV(uint n, Span<uint> ids)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -79,7 +70,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback2</remarks>
-		public void DeleteTransformFeedbacksNV(int n, ref uint ids)
+		public void DeleteTransformFeedbacksNV(uint n, ref uint ids)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -107,12 +98,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenTransformFeedbacksNVNative(int n, uint* ids)
+		internal void GenTransformFeedbacksNVNative(uint n, uint* ids)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[3])(n, ids);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[3])(n, ids);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[3])(n, (nint)ids);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[3])(n, (nint)ids);
 			#endif
 		}
 
@@ -120,7 +111,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback2</remarks>
-		public void GenTransformFeedbacksNV(int n, uint* ids)
+		public void GenTransformFeedbacksNV(uint n, uint* ids)
 		{
 			GenTransformFeedbacksNVNative(n, ids);
 		}
@@ -129,18 +120,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback2</remarks>
-		public uint GenTransformFeedbacksN()
-		{
-			uint result;
-			GenTransformFeedbacksNVNative(1, &result);
-			return result;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback2</remarks>
-		public void GenTransformFeedbacksNV(int n, Span<uint> ids)
+		public void GenTransformFeedbacksNV(uint n, Span<uint> ids)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -152,7 +132,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback2</remarks>
-		public void GenTransformFeedbacksNV(int n, ref uint ids)
+		public void GenTransformFeedbacksNV(uint n, ref uint ids)
 		{
 			fixed (uint* pids0 = &ids)
 			{

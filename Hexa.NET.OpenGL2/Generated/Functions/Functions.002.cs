@@ -17,6 +17,409 @@ namespace Hexa.NET.OpenGL
 	public unsafe partial class GL
 	{
 
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void MultiTexCoord3fvNative(GLTextureUnit target, float* v)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, float*, void>)funcTable[270])(target, v);
+			#else
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, nint, void>)funcTable[270])(target, (nint)v);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.3 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void MultiTexCoord3fv(GLTextureUnit target, float* v)
+		{
+			MultiTexCoord3fvNative(target, v);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.3 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void MultiTexCoord3fv(GLTextureUnit target, Span<float> v)
+		{
+			fixed (float* pv0 = v)
+			{
+				MultiTexCoord3fvNative(target, pv0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.3 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void MultiTexCoord3fv(GLTextureUnit target, ref float v)
+		{
+			fixed (float* pv0 = &v)
+			{
+				MultiTexCoord3fvNative(target, pv0);
+			}
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void MultiTexCoord3iNative(GLTextureUnit target, int s, int t, int r)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, int, int, int, void>)funcTable[271])(target, s, t, r);
+			#else
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, int, int, int, void>)funcTable[271])(target, s, t, r);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.3 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void MultiTexCoord3i(GLTextureUnit target, int s, int t, int r)
+		{
+			MultiTexCoord3iNative(target, s, t, r);
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void MultiTexCoord3ivNative(GLTextureUnit target, int* v)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, int*, void>)funcTable[272])(target, v);
+			#else
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, nint, void>)funcTable[272])(target, (nint)v);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.3 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void MultiTexCoord3iv(GLTextureUnit target, int* v)
+		{
+			MultiTexCoord3ivNative(target, v);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.3 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void MultiTexCoord3iv(GLTextureUnit target, Span<int> v)
+		{
+			fixed (int* pv0 = v)
+			{
+				MultiTexCoord3ivNative(target, pv0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.3 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void MultiTexCoord3iv(GLTextureUnit target, ref int v)
+		{
+			fixed (int* pv0 = &v)
+			{
+				MultiTexCoord3ivNative(target, pv0);
+			}
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void MultiTexCoord3sNative(GLTextureUnit target, short s, short t, short r)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, short, short, short, void>)funcTable[273])(target, s, t, r);
+			#else
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, short, short, short, void>)funcTable[273])(target, s, t, r);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.3 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void MultiTexCoord3s(GLTextureUnit target, short s, short t, short r)
+		{
+			MultiTexCoord3sNative(target, s, t, r);
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void MultiTexCoord3svNative(GLTextureUnit target, short* v)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, short*, void>)funcTable[274])(target, v);
+			#else
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, nint, void>)funcTable[274])(target, (nint)v);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.3 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void MultiTexCoord3sv(GLTextureUnit target, short* v)
+		{
+			MultiTexCoord3svNative(target, v);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.3 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void MultiTexCoord3sv(GLTextureUnit target, Span<short> v)
+		{
+			fixed (short* pv0 = v)
+			{
+				MultiTexCoord3svNative(target, pv0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.3 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void MultiTexCoord3sv(GLTextureUnit target, ref short v)
+		{
+			fixed (short* pv0 = &v)
+			{
+				MultiTexCoord3svNative(target, pv0);
+			}
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void MultiTexCoord4dNative(GLTextureUnit target, double s, double t, double r, double q)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, double, double, double, double, void>)funcTable[275])(target, s, t, r, q);
+			#else
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, double, double, double, double, void>)funcTable[275])(target, s, t, r, q);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.3 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void MultiTexCoord4d(GLTextureUnit target, double s, double t, double r, double q)
+		{
+			MultiTexCoord4dNative(target, s, t, r, q);
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void MultiTexCoord4dvNative(GLTextureUnit target, double* v)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, double*, void>)funcTable[276])(target, v);
+			#else
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, nint, void>)funcTable[276])(target, (nint)v);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.3 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void MultiTexCoord4dv(GLTextureUnit target, double* v)
+		{
+			MultiTexCoord4dvNative(target, v);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.3 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void MultiTexCoord4dv(GLTextureUnit target, Span<double> v)
+		{
+			fixed (double* pv0 = v)
+			{
+				MultiTexCoord4dvNative(target, pv0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.3 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void MultiTexCoord4dv(GLTextureUnit target, ref double v)
+		{
+			fixed (double* pv0 = &v)
+			{
+				MultiTexCoord4dvNative(target, pv0);
+			}
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void MultiTexCoord4fNative(GLTextureUnit target, float s, float t, float r, float q)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, float, float, float, float, void>)funcTable[277])(target, s, t, r, q);
+			#else
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, float, float, float, float, void>)funcTable[277])(target, s, t, r, q);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.3 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void MultiTexCoord4f(GLTextureUnit target, float s, float t, float r, float q)
+		{
+			MultiTexCoord4fNative(target, s, t, r, q);
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void MultiTexCoord4fvNative(GLTextureUnit target, float* v)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, float*, void>)funcTable[278])(target, v);
+			#else
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, nint, void>)funcTable[278])(target, (nint)v);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.3 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void MultiTexCoord4fv(GLTextureUnit target, float* v)
+		{
+			MultiTexCoord4fvNative(target, v);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.3 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void MultiTexCoord4fv(GLTextureUnit target, Span<float> v)
+		{
+			fixed (float* pv0 = v)
+			{
+				MultiTexCoord4fvNative(target, pv0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.3 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void MultiTexCoord4fv(GLTextureUnit target, ref float v)
+		{
+			fixed (float* pv0 = &v)
+			{
+				MultiTexCoord4fvNative(target, pv0);
+			}
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void MultiTexCoord4iNative(GLTextureUnit target, int s, int t, int r, int q)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, int, int, int, int, void>)funcTable[279])(target, s, t, r, q);
+			#else
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, int, int, int, int, void>)funcTable[279])(target, s, t, r, q);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.3 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void MultiTexCoord4i(GLTextureUnit target, int s, int t, int r, int q)
+		{
+			MultiTexCoord4iNative(target, s, t, r, q);
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void MultiTexCoord4ivNative(GLTextureUnit target, int* v)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, int*, void>)funcTable[280])(target, v);
+			#else
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, nint, void>)funcTable[280])(target, (nint)v);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.3 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void MultiTexCoord4iv(GLTextureUnit target, int* v)
+		{
+			MultiTexCoord4ivNative(target, v);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.3 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void MultiTexCoord4iv(GLTextureUnit target, Span<int> v)
+		{
+			fixed (int* pv0 = v)
+			{
+				MultiTexCoord4ivNative(target, pv0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.3 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void MultiTexCoord4iv(GLTextureUnit target, ref int v)
+		{
+			fixed (int* pv0 = &v)
+			{
+				MultiTexCoord4ivNative(target, pv0);
+			}
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void MultiTexCoord4sNative(GLTextureUnit target, short s, short t, short r, short q)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, short, short, short, short, void>)funcTable[281])(target, s, t, r, q);
+			#else
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, short, short, short, short, void>)funcTable[281])(target, s, t, r, q);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.3 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void MultiTexCoord4s(GLTextureUnit target, short s, short t, short r, short q)
+		{
+			MultiTexCoord4sNative(target, s, t, r, q);
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void MultiTexCoord4svNative(GLTextureUnit target, short* v)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, short*, void>)funcTable[282])(target, v);
+			#else
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, nint, void>)funcTable[282])(target, (nint)v);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.3 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void MultiTexCoord4sv(GLTextureUnit target, short* v)
+		{
+			MultiTexCoord4svNative(target, v);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.3 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void MultiTexCoord4sv(GLTextureUnit target, Span<short> v)
+		{
+			fixed (short* pv0 = v)
+			{
+				MultiTexCoord4svNative(target, pv0);
+			}
+		}
+
 		/// <summary>
 		/// To be documented.
 		/// </summary>
@@ -359,12 +762,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NormalPointerNative(GLNormalPointerType type, int stride, void* pointer)
+		internal void NormalPointerNative(GLNormalPointerType type, uint stride, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLNormalPointerType, int, void*, void>)funcTable[294])(type, stride, pointer);
+			((delegate* unmanaged[Cdecl]<GLNormalPointerType, uint, void*, void>)funcTable[294])(type, stride, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<GLNormalPointerType, int, nint, void>)funcTable[294])(type, stride, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<GLNormalPointerType, uint, nint, void>)funcTable[294])(type, stride, (nint)pointer);
 			#endif
 		}
 
@@ -372,7 +775,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void NormalPointer(GLNormalPointerType type, int stride, void* pointer)
+		public void NormalPointer(GLNormalPointerType type, uint stride, void* pointer)
 		{
 			NormalPointerNative(type, stride, pointer);
 		}
@@ -381,7 +784,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void NormalPointer(GLNormalPointerType type, int stride, nint pointer)
+		public void NormalPointer(GLNormalPointerType type, uint stride, nint pointer)
 		{
 			NormalPointerNative(type, stride, (void*)pointer);
 		}
@@ -390,7 +793,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void NormalPointer<TPointer>(GLNormalPointerType type, int stride, Span<TPointer> pointer) where TPointer : unmanaged
+		public void NormalPointer<TPointer>(GLNormalPointerType type, uint stride, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{
@@ -437,12 +840,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PixelMapfvNative(GLPixelMap map, int mapsize, float* values)
+		internal void PixelMapfvNative(GLPixelMap map, uint mapsize, float* values)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPixelMap, int, float*, void>)funcTable[297])(map, mapsize, values);
+			((delegate* unmanaged[Cdecl]<GLPixelMap, uint, float*, void>)funcTable[297])(map, mapsize, values);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPixelMap, int, nint, void>)funcTable[297])(map, mapsize, (nint)values);
+			((delegate* unmanaged[Cdecl]<GLPixelMap, uint, nint, void>)funcTable[297])(map, mapsize, (nint)values);
 			#endif
 		}
 
@@ -450,7 +853,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PixelMapfv(GLPixelMap map, int mapsize, float* values)
+		public void PixelMapfv(GLPixelMap map, uint mapsize, float* values)
 		{
 			PixelMapfvNative(map, mapsize, values);
 		}
@@ -459,7 +862,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PixelMapfv(GLPixelMap map, int mapsize, Span<float> values)
+		public void PixelMapfv(GLPixelMap map, uint mapsize, Span<float> values)
 		{
 			fixed (float* pvalues0 = values)
 			{
@@ -471,7 +874,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PixelMapfv(GLPixelMap map, int mapsize, ref float values)
+		public void PixelMapfv(GLPixelMap map, uint mapsize, ref float values)
 		{
 			fixed (float* pvalues0 = &values)
 			{
@@ -480,12 +883,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PixelMapuivNative(GLPixelMap map, int mapsize, uint* values)
+		internal void PixelMapuivNative(GLPixelMap map, uint mapsize, uint* values)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPixelMap, int, uint*, void>)funcTable[298])(map, mapsize, values);
+			((delegate* unmanaged[Cdecl]<GLPixelMap, uint, uint*, void>)funcTable[298])(map, mapsize, values);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPixelMap, int, nint, void>)funcTable[298])(map, mapsize, (nint)values);
+			((delegate* unmanaged[Cdecl]<GLPixelMap, uint, nint, void>)funcTable[298])(map, mapsize, (nint)values);
 			#endif
 		}
 
@@ -493,7 +896,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PixelMapuiv(GLPixelMap map, int mapsize, uint* values)
+		public void PixelMapuiv(GLPixelMap map, uint mapsize, uint* values)
 		{
 			PixelMapuivNative(map, mapsize, values);
 		}
@@ -502,7 +905,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PixelMapuiv(GLPixelMap map, int mapsize, Span<uint> values)
+		public void PixelMapuiv(GLPixelMap map, uint mapsize, Span<uint> values)
 		{
 			fixed (uint* pvalues0 = values)
 			{
@@ -514,7 +917,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PixelMapuiv(GLPixelMap map, int mapsize, ref uint values)
+		public void PixelMapuiv(GLPixelMap map, uint mapsize, ref uint values)
 		{
 			fixed (uint* pvalues0 = &values)
 			{
@@ -523,12 +926,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PixelMapusvNative(GLPixelMap map, int mapsize, ushort* values)
+		internal void PixelMapusvNative(GLPixelMap map, uint mapsize, ushort* values)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPixelMap, int, ushort*, void>)funcTable[299])(map, mapsize, values);
+			((delegate* unmanaged[Cdecl]<GLPixelMap, uint, ushort*, void>)funcTable[299])(map, mapsize, values);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPixelMap, int, nint, void>)funcTable[299])(map, mapsize, (nint)values);
+			((delegate* unmanaged[Cdecl]<GLPixelMap, uint, nint, void>)funcTable[299])(map, mapsize, (nint)values);
 			#endif
 		}
 
@@ -536,7 +939,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PixelMapusv(GLPixelMap map, int mapsize, ushort* values)
+		public void PixelMapusv(GLPixelMap map, uint mapsize, ushort* values)
 		{
 			PixelMapusvNative(map, mapsize, values);
 		}
@@ -545,7 +948,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PixelMapusv(GLPixelMap map, int mapsize, Span<ushort> values)
+		public void PixelMapusv(GLPixelMap map, uint mapsize, Span<ushort> values)
 		{
 			fixed (ushort* pvalues0 = values)
 			{
@@ -557,7 +960,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PixelMapusv(GLPixelMap map, int mapsize, ref ushort values)
+		public void PixelMapusv(GLPixelMap map, uint mapsize, ref ushort values)
 		{
 			fixed (ushort* pvalues0 = &values)
 			{
@@ -991,12 +1394,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PrioritizeTexturesNative(int n, uint* textures, float* priorities)
+		internal void PrioritizeTexturesNative(uint n, uint* textures, float* priorities)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, float*, void>)funcTable[317])(n, textures, priorities);
+			((delegate* unmanaged[Cdecl]<uint, uint*, float*, void>)funcTable[317])(n, textures, priorities);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, nint, void>)funcTable[317])(n, (nint)textures, (nint)priorities);
+			((delegate* unmanaged[Cdecl]<uint, nint, nint, void>)funcTable[317])(n, (nint)textures, (nint)priorities);
 			#endif
 		}
 
@@ -1004,7 +1407,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PrioritizeTextures(int n, uint* textures, float* priorities)
+		public void PrioritizeTextures(uint n, uint* textures, float* priorities)
 		{
 			PrioritizeTexturesNative(n, textures, priorities);
 		}
@@ -1013,7 +1416,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PrioritizeTextures(int n, Span<uint> textures, float* priorities)
+		public void PrioritizeTextures(uint n, Span<uint> textures, float* priorities)
 		{
 			fixed (uint* ptextures0 = textures)
 			{
@@ -1025,7 +1428,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PrioritizeTextures(int n, ref uint textures, float* priorities)
+		public void PrioritizeTextures(uint n, ref uint textures, float* priorities)
 		{
 			fixed (uint* ptextures0 = &textures)
 			{
@@ -1037,7 +1440,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PrioritizeTextures(int n, uint* textures, Span<float> priorities)
+		public void PrioritizeTextures(uint n, uint* textures, Span<float> priorities)
 		{
 			fixed (float* ppriorities0 = priorities)
 			{
@@ -1049,7 +1452,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PrioritizeTextures(int n, uint* textures, ref float priorities)
+		public void PrioritizeTextures(uint n, uint* textures, ref float priorities)
 		{
 			fixed (float* ppriorities0 = &priorities)
 			{
@@ -1061,7 +1464,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PrioritizeTextures(int n, Span<uint> textures, Span<float> priorities)
+		public void PrioritizeTextures(uint n, Span<uint> textures, Span<float> priorities)
 		{
 			fixed (uint* ptextures0 = textures)
 			{
@@ -1076,7 +1479,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PrioritizeTextures(int n, ref uint textures, ref float priorities)
+		public void PrioritizeTextures(uint n, ref uint textures, ref float priorities)
 		{
 			fixed (uint* ptextures0 = &textures)
 			{
@@ -1927,12 +2330,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ReadPixelsNative(int x, int y, int width, int height, GLPixelFormat format, GLPixelType type, void* pixels)
+		internal void ReadPixelsNative(int x, int y, uint width, uint height, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, int, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[347])(x, y, width, height, format, type, pixels);
+			((delegate* unmanaged[Cdecl]<int, int, uint, uint, GLPixelFormat, GLPixelType, void*, void>)funcTable[347])(x, y, width, height, format, type, pixels);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, int, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[347])(x, y, width, height, format, type, (nint)pixels);
+			((delegate* unmanaged[Cdecl]<int, int, uint, uint, GLPixelFormat, GLPixelType, nint, void>)funcTable[347])(x, y, width, height, format, type, (nint)pixels);
 			#endif
 		}
 
@@ -1940,7 +2343,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void ReadPixels(int x, int y, int width, int height, GLPixelFormat format, GLPixelType type, void* pixels)
+		public void ReadPixels(int x, int y, uint width, uint height, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			ReadPixelsNative(x, y, width, height, format, type, pixels);
 		}
@@ -1949,7 +2352,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void ReadPixels(int x, int y, int width, int height, GLPixelFormat format, GLPixelType type, nint pixels)
+		public void ReadPixels(int x, int y, uint width, uint height, GLPixelFormat format, GLPixelType type, nint pixels)
 		{
 			ReadPixelsNative(x, y, width, height, format, type, (void*)pixels);
 		}
@@ -1958,7 +2361,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void ReadPixels<TPixels>(int x, int y, int width, int height, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
+		public void ReadPixels<TPixels>(int x, int y, uint width, uint height, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
 		{
 			fixed (TPixels* ppixels0 = pixels)
 			{
@@ -2546,12 +2949,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ScissorNative(int x, int y, int width, int height)
+		internal void ScissorNative(int x, int y, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, int, int, void>)funcTable[362])(x, y, width, height);
+			((delegate* unmanaged[Cdecl]<int, int, uint, uint, void>)funcTable[362])(x, y, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, int, int, void>)funcTable[362])(x, y, width, height);
+			((delegate* unmanaged[Cdecl]<int, int, uint, uint, void>)funcTable[362])(x, y, width, height);
 			#endif
 		}
 
@@ -2559,7 +2962,7 @@ namespace Hexa.NET.OpenGL
 		/// Define the scissor box
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void Scissor(int x, int y, int width, int height)
+		public void Scissor(int x, int y, uint width, uint height)
 		{
 			ScissorNative(x, y, width, height);
 		}
@@ -3091,12 +3494,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void SecondaryColorPointerNative(int size, GLColorPointerType type, int stride, void* pointer)
+		internal void SecondaryColorPointerNative(int size, GLColorPointerType type, uint stride, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLColorPointerType, int, void*, void>)funcTable[379])(size, type, stride, pointer);
+			((delegate* unmanaged[Cdecl]<int, GLColorPointerType, uint, void*, void>)funcTable[379])(size, type, stride, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<int, GLColorPointerType, int, nint, void>)funcTable[379])(size, type, stride, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<int, GLColorPointerType, uint, nint, void>)funcTable[379])(size, type, stride, (nint)pointer);
 			#endif
 		}
 
@@ -3104,7 +3507,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.4 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void SecondaryColorPointer(int size, GLColorPointerType type, int stride, void* pointer)
+		public void SecondaryColorPointer(int size, GLColorPointerType type, uint stride, void* pointer)
 		{
 			SecondaryColorPointerNative(size, type, stride, pointer);
 		}
@@ -3113,7 +3516,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.4 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void SecondaryColorPointer(int size, GLColorPointerType type, int stride, nint pointer)
+		public void SecondaryColorPointer(int size, GLColorPointerType type, uint stride, nint pointer)
 		{
 			SecondaryColorPointerNative(size, type, stride, (void*)pointer);
 		}
@@ -3122,7 +3525,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.4 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void SecondaryColorPointer<TPointer>(int size, GLColorPointerType type, int stride, Span<TPointer> pointer) where TPointer : unmanaged
+		public void SecondaryColorPointer<TPointer>(int size, GLColorPointerType type, uint stride, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{
@@ -3131,12 +3534,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void SelectBufferNative(int size, uint* buffer)
+		internal void SelectBufferNative(uint size, uint* buffer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[380])(size, buffer);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[380])(size, buffer);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[380])(size, (nint)buffer);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[380])(size, (nint)buffer);
 			#endif
 		}
 
@@ -3144,7 +3547,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void SelectBuffer(int size, uint* buffer)
+		public void SelectBuffer(uint size, uint* buffer)
 		{
 			SelectBufferNative(size, buffer);
 		}
@@ -3153,7 +3556,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void SelectBuffer(int size, Span<uint> buffer)
+		public void SelectBuffer(uint size, Span<uint> buffer)
 		{
 			fixed (uint* pbuffer0 = buffer)
 			{
@@ -3165,7 +3568,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void SelectBuffer(int size, ref uint buffer)
+		public void SelectBuffer(uint size, ref uint buffer)
 		{
 			fixed (uint* pbuffer0 = &buffer)
 			{
@@ -3193,12 +3596,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ShaderSourceNative(uint shader, int count, byte** str, int* length)
+		internal void ShaderSourceNative(uint shader, uint count, byte** str, int* length)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, byte**, int*, void>)funcTable[382])(shader, count, str, length);
+			((delegate* unmanaged[Cdecl]<uint, uint, byte**, int*, void>)funcTable[382])(shader, count, str, length);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, nint, void>)funcTable[382])(shader, count, (nint)str, (nint)length);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, void>)funcTable[382])(shader, count, (nint)str, (nint)length);
 			#endif
 		}
 
@@ -3206,7 +3609,7 @@ namespace Hexa.NET.OpenGL
 		/// Replaces the source code in a shader object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void ShaderSource(uint shader, int count, byte** str, int* length)
+		public void ShaderSource(uint shader, uint count, byte** str, int* length)
 		{
 			ShaderSourceNative(shader, count, str, length);
 		}
@@ -3215,78 +3618,7 @@ namespace Hexa.NET.OpenGL
 		/// Replaces the source code in a shader object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void ShaderSource(uint shader, string source)
-		{
-			byte* pStr0 = null;
-			int pStrSize0 = 0;
-			if (source != null)
-			{
-				pStrSize0 = Utils.GetByteCountUTF8(source);
-				if (pStrSize0 >= Utils.MaxStackallocSize)
-				{
-					pStr0 = Utils.Alloc<byte>(pStrSize0 + 1);
-				}
-				else
-				{
-					byte* pStrStack0 = stackalloc byte[pStrSize0 + 1];
-					pStr0 = pStrStack0;
-				}
-				int pStrOffset0 = Utils.EncodeStringUTF8(source, pStr0, pStrSize0);
-				pStr0[pStrOffset0] = 0;
-			}
-			ShaderSourceNative(shader, 1, &pStr0, &pStrSize0);
-			if (pStrSize0 >= Utils.MaxStackallocSize)
-			{
-				Utils.Free(pStr0);
-			}
-		}
-
-		/// <summary>
-		/// Replaces the source code in a shader object
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void ShaderSource(uint shader, string[] sources)
-		{
-			byte** pStrArray0 = null;
-			int* pStrArraySizes0 = null;
-			int pStrArraySize0 = Utils.GetByteCountArray(sources) + sources.Length * sizeof(int);
-			if (sources != null)
-			{
-				if (pStrArraySize0 > Utils.MaxStackallocSize)
-				{
-					pStrArraySizes0 = (int*)Utils.Alloc<int>(sources.Length);
-					pStrArray0 = (byte**)Utils.Alloc<byte>(pStrArraySize0);
-				}
-				else
-				{
-					byte* pStrArraySizesStack0 = stackalloc byte[sources.Length * sizeof(int)];
-					pStrArraySizes0 = (int*)pStrArraySizesStack0;
-					byte* pStrArrayStack0 = stackalloc byte[pStrArraySize0];
-					pStrArray0 = (byte**)pStrArrayStack0;
-				}
-			}
-			for (int i = 0; i < sources.Length; i++)
-			{
-				pStrArraySizes0[i] = Utils.GetByteCountUTF8(sources[i]);
-				pStrArray0[i] = (byte*)Utils.StringToUTF8Ptr(sources[i]);
-			}
-			ShaderSourceNative(shader, sources.Length, pStrArray0, pStrArraySizes0);
-			for (int i = 0; i < sources.Length; i++)
-			{
-				Utils.Free(pStrArray0[i]);
-			}
-			if (pStrArraySize0 >= Utils.MaxStackallocSize)
-			{
-				Utils.Free(pStrArray0);
-				Utils.Free(pStrArraySizes0);
-			}
-		}
-
-		/// <summary>
-		/// Replaces the source code in a shader object
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void ShaderSource(uint shader, int count, byte** str, Span<int> length)
+		public void ShaderSource(uint shader, uint count, byte** str, Span<int> length)
 		{
 			fixed (int* plength0 = length)
 			{
@@ -3298,7 +3630,7 @@ namespace Hexa.NET.OpenGL
 		/// Replaces the source code in a shader object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void ShaderSource(uint shader, int count, byte** str, ref int length)
+		public void ShaderSource(uint shader, uint count, byte** str, ref int length)
 		{
 			fixed (int* plength0 = &length)
 			{
@@ -4413,12 +4745,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexCoordPointerNative(int size, GLTexCoordPointerType type, int stride, void* pointer)
+		internal void TexCoordPointerNative(int size, GLTexCoordPointerType type, uint stride, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLTexCoordPointerType, int, void*, void>)funcTable[421])(size, type, stride, pointer);
+			((delegate* unmanaged[Cdecl]<int, GLTexCoordPointerType, uint, void*, void>)funcTable[421])(size, type, stride, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<int, GLTexCoordPointerType, int, nint, void>)funcTable[421])(size, type, stride, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<int, GLTexCoordPointerType, uint, nint, void>)funcTable[421])(size, type, stride, (nint)pointer);
 			#endif
 		}
 
@@ -4426,7 +4758,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void TexCoordPointer(int size, GLTexCoordPointerType type, int stride, void* pointer)
+		public void TexCoordPointer(int size, GLTexCoordPointerType type, uint stride, void* pointer)
 		{
 			TexCoordPointerNative(size, type, stride, pointer);
 		}
@@ -4435,7 +4767,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void TexCoordPointer(int size, GLTexCoordPointerType type, int stride, nint pointer)
+		public void TexCoordPointer(int size, GLTexCoordPointerType type, uint stride, nint pointer)
 		{
 			TexCoordPointerNative(size, type, stride, (void*)pointer);
 		}
@@ -4444,7 +4776,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void TexCoordPointer<TPointer>(int size, GLTexCoordPointerType type, int stride, Span<TPointer> pointer) where TPointer : unmanaged
+		public void TexCoordPointer<TPointer>(int size, GLTexCoordPointerType type, uint stride, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{
@@ -4686,343 +5018,6 @@ namespace Hexa.NET.OpenGL
 			{
 				TexGenfvNative(coord, pname, pparams0);
 			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void TexGenfv(GLTextureCoordName coord, GLTextureGenParameter pname, ref float @params)
-		{
-			fixed (float* pparams0 = &@params)
-			{
-				TexGenfvNative(coord, pname, pparams0);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexGeniNative(GLTextureCoordName coord, GLTextureGenParameter pname, int param)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureCoordName, GLTextureGenParameter, int, void>)funcTable[430])(coord, pname, param);
-			#else
-			((delegate* unmanaged[Cdecl]<GLTextureCoordName, GLTextureGenParameter, int, void>)funcTable[430])(coord, pname, param);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void TexGeni(GLTextureCoordName coord, GLTextureGenParameter pname, int param)
-		{
-			TexGeniNative(coord, pname, param);
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexGenivNative(GLTextureCoordName coord, GLTextureGenParameter pname, int* @params)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureCoordName, GLTextureGenParameter, int*, void>)funcTable[431])(coord, pname, @params);
-			#else
-			((delegate* unmanaged[Cdecl]<GLTextureCoordName, GLTextureGenParameter, nint, void>)funcTable[431])(coord, pname, (nint)@params);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void TexGeniv(GLTextureCoordName coord, GLTextureGenParameter pname, int* @params)
-		{
-			TexGenivNative(coord, pname, @params);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void TexGeniv(GLTextureCoordName coord, GLTextureGenParameter pname, Span<int> @params)
-		{
-			fixed (int* pparams0 = @params)
-			{
-				TexGenivNative(coord, pname, pparams0);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void TexGeniv(GLTextureCoordName coord, GLTextureGenParameter pname, ref int @params)
-		{
-			fixed (int* pparams0 = &@params)
-			{
-				TexGenivNative(coord, pname, pparams0);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexImage1DNative(GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int border, GLPixelFormat format, GLPixelType type, void* pixels)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLInternalFormat, int, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[432])(target, level, internalformat, width, border, format, type, pixels);
-			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLInternalFormat, int, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[432])(target, level, internalformat, width, border, format, type, (nint)pixels);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void TexImage1D(GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int border, GLPixelFormat format, GLPixelType type, void* pixels)
-		{
-			TexImage1DNative(target, level, internalformat, width, border, format, type, pixels);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void TexImage1D(GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int border, GLPixelFormat format, GLPixelType type, nint pixels)
-		{
-			TexImage1DNative(target, level, internalformat, width, border, format, type, (void*)pixels);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void TexImage1D<TPixels>(GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int border, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
-		{
-			fixed (TPixels* ppixels0 = pixels)
-			{
-				TexImage1DNative(target, level, internalformat, width, border, format, type, ppixels0);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexImage2DNative(GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int border, GLPixelFormat format, GLPixelType type, void* pixels)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLInternalFormat, int, int, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[433])(target, level, internalformat, width, height, border, format, type, pixels);
-			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLInternalFormat, int, int, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[433])(target, level, internalformat, width, height, border, format, type, (nint)pixels);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void TexImage2D(GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int border, GLPixelFormat format, GLPixelType type, void* pixels)
-		{
-			TexImage2DNative(target, level, internalformat, width, height, border, format, type, pixels);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void TexImage2D(GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int border, GLPixelFormat format, GLPixelType type, nint pixels)
-		{
-			TexImage2DNative(target, level, internalformat, width, height, border, format, type, (void*)pixels);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void TexImage2D<TPixels>(GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int border, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
-		{
-			fixed (TPixels* ppixels0 = pixels)
-			{
-				TexImage2DNative(target, level, internalformat, width, height, border, format, type, ppixels0);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexImage3DNative(GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int depth, int border, GLPixelFormat format, GLPixelType type, void* pixels)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLInternalFormat, int, int, int, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[434])(target, level, internalformat, width, height, depth, border, format, type, pixels);
-			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLInternalFormat, int, int, int, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[434])(target, level, internalformat, width, height, depth, border, format, type, (nint)pixels);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.2 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void TexImage3D(GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int depth, int border, GLPixelFormat format, GLPixelType type, void* pixels)
-		{
-			TexImage3DNative(target, level, internalformat, width, height, depth, border, format, type, pixels);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.2 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void TexImage3D(GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int depth, int border, GLPixelFormat format, GLPixelType type, nint pixels)
-		{
-			TexImage3DNative(target, level, internalformat, width, height, depth, border, format, type, (void*)pixels);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.2 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void TexImage3D<TPixels>(GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int depth, int border, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
-		{
-			fixed (TPixels* ppixels0 = pixels)
-			{
-				TexImage3DNative(target, level, internalformat, width, height, depth, border, format, type, ppixels0);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexParameterfNative(GLTextureTarget target, GLTextureParameterName pname, float param)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, GLTextureParameterName, float, void>)funcTable[435])(target, pname, param);
-			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, GLTextureParameterName, float, void>)funcTable[435])(target, pname, param);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void TexParameterf(GLTextureTarget target, GLTextureParameterName pname, float param)
-		{
-			TexParameterfNative(target, pname, param);
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexParameterfvNative(GLTextureTarget target, GLTextureParameterName pname, float* @params)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, GLTextureParameterName, float*, void>)funcTable[436])(target, pname, @params);
-			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, GLTextureParameterName, nint, void>)funcTable[436])(target, pname, (nint)@params);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void TexParameterfv(GLTextureTarget target, GLTextureParameterName pname, float* @params)
-		{
-			TexParameterfvNative(target, pname, @params);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void TexParameterfv(GLTextureTarget target, GLTextureParameterName pname, Span<float> @params)
-		{
-			fixed (float* pparams0 = @params)
-			{
-				TexParameterfvNative(target, pname, pparams0);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void TexParameterfv(GLTextureTarget target, GLTextureParameterName pname, ref float @params)
-		{
-			fixed (float* pparams0 = &@params)
-			{
-				TexParameterfvNative(target, pname, pparams0);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexParameteriNative(GLTextureTarget target, GLTextureParameterName pname, int param)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, GLTextureParameterName, int, void>)funcTable[437])(target, pname, param);
-			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, GLTextureParameterName, int, void>)funcTable[437])(target, pname, param);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void TexParameteri(GLTextureTarget target, GLTextureParameterName pname, int param)
-		{
-			TexParameteriNative(target, pname, param);
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexParameterivNative(GLTextureTarget target, GLTextureParameterName pname, int* @params)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, GLTextureParameterName, int*, void>)funcTable[438])(target, pname, @params);
-			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, GLTextureParameterName, nint, void>)funcTable[438])(target, pname, (nint)@params);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void TexParameteriv(GLTextureTarget target, GLTextureParameterName pname, int* @params)
-		{
-			TexParameterivNative(target, pname, @params);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void TexParameteriv(GLTextureTarget target, GLTextureParameterName pname, Span<int> @params)
-		{
-			fixed (int* pparams0 = @params)
-			{
-				TexParameterivNative(target, pname, pparams0);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void TexParameteriv(GLTextureTarget target, GLTextureParameterName pname, ref int @params)
-		{
-			fixed (int* pparams0 = &@params)
-			{
-				TexParameterivNative(target, pname, pparams0);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexSubImage1DNative(GLTextureTarget target, int level, int xoffset, int width, GLPixelFormat format, GLPixelType type, void* pixels)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, int, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[439])(target, level, xoffset, width, format, type, pixels);
-			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, int, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[439])(target, level, xoffset, width, format, type, (nint)pixels);
-			#endif
-		}
-
-		/// <summary>
-		/// Specify a one-dimensional texture subimage
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void TexSubImage1D(GLTextureTarget target, int level, int xoffset, int width, GLPixelFormat format, GLPixelType type, void* pixels)
-		{
-			TexSubImage1DNative(target, level, xoffset, width, format, type, pixels);
 		}
 	}
 }

@@ -801,12 +801,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexAttribIPointerEXTNative(uint index, int size, GLVertexAttribIType type, int stride, void* pointer)
+		internal void VertexAttribIPointerEXTNative(uint index, int size, GLVertexAttribIType type, uint stride, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribIType, int, void*, void>)funcTable[22])(index, size, type, stride, pointer);
+			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribIType, uint, void*, void>)funcTable[22])(index, size, type, stride, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribIType, int, nint, void>)funcTable[22])(index, size, type, stride, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribIType, uint, nint, void>)funcTable[22])(index, size, type, stride, (nint)pointer);
 			#endif
 		}
 
@@ -814,7 +814,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_gpu_shader4<br/>GL_NV_vertex_program4</remarks>
-		public void VertexAttribIPointerEXT(uint index, int size, GLVertexAttribIType type, int stride, void* pointer)
+		public void VertexAttribIPointerEXT(uint index, int size, GLVertexAttribIType type, uint stride, void* pointer)
 		{
 			VertexAttribIPointerEXTNative(index, size, type, stride, pointer);
 		}
@@ -823,7 +823,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_gpu_shader4<br/>GL_NV_vertex_program4</remarks>
-		public void VertexAttribIPointerEXT(uint index, int size, GLVertexAttribIType type, int stride, nint pointer)
+		public void VertexAttribIPointerEXT(uint index, int size, GLVertexAttribIType type, uint stride, nint pointer)
 		{
 			VertexAttribIPointerEXTNative(index, size, type, stride, (void*)pointer);
 		}
@@ -832,7 +832,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_gpu_shader4<br/>GL_NV_vertex_program4</remarks>
-		public void VertexAttribIPointerEXT<TPointer>(uint index, int size, GLVertexAttribIType type, int stride, Span<TPointer> pointer) where TPointer : unmanaged
+		public void VertexAttribIPointerEXT<TPointer>(uint index, int size, GLVertexAttribIType type, uint stride, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{

@@ -36,12 +36,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void BindBufferRangeNative(GLBufferTargetARB target, uint index, uint buffer, nint offset, nint size)
+		internal void BindBufferRangeNative(GLBufferTargetARB target, uint index, uint buffer, nint offset, nuint size)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, uint, uint, nint, nint, void>)funcTable[1])(target, index, buffer, offset, size);
+			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, uint, uint, nint, nuint, void>)funcTable[1])(target, index, buffer, offset, size);
 			#else
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, uint, uint, nint, nint, void>)funcTable[1])(target, index, buffer, offset, size);
+			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, uint, uint, nint, nuint, void>)funcTable[1])(target, index, buffer, offset, size);
 			#endif
 		}
 
@@ -49,18 +49,18 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind a range within a buffer object to an indexed buffer target
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void BindBufferRange(GLBufferTargetARB target, uint index, uint buffer, nint offset, nint size)
+		public void BindBufferRange(GLBufferTargetARB target, uint index, uint buffer, nint offset, nuint size)
 		{
 			BindBufferRangeNative(target, index, buffer, offset, size);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetActiveUniformBlockNameNative(uint program, uint uniformBlockIndex, int bufSize, int* length, byte* uniformBlockName)
+		internal void GetActiveUniformBlockNameNative(uint program, uint uniformBlockIndex, uint bufSize, uint* length, byte* uniformBlockName)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, int, int*, byte*, void>)funcTable[2])(program, uniformBlockIndex, bufSize, length, uniformBlockName);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, uint*, byte*, void>)funcTable[2])(program, uniformBlockIndex, bufSize, length, uniformBlockName);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, int, nint, nint, void>)funcTable[2])(program, uniformBlockIndex, bufSize, (nint)length, (nint)uniformBlockName);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, nint, void>)funcTable[2])(program, uniformBlockIndex, bufSize, (nint)length, (nint)uniformBlockName);
 			#endif
 		}
 
@@ -68,7 +68,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Retrieve the name of an active uniform block
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, int bufSize, int* length, byte* uniformBlockName)
+		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, uint bufSize, uint* length, byte* uniformBlockName)
 		{
 			GetActiveUniformBlockNameNative(program, uniformBlockIndex, bufSize, length, uniformBlockName);
 		}
@@ -77,9 +77,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Retrieve the name of an active uniform block
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, int bufSize, Span<int> length, byte* uniformBlockName)
+		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, uint bufSize, Span<uint> length, byte* uniformBlockName)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetActiveUniformBlockNameNative(program, uniformBlockIndex, bufSize, plength0, uniformBlockName);
 			}
@@ -89,9 +89,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Retrieve the name of an active uniform block
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, int bufSize, ref int length, byte* uniformBlockName)
+		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, uint bufSize, ref uint length, byte* uniformBlockName)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetActiveUniformBlockNameNative(program, uniformBlockIndex, bufSize, plength0, uniformBlockName);
 			}
@@ -101,7 +101,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Retrieve the name of an active uniform block
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, int bufSize, int* length, string uniformBlockName)
+		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, uint bufSize, uint* length, string uniformBlockName)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -131,7 +131,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Retrieve the name of an active uniform block
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, int bufSize, int* length, Span<byte> uniformBlockName)
+		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, uint bufSize, uint* length, Span<byte> uniformBlockName)
 		{
 			fixed (byte* puniformBlockName0 = uniformBlockName)
 			{
@@ -143,7 +143,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Retrieve the name of an active uniform block
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, int bufSize, int* length, ref byte uniformBlockName)
+		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, uint bufSize, uint* length, ref byte uniformBlockName)
 		{
 			fixed (byte* puniformBlockName0 = &uniformBlockName)
 			{
@@ -155,9 +155,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Retrieve the name of an active uniform block
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, int bufSize, Span<int> length, Span<byte> uniformBlockName)
+		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, uint bufSize, Span<uint> length, Span<byte> uniformBlockName)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* puniformBlockName1 = uniformBlockName)
 				{
@@ -170,9 +170,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Retrieve the name of an active uniform block
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, int bufSize, ref int length, ref byte uniformBlockName)
+		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, uint bufSize, ref uint length, ref byte uniformBlockName)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* puniformBlockName1 = &uniformBlockName)
 				{
@@ -224,12 +224,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetActiveUniformNameNative(uint program, uint uniformIndex, int bufSize, int* length, byte* uniformName)
+		internal void GetActiveUniformNameNative(uint program, uint uniformIndex, uint bufSize, uint* length, byte* uniformName)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, int, int*, byte*, void>)funcTable[4])(program, uniformIndex, bufSize, length, uniformName);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, uint*, byte*, void>)funcTable[4])(program, uniformIndex, bufSize, length, uniformName);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, int, nint, nint, void>)funcTable[4])(program, uniformIndex, bufSize, (nint)length, (nint)uniformName);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, nint, void>)funcTable[4])(program, uniformIndex, bufSize, (nint)length, (nint)uniformName);
 			#endif
 		}
 
@@ -237,7 +237,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an active uniform
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, int bufSize, int* length, byte* uniformName)
+		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, uint* length, byte* uniformName)
 		{
 			GetActiveUniformNameNative(program, uniformIndex, bufSize, length, uniformName);
 		}
@@ -246,9 +246,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an active uniform
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, int bufSize, Span<int> length, byte* uniformName)
+		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, Span<uint> length, byte* uniformName)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetActiveUniformNameNative(program, uniformIndex, bufSize, plength0, uniformName);
 			}
@@ -258,9 +258,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an active uniform
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, int bufSize, ref int length, byte* uniformName)
+		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, ref uint length, byte* uniformName)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetActiveUniformNameNative(program, uniformIndex, bufSize, plength0, uniformName);
 			}
@@ -270,7 +270,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an active uniform
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, int bufSize, int* length, string uniformName)
+		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, uint* length, string uniformName)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -300,7 +300,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an active uniform
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, int bufSize, int* length, Span<byte> uniformName)
+		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, uint* length, Span<byte> uniformName)
 		{
 			fixed (byte* puniformName0 = uniformName)
 			{
@@ -312,7 +312,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an active uniform
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, int bufSize, int* length, ref byte uniformName)
+		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, uint* length, ref byte uniformName)
 		{
 			fixed (byte* puniformName0 = &uniformName)
 			{
@@ -324,9 +324,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an active uniform
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, int bufSize, Span<int> length, Span<byte> uniformName)
+		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, Span<uint> length, Span<byte> uniformName)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* puniformName1 = uniformName)
 				{
@@ -339,9 +339,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an active uniform
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, int bufSize, ref int length, ref byte uniformName)
+		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, ref uint length, ref byte uniformName)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* puniformName1 = &uniformName)
 				{
@@ -351,12 +351,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetActiveUniformsivNative(uint program, int uniformCount, uint* uniformIndices, GLUniformPName pname, int* @params)
+		internal void GetActiveUniformsivNative(uint program, uint uniformCount, uint* uniformIndices, GLUniformPName pname, int* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, uint*, GLUniformPName, int*, void>)funcTable[5])(program, uniformCount, uniformIndices, pname, @params);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint*, GLUniformPName, int*, void>)funcTable[5])(program, uniformCount, uniformIndices, pname, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, GLUniformPName, nint, void>)funcTable[5])(program, uniformCount, (nint)uniformIndices, pname, (nint)@params);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, GLUniformPName, nint, void>)funcTable[5])(program, uniformCount, (nint)uniformIndices, pname, (nint)@params);
 			#endif
 		}
 
@@ -364,7 +364,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Returns information about several active uniform variables for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformsiv(uint program, int uniformCount, uint* uniformIndices, GLUniformPName pname, int* @params)
+		public void GetActiveUniformsiv(uint program, uint uniformCount, uint* uniformIndices, GLUniformPName pname, int* @params)
 		{
 			GetActiveUniformsivNative(program, uniformCount, uniformIndices, pname, @params);
 		}
@@ -373,7 +373,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Returns information about several active uniform variables for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformsiv(uint program, int uniformCount, uint* uniformIndices, GLUniformPName pname, out int @params)
+		public void GetActiveUniformsiv(uint program, uint uniformCount, uint* uniformIndices, GLUniformPName pname, out int @params)
 		{
 			int pparam;
 			GetActiveUniformsivNative(program, uniformCount, uniformIndices, pname, &pparam);
@@ -384,7 +384,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Returns information about several active uniform variables for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformsiv(uint program, int uniformCount, uint* uniformIndices, GLUniformPName pname, Span<int> @params)
+		public void GetActiveUniformsiv(uint program, uint uniformCount, uint* uniformIndices, GLUniformPName pname, Span<int> @params)
 		{
 			fixed (int* pparams = @params)
 			{
@@ -396,7 +396,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Returns information about several active uniform variables for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformsiv(uint program, int uniformCount, Span<uint> uniformIndices, GLUniformPName pname, int* @params)
+		public void GetActiveUniformsiv(uint program, uint uniformCount, Span<uint> uniformIndices, GLUniformPName pname, int* @params)
 		{
 			fixed (uint* puniformIndices0 = uniformIndices)
 			{
@@ -408,7 +408,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Returns information about several active uniform variables for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformsiv(uint program, int uniformCount, ref uint uniformIndices, GLUniformPName pname, int* @params)
+		public void GetActiveUniformsiv(uint program, uint uniformCount, ref uint uniformIndices, GLUniformPName pname, int* @params)
 		{
 			fixed (uint* puniformIndices0 = &uniformIndices)
 			{
@@ -536,12 +536,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetUniformIndicesNative(uint program, int uniformCount, byte** uniformNames, uint* uniformIndices)
+		internal void GetUniformIndicesNative(uint program, uint uniformCount, byte** uniformNames, uint* uniformIndices)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, byte**, uint*, void>)funcTable[8])(program, uniformCount, uniformNames, uniformIndices);
+			((delegate* unmanaged[Cdecl]<uint, uint, byte**, uint*, void>)funcTable[8])(program, uniformCount, uniformNames, uniformIndices);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, nint, void>)funcTable[8])(program, uniformCount, (nint)uniformNames, (nint)uniformIndices);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, void>)funcTable[8])(program, uniformCount, (nint)uniformNames, (nint)uniformIndices);
 			#endif
 		}
 
@@ -549,7 +549,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Retrieve the index of a named uniform block
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetUniformIndices(uint program, int uniformCount, byte** uniformNames, uint* uniformIndices)
+		public void GetUniformIndices(uint program, uint uniformCount, byte** uniformNames, uint* uniformIndices)
 		{
 			GetUniformIndicesNative(program, uniformCount, uniformNames, uniformIndices);
 		}
@@ -558,7 +558,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Retrieve the index of a named uniform block
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetUniformIndices(uint program, int uniformCount, byte** uniformNames, Span<uint> uniformIndices)
+		public void GetUniformIndices(uint program, uint uniformCount, byte** uniformNames, Span<uint> uniformIndices)
 		{
 			fixed (uint* puniformIndices0 = uniformIndices)
 			{
@@ -570,7 +570,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Retrieve the index of a named uniform block
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetUniformIndices(uint program, int uniformCount, byte** uniformNames, ref uint uniformIndices)
+		public void GetUniformIndices(uint program, uint uniformCount, byte** uniformNames, ref uint uniformIndices)
 		{
 			fixed (uint* puniformIndices0 = &uniformIndices)
 			{

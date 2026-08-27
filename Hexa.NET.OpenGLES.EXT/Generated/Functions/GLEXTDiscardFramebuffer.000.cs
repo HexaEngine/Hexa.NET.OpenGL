@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGLES.EXT
 	public unsafe partial class GLEXTDiscardFramebuffer
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DiscardFramebufferEXTNative(GLFramebufferTarget target, int numAttachments, GLInvalidateFramebufferAttachment attachments)
+		internal void DiscardFramebufferEXTNative(GLFramebufferTarget target, int numAttachments, GLInvalidateFramebufferAttachment* attachments)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, int, GLInvalidateFramebufferAttachment, void>)funcTable[0])(target, numAttachments, attachments);
+			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, int, GLInvalidateFramebufferAttachment*, void>)funcTable[0])(target, numAttachments, attachments);
 			#else
-			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, int, GLInvalidateFramebufferAttachment, void>)funcTable[0])(target, numAttachments, attachments);
+			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, int, nint, void>)funcTable[0])(target, numAttachments, (nint)attachments);
 			#endif
 		}
 
@@ -30,9 +30,33 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_discard_framebuffer</remarks>
-		public void DiscardFramebufferEXT(GLFramebufferTarget target, int numAttachments, GLInvalidateFramebufferAttachment attachments)
+		public void DiscardFramebufferEXT(GLFramebufferTarget target, int numAttachments, GLInvalidateFramebufferAttachment* attachments)
 		{
 			DiscardFramebufferEXTNative(target, numAttachments, attachments);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_discard_framebuffer</remarks>
+		public void DiscardFramebufferEXT(GLFramebufferTarget target, int numAttachments, Span<GLInvalidateFramebufferAttachment> attachments)
+		{
+			fixed (GLInvalidateFramebufferAttachment* pattachments0 = attachments)
+			{
+				DiscardFramebufferEXTNative(target, numAttachments, pattachments0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_discard_framebuffer</remarks>
+		public void DiscardFramebufferEXT(GLFramebufferTarget target, int numAttachments, ref GLInvalidateFramebufferAttachment attachments)
+		{
+			fixed (GLInvalidateFramebufferAttachment* pattachments0 = &attachments)
+			{
+				DiscardFramebufferEXTNative(target, numAttachments, pattachments0);
+			}
 		}
 
 	}

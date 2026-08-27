@@ -60,12 +60,12 @@ namespace Hexa.NET.OpenGL.AMD
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetFramebufferParameterfvAMDNative(GLFramebufferTarget target, GLFramebufferAttachmentParameterName pname, uint numsamples, uint pixelindex, int size, float* values)
+		internal void GetFramebufferParameterfvAMDNative(GLFramebufferTarget target, GLFramebufferAttachmentParameterName pname, uint numsamples, uint pixelindex, uint size, float* values)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, GLFramebufferAttachmentParameterName, uint, uint, int, float*, void>)funcTable[1])(target, pname, numsamples, pixelindex, size, values);
+			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, GLFramebufferAttachmentParameterName, uint, uint, uint, float*, void>)funcTable[1])(target, pname, numsamples, pixelindex, size, values);
 			#else
-			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, GLFramebufferAttachmentParameterName, uint, uint, int, nint, void>)funcTable[1])(target, pname, numsamples, pixelindex, size, (nint)values);
+			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, GLFramebufferAttachmentParameterName, uint, uint, uint, nint, void>)funcTable[1])(target, pname, numsamples, pixelindex, size, (nint)values);
 			#endif
 		}
 
@@ -73,7 +73,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_framebuffer_sample_positions</remarks>
-		public void GetFramebufferParameterfvAMD(GLFramebufferTarget target, GLFramebufferAttachmentParameterName pname, uint numsamples, uint pixelindex, int size, float* values)
+		public void GetFramebufferParameterfvAMD(GLFramebufferTarget target, GLFramebufferAttachmentParameterName pname, uint numsamples, uint pixelindex, uint size, float* values)
 		{
 			GetFramebufferParameterfvAMDNative(target, pname, numsamples, pixelindex, size, values);
 		}
@@ -82,7 +82,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_framebuffer_sample_positions</remarks>
-		public void GetFramebufferParameterfvAMD(GLFramebufferTarget target, GLFramebufferAttachmentParameterName pname, uint numsamples, uint pixelindex, int size, Span<float> values)
+		public void GetFramebufferParameterfvAMD(GLFramebufferTarget target, GLFramebufferAttachmentParameterName pname, uint numsamples, uint pixelindex, uint size, Span<float> values)
 		{
 			fixed (float* pvalues0 = values)
 			{
@@ -94,7 +94,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_framebuffer_sample_positions</remarks>
-		public void GetFramebufferParameterfvAMD(GLFramebufferTarget target, GLFramebufferAttachmentParameterName pname, uint numsamples, uint pixelindex, int size, ref float values)
+		public void GetFramebufferParameterfvAMD(GLFramebufferTarget target, GLFramebufferAttachmentParameterName pname, uint numsamples, uint pixelindex, uint size, ref float values)
 		{
 			fixed (float* pvalues0 = &values)
 			{
@@ -103,12 +103,12 @@ namespace Hexa.NET.OpenGL.AMD
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetNamedFramebufferParameterfvAMDNative(uint framebuffer, GLEnum pname, uint numsamples, uint pixelindex, int size, float* values)
+		internal void GetNamedFramebufferParameterfvAMDNative(uint framebuffer, GLEnum pname, uint numsamples, uint pixelindex, uint size, float* values)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLEnum, uint, uint, int, float*, void>)funcTable[2])(framebuffer, pname, numsamples, pixelindex, size, values);
+			((delegate* unmanaged[Cdecl]<uint, GLEnum, uint, uint, uint, float*, void>)funcTable[2])(framebuffer, pname, numsamples, pixelindex, size, values);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLEnum, uint, uint, int, nint, void>)funcTable[2])(framebuffer, pname, numsamples, pixelindex, size, (nint)values);
+			((delegate* unmanaged[Cdecl]<uint, GLEnum, uint, uint, uint, nint, void>)funcTable[2])(framebuffer, pname, numsamples, pixelindex, size, (nint)values);
 			#endif
 		}
 
@@ -116,7 +116,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_framebuffer_sample_positions</remarks>
-		public void GetNamedFramebufferParameterfvAMD(uint framebuffer, GLEnum pname, uint numsamples, uint pixelindex, int size, float* values)
+		public void GetNamedFramebufferParameterfvAMD(uint framebuffer, GLEnum pname, uint numsamples, uint pixelindex, uint size, float* values)
 		{
 			GetNamedFramebufferParameterfvAMDNative(framebuffer, pname, numsamples, pixelindex, size, values);
 		}
@@ -125,7 +125,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_framebuffer_sample_positions</remarks>
-		public void GetNamedFramebufferParameterfvAMD(uint framebuffer, GLEnum pname, uint numsamples, uint pixelindex, int size, Span<float> values)
+		public void GetNamedFramebufferParameterfvAMD(uint framebuffer, GLEnum pname, uint numsamples, uint pixelindex, uint size, Span<float> values)
 		{
 			fixed (float* pvalues0 = values)
 			{
@@ -137,7 +137,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_framebuffer_sample_positions</remarks>
-		public void GetNamedFramebufferParameterfvAMD(uint framebuffer, GLEnum pname, uint numsamples, uint pixelindex, int size, ref float values)
+		public void GetNamedFramebufferParameterfvAMD(uint framebuffer, GLEnum pname, uint numsamples, uint pixelindex, uint size, ref float values)
 		{
 			fixed (float* pvalues0 = &values)
 			{

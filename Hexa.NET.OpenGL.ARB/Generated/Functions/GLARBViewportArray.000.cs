@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.ARB
 	public unsafe partial class GLARBViewportArray
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DepthRangeArraydvNVNative(uint first, int count, double* v)
+		internal void DepthRangeArraydvNVNative(uint first, uint count, double* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, double*, void>)funcTable[0])(first, count, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, double*, void>)funcTable[0])(first, count, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[0])(first, count, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[0])(first, count, (nint)v);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_viewport_array</remarks>
-		public void DepthRangeArraydvNV(uint first, int count, double* v)
+		public void DepthRangeArraydvNV(uint first, uint count, double* v)
 		{
 			DepthRangeArraydvNVNative(first, count, v);
 		}
@@ -39,7 +39,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_viewport_array</remarks>
-		public void DepthRangeArraydvNV(uint first, int count, Span<double> v)
+		public void DepthRangeArraydvNV(uint first, uint count, Span<double> v)
 		{
 			fixed (double* pv0 = v)
 			{
@@ -51,7 +51,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_viewport_array</remarks>
-		public void DepthRangeArraydvNV(uint first, int count, ref double v)
+		public void DepthRangeArraydvNV(uint first, uint count, ref double v)
 		{
 			fixed (double* pv0 = &v)
 			{
@@ -60,12 +60,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DepthRangeArrayvNative(uint first, int count, double* v)
+		internal void DepthRangeArrayvNative(uint first, uint count, double* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, double*, void>)funcTable[1])(first, count, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, double*, void>)funcTable[1])(first, count, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[1])(first, count, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[1])(first, count, (nint)v);
 			#endif
 		}
 
@@ -73,7 +73,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_viewport_array</remarks>
-		public void DepthRangeArrayv(uint first, int count, double* v)
+		public void DepthRangeArrayv(uint first, uint count, double* v)
 		{
 			DepthRangeArrayvNative(first, count, v);
 		}
@@ -82,7 +82,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_viewport_array</remarks>
-		public void DepthRangeArrayv(uint first, int count, Span<double> v)
+		public void DepthRangeArrayv(uint first, uint count, Span<double> v)
 		{
 			fixed (double* pv0 = v)
 			{
@@ -94,7 +94,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_viewport_array</remarks>
-		public void DepthRangeArrayv(uint first, int count, ref double v)
+		public void DepthRangeArrayv(uint first, uint count, ref double v)
 		{
 			fixed (double* pv0 = &v)
 			{
@@ -225,12 +225,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ScissorArrayvNative(uint first, int count, int* v)
+		internal void ScissorArrayvNative(uint first, uint count, int* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int*, void>)funcTable[6])(first, count, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, int*, void>)funcTable[6])(first, count, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[6])(first, count, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[6])(first, count, (nint)v);
 			#endif
 		}
 
@@ -238,7 +238,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_viewport_array</remarks>
-		public void ScissorArrayv(uint first, int count, int* v)
+		public void ScissorArrayv(uint first, uint count, int* v)
 		{
 			ScissorArrayvNative(first, count, v);
 		}
@@ -247,7 +247,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_viewport_array</remarks>
-		public void ScissorArrayv(uint first, int count, Span<int> v)
+		public void ScissorArrayv(uint first, uint count, Span<int> v)
 		{
 			fixed (int* pv0 = v)
 			{
@@ -259,7 +259,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_viewport_array</remarks>
-		public void ScissorArrayv(uint first, int count, ref int v)
+		public void ScissorArrayv(uint first, uint count, ref int v)
 		{
 			fixed (int* pv0 = &v)
 			{
@@ -268,12 +268,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ScissorIndexedNative(uint index, int left, int bottom, int width, int height)
+		internal void ScissorIndexedNative(uint index, int left, int bottom, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, void>)funcTable[7])(index, left, bottom, width, height);
+			((delegate* unmanaged[Cdecl]<uint, int, int, uint, uint, void>)funcTable[7])(index, left, bottom, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, void>)funcTable[7])(index, left, bottom, width, height);
+			((delegate* unmanaged[Cdecl]<uint, int, int, uint, uint, void>)funcTable[7])(index, left, bottom, width, height);
 			#endif
 		}
 
@@ -281,7 +281,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Define the scissor box for a specific viewport
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_viewport_array</remarks>
-		public void ScissorIndexed(uint index, int left, int bottom, int width, int height)
+		public void ScissorIndexed(uint index, int left, int bottom, uint width, uint height)
 		{
 			ScissorIndexedNative(index, left, bottom, width, height);
 		}
@@ -330,12 +330,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ViewportArrayvNative(uint first, int count, float* v)
+		internal void ViewportArrayvNative(uint first, uint count, float* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, float*, void>)funcTable[9])(first, count, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, float*, void>)funcTable[9])(first, count, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[9])(first, count, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[9])(first, count, (nint)v);
 			#endif
 		}
 
@@ -343,7 +343,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_viewport_array</remarks>
-		public void ViewportArrayv(uint first, int count, float* v)
+		public void ViewportArrayv(uint first, uint count, float* v)
 		{
 			ViewportArrayvNative(first, count, v);
 		}
@@ -352,7 +352,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_viewport_array</remarks>
-		public void ViewportArrayv(uint first, int count, Span<float> v)
+		public void ViewportArrayv(uint first, uint count, Span<float> v)
 		{
 			fixed (float* pv0 = v)
 			{
@@ -364,7 +364,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_viewport_array</remarks>
-		public void ViewportArrayv(uint first, int count, ref float v)
+		public void ViewportArrayv(uint first, uint count, ref float v)
 		{
 			fixed (float* pv0 = &v)
 			{

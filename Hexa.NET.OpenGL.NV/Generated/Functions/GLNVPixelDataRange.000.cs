@@ -36,12 +36,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PixelDataRangeNVNative(GLPixelDataRangeTargetNV target, int length, void* pointer)
+		internal void PixelDataRangeNVNative(GLPixelDataRangeTargetNV target, uint length, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPixelDataRangeTargetNV, int, void*, void>)funcTable[1])(target, length, pointer);
+			((delegate* unmanaged[Cdecl]<GLPixelDataRangeTargetNV, uint, void*, void>)funcTable[1])(target, length, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPixelDataRangeTargetNV, int, nint, void>)funcTable[1])(target, length, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<GLPixelDataRangeTargetNV, uint, nint, void>)funcTable[1])(target, length, (nint)pointer);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_pixel_data_range</remarks>
-		public void PixelDataRangeNV(GLPixelDataRangeTargetNV target, int length, void* pointer)
+		public void PixelDataRangeNV(GLPixelDataRangeTargetNV target, uint length, void* pointer)
 		{
 			PixelDataRangeNVNative(target, length, pointer);
 		}
@@ -58,7 +58,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_pixel_data_range</remarks>
-		public void PixelDataRangeNV(GLPixelDataRangeTargetNV target, int length, nint pointer)
+		public void PixelDataRangeNV(GLPixelDataRangeTargetNV target, uint length, nint pointer)
 		{
 			PixelDataRangeNVNative(target, length, (void*)pointer);
 		}
@@ -67,7 +67,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_pixel_data_range</remarks>
-		public void PixelDataRangeNV<TPointer>(GLPixelDataRangeTargetNV target, int length, Span<TPointer> pointer) where TPointer : unmanaged
+		public void PixelDataRangeNV<TPointer>(GLPixelDataRangeTargetNV target, uint length, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{

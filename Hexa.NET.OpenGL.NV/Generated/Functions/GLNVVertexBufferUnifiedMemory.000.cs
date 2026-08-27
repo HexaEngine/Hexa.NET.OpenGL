@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.NV
 	public unsafe partial class GLNVVertexBufferUnifiedMemory
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void BufferAddressRangeNVNative(GLEnum pname, uint index, ulong address, nint length)
+		internal void BufferAddressRangeNVNative(GLEnum pname, uint index, ulong address, nuint length)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLEnum, uint, ulong, nint, void>)funcTable[0])(pname, index, address, length);
+			((delegate* unmanaged[Cdecl]<GLEnum, uint, ulong, nuint, void>)funcTable[0])(pname, index, address, length);
 			#else
-			((delegate* unmanaged[Cdecl]<GLEnum, uint, ulong, nint, void>)funcTable[0])(pname, index, address, length);
+			((delegate* unmanaged[Cdecl]<GLEnum, uint, ulong, nuint, void>)funcTable[0])(pname, index, address, length);
 			#endif
 		}
 
@@ -30,18 +30,18 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_buffer_unified_memory</remarks>
-		public void BufferAddressRangeNV(GLEnum pname, uint index, ulong address, nint length)
+		public void BufferAddressRangeNV(GLEnum pname, uint index, ulong address, nuint length)
 		{
 			BufferAddressRangeNVNative(pname, index, address, length);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ColorFormatNVNative(int size, GLColorPointerType type, int stride)
+		internal void ColorFormatNVNative(int size, GLColorPointerType type, uint stride)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLColorPointerType, int, void>)funcTable[1])(size, type, stride);
+			((delegate* unmanaged[Cdecl]<int, GLColorPointerType, uint, void>)funcTable[1])(size, type, stride);
 			#else
-			((delegate* unmanaged[Cdecl]<int, GLColorPointerType, int, void>)funcTable[1])(size, type, stride);
+			((delegate* unmanaged[Cdecl]<int, GLColorPointerType, uint, void>)funcTable[1])(size, type, stride);
 			#endif
 		}
 
@@ -49,18 +49,18 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_buffer_unified_memory</remarks>
-		public void ColorFormatNV(int size, GLColorPointerType type, int stride)
+		public void ColorFormatNV(int size, GLColorPointerType type, uint stride)
 		{
 			ColorFormatNVNative(size, type, stride);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void EdgeFlagFormatNVNative(int stride)
+		internal void EdgeFlagFormatNVNative(uint stride)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, void>)funcTable[2])(stride);
+			((delegate* unmanaged[Cdecl]<uint, void>)funcTable[2])(stride);
 			#else
-			((delegate* unmanaged[Cdecl]<int, void>)funcTable[2])(stride);
+			((delegate* unmanaged[Cdecl]<uint, void>)funcTable[2])(stride);
 			#endif
 		}
 
@@ -68,18 +68,18 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_buffer_unified_memory</remarks>
-		public void EdgeFlagFormatNV(int stride)
+		public void EdgeFlagFormatNV(uint stride)
 		{
 			EdgeFlagFormatNVNative(stride);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void FogCoordFormatNVNative(GLEnum type, int stride)
+		internal void FogCoordFormatNVNative(GLEnum type, uint stride)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLEnum, int, void>)funcTable[3])(type, stride);
+			((delegate* unmanaged[Cdecl]<GLEnum, uint, void>)funcTable[3])(type, stride);
 			#else
-			((delegate* unmanaged[Cdecl]<GLEnum, int, void>)funcTable[3])(type, stride);
+			((delegate* unmanaged[Cdecl]<GLEnum, uint, void>)funcTable[3])(type, stride);
 			#endif
 		}
 
@@ -87,7 +87,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_buffer_unified_memory</remarks>
-		public void FogCoordFormatNV(GLEnum type, int stride)
+		public void FogCoordFormatNV(GLEnum type, uint stride)
 		{
 			FogCoordFormatNVNative(type, stride);
 		}
@@ -136,12 +136,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void IndexFormatNVNative(GLEnum type, int stride)
+		internal void IndexFormatNVNative(GLEnum type, uint stride)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLEnum, int, void>)funcTable[5])(type, stride);
+			((delegate* unmanaged[Cdecl]<GLEnum, uint, void>)funcTable[5])(type, stride);
 			#else
-			((delegate* unmanaged[Cdecl]<GLEnum, int, void>)funcTable[5])(type, stride);
+			((delegate* unmanaged[Cdecl]<GLEnum, uint, void>)funcTable[5])(type, stride);
 			#endif
 		}
 
@@ -149,18 +149,18 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_buffer_unified_memory</remarks>
-		public void IndexFormatNV(GLEnum type, int stride)
+		public void IndexFormatNV(GLEnum type, uint stride)
 		{
 			IndexFormatNVNative(type, stride);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NormalFormatNVNative(GLEnum type, int stride)
+		internal void NormalFormatNVNative(GLEnum type, uint stride)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLEnum, int, void>)funcTable[6])(type, stride);
+			((delegate* unmanaged[Cdecl]<GLEnum, uint, void>)funcTable[6])(type, stride);
 			#else
-			((delegate* unmanaged[Cdecl]<GLEnum, int, void>)funcTable[6])(type, stride);
+			((delegate* unmanaged[Cdecl]<GLEnum, uint, void>)funcTable[6])(type, stride);
 			#endif
 		}
 
@@ -168,18 +168,18 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_buffer_unified_memory</remarks>
-		public void NormalFormatNV(GLEnum type, int stride)
+		public void NormalFormatNV(GLEnum type, uint stride)
 		{
 			NormalFormatNVNative(type, stride);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void SecondaryColorFormatNVNative(int size, GLColorPointerType type, int stride)
+		internal void SecondaryColorFormatNVNative(int size, GLColorPointerType type, uint stride)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLColorPointerType, int, void>)funcTable[7])(size, type, stride);
+			((delegate* unmanaged[Cdecl]<int, GLColorPointerType, uint, void>)funcTable[7])(size, type, stride);
 			#else
-			((delegate* unmanaged[Cdecl]<int, GLColorPointerType, int, void>)funcTable[7])(size, type, stride);
+			((delegate* unmanaged[Cdecl]<int, GLColorPointerType, uint, void>)funcTable[7])(size, type, stride);
 			#endif
 		}
 
@@ -187,18 +187,18 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_buffer_unified_memory</remarks>
-		public void SecondaryColorFormatNV(int size, GLColorPointerType type, int stride)
+		public void SecondaryColorFormatNV(int size, GLColorPointerType type, uint stride)
 		{
 			SecondaryColorFormatNVNative(size, type, stride);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexCoordFormatNVNative(int size, GLEnum type, int stride)
+		internal void TexCoordFormatNVNative(int size, GLEnum type, uint stride)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLEnum, int, void>)funcTable[8])(size, type, stride);
+			((delegate* unmanaged[Cdecl]<int, GLEnum, uint, void>)funcTable[8])(size, type, stride);
 			#else
-			((delegate* unmanaged[Cdecl]<int, GLEnum, int, void>)funcTable[8])(size, type, stride);
+			((delegate* unmanaged[Cdecl]<int, GLEnum, uint, void>)funcTable[8])(size, type, stride);
 			#endif
 		}
 
@@ -206,18 +206,18 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_buffer_unified_memory</remarks>
-		public void TexCoordFormatNV(int size, GLEnum type, int stride)
+		public void TexCoordFormatNV(int size, GLEnum type, uint stride)
 		{
 			TexCoordFormatNVNative(size, type, stride);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexAttribFormatNVNative(uint index, int size, GLVertexAttribType type, bool normalized, int stride)
+		internal void VertexAttribFormatNVNative(uint index, int size, GLVertexAttribType type, bool normalized, uint stride)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribType, byte, int, void>)funcTable[9])(index, size, type, *((byte*)(&normalized)), stride);
+			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribType, byte, uint, void>)funcTable[9])(index, size, type, *((byte*)(&normalized)), stride);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribType, byte, int, void>)funcTable[9])(index, size, type, *((byte*)(&normalized)), stride);
+			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribType, byte, uint, void>)funcTable[9])(index, size, type, *((byte*)(&normalized)), stride);
 			#endif
 		}
 
@@ -225,18 +225,18 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_buffer_unified_memory</remarks>
-		public void VertexAttribFormatNV(uint index, int size, GLVertexAttribType type, bool normalized, int stride)
+		public void VertexAttribFormatNV(uint index, int size, GLVertexAttribType type, bool normalized, uint stride)
 		{
 			VertexAttribFormatNVNative(index, size, type, normalized, stride);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexAttribIFormatNVNative(uint index, int size, GLVertexAttribIType type, int stride)
+		internal void VertexAttribIFormatNVNative(uint index, int size, GLVertexAttribIType type, uint stride)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribIType, int, void>)funcTable[10])(index, size, type, stride);
+			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribIType, uint, void>)funcTable[10])(index, size, type, stride);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribIType, int, void>)funcTable[10])(index, size, type, stride);
+			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribIType, uint, void>)funcTable[10])(index, size, type, stride);
 			#endif
 		}
 
@@ -244,18 +244,18 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_buffer_unified_memory</remarks>
-		public void VertexAttribIFormatNV(uint index, int size, GLVertexAttribIType type, int stride)
+		public void VertexAttribIFormatNV(uint index, int size, GLVertexAttribIType type, uint stride)
 		{
 			VertexAttribIFormatNVNative(index, size, type, stride);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexFormatNVNative(int size, GLVertexPointerType type, int stride)
+		internal void VertexFormatNVNative(int size, GLVertexPointerType type, uint stride)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLVertexPointerType, int, void>)funcTable[11])(size, type, stride);
+			((delegate* unmanaged[Cdecl]<int, GLVertexPointerType, uint, void>)funcTable[11])(size, type, stride);
 			#else
-			((delegate* unmanaged[Cdecl]<int, GLVertexPointerType, int, void>)funcTable[11])(size, type, stride);
+			((delegate* unmanaged[Cdecl]<int, GLVertexPointerType, uint, void>)funcTable[11])(size, type, stride);
 			#endif
 		}
 
@@ -263,7 +263,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_buffer_unified_memory</remarks>
-		public void VertexFormatNV(int size, GLVertexPointerType type, int stride)
+		public void VertexFormatNV(int size, GLVertexPointerType type, uint stride)
 		{
 			VertexFormatNVNative(size, type, stride);
 		}

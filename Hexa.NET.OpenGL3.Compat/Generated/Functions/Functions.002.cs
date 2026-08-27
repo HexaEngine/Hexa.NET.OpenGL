@@ -17,13 +17,536 @@ namespace Hexa.NET.OpenGL
 	public unsafe partial class GL
 	{
 
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTexParameteriv(GLTextureTarget target, GLGetTextureParameter pname, Span<int> @params)
+		{
+			fixed (int* pparams = @params)
+			{
+				GetTexParameterivNative(target, pname, pparams);
+			}
+		}
+
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetUniformIndicesNative(uint program, int uniformCount, byte** uniformNames, uint* uniformIndices)
+		internal void GetTransformFeedbackVaryingNative(uint program, uint index, uint bufSize, uint* length, uint* size, GLAttributeType* type, byte* name)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, byte**, uint*, void>)funcTable[260])(program, uniformCount, uniformNames, uniformIndices);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, uint*, uint*, GLAttributeType*, byte*, void>)funcTable[258])(program, index, bufSize, length, size, type, name);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, nint, void>)funcTable[260])(program, uniformCount, (nint)uniformNames, (nint)uniformIndices);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, nint, nint, nint, void>)funcTable[258])(program, index, bufSize, (nint)length, (nint)size, (nint)type, (nint)name);
+			#endif
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, uint* size, GLAttributeType* type, byte* name)
+		{
+			GetTransformFeedbackVaryingNative(program, index, bufSize, length, size, type, name);
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, Span<uint> length, uint* size, GLAttributeType* type, byte* name)
+		{
+			fixed (uint* plength0 = length)
+			{
+				GetTransformFeedbackVaryingNative(program, index, bufSize, plength0, size, type, name);
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, ref uint length, uint* size, GLAttributeType* type, byte* name)
+		{
+			fixed (uint* plength0 = &length)
+			{
+				GetTransformFeedbackVaryingNative(program, index, bufSize, plength0, size, type, name);
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, Span<uint> size, GLAttributeType* type, byte* name)
+		{
+			fixed (uint* psize0 = size)
+			{
+				GetTransformFeedbackVaryingNative(program, index, bufSize, length, psize0, type, name);
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, ref uint size, GLAttributeType* type, byte* name)
+		{
+			fixed (uint* psize0 = &size)
+			{
+				GetTransformFeedbackVaryingNative(program, index, bufSize, length, psize0, type, name);
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, Span<uint> length, Span<uint> size, GLAttributeType* type, byte* name)
+		{
+			fixed (uint* plength0 = length)
+			{
+				fixed (uint* psize1 = size)
+				{
+					GetTransformFeedbackVaryingNative(program, index, bufSize, plength0, psize1, type, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, ref uint length, ref uint size, GLAttributeType* type, byte* name)
+		{
+			fixed (uint* plength0 = &length)
+			{
+				fixed (uint* psize1 = &size)
+				{
+					GetTransformFeedbackVaryingNative(program, index, bufSize, plength0, psize1, type, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, uint* size, Span<GLAttributeType> type, byte* name)
+		{
+			fixed (GLAttributeType* ptype0 = type)
+			{
+				GetTransformFeedbackVaryingNative(program, index, bufSize, length, size, ptype0, name);
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, uint* size, ref GLAttributeType type, byte* name)
+		{
+			fixed (GLAttributeType* ptype0 = &type)
+			{
+				GetTransformFeedbackVaryingNative(program, index, bufSize, length, size, ptype0, name);
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, Span<uint> length, uint* size, Span<GLAttributeType> type, byte* name)
+		{
+			fixed (uint* plength0 = length)
+			{
+				fixed (GLAttributeType* ptype1 = type)
+				{
+					GetTransformFeedbackVaryingNative(program, index, bufSize, plength0, size, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, ref uint length, uint* size, ref GLAttributeType type, byte* name)
+		{
+			fixed (uint* plength0 = &length)
+			{
+				fixed (GLAttributeType* ptype1 = &type)
+				{
+					GetTransformFeedbackVaryingNative(program, index, bufSize, plength0, size, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, Span<uint> size, Span<GLAttributeType> type, byte* name)
+		{
+			fixed (uint* psize0 = size)
+			{
+				fixed (GLAttributeType* ptype1 = type)
+				{
+					GetTransformFeedbackVaryingNative(program, index, bufSize, length, psize0, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, ref uint size, ref GLAttributeType type, byte* name)
+		{
+			fixed (uint* psize0 = &size)
+			{
+				fixed (GLAttributeType* ptype1 = &type)
+				{
+					GetTransformFeedbackVaryingNative(program, index, bufSize, length, psize0, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, Span<uint> length, Span<uint> size, Span<GLAttributeType> type, byte* name)
+		{
+			fixed (uint* plength0 = length)
+			{
+				fixed (uint* psize1 = size)
+				{
+					fixed (GLAttributeType* ptype2 = type)
+					{
+						GetTransformFeedbackVaryingNative(program, index, bufSize, plength0, psize1, ptype2, name);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, ref uint length, ref uint size, ref GLAttributeType type, byte* name)
+		{
+			fixed (uint* plength0 = &length)
+			{
+				fixed (uint* psize1 = &size)
+				{
+					fixed (GLAttributeType* ptype2 = &type)
+					{
+						GetTransformFeedbackVaryingNative(program, index, bufSize, plength0, psize1, ptype2, name);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, uint* size, GLAttributeType* type, string name)
+		{
+			byte* pStr0 = null;
+			int pStrSize0 = 0;
+			if (name != null)
+			{
+				pStrSize0 = Utils.GetByteCountUTF8(name);
+				if (pStrSize0 >= Utils.MaxStackallocSize)
+				{
+					pStr0 = Utils.Alloc<byte>(pStrSize0 + 1);
+				}
+				else
+				{
+					byte* pStrStack0 = stackalloc byte[pStrSize0 + 1];
+					pStr0 = pStrStack0;
+				}
+				int pStrOffset0 = Utils.EncodeStringUTF8(name, pStr0, pStrSize0);
+				pStr0[pStrOffset0] = 0;
+			}
+			GetTransformFeedbackVaryingNative(program, index, bufSize, length, size, type, pStr0);
+			if (pStrSize0 >= Utils.MaxStackallocSize)
+			{
+				Utils.Free(pStr0);
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, uint* size, GLAttributeType* type, Span<byte> name)
+		{
+			fixed (byte* pname0 = name)
+			{
+				GetTransformFeedbackVaryingNative(program, index, bufSize, length, size, type, pname0);
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, uint* size, GLAttributeType* type, ref byte name)
+		{
+			fixed (byte* pname0 = &name)
+			{
+				GetTransformFeedbackVaryingNative(program, index, bufSize, length, size, type, pname0);
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, Span<uint> length, uint* size, GLAttributeType* type, Span<byte> name)
+		{
+			fixed (uint* plength0 = length)
+			{
+				fixed (byte* pname1 = name)
+				{
+					GetTransformFeedbackVaryingNative(program, index, bufSize, plength0, size, type, pname1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, ref uint length, uint* size, GLAttributeType* type, ref byte name)
+		{
+			fixed (uint* plength0 = &length)
+			{
+				fixed (byte* pname1 = &name)
+				{
+					GetTransformFeedbackVaryingNative(program, index, bufSize, plength0, size, type, pname1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, Span<uint> size, GLAttributeType* type, Span<byte> name)
+		{
+			fixed (uint* psize0 = size)
+			{
+				fixed (byte* pname1 = name)
+				{
+					GetTransformFeedbackVaryingNative(program, index, bufSize, length, psize0, type, pname1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, ref uint size, GLAttributeType* type, ref byte name)
+		{
+			fixed (uint* psize0 = &size)
+			{
+				fixed (byte* pname1 = &name)
+				{
+					GetTransformFeedbackVaryingNative(program, index, bufSize, length, psize0, type, pname1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, Span<uint> length, Span<uint> size, GLAttributeType* type, Span<byte> name)
+		{
+			fixed (uint* plength0 = length)
+			{
+				fixed (uint* psize1 = size)
+				{
+					fixed (byte* pname2 = name)
+					{
+						GetTransformFeedbackVaryingNative(program, index, bufSize, plength0, psize1, type, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, ref uint length, ref uint size, GLAttributeType* type, ref byte name)
+		{
+			fixed (uint* plength0 = &length)
+			{
+				fixed (uint* psize1 = &size)
+				{
+					fixed (byte* pname2 = &name)
+					{
+						GetTransformFeedbackVaryingNative(program, index, bufSize, plength0, psize1, type, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, uint* size, Span<GLAttributeType> type, Span<byte> name)
+		{
+			fixed (GLAttributeType* ptype0 = type)
+			{
+				fixed (byte* pname1 = name)
+				{
+					GetTransformFeedbackVaryingNative(program, index, bufSize, length, size, ptype0, pname1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, uint* size, ref GLAttributeType type, ref byte name)
+		{
+			fixed (GLAttributeType* ptype0 = &type)
+			{
+				fixed (byte* pname1 = &name)
+				{
+					GetTransformFeedbackVaryingNative(program, index, bufSize, length, size, ptype0, pname1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, Span<uint> length, uint* size, Span<GLAttributeType> type, Span<byte> name)
+		{
+			fixed (uint* plength0 = length)
+			{
+				fixed (GLAttributeType* ptype1 = type)
+				{
+					fixed (byte* pname2 = name)
+					{
+						GetTransformFeedbackVaryingNative(program, index, bufSize, plength0, size, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, ref uint length, uint* size, ref GLAttributeType type, ref byte name)
+		{
+			fixed (uint* plength0 = &length)
+			{
+				fixed (GLAttributeType* ptype1 = &type)
+				{
+					fixed (byte* pname2 = &name)
+					{
+						GetTransformFeedbackVaryingNative(program, index, bufSize, plength0, size, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, Span<uint> size, Span<GLAttributeType> type, Span<byte> name)
+		{
+			fixed (uint* psize0 = size)
+			{
+				fixed (GLAttributeType* ptype1 = type)
+				{
+					fixed (byte* pname2 = name)
+					{
+						GetTransformFeedbackVaryingNative(program, index, bufSize, length, psize0, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, ref uint size, ref GLAttributeType type, ref byte name)
+		{
+			fixed (uint* psize0 = &size)
+			{
+				fixed (GLAttributeType* ptype1 = &type)
+				{
+					fixed (byte* pname2 = &name)
+					{
+						GetTransformFeedbackVaryingNative(program, index, bufSize, length, psize0, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, Span<uint> length, Span<uint> size, Span<GLAttributeType> type, Span<byte> name)
+		{
+			fixed (uint* plength0 = length)
+			{
+				fixed (uint* psize1 = size)
+				{
+					fixed (GLAttributeType* ptype2 = type)
+					{
+						fixed (byte* pname3 = name)
+						{
+							GetTransformFeedbackVaryingNative(program, index, bufSize, plength0, psize1, ptype2, pname3);
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve information about varying variables selected for transform feedback
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, ref uint length, ref uint size, ref GLAttributeType type, ref byte name)
+		{
+			fixed (uint* plength0 = &length)
+			{
+				fixed (uint* psize1 = &size)
+				{
+					fixed (GLAttributeType* ptype2 = &type)
+					{
+						fixed (byte* pname3 = &name)
+						{
+							GetTransformFeedbackVaryingNative(program, index, bufSize, plength0, psize1, ptype2, pname3);
+						}
+					}
+				}
+			}
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal uint GetUniformBlockIndexNative(uint program, byte* uniformBlockName)
+		{
+			#if NET5_0_OR_GREATER
+			return ((delegate* unmanaged[Cdecl]<uint, byte*, uint>)funcTable[259])(program, uniformBlockName);
+			#else
+			return (uint)((delegate* unmanaged[Cdecl]<uint, nint, uint>)funcTable[259])(program, (nint)uniformBlockName);
 			#endif
 		}
 
@@ -31,7 +554,84 @@ namespace Hexa.NET.OpenGL
 		/// Retrieve the index of a named uniform block
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetUniformIndices(uint program, int uniformCount, byte** uniformNames, uint* uniformIndices)
+		public uint GetUniformBlockIndex(uint program, byte* uniformBlockName)
+		{
+			uint ret = GetUniformBlockIndexNative(program, uniformBlockName);
+			return ret;
+		}
+
+		/// <summary>
+		/// Retrieve the index of a named uniform block
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
+		public uint GetUniformBlockIndex(uint program, string uniformBlockName)
+		{
+			byte* pStr0 = null;
+			int pStrSize0 = 0;
+			if (uniformBlockName != null)
+			{
+				pStrSize0 = Utils.GetByteCountUTF8(uniformBlockName);
+				if (pStrSize0 >= Utils.MaxStackallocSize)
+				{
+					pStr0 = Utils.Alloc<byte>(pStrSize0 + 1);
+				}
+				else
+				{
+					byte* pStrStack0 = stackalloc byte[pStrSize0 + 1];
+					pStr0 = pStrStack0;
+				}
+				int pStrOffset0 = Utils.EncodeStringUTF8(uniformBlockName, pStr0, pStrSize0);
+				pStr0[pStrOffset0] = 0;
+			}
+			uint ret = GetUniformBlockIndexNative(program, pStr0);
+			if (pStrSize0 >= Utils.MaxStackallocSize)
+			{
+				Utils.Free(pStr0);
+			}
+			return ret;
+		}
+
+		/// <summary>
+		/// Retrieve the index of a named uniform block
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
+		public uint GetUniformBlockIndex(uint program, Span<byte> uniformBlockName)
+		{
+			fixed (byte* puniformBlockName0 = uniformBlockName)
+			{
+				uint ret = GetUniformBlockIndexNative(program, puniformBlockName0);
+				return ret;
+			}
+		}
+
+		/// <summary>
+		/// Retrieve the index of a named uniform block
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
+		public uint GetUniformBlockIndex(uint program, ref byte uniformBlockName)
+		{
+			fixed (byte* puniformBlockName0 = &uniformBlockName)
+			{
+				uint ret = GetUniformBlockIndexNative(program, puniformBlockName0);
+				return ret;
+			}
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void GetUniformIndicesNative(uint program, uint uniformCount, byte** uniformNames, uint* uniformIndices)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<uint, uint, byte**, uint*, void>)funcTable[260])(program, uniformCount, uniformNames, uniformIndices);
+			#else
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, void>)funcTable[260])(program, uniformCount, (nint)uniformNames, (nint)uniformIndices);
+			#endif
+		}
+
+		/// <summary>
+		/// Retrieve the index of a named uniform block
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
+		public void GetUniformIndices(uint program, uint uniformCount, byte** uniformNames, uint* uniformIndices)
 		{
 			GetUniformIndicesNative(program, uniformCount, uniformNames, uniformIndices);
 		}
@@ -40,7 +640,7 @@ namespace Hexa.NET.OpenGL
 		/// Retrieve the index of a named uniform block
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetUniformIndices(uint program, int uniformCount, byte** uniformNames, Span<uint> uniformIndices)
+		public void GetUniformIndices(uint program, uint uniformCount, byte** uniformNames, Span<uint> uniformIndices)
 		{
 			fixed (uint* puniformIndices0 = uniformIndices)
 			{
@@ -52,7 +652,7 @@ namespace Hexa.NET.OpenGL
 		/// Retrieve the index of a named uniform block
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetUniformIndices(uint program, int uniformCount, byte** uniformNames, ref uint uniformIndices)
+		public void GetUniformIndices(uint program, uint uniformCount, byte** uniformNames, ref uint uniformIndices)
 		{
 			fixed (uint* puniformIndices0 = &uniformIndices)
 			{
@@ -531,12 +1131,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void IndexPointerNative(GLIndexPointerType type, int stride, void* pointer)
+		internal void IndexPointerNative(GLIndexPointerType type, uint stride, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLIndexPointerType, int, void*, void>)funcTable[273])(type, stride, pointer);
+			((delegate* unmanaged[Cdecl]<GLIndexPointerType, uint, void*, void>)funcTable[273])(type, stride, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<GLIndexPointerType, int, nint, void>)funcTable[273])(type, stride, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<GLIndexPointerType, uint, nint, void>)funcTable[273])(type, stride, (nint)pointer);
 			#endif
 		}
 
@@ -544,7 +1144,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void IndexPointer(GLIndexPointerType type, int stride, void* pointer)
+		public void IndexPointer(GLIndexPointerType type, uint stride, void* pointer)
 		{
 			IndexPointerNative(type, stride, pointer);
 		}
@@ -553,7 +1153,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void IndexPointer(GLIndexPointerType type, int stride, nint pointer)
+		public void IndexPointer(GLIndexPointerType type, uint stride, nint pointer)
 		{
 			IndexPointerNative(type, stride, (void*)pointer);
 		}
@@ -562,7 +1162,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void IndexPointer<TPointer>(GLIndexPointerType type, int stride, Span<TPointer> pointer) where TPointer : unmanaged
+		public void IndexPointer<TPointer>(GLIndexPointerType type, uint stride, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{
@@ -930,12 +1530,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void InterleavedArraysNative(GLInterleavedArrayFormat format, int stride, void* pointer)
+		internal void InterleavedArraysNative(GLInterleavedArrayFormat format, uint stride, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLInterleavedArrayFormat, int, void*, void>)funcTable[285])(format, stride, pointer);
+			((delegate* unmanaged[Cdecl]<GLInterleavedArrayFormat, uint, void*, void>)funcTable[285])(format, stride, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<GLInterleavedArrayFormat, int, nint, void>)funcTable[285])(format, stride, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<GLInterleavedArrayFormat, uint, nint, void>)funcTable[285])(format, stride, (nint)pointer);
 			#endif
 		}
 
@@ -943,7 +1543,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void InterleavedArrays(GLInterleavedArrayFormat format, int stride, void* pointer)
+		public void InterleavedArrays(GLInterleavedArrayFormat format, uint stride, void* pointer)
 		{
 			InterleavedArraysNative(format, stride, pointer);
 		}
@@ -952,7 +1552,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void InterleavedArrays(GLInterleavedArrayFormat format, int stride, nint pointer)
+		public void InterleavedArrays(GLInterleavedArrayFormat format, uint stride, nint pointer)
 		{
 			InterleavedArraysNative(format, stride, (void*)pointer);
 		}
@@ -961,7 +1561,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void InterleavedArrays<TPointer>(GLInterleavedArrayFormat format, int stride, Span<TPointer> pointer) where TPointer : unmanaged
+		public void InterleavedArrays<TPointer>(GLInterleavedArrayFormat format, uint stride, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{
@@ -1975,12 +2575,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void* MapBufferRangeNative(GLBufferTargetARB target, nint offset, nint length, GLMapBufferAccessMask access)
+		internal void* MapBufferRangeNative(GLBufferTargetARB target, nint offset, nuint length, GLMapBufferAccessMask access)
 		{
 			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nint, GLMapBufferAccessMask, void*>)funcTable[323])(target, offset, length, access);
+			return ((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nuint, GLMapBufferAccessMask, void*>)funcTable[323])(target, offset, length, access);
 			#else
-			return (void*)((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nint, GLMapBufferAccessMask, nint>)funcTable[323])(target, offset, length, access);
+			return (void*)((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nuint, GLMapBufferAccessMask, nint>)funcTable[323])(target, offset, length, access);
 			#endif
 		}
 
@@ -1988,7 +2588,7 @@ namespace Hexa.NET.OpenGL
 		/// Map all or part of a buffer object's data store into the client's address space
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_map_buffer_range</remarks>
-		public void* MapBufferRange(GLBufferTargetARB target, nint offset, nint length, GLMapBufferAccessMask access)
+		public void* MapBufferRange(GLBufferTargetARB target, nint offset, nuint length, GLMapBufferAccessMask access)
 		{
 			void* ret = MapBufferRangeNative(target, offset, length, access);
 			return ret;
@@ -2386,12 +2986,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiDrawArraysNative(GLPrimitiveType mode, int* first, int* count, int drawcount)
+		internal void MultiDrawArraysNative(GLPrimitiveType mode, int* first, uint* count, uint drawcount)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int*, int*, int, void>)funcTable[337])(mode, first, count, drawcount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int*, uint*, uint, void>)funcTable[337])(mode, first, count, drawcount);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, nint, int, void>)funcTable[337])(mode, (nint)first, (nint)count, drawcount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, nint, uint, void>)funcTable[337])(mode, (nint)first, (nint)count, drawcount);
 			#endif
 		}
 
@@ -2399,7 +2999,7 @@ namespace Hexa.NET.OpenGL
 		/// Render multiple sets of primitives from array data
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.4 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void MultiDrawArrays(GLPrimitiveType mode, int* first, int* count, int drawcount)
+		public void MultiDrawArrays(GLPrimitiveType mode, int* first, uint* count, uint drawcount)
 		{
 			MultiDrawArraysNative(mode, first, count, drawcount);
 		}
@@ -2408,7 +3008,7 @@ namespace Hexa.NET.OpenGL
 		/// Render multiple sets of primitives from array data
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.4 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void MultiDrawArrays(GLPrimitiveType mode, Span<int> first, int* count, int drawcount)
+		public void MultiDrawArrays(GLPrimitiveType mode, Span<int> first, uint* count, uint drawcount)
 		{
 			fixed (int* pfirst0 = first)
 			{
@@ -2420,7 +3020,7 @@ namespace Hexa.NET.OpenGL
 		/// Render multiple sets of primitives from array data
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.4 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void MultiDrawArrays(GLPrimitiveType mode, ref int first, int* count, int drawcount)
+		public void MultiDrawArrays(GLPrimitiveType mode, ref int first, uint* count, uint drawcount)
 		{
 			fixed (int* pfirst0 = &first)
 			{
@@ -2432,9 +3032,9 @@ namespace Hexa.NET.OpenGL
 		/// Render multiple sets of primitives from array data
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.4 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void MultiDrawArrays(GLPrimitiveType mode, int* first, Span<int> count, int drawcount)
+		public void MultiDrawArrays(GLPrimitiveType mode, int* first, Span<uint> count, uint drawcount)
 		{
-			fixed (int* pcount0 = count)
+			fixed (uint* pcount0 = count)
 			{
 				MultiDrawArraysNative(mode, first, pcount0, drawcount);
 			}
@@ -2444,9 +3044,9 @@ namespace Hexa.NET.OpenGL
 		/// Render multiple sets of primitives from array data
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.4 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void MultiDrawArrays(GLPrimitiveType mode, int* first, ref int count, int drawcount)
+		public void MultiDrawArrays(GLPrimitiveType mode, int* first, ref uint count, uint drawcount)
 		{
-			fixed (int* pcount0 = &count)
+			fixed (uint* pcount0 = &count)
 			{
 				MultiDrawArraysNative(mode, first, pcount0, drawcount);
 			}
@@ -2456,11 +3056,11 @@ namespace Hexa.NET.OpenGL
 		/// Render multiple sets of primitives from array data
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.4 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void MultiDrawArrays(GLPrimitiveType mode, Span<int> first, Span<int> count, int drawcount)
+		public void MultiDrawArrays(GLPrimitiveType mode, Span<int> first, Span<uint> count, uint drawcount)
 		{
 			fixed (int* pfirst0 = first)
 			{
-				fixed (int* pcount1 = count)
+				fixed (uint* pcount1 = count)
 				{
 					MultiDrawArraysNative(mode, pfirst0, pcount1, drawcount);
 				}
@@ -2471,11 +3071,11 @@ namespace Hexa.NET.OpenGL
 		/// Render multiple sets of primitives from array data
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.4 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void MultiDrawArrays(GLPrimitiveType mode, ref int first, ref int count, int drawcount)
+		public void MultiDrawArrays(GLPrimitiveType mode, ref int first, ref uint count, uint drawcount)
 		{
 			fixed (int* pfirst0 = &first)
 			{
-				fixed (int* pcount1 = &count)
+				fixed (uint* pcount1 = &count)
 				{
 					MultiDrawArraysNative(mode, pfirst0, pcount1, drawcount);
 				}
@@ -2483,12 +3083,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiDrawElementsNative(GLPrimitiveType mode, int* count, GLDrawElementsType type, void** indices, int drawcount)
+		internal void MultiDrawElementsNative(GLPrimitiveType mode, uint* count, GLDrawElementsType type, void** indices, uint drawcount)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int*, GLDrawElementsType, void**, int, void>)funcTable[338])(mode, count, type, indices, drawcount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint*, GLDrawElementsType, void**, uint, void>)funcTable[338])(mode, count, type, indices, drawcount);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, GLDrawElementsType, nint, int, void>)funcTable[338])(mode, (nint)count, type, (nint)indices, drawcount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, GLDrawElementsType, nint, uint, void>)funcTable[338])(mode, (nint)count, type, (nint)indices, drawcount);
 			#endif
 		}
 
@@ -2496,7 +3096,7 @@ namespace Hexa.NET.OpenGL
 		/// Render multiple sets of primitives by specifying indices of array data elements
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.4 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void MultiDrawElements(GLPrimitiveType mode, int* count, GLDrawElementsType type, void** indices, int drawcount)
+		public void MultiDrawElements(GLPrimitiveType mode, uint* count, GLDrawElementsType type, void** indices, uint drawcount)
 		{
 			MultiDrawElementsNative(mode, count, type, indices, drawcount);
 		}
@@ -2505,9 +3105,9 @@ namespace Hexa.NET.OpenGL
 		/// Render multiple sets of primitives by specifying indices of array data elements
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.4 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void MultiDrawElements(GLPrimitiveType mode, Span<int> count, GLDrawElementsType type, void** indices, int drawcount)
+		public void MultiDrawElements(GLPrimitiveType mode, Span<uint> count, GLDrawElementsType type, void** indices, uint drawcount)
 		{
-			fixed (int* pcount0 = count)
+			fixed (uint* pcount0 = count)
 			{
 				MultiDrawElementsNative(mode, pcount0, type, indices, drawcount);
 			}
@@ -2517,21 +3117,21 @@ namespace Hexa.NET.OpenGL
 		/// Render multiple sets of primitives by specifying indices of array data elements
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.4 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void MultiDrawElements(GLPrimitiveType mode, ref int count, GLDrawElementsType type, void** indices, int drawcount)
+		public void MultiDrawElements(GLPrimitiveType mode, ref uint count, GLDrawElementsType type, void** indices, uint drawcount)
 		{
-			fixed (int* pcount0 = &count)
+			fixed (uint* pcount0 = &count)
 			{
 				MultiDrawElementsNative(mode, pcount0, type, indices, drawcount);
 			}
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiDrawElementsBaseVertexNative(GLPrimitiveType mode, int* count, GLDrawElementsType type, void** indices, int drawcount, int* basevertex)
+		internal void MultiDrawElementsBaseVertexNative(GLPrimitiveType mode, uint* count, GLDrawElementsType type, void** indices, uint drawcount, int* basevertex)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int*, GLDrawElementsType, void**, int, int*, void>)funcTable[339])(mode, count, type, indices, drawcount, basevertex);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint*, GLDrawElementsType, void**, uint, int*, void>)funcTable[339])(mode, count, type, indices, drawcount, basevertex);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, GLDrawElementsType, nint, int, nint, void>)funcTable[339])(mode, (nint)count, type, (nint)indices, drawcount, (nint)basevertex);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, GLDrawElementsType, nint, uint, nint, void>)funcTable[339])(mode, (nint)count, type, (nint)indices, drawcount, (nint)basevertex);
 			#endif
 		}
 
@@ -2539,7 +3139,7 @@ namespace Hexa.NET.OpenGL
 		/// Render multiple sets of primitives by specifying indices of array data elements and an index to apply to each index
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.2 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void MultiDrawElementsBaseVertex(GLPrimitiveType mode, int* count, GLDrawElementsType type, void** indices, int drawcount, int* basevertex)
+		public void MultiDrawElementsBaseVertex(GLPrimitiveType mode, uint* count, GLDrawElementsType type, void** indices, uint drawcount, int* basevertex)
 		{
 			MultiDrawElementsBaseVertexNative(mode, count, type, indices, drawcount, basevertex);
 		}
@@ -2548,9 +3148,9 @@ namespace Hexa.NET.OpenGL
 		/// Render multiple sets of primitives by specifying indices of array data elements and an index to apply to each index
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.2 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void MultiDrawElementsBaseVertex(GLPrimitiveType mode, Span<int> count, GLDrawElementsType type, void** indices, int drawcount, int* basevertex)
+		public void MultiDrawElementsBaseVertex(GLPrimitiveType mode, Span<uint> count, GLDrawElementsType type, void** indices, uint drawcount, int* basevertex)
 		{
-			fixed (int* pcount0 = count)
+			fixed (uint* pcount0 = count)
 			{
 				MultiDrawElementsBaseVertexNative(mode, pcount0, type, indices, drawcount, basevertex);
 			}
@@ -2560,9 +3160,9 @@ namespace Hexa.NET.OpenGL
 		/// Render multiple sets of primitives by specifying indices of array data elements and an index to apply to each index
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.2 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void MultiDrawElementsBaseVertex(GLPrimitiveType mode, ref int count, GLDrawElementsType type, void** indices, int drawcount, int* basevertex)
+		public void MultiDrawElementsBaseVertex(GLPrimitiveType mode, ref uint count, GLDrawElementsType type, void** indices, uint drawcount, int* basevertex)
 		{
-			fixed (int* pcount0 = &count)
+			fixed (uint* pcount0 = &count)
 			{
 				MultiDrawElementsBaseVertexNative(mode, pcount0, type, indices, drawcount, basevertex);
 			}
@@ -2572,7 +3172,7 @@ namespace Hexa.NET.OpenGL
 		/// Render multiple sets of primitives by specifying indices of array data elements and an index to apply to each index
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.2 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void MultiDrawElementsBaseVertex(GLPrimitiveType mode, int* count, GLDrawElementsType type, void** indices, int drawcount, Span<int> basevertex)
+		public void MultiDrawElementsBaseVertex(GLPrimitiveType mode, uint* count, GLDrawElementsType type, void** indices, uint drawcount, Span<int> basevertex)
 		{
 			fixed (int* pbasevertex0 = basevertex)
 			{
@@ -2584,7 +3184,7 @@ namespace Hexa.NET.OpenGL
 		/// Render multiple sets of primitives by specifying indices of array data elements and an index to apply to each index
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.2 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void MultiDrawElementsBaseVertex(GLPrimitiveType mode, int* count, GLDrawElementsType type, void** indices, int drawcount, ref int basevertex)
+		public void MultiDrawElementsBaseVertex(GLPrimitiveType mode, uint* count, GLDrawElementsType type, void** indices, uint drawcount, ref int basevertex)
 		{
 			fixed (int* pbasevertex0 = &basevertex)
 			{
@@ -2596,9 +3196,9 @@ namespace Hexa.NET.OpenGL
 		/// Render multiple sets of primitives by specifying indices of array data elements and an index to apply to each index
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.2 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void MultiDrawElementsBaseVertex(GLPrimitiveType mode, Span<int> count, GLDrawElementsType type, void** indices, int drawcount, Span<int> basevertex)
+		public void MultiDrawElementsBaseVertex(GLPrimitiveType mode, Span<uint> count, GLDrawElementsType type, void** indices, uint drawcount, Span<int> basevertex)
 		{
-			fixed (int* pcount0 = count)
+			fixed (uint* pcount0 = count)
 			{
 				fixed (int* pbasevertex1 = basevertex)
 				{
@@ -2611,9 +3211,9 @@ namespace Hexa.NET.OpenGL
 		/// Render multiple sets of primitives by specifying indices of array data elements and an index to apply to each index
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.2 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void MultiDrawElementsBaseVertex(GLPrimitiveType mode, ref int count, GLDrawElementsType type, void** indices, int drawcount, ref int basevertex)
+		public void MultiDrawElementsBaseVertex(GLPrimitiveType mode, ref uint count, GLDrawElementsType type, void** indices, uint drawcount, ref int basevertex)
 		{
-			fixed (int* pcount0 = &count)
+			fixed (uint* pcount0 = &count)
 			{
 				fixed (int* pbasevertex1 = &basevertex)
 				{
@@ -4254,12 +4854,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NormalPointerNative(GLNormalPointerType type, int stride, void* pointer)
+		internal void NormalPointerNative(GLNormalPointerType type, uint stride, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLNormalPointerType, int, void*, void>)funcTable[393])(type, stride, pointer);
+			((delegate* unmanaged[Cdecl]<GLNormalPointerType, uint, void*, void>)funcTable[393])(type, stride, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<GLNormalPointerType, int, nint, void>)funcTable[393])(type, stride, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<GLNormalPointerType, uint, nint, void>)funcTable[393])(type, stride, (nint)pointer);
 			#endif
 		}
 
@@ -4267,7 +4867,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void NormalPointer(GLNormalPointerType type, int stride, void* pointer)
+		public void NormalPointer(GLNormalPointerType type, uint stride, void* pointer)
 		{
 			NormalPointerNative(type, stride, pointer);
 		}
@@ -4276,7 +4876,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void NormalPointer(GLNormalPointerType type, int stride, nint pointer)
+		public void NormalPointer(GLNormalPointerType type, uint stride, nint pointer)
 		{
 			NormalPointerNative(type, stride, (void*)pointer);
 		}
@@ -4285,7 +4885,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void NormalPointer<TPointer>(GLNormalPointerType type, int stride, Span<TPointer> pointer) where TPointer : unmanaged
+		public void NormalPointer<TPointer>(GLNormalPointerType type, uint stride, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{
@@ -4332,12 +4932,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PixelMapfvNative(GLPixelMap map, int mapsize, float* values)
+		internal void PixelMapfvNative(GLPixelMap map, uint mapsize, float* values)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPixelMap, int, float*, void>)funcTable[396])(map, mapsize, values);
+			((delegate* unmanaged[Cdecl]<GLPixelMap, uint, float*, void>)funcTable[396])(map, mapsize, values);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPixelMap, int, nint, void>)funcTable[396])(map, mapsize, (nint)values);
+			((delegate* unmanaged[Cdecl]<GLPixelMap, uint, nint, void>)funcTable[396])(map, mapsize, (nint)values);
 			#endif
 		}
 
@@ -4345,7 +4945,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PixelMapfv(GLPixelMap map, int mapsize, float* values)
+		public void PixelMapfv(GLPixelMap map, uint mapsize, float* values)
 		{
 			PixelMapfvNative(map, mapsize, values);
 		}
@@ -4354,7 +4954,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PixelMapfv(GLPixelMap map, int mapsize, Span<float> values)
+		public void PixelMapfv(GLPixelMap map, uint mapsize, Span<float> values)
 		{
 			fixed (float* pvalues0 = values)
 			{
@@ -4366,7 +4966,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PixelMapfv(GLPixelMap map, int mapsize, ref float values)
+		public void PixelMapfv(GLPixelMap map, uint mapsize, ref float values)
 		{
 			fixed (float* pvalues0 = &values)
 			{
@@ -4375,12 +4975,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PixelMapuivNative(GLPixelMap map, int mapsize, uint* values)
+		internal void PixelMapuivNative(GLPixelMap map, uint mapsize, uint* values)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPixelMap, int, uint*, void>)funcTable[397])(map, mapsize, values);
+			((delegate* unmanaged[Cdecl]<GLPixelMap, uint, uint*, void>)funcTable[397])(map, mapsize, values);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPixelMap, int, nint, void>)funcTable[397])(map, mapsize, (nint)values);
+			((delegate* unmanaged[Cdecl]<GLPixelMap, uint, nint, void>)funcTable[397])(map, mapsize, (nint)values);
 			#endif
 		}
 
@@ -4388,7 +4988,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PixelMapuiv(GLPixelMap map, int mapsize, uint* values)
+		public void PixelMapuiv(GLPixelMap map, uint mapsize, uint* values)
 		{
 			PixelMapuivNative(map, mapsize, values);
 		}
@@ -4397,7 +4997,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PixelMapuiv(GLPixelMap map, int mapsize, Span<uint> values)
+		public void PixelMapuiv(GLPixelMap map, uint mapsize, Span<uint> values)
 		{
 			fixed (uint* pvalues0 = values)
 			{
@@ -4409,615 +5009,12 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PixelMapuiv(GLPixelMap map, int mapsize, ref uint values)
+		public void PixelMapuiv(GLPixelMap map, uint mapsize, ref uint values)
 		{
 			fixed (uint* pvalues0 = &values)
 			{
 				PixelMapuivNative(map, mapsize, pvalues0);
 			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PixelMapusvNative(GLPixelMap map, int mapsize, ushort* values)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPixelMap, int, ushort*, void>)funcTable[398])(map, mapsize, values);
-			#else
-			((delegate* unmanaged[Cdecl]<GLPixelMap, int, nint, void>)funcTable[398])(map, mapsize, (nint)values);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PixelMapusv(GLPixelMap map, int mapsize, ushort* values)
-		{
-			PixelMapusvNative(map, mapsize, values);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PixelMapusv(GLPixelMap map, int mapsize, Span<ushort> values)
-		{
-			fixed (ushort* pvalues0 = values)
-			{
-				PixelMapusvNative(map, mapsize, pvalues0);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PixelMapusv(GLPixelMap map, int mapsize, ref ushort values)
-		{
-			fixed (ushort* pvalues0 = &values)
-			{
-				PixelMapusvNative(map, mapsize, pvalues0);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PixelStorefNative(GLPixelStoreParameter pname, float param)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPixelStoreParameter, float, void>)funcTable[399])(pname, param);
-			#else
-			((delegate* unmanaged[Cdecl]<GLPixelStoreParameter, float, void>)funcTable[399])(pname, param);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void PixelStoref(GLPixelStoreParameter pname, float param)
-		{
-			PixelStorefNative(pname, param);
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PixelStoreiNative(GLPixelStoreParameter pname, int param)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPixelStoreParameter, int, void>)funcTable[400])(pname, param);
-			#else
-			((delegate* unmanaged[Cdecl]<GLPixelStoreParameter, int, void>)funcTable[400])(pname, param);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void PixelStorei(GLPixelStoreParameter pname, int param)
-		{
-			PixelStoreiNative(pname, param);
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PixelTransferfNative(GLPixelTransferParameter pname, float param)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPixelTransferParameter, float, void>)funcTable[401])(pname, param);
-			#else
-			((delegate* unmanaged[Cdecl]<GLPixelTransferParameter, float, void>)funcTable[401])(pname, param);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PixelTransferf(GLPixelTransferParameter pname, float param)
-		{
-			PixelTransferfNative(pname, param);
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PixelTransferiNative(GLPixelTransferParameter pname, int param)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPixelTransferParameter, int, void>)funcTable[402])(pname, param);
-			#else
-			((delegate* unmanaged[Cdecl]<GLPixelTransferParameter, int, void>)funcTable[402])(pname, param);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PixelTransferi(GLPixelTransferParameter pname, int param)
-		{
-			PixelTransferiNative(pname, param);
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PixelZoomNative(float xfactor, float yfactor)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<float, float, void>)funcTable[403])(xfactor, yfactor);
-			#else
-			((delegate* unmanaged[Cdecl]<float, float, void>)funcTable[403])(xfactor, yfactor);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PixelZoom(float xfactor, float yfactor)
-		{
-			PixelZoomNative(xfactor, yfactor);
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PointParameterfNative(GLPointParameterNameARB pname, float param)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPointParameterNameARB, float, void>)funcTable[404])(pname, param);
-			#else
-			((delegate* unmanaged[Cdecl]<GLPointParameterNameARB, float, void>)funcTable[404])(pname, param);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.4 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void PointParameterf(GLPointParameterNameARB pname, float param)
-		{
-			PointParameterfNative(pname, param);
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PointParameterfvNative(GLPointParameterNameARB pname, float* @params)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPointParameterNameARB, float*, void>)funcTable[405])(pname, @params);
-			#else
-			((delegate* unmanaged[Cdecl]<GLPointParameterNameARB, nint, void>)funcTable[405])(pname, (nint)@params);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.4 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void PointParameterfv(GLPointParameterNameARB pname, float* @params)
-		{
-			PointParameterfvNative(pname, @params);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.4 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void PointParameterfv(GLPointParameterNameARB pname, Span<float> @params)
-		{
-			fixed (float* pparams0 = @params)
-			{
-				PointParameterfvNative(pname, pparams0);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.4 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void PointParameterfv(GLPointParameterNameARB pname, ref float @params)
-		{
-			fixed (float* pparams0 = &@params)
-			{
-				PointParameterfvNative(pname, pparams0);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PointParameteriNative(GLPointParameterNameARB pname, int param)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPointParameterNameARB, int, void>)funcTable[406])(pname, param);
-			#else
-			((delegate* unmanaged[Cdecl]<GLPointParameterNameARB, int, void>)funcTable[406])(pname, param);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.4 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void PointParameteri(GLPointParameterNameARB pname, int param)
-		{
-			PointParameteriNative(pname, param);
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PointParameterivNative(GLPointParameterNameARB pname, int* @params)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPointParameterNameARB, int*, void>)funcTable[407])(pname, @params);
-			#else
-			((delegate* unmanaged[Cdecl]<GLPointParameterNameARB, nint, void>)funcTable[407])(pname, (nint)@params);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.4 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void PointParameteriv(GLPointParameterNameARB pname, int* @params)
-		{
-			PointParameterivNative(pname, @params);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.4 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void PointParameteriv(GLPointParameterNameARB pname, Span<int> @params)
-		{
-			fixed (int* pparams0 = @params)
-			{
-				PointParameterivNative(pname, pparams0);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.4 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void PointParameteriv(GLPointParameterNameARB pname, ref int @params)
-		{
-			fixed (int* pparams0 = &@params)
-			{
-				PointParameterivNative(pname, pparams0);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PointSizeNative(float size)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<float, void>)funcTable[408])(size);
-			#else
-			((delegate* unmanaged[Cdecl]<float, void>)funcTable[408])(size);
-			#endif
-		}
-
-		/// <summary>
-		/// Specify the diameter of rasterized points
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void PointSize(float size)
-		{
-			PointSizeNative(size);
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PolygonModeNative(GLTriangleFace face, GLPolygonMode mode)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTriangleFace, GLPolygonMode, void>)funcTable[409])(face, mode);
-			#else
-			((delegate* unmanaged[Cdecl]<GLTriangleFace, GLPolygonMode, void>)funcTable[409])(face, mode);
-			#endif
-		}
-
-		/// <summary>
-		/// Select a polygon rasterization mode
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void PolygonMode(GLTriangleFace face, GLPolygonMode mode)
-		{
-			PolygonModeNative(face, mode);
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PolygonOffsetNative(float factor, float units)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<float, float, void>)funcTable[410])(factor, units);
-			#else
-			((delegate* unmanaged[Cdecl]<float, float, void>)funcTable[410])(factor, units);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void PolygonOffset(float factor, float units)
-		{
-			PolygonOffsetNative(factor, units);
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PolygonStippleNative(byte* mask)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<byte*, void>)funcTable[411])(mask);
-			#else
-			((delegate* unmanaged[Cdecl]<nint, void>)funcTable[411])((nint)mask);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PolygonStipple(byte* mask)
-		{
-			PolygonStippleNative(mask);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PolygonStipple(string mask)
-		{
-			byte* pStr0 = null;
-			int pStrSize0 = 0;
-			if (mask != null)
-			{
-				pStrSize0 = Utils.GetByteCountUTF8(mask);
-				if (pStrSize0 >= Utils.MaxStackallocSize)
-				{
-					pStr0 = Utils.Alloc<byte>(pStrSize0 + 1);
-				}
-				else
-				{
-					byte* pStrStack0 = stackalloc byte[pStrSize0 + 1];
-					pStr0 = pStrStack0;
-				}
-				int pStrOffset0 = Utils.EncodeStringUTF8(mask, pStr0, pStrSize0);
-				pStr0[pStrOffset0] = 0;
-			}
-			PolygonStippleNative(pStr0);
-			if (pStrSize0 >= Utils.MaxStackallocSize)
-			{
-				Utils.Free(pStr0);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PolygonStipple(Span<byte> mask)
-		{
-			fixed (byte* pmask0 = mask)
-			{
-				PolygonStippleNative(pmask0);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PolygonStipple(ref byte mask)
-		{
-			fixed (byte* pmask0 = &mask)
-			{
-				PolygonStippleNative(pmask0);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PopAttribNative()
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<void>)funcTable[412])();
-			#else
-			((delegate* unmanaged[Cdecl]<void>)funcTable[412])();
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PopAttrib()
-		{
-			PopAttribNative();
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PopClientAttribNative()
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<void>)funcTable[413])();
-			#else
-			((delegate* unmanaged[Cdecl]<void>)funcTable[413])();
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PopClientAttrib()
-		{
-			PopClientAttribNative();
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PopMatrixNative()
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<void>)funcTable[414])();
-			#else
-			((delegate* unmanaged[Cdecl]<void>)funcTable[414])();
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PopMatrix()
-		{
-			PopMatrixNative();
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PopNameNative()
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<void>)funcTable[415])();
-			#else
-			((delegate* unmanaged[Cdecl]<void>)funcTable[415])();
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PopName()
-		{
-			PopNameNative();
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PrimitiveRestartIndexNative(uint index)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, void>)funcTable[416])(index);
-			#else
-			((delegate* unmanaged[Cdecl]<uint, void>)funcTable[416])(index);
-			#endif
-		}
-
-		/// <summary>
-		/// Specify the primitive restart index
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X</remarks>
-		public void PrimitiveRestartIndex(uint index)
-		{
-			PrimitiveRestartIndexNative(index);
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PrioritizeTexturesNative(int n, uint* textures, float* priorities)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, float*, void>)funcTable[417])(n, textures, priorities);
-			#else
-			((delegate* unmanaged[Cdecl]<int, nint, nint, void>)funcTable[417])(n, (nint)textures, (nint)priorities);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PrioritizeTextures(int n, uint* textures, float* priorities)
-		{
-			PrioritizeTexturesNative(n, textures, priorities);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PrioritizeTextures(int n, Span<uint> textures, float* priorities)
-		{
-			fixed (uint* ptextures0 = textures)
-			{
-				PrioritizeTexturesNative(n, ptextures0, priorities);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PrioritizeTextures(int n, ref uint textures, float* priorities)
-		{
-			fixed (uint* ptextures0 = &textures)
-			{
-				PrioritizeTexturesNative(n, ptextures0, priorities);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PrioritizeTextures(int n, uint* textures, Span<float> priorities)
-		{
-			fixed (float* ppriorities0 = priorities)
-			{
-				PrioritizeTexturesNative(n, textures, ppriorities0);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PrioritizeTextures(int n, uint* textures, ref float priorities)
-		{
-			fixed (float* ppriorities0 = &priorities)
-			{
-				PrioritizeTexturesNative(n, textures, ppriorities0);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PrioritizeTextures(int n, Span<uint> textures, Span<float> priorities)
-		{
-			fixed (uint* ptextures0 = textures)
-			{
-				fixed (float* ppriorities1 = priorities)
-				{
-					PrioritizeTexturesNative(n, ptextures0, ppriorities1);
-				}
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void PrioritizeTextures(int n, ref uint textures, ref float priorities)
-		{
-			fixed (uint* ptextures0 = &textures)
-			{
-				fixed (float* ppriorities1 = &priorities)
-				{
-					PrioritizeTexturesNative(n, ptextures0, ppriorities1);
-				}
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProvokingVertexNative(GLVertexProvokingMode mode)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLVertexProvokingMode, void>)funcTable[418])(mode);
-			#else
-			((delegate* unmanaged[Cdecl]<GLVertexProvokingMode, void>)funcTable[418])(mode);
-			#endif
-		}
-
-		/// <summary>
-		/// Specifiy the vertex to be used as the source of data for flat shaded varyings
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 3.2 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_provoking_vertex</remarks>
-		public void ProvokingVertex(GLVertexProvokingMode mode)
-		{
-			ProvokingVertexNative(mode);
 		}
 	}
 }

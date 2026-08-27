@@ -21,7 +21,28 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void NamedProgramLocalParameters4fvEXT(uint program, GLProgramTarget target, uint index, int count, ref float @params)
+		public void NamedProgramLocalParameters4fvEXT(uint program, GLProgramTarget target, uint index, uint count, float* @params)
+		{
+			NamedProgramLocalParameters4fvEXTNative(program, target, index, count, @params);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
+		public void NamedProgramLocalParameters4fvEXT(uint program, GLProgramTarget target, uint index, uint count, Span<float> @params)
+		{
+			fixed (float* pparams0 = @params)
+			{
+				NamedProgramLocalParameters4fvEXTNative(program, target, index, count, pparams0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
+		public void NamedProgramLocalParameters4fvEXT(uint program, GLProgramTarget target, uint index, uint count, ref float @params)
 		{
 			fixed (float* pparams0 = &@params)
 			{
@@ -30,12 +51,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedProgramLocalParametersI4ivEXTNative(uint program, GLProgramTarget target, uint index, int count, int* @params)
+		internal void NamedProgramLocalParametersI4ivEXTNative(uint program, GLProgramTarget target, uint index, uint count, int* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLProgramTarget, uint, int, int*, void>)funcTable[157])(program, target, index, count, @params);
+			((delegate* unmanaged[Cdecl]<uint, GLProgramTarget, uint, uint, int*, void>)funcTable[157])(program, target, index, count, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLProgramTarget, uint, int, nint, void>)funcTable[157])(program, target, index, count, (nint)@params);
+			((delegate* unmanaged[Cdecl]<uint, GLProgramTarget, uint, uint, nint, void>)funcTable[157])(program, target, index, count, (nint)@params);
 			#endif
 		}
 
@@ -43,7 +64,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void NamedProgramLocalParametersI4ivEXT(uint program, GLProgramTarget target, uint index, int count, int* @params)
+		public void NamedProgramLocalParametersI4ivEXT(uint program, GLProgramTarget target, uint index, uint count, int* @params)
 		{
 			NamedProgramLocalParametersI4ivEXTNative(program, target, index, count, @params);
 		}
@@ -52,7 +73,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void NamedProgramLocalParametersI4ivEXT(uint program, GLProgramTarget target, uint index, int count, Span<int> @params)
+		public void NamedProgramLocalParametersI4ivEXT(uint program, GLProgramTarget target, uint index, uint count, Span<int> @params)
 		{
 			fixed (int* pparams0 = @params)
 			{
@@ -64,7 +85,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void NamedProgramLocalParametersI4ivEXT(uint program, GLProgramTarget target, uint index, int count, ref int @params)
+		public void NamedProgramLocalParametersI4ivEXT(uint program, GLProgramTarget target, uint index, uint count, ref int @params)
 		{
 			fixed (int* pparams0 = &@params)
 			{
@@ -73,12 +94,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedProgramLocalParametersI4uivEXTNative(uint program, GLProgramTarget target, uint index, int count, uint* @params)
+		internal void NamedProgramLocalParametersI4uivEXTNative(uint program, GLProgramTarget target, uint index, uint count, uint* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLProgramTarget, uint, int, uint*, void>)funcTable[158])(program, target, index, count, @params);
+			((delegate* unmanaged[Cdecl]<uint, GLProgramTarget, uint, uint, uint*, void>)funcTable[158])(program, target, index, count, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLProgramTarget, uint, int, nint, void>)funcTable[158])(program, target, index, count, (nint)@params);
+			((delegate* unmanaged[Cdecl]<uint, GLProgramTarget, uint, uint, nint, void>)funcTable[158])(program, target, index, count, (nint)@params);
 			#endif
 		}
 
@@ -86,7 +107,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void NamedProgramLocalParametersI4uivEXT(uint program, GLProgramTarget target, uint index, int count, uint* @params)
+		public void NamedProgramLocalParametersI4uivEXT(uint program, GLProgramTarget target, uint index, uint count, uint* @params)
 		{
 			NamedProgramLocalParametersI4uivEXTNative(program, target, index, count, @params);
 		}
@@ -95,7 +116,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void NamedProgramLocalParametersI4uivEXT(uint program, GLProgramTarget target, uint index, int count, Span<uint> @params)
+		public void NamedProgramLocalParametersI4uivEXT(uint program, GLProgramTarget target, uint index, uint count, Span<uint> @params)
 		{
 			fixed (uint* pparams0 = @params)
 			{
@@ -107,7 +128,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void NamedProgramLocalParametersI4uivEXT(uint program, GLProgramTarget target, uint index, int count, ref uint @params)
+		public void NamedProgramLocalParametersI4uivEXT(uint program, GLProgramTarget target, uint index, uint count, ref uint @params)
 		{
 			fixed (uint* pparams0 = &@params)
 			{
@@ -116,12 +137,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedProgramStringEXTNative(uint program, GLProgramTarget target, GLProgramFormat format, int len, void* str)
+		internal void NamedProgramStringEXTNative(uint program, GLProgramTarget target, GLProgramFormat format, uint len, void* str)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLProgramTarget, GLProgramFormat, int, void*, void>)funcTable[159])(program, target, format, len, str);
+			((delegate* unmanaged[Cdecl]<uint, GLProgramTarget, GLProgramFormat, uint, void*, void>)funcTable[159])(program, target, format, len, str);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLProgramTarget, GLProgramFormat, int, nint, void>)funcTable[159])(program, target, format, len, (nint)str);
+			((delegate* unmanaged[Cdecl]<uint, GLProgramTarget, GLProgramFormat, uint, nint, void>)funcTable[159])(program, target, format, len, (nint)str);
 			#endif
 		}
 
@@ -129,7 +150,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void NamedProgramStringEXT(uint program, GLProgramTarget target, GLProgramFormat format, int len, void* str)
+		public void NamedProgramStringEXT(uint program, GLProgramTarget target, GLProgramFormat format, uint len, void* str)
 		{
 			NamedProgramStringEXTNative(program, target, format, len, str);
 		}
@@ -138,7 +159,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void NamedProgramStringEXT(uint program, GLProgramTarget target, GLProgramFormat format, int len, nint str)
+		public void NamedProgramStringEXT(uint program, GLProgramTarget target, GLProgramFormat format, uint len, nint str)
 		{
 			NamedProgramStringEXTNative(program, target, format, len, (void*)str);
 		}
@@ -147,7 +168,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void NamedProgramStringEXT<TStr>(uint program, GLProgramTarget target, GLProgramFormat format, int len, Span<TStr> str) where TStr : unmanaged
+		public void NamedProgramStringEXT<TStr>(uint program, GLProgramTarget target, GLProgramFormat format, uint len, Span<TStr> str) where TStr : unmanaged
 		{
 			fixed (TStr* pstr0 = str)
 			{
@@ -156,12 +177,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedRenderbufferStorageEXTNative(uint renderbuffer, GLInternalFormat internalformat, int width, int height)
+		internal void NamedRenderbufferStorageEXTNative(uint renderbuffer, GLInternalFormat internalformat, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLInternalFormat, int, int, void>)funcTable[160])(renderbuffer, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<uint, GLInternalFormat, uint, uint, void>)funcTable[160])(renderbuffer, internalformat, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLInternalFormat, int, int, void>)funcTable[160])(renderbuffer, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<uint, GLInternalFormat, uint, uint, void>)funcTable[160])(renderbuffer, internalformat, width, height);
 			#endif
 		}
 
@@ -169,18 +190,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void NamedRenderbufferStorageEXT(uint renderbuffer, GLInternalFormat internalformat, int width, int height)
+		public void NamedRenderbufferStorageEXT(uint renderbuffer, GLInternalFormat internalformat, uint width, uint height)
 		{
 			NamedRenderbufferStorageEXTNative(renderbuffer, internalformat, width, height);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedRenderbufferStorageMultisampleCoverageEXTNative(uint renderbuffer, int coverageSamples, int colorSamples, GLInternalFormat internalformat, int width, int height)
+		internal void NamedRenderbufferStorageMultisampleCoverageEXTNative(uint renderbuffer, uint coverageSamples, uint colorSamples, GLInternalFormat internalformat, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, GLInternalFormat, int, int, void>)funcTable[161])(renderbuffer, coverageSamples, colorSamples, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, GLInternalFormat, uint, uint, void>)funcTable[161])(renderbuffer, coverageSamples, colorSamples, internalformat, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, GLInternalFormat, int, int, void>)funcTable[161])(renderbuffer, coverageSamples, colorSamples, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, GLInternalFormat, uint, uint, void>)funcTable[161])(renderbuffer, coverageSamples, colorSamples, internalformat, width, height);
 			#endif
 		}
 
@@ -188,18 +209,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void NamedRenderbufferStorageMultisampleCoverageEXT(uint renderbuffer, int coverageSamples, int colorSamples, GLInternalFormat internalformat, int width, int height)
+		public void NamedRenderbufferStorageMultisampleCoverageEXT(uint renderbuffer, uint coverageSamples, uint colorSamples, GLInternalFormat internalformat, uint width, uint height)
 		{
 			NamedRenderbufferStorageMultisampleCoverageEXTNative(renderbuffer, coverageSamples, colorSamples, internalformat, width, height);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedRenderbufferStorageMultisampleEXTNative(uint renderbuffer, int samples, GLInternalFormat internalformat, int width, int height)
+		internal void NamedRenderbufferStorageMultisampleEXTNative(uint renderbuffer, uint samples, GLInternalFormat internalformat, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLInternalFormat, int, int, void>)funcTable[162])(renderbuffer, samples, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLInternalFormat, uint, uint, void>)funcTable[162])(renderbuffer, samples, internalformat, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLInternalFormat, int, int, void>)funcTable[162])(renderbuffer, samples, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLInternalFormat, uint, uint, void>)funcTable[162])(renderbuffer, samples, internalformat, width, height);
 			#endif
 		}
 
@@ -207,7 +228,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void NamedRenderbufferStorageMultisampleEXT(uint renderbuffer, int samples, GLInternalFormat internalformat, int width, int height)
+		public void NamedRenderbufferStorageMultisampleEXT(uint renderbuffer, uint samples, GLInternalFormat internalformat, uint width, uint height)
 		{
 			NamedRenderbufferStorageMultisampleEXTNative(renderbuffer, samples, internalformat, width, height);
 		}
@@ -232,12 +253,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform1dvEXTNative(uint program, int location, int count, double* value)
+		internal void ProgramUniform1dvEXTNative(uint program, int location, uint count, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, double*, void>)funcTable[164])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, double*, void>)funcTable[164])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[164])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[164])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -245,7 +266,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniform1dvEXT(uint program, int location, int count, double* value)
+		public void ProgramUniform1dvEXT(uint program, int location, uint count, double* value)
 		{
 			ProgramUniform1dvEXTNative(program, location, count, value);
 		}
@@ -254,7 +275,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniform1dvEXT(uint program, int location, int count, Span<double> value)
+		public void ProgramUniform1dvEXT(uint program, int location, uint count, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -266,7 +287,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniform1dvEXT(uint program, int location, int count, ref double value)
+		public void ProgramUniform1dvEXT(uint program, int location, uint count, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -294,12 +315,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform1fvEXTNative(uint program, int location, int count, float* value)
+		internal void ProgramUniform1fvEXTNative(uint program, int location, uint count, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, float*, void>)funcTable[166])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, float*, void>)funcTable[166])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[166])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[166])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -307,7 +328,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform1fvEXT(uint program, int location, int count, float* value)
+		public void ProgramUniform1fvEXT(uint program, int location, uint count, float* value)
 		{
 			ProgramUniform1fvEXTNative(program, location, count, value);
 		}
@@ -316,7 +337,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform1fvEXT(uint program, int location, int count, Span<float> value)
+		public void ProgramUniform1fvEXT(uint program, int location, uint count, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -328,7 +349,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform1fvEXT(uint program, int location, int count, ref float value)
+		public void ProgramUniform1fvEXT(uint program, int location, uint count, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -356,12 +377,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform1ivEXTNative(uint program, int location, int count, int* value)
+		internal void ProgramUniform1ivEXTNative(uint program, int location, uint count, int* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int*, void>)funcTable[168])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, int*, void>)funcTable[168])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[168])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[168])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -369,7 +390,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform1ivEXT(uint program, int location, int count, int* value)
+		public void ProgramUniform1ivEXT(uint program, int location, uint count, int* value)
 		{
 			ProgramUniform1ivEXTNative(program, location, count, value);
 		}
@@ -378,7 +399,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform1ivEXT(uint program, int location, int count, Span<int> value)
+		public void ProgramUniform1ivEXT(uint program, int location, uint count, Span<int> value)
 		{
 			fixed (int* pvalue0 = value)
 			{
@@ -390,7 +411,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform1ivEXT(uint program, int location, int count, ref int value)
+		public void ProgramUniform1ivEXT(uint program, int location, uint count, ref int value)
 		{
 			fixed (int* pvalue0 = &value)
 			{
@@ -418,12 +439,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform1uivEXTNative(uint program, int location, int count, uint* value)
+		internal void ProgramUniform1uivEXTNative(uint program, int location, uint count, uint* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, uint*, void>)funcTable[170])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, uint*, void>)funcTable[170])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[170])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[170])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -431,7 +452,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform1uivEXT(uint program, int location, int count, uint* value)
+		public void ProgramUniform1uivEXT(uint program, int location, uint count, uint* value)
 		{
 			ProgramUniform1uivEXTNative(program, location, count, value);
 		}
@@ -440,7 +461,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform1uivEXT(uint program, int location, int count, Span<uint> value)
+		public void ProgramUniform1uivEXT(uint program, int location, uint count, Span<uint> value)
 		{
 			fixed (uint* pvalue0 = value)
 			{
@@ -452,7 +473,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform1uivEXT(uint program, int location, int count, ref uint value)
+		public void ProgramUniform1uivEXT(uint program, int location, uint count, ref uint value)
 		{
 			fixed (uint* pvalue0 = &value)
 			{
@@ -480,12 +501,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform2dvEXTNative(uint program, int location, int count, double* value)
+		internal void ProgramUniform2dvEXTNative(uint program, int location, uint count, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, double*, void>)funcTable[172])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, double*, void>)funcTable[172])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[172])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[172])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -493,7 +514,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniform2dvEXT(uint program, int location, int count, double* value)
+		public void ProgramUniform2dvEXT(uint program, int location, uint count, double* value)
 		{
 			ProgramUniform2dvEXTNative(program, location, count, value);
 		}
@@ -502,7 +523,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniform2dvEXT(uint program, int location, int count, Span<double> value)
+		public void ProgramUniform2dvEXT(uint program, int location, uint count, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -514,7 +535,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniform2dvEXT(uint program, int location, int count, ref double value)
+		public void ProgramUniform2dvEXT(uint program, int location, uint count, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -542,12 +563,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform2fvEXTNative(uint program, int location, int count, float* value)
+		internal void ProgramUniform2fvEXTNative(uint program, int location, uint count, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, float*, void>)funcTable[174])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, float*, void>)funcTable[174])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[174])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[174])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -555,7 +576,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform2fvEXT(uint program, int location, int count, float* value)
+		public void ProgramUniform2fvEXT(uint program, int location, uint count, float* value)
 		{
 			ProgramUniform2fvEXTNative(program, location, count, value);
 		}
@@ -564,7 +585,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform2fvEXT(uint program, int location, int count, Span<float> value)
+		public void ProgramUniform2fvEXT(uint program, int location, uint count, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -576,7 +597,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform2fvEXT(uint program, int location, int count, ref float value)
+		public void ProgramUniform2fvEXT(uint program, int location, uint count, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -604,12 +625,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform2ivEXTNative(uint program, int location, int count, int* value)
+		internal void ProgramUniform2ivEXTNative(uint program, int location, uint count, int* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int*, void>)funcTable[176])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, int*, void>)funcTable[176])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[176])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[176])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -617,7 +638,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform2ivEXT(uint program, int location, int count, int* value)
+		public void ProgramUniform2ivEXT(uint program, int location, uint count, int* value)
 		{
 			ProgramUniform2ivEXTNative(program, location, count, value);
 		}
@@ -626,7 +647,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform2ivEXT(uint program, int location, int count, Span<int> value)
+		public void ProgramUniform2ivEXT(uint program, int location, uint count, Span<int> value)
 		{
 			fixed (int* pvalue0 = value)
 			{
@@ -638,7 +659,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform2ivEXT(uint program, int location, int count, ref int value)
+		public void ProgramUniform2ivEXT(uint program, int location, uint count, ref int value)
 		{
 			fixed (int* pvalue0 = &value)
 			{
@@ -666,12 +687,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform2uivEXTNative(uint program, int location, int count, uint* value)
+		internal void ProgramUniform2uivEXTNative(uint program, int location, uint count, uint* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, uint*, void>)funcTable[178])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, uint*, void>)funcTable[178])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[178])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[178])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -679,7 +700,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform2uivEXT(uint program, int location, int count, uint* value)
+		public void ProgramUniform2uivEXT(uint program, int location, uint count, uint* value)
 		{
 			ProgramUniform2uivEXTNative(program, location, count, value);
 		}
@@ -688,7 +709,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform2uivEXT(uint program, int location, int count, Span<uint> value)
+		public void ProgramUniform2uivEXT(uint program, int location, uint count, Span<uint> value)
 		{
 			fixed (uint* pvalue0 = value)
 			{
@@ -700,7 +721,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform2uivEXT(uint program, int location, int count, ref uint value)
+		public void ProgramUniform2uivEXT(uint program, int location, uint count, ref uint value)
 		{
 			fixed (uint* pvalue0 = &value)
 			{
@@ -728,12 +749,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform3dvEXTNative(uint program, int location, int count, double* value)
+		internal void ProgramUniform3dvEXTNative(uint program, int location, uint count, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, double*, void>)funcTable[180])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, double*, void>)funcTable[180])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[180])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[180])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -741,7 +762,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniform3dvEXT(uint program, int location, int count, double* value)
+		public void ProgramUniform3dvEXT(uint program, int location, uint count, double* value)
 		{
 			ProgramUniform3dvEXTNative(program, location, count, value);
 		}
@@ -750,7 +771,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniform3dvEXT(uint program, int location, int count, Span<double> value)
+		public void ProgramUniform3dvEXT(uint program, int location, uint count, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -762,7 +783,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniform3dvEXT(uint program, int location, int count, ref double value)
+		public void ProgramUniform3dvEXT(uint program, int location, uint count, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -790,12 +811,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform3fvEXTNative(uint program, int location, int count, float* value)
+		internal void ProgramUniform3fvEXTNative(uint program, int location, uint count, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, float*, void>)funcTable[182])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, float*, void>)funcTable[182])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[182])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[182])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -803,7 +824,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform3fvEXT(uint program, int location, int count, float* value)
+		public void ProgramUniform3fvEXT(uint program, int location, uint count, float* value)
 		{
 			ProgramUniform3fvEXTNative(program, location, count, value);
 		}
@@ -812,7 +833,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform3fvEXT(uint program, int location, int count, Span<float> value)
+		public void ProgramUniform3fvEXT(uint program, int location, uint count, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -824,7 +845,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform3fvEXT(uint program, int location, int count, ref float value)
+		public void ProgramUniform3fvEXT(uint program, int location, uint count, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -852,12 +873,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform3ivEXTNative(uint program, int location, int count, int* value)
+		internal void ProgramUniform3ivEXTNative(uint program, int location, uint count, int* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int*, void>)funcTable[184])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, int*, void>)funcTable[184])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[184])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[184])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -865,7 +886,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform3ivEXT(uint program, int location, int count, int* value)
+		public void ProgramUniform3ivEXT(uint program, int location, uint count, int* value)
 		{
 			ProgramUniform3ivEXTNative(program, location, count, value);
 		}
@@ -874,7 +895,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform3ivEXT(uint program, int location, int count, Span<int> value)
+		public void ProgramUniform3ivEXT(uint program, int location, uint count, Span<int> value)
 		{
 			fixed (int* pvalue0 = value)
 			{
@@ -886,7 +907,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform3ivEXT(uint program, int location, int count, ref int value)
+		public void ProgramUniform3ivEXT(uint program, int location, uint count, ref int value)
 		{
 			fixed (int* pvalue0 = &value)
 			{
@@ -914,12 +935,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform3uivEXTNative(uint program, int location, int count, uint* value)
+		internal void ProgramUniform3uivEXTNative(uint program, int location, uint count, uint* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, uint*, void>)funcTable[186])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, uint*, void>)funcTable[186])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[186])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[186])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -927,7 +948,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform3uivEXT(uint program, int location, int count, uint* value)
+		public void ProgramUniform3uivEXT(uint program, int location, uint count, uint* value)
 		{
 			ProgramUniform3uivEXTNative(program, location, count, value);
 		}
@@ -936,7 +957,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform3uivEXT(uint program, int location, int count, Span<uint> value)
+		public void ProgramUniform3uivEXT(uint program, int location, uint count, Span<uint> value)
 		{
 			fixed (uint* pvalue0 = value)
 			{
@@ -948,7 +969,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform3uivEXT(uint program, int location, int count, ref uint value)
+		public void ProgramUniform3uivEXT(uint program, int location, uint count, ref uint value)
 		{
 			fixed (uint* pvalue0 = &value)
 			{
@@ -976,12 +997,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform4dvEXTNative(uint program, int location, int count, double* value)
+		internal void ProgramUniform4dvEXTNative(uint program, int location, uint count, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, double*, void>)funcTable[188])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, double*, void>)funcTable[188])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[188])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[188])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -989,7 +1010,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniform4dvEXT(uint program, int location, int count, double* value)
+		public void ProgramUniform4dvEXT(uint program, int location, uint count, double* value)
 		{
 			ProgramUniform4dvEXTNative(program, location, count, value);
 		}
@@ -998,7 +1019,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniform4dvEXT(uint program, int location, int count, Span<double> value)
+		public void ProgramUniform4dvEXT(uint program, int location, uint count, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -1010,7 +1031,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniform4dvEXT(uint program, int location, int count, ref double value)
+		public void ProgramUniform4dvEXT(uint program, int location, uint count, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -1038,12 +1059,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform4fvEXTNative(uint program, int location, int count, float* value)
+		internal void ProgramUniform4fvEXTNative(uint program, int location, uint count, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, float*, void>)funcTable[190])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, float*, void>)funcTable[190])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[190])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[190])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -1051,7 +1072,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform4fvEXT(uint program, int location, int count, float* value)
+		public void ProgramUniform4fvEXT(uint program, int location, uint count, float* value)
 		{
 			ProgramUniform4fvEXTNative(program, location, count, value);
 		}
@@ -1060,7 +1081,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform4fvEXT(uint program, int location, int count, Span<float> value)
+		public void ProgramUniform4fvEXT(uint program, int location, uint count, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1072,7 +1093,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform4fvEXT(uint program, int location, int count, ref float value)
+		public void ProgramUniform4fvEXT(uint program, int location, uint count, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1100,12 +1121,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform4ivEXTNative(uint program, int location, int count, int* value)
+		internal void ProgramUniform4ivEXTNative(uint program, int location, uint count, int* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int*, void>)funcTable[192])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, int*, void>)funcTable[192])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[192])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[192])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -1113,7 +1134,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform4ivEXT(uint program, int location, int count, int* value)
+		public void ProgramUniform4ivEXT(uint program, int location, uint count, int* value)
 		{
 			ProgramUniform4ivEXTNative(program, location, count, value);
 		}
@@ -1122,7 +1143,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform4ivEXT(uint program, int location, int count, Span<int> value)
+		public void ProgramUniform4ivEXT(uint program, int location, uint count, Span<int> value)
 		{
 			fixed (int* pvalue0 = value)
 			{
@@ -1134,7 +1155,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform4ivEXT(uint program, int location, int count, ref int value)
+		public void ProgramUniform4ivEXT(uint program, int location, uint count, ref int value)
 		{
 			fixed (int* pvalue0 = &value)
 			{
@@ -1162,12 +1183,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform4uivEXTNative(uint program, int location, int count, uint* value)
+		internal void ProgramUniform4uivEXTNative(uint program, int location, uint count, uint* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, uint*, void>)funcTable[194])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, uint*, void>)funcTable[194])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[194])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[194])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -1175,7 +1196,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform4uivEXT(uint program, int location, int count, uint* value)
+		public void ProgramUniform4uivEXT(uint program, int location, uint count, uint* value)
 		{
 			ProgramUniform4uivEXTNative(program, location, count, value);
 		}
@@ -1184,7 +1205,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform4uivEXT(uint program, int location, int count, Span<uint> value)
+		public void ProgramUniform4uivEXT(uint program, int location, uint count, Span<uint> value)
 		{
 			fixed (uint* pvalue0 = value)
 			{
@@ -1196,7 +1217,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniform4uivEXT(uint program, int location, int count, ref uint value)
+		public void ProgramUniform4uivEXT(uint program, int location, uint count, ref uint value)
 		{
 			fixed (uint* pvalue0 = &value)
 			{
@@ -1205,12 +1226,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix2dvEXTNative(uint program, int location, int count, bool transpose, double* value)
+		internal void ProgramUniformMatrix2dvEXTNative(uint program, int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, double*, void>)funcTable[195])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, double*, void>)funcTable[195])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[195])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[195])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1218,7 +1239,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniformMatrix2dvEXT(uint program, int location, int count, bool transpose, double* value)
+		public void ProgramUniformMatrix2dvEXT(uint program, int location, uint count, bool transpose, double* value)
 		{
 			ProgramUniformMatrix2dvEXTNative(program, location, count, transpose, value);
 		}
@@ -1227,7 +1248,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniformMatrix2dvEXT(uint program, int location, int count, bool transpose, Span<double> value)
+		public void ProgramUniformMatrix2dvEXT(uint program, int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -1239,7 +1260,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniformMatrix2dvEXT(uint program, int location, int count, bool transpose, ref double value)
+		public void ProgramUniformMatrix2dvEXT(uint program, int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -1248,12 +1269,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix2fvEXTNative(uint program, int location, int count, bool transpose, float* value)
+		internal void ProgramUniformMatrix2fvEXTNative(uint program, int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, float*, void>)funcTable[196])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, float*, void>)funcTable[196])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[196])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[196])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1261,7 +1282,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix2fvEXT(uint program, int location, int count, bool transpose, float* value)
+		public void ProgramUniformMatrix2fvEXT(uint program, int location, uint count, bool transpose, float* value)
 		{
 			ProgramUniformMatrix2fvEXTNative(program, location, count, transpose, value);
 		}
@@ -1270,7 +1291,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix2fvEXT(uint program, int location, int count, bool transpose, Span<float> value)
+		public void ProgramUniformMatrix2fvEXT(uint program, int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1282,7 +1303,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix2fvEXT(uint program, int location, int count, bool transpose, ref float value)
+		public void ProgramUniformMatrix2fvEXT(uint program, int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1291,12 +1312,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix2x3dvEXTNative(uint program, int location, int count, bool transpose, double* value)
+		internal void ProgramUniformMatrix2x3dvEXTNative(uint program, int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, double*, void>)funcTable[197])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, double*, void>)funcTable[197])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[197])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[197])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1304,7 +1325,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniformMatrix2x3dvEXT(uint program, int location, int count, bool transpose, double* value)
+		public void ProgramUniformMatrix2x3dvEXT(uint program, int location, uint count, bool transpose, double* value)
 		{
 			ProgramUniformMatrix2x3dvEXTNative(program, location, count, transpose, value);
 		}
@@ -1313,7 +1334,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniformMatrix2x3dvEXT(uint program, int location, int count, bool transpose, Span<double> value)
+		public void ProgramUniformMatrix2x3dvEXT(uint program, int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -1325,7 +1346,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniformMatrix2x3dvEXT(uint program, int location, int count, bool transpose, ref double value)
+		public void ProgramUniformMatrix2x3dvEXT(uint program, int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -1334,12 +1355,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix2x3fvEXTNative(uint program, int location, int count, bool transpose, float* value)
+		internal void ProgramUniformMatrix2x3fvEXTNative(uint program, int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, float*, void>)funcTable[198])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, float*, void>)funcTable[198])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[198])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[198])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1347,7 +1368,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix2x3fvEXT(uint program, int location, int count, bool transpose, float* value)
+		public void ProgramUniformMatrix2x3fvEXT(uint program, int location, uint count, bool transpose, float* value)
 		{
 			ProgramUniformMatrix2x3fvEXTNative(program, location, count, transpose, value);
 		}
@@ -1356,7 +1377,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix2x3fvEXT(uint program, int location, int count, bool transpose, Span<float> value)
+		public void ProgramUniformMatrix2x3fvEXT(uint program, int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1368,7 +1389,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix2x3fvEXT(uint program, int location, int count, bool transpose, ref float value)
+		public void ProgramUniformMatrix2x3fvEXT(uint program, int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1377,12 +1398,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix2x4dvEXTNative(uint program, int location, int count, bool transpose, double* value)
+		internal void ProgramUniformMatrix2x4dvEXTNative(uint program, int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, double*, void>)funcTable[199])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, double*, void>)funcTable[199])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[199])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[199])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1390,7 +1411,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniformMatrix2x4dvEXT(uint program, int location, int count, bool transpose, double* value)
+		public void ProgramUniformMatrix2x4dvEXT(uint program, int location, uint count, bool transpose, double* value)
 		{
 			ProgramUniformMatrix2x4dvEXTNative(program, location, count, transpose, value);
 		}
@@ -1399,7 +1420,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniformMatrix2x4dvEXT(uint program, int location, int count, bool transpose, Span<double> value)
+		public void ProgramUniformMatrix2x4dvEXT(uint program, int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -1411,7 +1432,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniformMatrix2x4dvEXT(uint program, int location, int count, bool transpose, ref double value)
+		public void ProgramUniformMatrix2x4dvEXT(uint program, int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -1420,12 +1441,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix2x4fvEXTNative(uint program, int location, int count, bool transpose, float* value)
+		internal void ProgramUniformMatrix2x4fvEXTNative(uint program, int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, float*, void>)funcTable[200])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, float*, void>)funcTable[200])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[200])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[200])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1433,7 +1454,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix2x4fvEXT(uint program, int location, int count, bool transpose, float* value)
+		public void ProgramUniformMatrix2x4fvEXT(uint program, int location, uint count, bool transpose, float* value)
 		{
 			ProgramUniformMatrix2x4fvEXTNative(program, location, count, transpose, value);
 		}
@@ -1442,7 +1463,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix2x4fvEXT(uint program, int location, int count, bool transpose, Span<float> value)
+		public void ProgramUniformMatrix2x4fvEXT(uint program, int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1454,7 +1475,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix2x4fvEXT(uint program, int location, int count, bool transpose, ref float value)
+		public void ProgramUniformMatrix2x4fvEXT(uint program, int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1463,12 +1484,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix3dvEXTNative(uint program, int location, int count, bool transpose, double* value)
+		internal void ProgramUniformMatrix3dvEXTNative(uint program, int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, double*, void>)funcTable[201])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, double*, void>)funcTable[201])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[201])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[201])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1476,7 +1497,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniformMatrix3dvEXT(uint program, int location, int count, bool transpose, double* value)
+		public void ProgramUniformMatrix3dvEXT(uint program, int location, uint count, bool transpose, double* value)
 		{
 			ProgramUniformMatrix3dvEXTNative(program, location, count, transpose, value);
 		}
@@ -1485,7 +1506,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniformMatrix3dvEXT(uint program, int location, int count, bool transpose, Span<double> value)
+		public void ProgramUniformMatrix3dvEXT(uint program, int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -1497,7 +1518,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniformMatrix3dvEXT(uint program, int location, int count, bool transpose, ref double value)
+		public void ProgramUniformMatrix3dvEXT(uint program, int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -1506,12 +1527,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix3fvEXTNative(uint program, int location, int count, bool transpose, float* value)
+		internal void ProgramUniformMatrix3fvEXTNative(uint program, int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, float*, void>)funcTable[202])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, float*, void>)funcTable[202])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[202])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[202])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1519,7 +1540,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix3fvEXT(uint program, int location, int count, bool transpose, float* value)
+		public void ProgramUniformMatrix3fvEXT(uint program, int location, uint count, bool transpose, float* value)
 		{
 			ProgramUniformMatrix3fvEXTNative(program, location, count, transpose, value);
 		}
@@ -1528,7 +1549,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix3fvEXT(uint program, int location, int count, bool transpose, Span<float> value)
+		public void ProgramUniformMatrix3fvEXT(uint program, int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1540,7 +1561,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix3fvEXT(uint program, int location, int count, bool transpose, ref float value)
+		public void ProgramUniformMatrix3fvEXT(uint program, int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1549,12 +1570,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix3x2dvEXTNative(uint program, int location, int count, bool transpose, double* value)
+		internal void ProgramUniformMatrix3x2dvEXTNative(uint program, int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, double*, void>)funcTable[203])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, double*, void>)funcTable[203])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[203])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[203])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1562,7 +1583,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniformMatrix3x2dvEXT(uint program, int location, int count, bool transpose, double* value)
+		public void ProgramUniformMatrix3x2dvEXT(uint program, int location, uint count, bool transpose, double* value)
 		{
 			ProgramUniformMatrix3x2dvEXTNative(program, location, count, transpose, value);
 		}
@@ -1571,7 +1592,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniformMatrix3x2dvEXT(uint program, int location, int count, bool transpose, Span<double> value)
+		public void ProgramUniformMatrix3x2dvEXT(uint program, int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -1583,7 +1604,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniformMatrix3x2dvEXT(uint program, int location, int count, bool transpose, ref double value)
+		public void ProgramUniformMatrix3x2dvEXT(uint program, int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -1592,12 +1613,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix3x2fvEXTNative(uint program, int location, int count, bool transpose, float* value)
+		internal void ProgramUniformMatrix3x2fvEXTNative(uint program, int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, float*, void>)funcTable[204])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, float*, void>)funcTable[204])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[204])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[204])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1605,7 +1626,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix3x2fvEXT(uint program, int location, int count, bool transpose, float* value)
+		public void ProgramUniformMatrix3x2fvEXT(uint program, int location, uint count, bool transpose, float* value)
 		{
 			ProgramUniformMatrix3x2fvEXTNative(program, location, count, transpose, value);
 		}
@@ -1614,7 +1635,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix3x2fvEXT(uint program, int location, int count, bool transpose, Span<float> value)
+		public void ProgramUniformMatrix3x2fvEXT(uint program, int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1626,7 +1647,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix3x2fvEXT(uint program, int location, int count, bool transpose, ref float value)
+		public void ProgramUniformMatrix3x2fvEXT(uint program, int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1635,12 +1656,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix3x4dvEXTNative(uint program, int location, int count, bool transpose, double* value)
+		internal void ProgramUniformMatrix3x4dvEXTNative(uint program, int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, double*, void>)funcTable[205])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, double*, void>)funcTable[205])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[205])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[205])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1648,7 +1669,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniformMatrix3x4dvEXT(uint program, int location, int count, bool transpose, double* value)
+		public void ProgramUniformMatrix3x4dvEXT(uint program, int location, uint count, bool transpose, double* value)
 		{
 			ProgramUniformMatrix3x4dvEXTNative(program, location, count, transpose, value);
 		}
@@ -1657,7 +1678,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniformMatrix3x4dvEXT(uint program, int location, int count, bool transpose, Span<double> value)
+		public void ProgramUniformMatrix3x4dvEXT(uint program, int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -1669,7 +1690,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniformMatrix3x4dvEXT(uint program, int location, int count, bool transpose, ref double value)
+		public void ProgramUniformMatrix3x4dvEXT(uint program, int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -1678,12 +1699,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix3x4fvEXTNative(uint program, int location, int count, bool transpose, float* value)
+		internal void ProgramUniformMatrix3x4fvEXTNative(uint program, int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, float*, void>)funcTable[206])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, float*, void>)funcTable[206])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[206])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[206])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1691,7 +1712,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix3x4fvEXT(uint program, int location, int count, bool transpose, float* value)
+		public void ProgramUniformMatrix3x4fvEXT(uint program, int location, uint count, bool transpose, float* value)
 		{
 			ProgramUniformMatrix3x4fvEXTNative(program, location, count, transpose, value);
 		}
@@ -1700,7 +1721,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix3x4fvEXT(uint program, int location, int count, bool transpose, Span<float> value)
+		public void ProgramUniformMatrix3x4fvEXT(uint program, int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1712,7 +1733,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix3x4fvEXT(uint program, int location, int count, bool transpose, ref float value)
+		public void ProgramUniformMatrix3x4fvEXT(uint program, int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1721,12 +1742,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix4dvEXTNative(uint program, int location, int count, bool transpose, double* value)
+		internal void ProgramUniformMatrix4dvEXTNative(uint program, int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, double*, void>)funcTable[207])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, double*, void>)funcTable[207])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[207])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[207])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1734,7 +1755,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniformMatrix4dvEXT(uint program, int location, int count, bool transpose, double* value)
+		public void ProgramUniformMatrix4dvEXT(uint program, int location, uint count, bool transpose, double* value)
 		{
 			ProgramUniformMatrix4dvEXTNative(program, location, count, transpose, value);
 		}
@@ -1743,7 +1764,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniformMatrix4dvEXT(uint program, int location, int count, bool transpose, Span<double> value)
+		public void ProgramUniformMatrix4dvEXT(uint program, int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -1755,7 +1776,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniformMatrix4dvEXT(uint program, int location, int count, bool transpose, ref double value)
+		public void ProgramUniformMatrix4dvEXT(uint program, int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -1764,12 +1785,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix4fvEXTNative(uint program, int location, int count, bool transpose, float* value)
+		internal void ProgramUniformMatrix4fvEXTNative(uint program, int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, float*, void>)funcTable[208])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, float*, void>)funcTable[208])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[208])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[208])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1777,7 +1798,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix4fvEXT(uint program, int location, int count, bool transpose, float* value)
+		public void ProgramUniformMatrix4fvEXT(uint program, int location, uint count, bool transpose, float* value)
 		{
 			ProgramUniformMatrix4fvEXTNative(program, location, count, transpose, value);
 		}
@@ -1786,7 +1807,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix4fvEXT(uint program, int location, int count, bool transpose, Span<float> value)
+		public void ProgramUniformMatrix4fvEXT(uint program, int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1798,7 +1819,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix4fvEXT(uint program, int location, int count, bool transpose, ref float value)
+		public void ProgramUniformMatrix4fvEXT(uint program, int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1807,12 +1828,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix4x2dvEXTNative(uint program, int location, int count, bool transpose, double* value)
+		internal void ProgramUniformMatrix4x2dvEXTNative(uint program, int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, double*, void>)funcTable[209])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, double*, void>)funcTable[209])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[209])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[209])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1820,7 +1841,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniformMatrix4x2dvEXT(uint program, int location, int count, bool transpose, double* value)
+		public void ProgramUniformMatrix4x2dvEXT(uint program, int location, uint count, bool transpose, double* value)
 		{
 			ProgramUniformMatrix4x2dvEXTNative(program, location, count, transpose, value);
 		}
@@ -1829,7 +1850,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniformMatrix4x2dvEXT(uint program, int location, int count, bool transpose, Span<double> value)
+		public void ProgramUniformMatrix4x2dvEXT(uint program, int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -1841,7 +1862,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniformMatrix4x2dvEXT(uint program, int location, int count, bool transpose, ref double value)
+		public void ProgramUniformMatrix4x2dvEXT(uint program, int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -1850,12 +1871,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix4x2fvEXTNative(uint program, int location, int count, bool transpose, float* value)
+		internal void ProgramUniformMatrix4x2fvEXTNative(uint program, int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, float*, void>)funcTable[210])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, float*, void>)funcTable[210])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[210])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[210])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1863,7 +1884,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix4x2fvEXT(uint program, int location, int count, bool transpose, float* value)
+		public void ProgramUniformMatrix4x2fvEXT(uint program, int location, uint count, bool transpose, float* value)
 		{
 			ProgramUniformMatrix4x2fvEXTNative(program, location, count, transpose, value);
 		}
@@ -1872,7 +1893,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix4x2fvEXT(uint program, int location, int count, bool transpose, Span<float> value)
+		public void ProgramUniformMatrix4x2fvEXT(uint program, int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1884,7 +1905,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix4x2fvEXT(uint program, int location, int count, bool transpose, ref float value)
+		public void ProgramUniformMatrix4x2fvEXT(uint program, int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1893,12 +1914,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix4x3dvEXTNative(uint program, int location, int count, bool transpose, double* value)
+		internal void ProgramUniformMatrix4x3dvEXTNative(uint program, int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, double*, void>)funcTable[211])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, double*, void>)funcTable[211])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[211])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[211])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1906,7 +1927,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniformMatrix4x3dvEXT(uint program, int location, int count, bool transpose, double* value)
+		public void ProgramUniformMatrix4x3dvEXT(uint program, int location, uint count, bool transpose, double* value)
 		{
 			ProgramUniformMatrix4x3dvEXTNative(program, location, count, transpose, value);
 		}
@@ -1915,7 +1936,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniformMatrix4x3dvEXT(uint program, int location, int count, bool transpose, Span<double> value)
+		public void ProgramUniformMatrix4x3dvEXT(uint program, int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -1927,7 +1948,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ProgramUniformMatrix4x3dvEXT(uint program, int location, int count, bool transpose, ref double value)
+		public void ProgramUniformMatrix4x3dvEXT(uint program, int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -1936,12 +1957,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix4x3fvEXTNative(uint program, int location, int count, bool transpose, float* value)
+		internal void ProgramUniformMatrix4x3fvEXTNative(uint program, int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, float*, void>)funcTable[212])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, float*, void>)funcTable[212])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[212])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[212])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1949,7 +1970,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix4x3fvEXT(uint program, int location, int count, bool transpose, float* value)
+		public void ProgramUniformMatrix4x3fvEXT(uint program, int location, uint count, bool transpose, float* value)
 		{
 			ProgramUniformMatrix4x3fvEXTNative(program, location, count, transpose, value);
 		}
@@ -1958,7 +1979,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix4x3fvEXT(uint program, int location, int count, bool transpose, Span<float> value)
+		public void ProgramUniformMatrix4x3fvEXT(uint program, int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1970,7 +1991,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix4x3fvEXT(uint program, int location, int count, bool transpose, ref float value)
+		public void ProgramUniformMatrix4x3fvEXT(uint program, int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -2017,12 +2038,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureBufferRangeEXTNative(uint texture, GLTextureTarget target, GLSizedInternalFormat internalformat, uint buffer, nint offset, nint size)
+		internal void TextureBufferRangeEXTNative(uint texture, GLTextureTarget target, GLSizedInternalFormat internalformat, uint buffer, nint offset, nuint size)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, GLSizedInternalFormat, uint, nint, nint, void>)funcTable[215])(texture, target, internalformat, buffer, offset, size);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, GLSizedInternalFormat, uint, nint, nuint, void>)funcTable[215])(texture, target, internalformat, buffer, offset, size);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, GLSizedInternalFormat, uint, nint, nint, void>)funcTable[215])(texture, target, internalformat, buffer, offset, size);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, GLSizedInternalFormat, uint, nint, nuint, void>)funcTable[215])(texture, target, internalformat, buffer, offset, size);
 			#endif
 		}
 
@@ -2030,18 +2051,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void TextureBufferRangeEXT(uint texture, GLTextureTarget target, GLSizedInternalFormat internalformat, uint buffer, nint offset, nint size)
+		public void TextureBufferRangeEXT(uint texture, GLTextureTarget target, GLSizedInternalFormat internalformat, uint buffer, nint offset, nuint size)
 		{
 			TextureBufferRangeEXTNative(texture, target, internalformat, buffer, offset, size);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureImage1DEXTNative(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int border, GLPixelFormat format, GLPixelType type, void* pixels)
+		internal void TextureImage1DEXTNative(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, int border, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, int, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[216])(texture, target, level, internalformat, width, border, format, type, pixels);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, uint, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[216])(texture, target, level, internalformat, width, border, format, type, pixels);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, int, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[216])(texture, target, level, internalformat, width, border, format, type, (nint)pixels);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, uint, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[216])(texture, target, level, internalformat, width, border, format, type, (nint)pixels);
 			#endif
 		}
 
@@ -2049,7 +2070,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void TextureImage1DEXT(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int border, GLPixelFormat format, GLPixelType type, void* pixels)
+		public void TextureImage1DEXT(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, int border, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			TextureImage1DEXTNative(texture, target, level, internalformat, width, border, format, type, pixels);
 		}
@@ -2058,7 +2079,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void TextureImage1DEXT(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int border, GLPixelFormat format, GLPixelType type, nint pixels)
+		public void TextureImage1DEXT(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, int border, GLPixelFormat format, GLPixelType type, nint pixels)
 		{
 			TextureImage1DEXTNative(texture, target, level, internalformat, width, border, format, type, (void*)pixels);
 		}
@@ -2067,7 +2088,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void TextureImage1DEXT<TPixels>(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int border, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
+		public void TextureImage1DEXT<TPixels>(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, int border, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
 		{
 			fixed (TPixels* ppixels0 = pixels)
 			{
@@ -2076,12 +2097,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureImage2DEXTNative(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int border, GLPixelFormat format, GLPixelType type, void* pixels)
+		internal void TextureImage2DEXTNative(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, int border, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, int, int, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[217])(texture, target, level, internalformat, width, height, border, format, type, pixels);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, uint, uint, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[217])(texture, target, level, internalformat, width, height, border, format, type, pixels);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, int, int, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[217])(texture, target, level, internalformat, width, height, border, format, type, (nint)pixels);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, uint, uint, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[217])(texture, target, level, internalformat, width, height, border, format, type, (nint)pixels);
 			#endif
 		}
 
@@ -2089,7 +2110,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void TextureImage2DEXT(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int border, GLPixelFormat format, GLPixelType type, void* pixels)
+		public void TextureImage2DEXT(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, int border, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			TextureImage2DEXTNative(texture, target, level, internalformat, width, height, border, format, type, pixels);
 		}
@@ -2098,7 +2119,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void TextureImage2DEXT(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int border, GLPixelFormat format, GLPixelType type, nint pixels)
+		public void TextureImage2DEXT(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, int border, GLPixelFormat format, GLPixelType type, nint pixels)
 		{
 			TextureImage2DEXTNative(texture, target, level, internalformat, width, height, border, format, type, (void*)pixels);
 		}
@@ -2107,7 +2128,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void TextureImage2DEXT<TPixels>(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int border, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
+		public void TextureImage2DEXT<TPixels>(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, int border, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
 		{
 			fixed (TPixels* ppixels0 = pixels)
 			{
@@ -2116,12 +2137,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureImage3DEXTNative(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int depth, int border, GLPixelFormat format, GLPixelType type, void* pixels)
+		internal void TextureImage3DEXTNative(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, uint depth, int border, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, int, int, int, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[218])(texture, target, level, internalformat, width, height, depth, border, format, type, pixels);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, uint, uint, uint, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[218])(texture, target, level, internalformat, width, height, depth, border, format, type, pixels);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, int, int, int, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[218])(texture, target, level, internalformat, width, height, depth, border, format, type, (nint)pixels);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, uint, uint, uint, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[218])(texture, target, level, internalformat, width, height, depth, border, format, type, (nint)pixels);
 			#endif
 		}
 
@@ -2129,7 +2150,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void TextureImage3DEXT(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int depth, int border, GLPixelFormat format, GLPixelType type, void* pixels)
+		public void TextureImage3DEXT(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, uint depth, int border, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			TextureImage3DEXTNative(texture, target, level, internalformat, width, height, depth, border, format, type, pixels);
 		}
@@ -2138,7 +2159,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void TextureImage3DEXT(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int depth, int border, GLPixelFormat format, GLPixelType type, nint pixels)
+		public void TextureImage3DEXT(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, uint depth, int border, GLPixelFormat format, GLPixelType type, nint pixels)
 		{
 			TextureImage3DEXTNative(texture, target, level, internalformat, width, height, depth, border, format, type, (void*)pixels);
 		}
@@ -2147,7 +2168,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void TextureImage3DEXT<TPixels>(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int depth, int border, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
+		public void TextureImage3DEXT<TPixels>(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, uint depth, int border, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
 		{
 			fixed (TPixels* ppixels0 = pixels)
 			{
@@ -2156,12 +2177,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexturePageCommitmentEXTNative(uint texture, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, bool commit)
+		internal void TexturePageCommitmentEXTNative(uint texture, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, bool commit)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, int, int, int, byte, void>)funcTable[219])(texture, level, xoffset, yoffset, zoffset, width, height, depth, *((byte*)(&commit)));
+			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, uint, uint, uint, byte, void>)funcTable[219])(texture, level, xoffset, yoffset, zoffset, width, height, depth, *((byte*)(&commit)));
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, int, int, int, byte, void>)funcTable[219])(texture, level, xoffset, yoffset, zoffset, width, height, depth, *((byte*)(&commit)));
+			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, uint, uint, uint, byte, void>)funcTable[219])(texture, level, xoffset, yoffset, zoffset, width, height, depth, *((byte*)(&commit)));
 			#endif
 		}
 
@@ -2169,7 +2190,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void TexturePageCommitmentEXT(uint texture, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, bool commit)
+		public void TexturePageCommitmentEXT(uint texture, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, bool commit)
 		{
 			TexturePageCommitmentEXTNative(texture, level, xoffset, yoffset, zoffset, width, height, depth, commit);
 		}
@@ -2404,12 +2425,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureStorage1DEXTNative(uint texture, GLEnum target, int levels, GLSizedInternalFormat internalformat, int width)
+		internal void TextureStorage1DEXTNative(uint texture, GLEnum target, uint levels, GLSizedInternalFormat internalformat, uint width)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLEnum, int, GLSizedInternalFormat, int, void>)funcTable[227])(texture, target, levels, internalformat, width);
+			((delegate* unmanaged[Cdecl]<uint, GLEnum, uint, GLSizedInternalFormat, uint, void>)funcTable[227])(texture, target, levels, internalformat, width);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLEnum, int, GLSizedInternalFormat, int, void>)funcTable[227])(texture, target, levels, internalformat, width);
+			((delegate* unmanaged[Cdecl]<uint, GLEnum, uint, GLSizedInternalFormat, uint, void>)funcTable[227])(texture, target, levels, internalformat, width);
 			#endif
 		}
 
@@ -2417,18 +2438,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_texture_storage</remarks>
-		public void TextureStorage1DEXT(uint texture, GLEnum target, int levels, GLSizedInternalFormat internalformat, int width)
+		public void TextureStorage1DEXT(uint texture, GLEnum target, uint levels, GLSizedInternalFormat internalformat, uint width)
 		{
 			TextureStorage1DEXTNative(texture, target, levels, internalformat, width);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureStorage2DEXTNative(uint texture, GLEnum target, int levels, GLSizedInternalFormat internalformat, int width, int height)
+		internal void TextureStorage2DEXTNative(uint texture, GLEnum target, uint levels, GLSizedInternalFormat internalformat, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLEnum, int, GLSizedInternalFormat, int, int, void>)funcTable[228])(texture, target, levels, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<uint, GLEnum, uint, GLSizedInternalFormat, uint, uint, void>)funcTable[228])(texture, target, levels, internalformat, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLEnum, int, GLSizedInternalFormat, int, int, void>)funcTable[228])(texture, target, levels, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<uint, GLEnum, uint, GLSizedInternalFormat, uint, uint, void>)funcTable[228])(texture, target, levels, internalformat, width, height);
 			#endif
 		}
 
@@ -2436,18 +2457,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_texture_storage</remarks>
-		public void TextureStorage2DEXT(uint texture, GLEnum target, int levels, GLSizedInternalFormat internalformat, int width, int height)
+		public void TextureStorage2DEXT(uint texture, GLEnum target, uint levels, GLSizedInternalFormat internalformat, uint width, uint height)
 		{
 			TextureStorage2DEXTNative(texture, target, levels, internalformat, width, height);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureStorage2DMultisampleEXTNative(uint texture, GLTextureTarget target, int samples, GLSizedInternalFormat internalformat, int width, int height, bool fixedsamplelocations)
+		internal void TextureStorage2DMultisampleEXTNative(uint texture, GLTextureTarget target, uint samples, GLSizedInternalFormat internalformat, uint width, uint height, bool fixedsamplelocations)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLSizedInternalFormat, int, int, byte, void>)funcTable[229])(texture, target, samples, internalformat, width, height, *((byte*)(&fixedsamplelocations)));
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, uint, GLSizedInternalFormat, uint, uint, byte, void>)funcTable[229])(texture, target, samples, internalformat, width, height, *((byte*)(&fixedsamplelocations)));
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLSizedInternalFormat, int, int, byte, void>)funcTable[229])(texture, target, samples, internalformat, width, height, *((byte*)(&fixedsamplelocations)));
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, uint, GLSizedInternalFormat, uint, uint, byte, void>)funcTable[229])(texture, target, samples, internalformat, width, height, *((byte*)(&fixedsamplelocations)));
 			#endif
 		}
 
@@ -2455,18 +2476,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void TextureStorage2DMultisampleEXT(uint texture, GLTextureTarget target, int samples, GLSizedInternalFormat internalformat, int width, int height, bool fixedsamplelocations)
+		public void TextureStorage2DMultisampleEXT(uint texture, GLTextureTarget target, uint samples, GLSizedInternalFormat internalformat, uint width, uint height, bool fixedsamplelocations)
 		{
 			TextureStorage2DMultisampleEXTNative(texture, target, samples, internalformat, width, height, fixedsamplelocations);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureStorage3DEXTNative(uint texture, GLEnum target, int levels, GLSizedInternalFormat internalformat, int width, int height, int depth)
+		internal void TextureStorage3DEXTNative(uint texture, GLEnum target, uint levels, GLSizedInternalFormat internalformat, uint width, uint height, uint depth)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLEnum, int, GLSizedInternalFormat, int, int, int, void>)funcTable[230])(texture, target, levels, internalformat, width, height, depth);
+			((delegate* unmanaged[Cdecl]<uint, GLEnum, uint, GLSizedInternalFormat, uint, uint, uint, void>)funcTable[230])(texture, target, levels, internalformat, width, height, depth);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLEnum, int, GLSizedInternalFormat, int, int, int, void>)funcTable[230])(texture, target, levels, internalformat, width, height, depth);
+			((delegate* unmanaged[Cdecl]<uint, GLEnum, uint, GLSizedInternalFormat, uint, uint, uint, void>)funcTable[230])(texture, target, levels, internalformat, width, height, depth);
 			#endif
 		}
 
@@ -2474,18 +2495,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_texture_storage</remarks>
-		public void TextureStorage3DEXT(uint texture, GLEnum target, int levels, GLSizedInternalFormat internalformat, int width, int height, int depth)
+		public void TextureStorage3DEXT(uint texture, GLEnum target, uint levels, GLSizedInternalFormat internalformat, uint width, uint height, uint depth)
 		{
 			TextureStorage3DEXTNative(texture, target, levels, internalformat, width, height, depth);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureStorage3DMultisampleEXTNative(uint texture, GLEnum target, int samples, GLSizedInternalFormat internalformat, int width, int height, int depth, bool fixedsamplelocations)
+		internal void TextureStorage3DMultisampleEXTNative(uint texture, GLEnum target, uint samples, GLSizedInternalFormat internalformat, uint width, uint height, uint depth, bool fixedsamplelocations)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLEnum, int, GLSizedInternalFormat, int, int, int, byte, void>)funcTable[231])(texture, target, samples, internalformat, width, height, depth, *((byte*)(&fixedsamplelocations)));
+			((delegate* unmanaged[Cdecl]<uint, GLEnum, uint, GLSizedInternalFormat, uint, uint, uint, byte, void>)funcTable[231])(texture, target, samples, internalformat, width, height, depth, *((byte*)(&fixedsamplelocations)));
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLEnum, int, GLSizedInternalFormat, int, int, int, byte, void>)funcTable[231])(texture, target, samples, internalformat, width, height, depth, *((byte*)(&fixedsamplelocations)));
+			((delegate* unmanaged[Cdecl]<uint, GLEnum, uint, GLSizedInternalFormat, uint, uint, uint, byte, void>)funcTable[231])(texture, target, samples, internalformat, width, height, depth, *((byte*)(&fixedsamplelocations)));
 			#endif
 		}
 
@@ -2493,18 +2514,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void TextureStorage3DMultisampleEXT(uint texture, GLEnum target, int samples, GLSizedInternalFormat internalformat, int width, int height, int depth, bool fixedsamplelocations)
+		public void TextureStorage3DMultisampleEXT(uint texture, GLEnum target, uint samples, GLSizedInternalFormat internalformat, uint width, uint height, uint depth, bool fixedsamplelocations)
 		{
 			TextureStorage3DMultisampleEXTNative(texture, target, samples, internalformat, width, height, depth, fixedsamplelocations);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureSubImage1DEXTNative(uint texture, GLTextureTarget target, int level, int xoffset, int width, GLPixelFormat format, GLPixelType type, void* pixels)
+		internal void TextureSubImage1DEXTNative(uint texture, GLTextureTarget target, int level, int xoffset, uint width, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[232])(texture, target, level, xoffset, width, format, type, pixels);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, uint, GLPixelFormat, GLPixelType, void*, void>)funcTable[232])(texture, target, level, xoffset, width, format, type, pixels);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[232])(texture, target, level, xoffset, width, format, type, (nint)pixels);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, uint, GLPixelFormat, GLPixelType, nint, void>)funcTable[232])(texture, target, level, xoffset, width, format, type, (nint)pixels);
 			#endif
 		}
 
@@ -2512,7 +2533,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void TextureSubImage1DEXT(uint texture, GLTextureTarget target, int level, int xoffset, int width, GLPixelFormat format, GLPixelType type, void* pixels)
+		public void TextureSubImage1DEXT(uint texture, GLTextureTarget target, int level, int xoffset, uint width, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			TextureSubImage1DEXTNative(texture, target, level, xoffset, width, format, type, pixels);
 		}
@@ -2521,7 +2542,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void TextureSubImage1DEXT(uint texture, GLTextureTarget target, int level, int xoffset, int width, GLPixelFormat format, GLPixelType type, nint pixels)
+		public void TextureSubImage1DEXT(uint texture, GLTextureTarget target, int level, int xoffset, uint width, GLPixelFormat format, GLPixelType type, nint pixels)
 		{
 			TextureSubImage1DEXTNative(texture, target, level, xoffset, width, format, type, (void*)pixels);
 		}
@@ -2530,7 +2551,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void TextureSubImage1DEXT<TPixels>(uint texture, GLTextureTarget target, int level, int xoffset, int width, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
+		public void TextureSubImage1DEXT<TPixels>(uint texture, GLTextureTarget target, int level, int xoffset, uint width, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
 		{
 			fixed (TPixels* ppixels0 = pixels)
 			{
@@ -2539,12 +2560,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureSubImage2DEXTNative(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int width, int height, GLPixelFormat format, GLPixelType type, void* pixels)
+		internal void TextureSubImage2DEXTNative(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, uint width, uint height, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, int, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[233])(texture, target, level, xoffset, yoffset, width, height, format, type, pixels);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, uint, uint, GLPixelFormat, GLPixelType, void*, void>)funcTable[233])(texture, target, level, xoffset, yoffset, width, height, format, type, pixels);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, int, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[233])(texture, target, level, xoffset, yoffset, width, height, format, type, (nint)pixels);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, uint, uint, GLPixelFormat, GLPixelType, nint, void>)funcTable[233])(texture, target, level, xoffset, yoffset, width, height, format, type, (nint)pixels);
 			#endif
 		}
 
@@ -2552,7 +2573,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void TextureSubImage2DEXT(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int width, int height, GLPixelFormat format, GLPixelType type, void* pixels)
+		public void TextureSubImage2DEXT(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, uint width, uint height, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			TextureSubImage2DEXTNative(texture, target, level, xoffset, yoffset, width, height, format, type, pixels);
 		}
@@ -2561,7 +2582,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void TextureSubImage2DEXT(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int width, int height, GLPixelFormat format, GLPixelType type, nint pixels)
+		public void TextureSubImage2DEXT(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, uint width, uint height, GLPixelFormat format, GLPixelType type, nint pixels)
 		{
 			TextureSubImage2DEXTNative(texture, target, level, xoffset, yoffset, width, height, format, type, (void*)pixels);
 		}
@@ -2570,7 +2591,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void TextureSubImage2DEXT<TPixels>(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int width, int height, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
+		public void TextureSubImage2DEXT<TPixels>(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, uint width, uint height, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
 		{
 			fixed (TPixels* ppixels0 = pixels)
 			{
@@ -2579,12 +2600,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureSubImage3DEXTNative(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, GLPixelFormat format, GLPixelType type, void* pixels)
+		internal void TextureSubImage3DEXTNative(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, int, int, int, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[234])(texture, target, level, xoffset, yoffset, zoffset, width, height, depth, format, type, pixels);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, int, uint, uint, uint, GLPixelFormat, GLPixelType, void*, void>)funcTable[234])(texture, target, level, xoffset, yoffset, zoffset, width, height, depth, format, type, pixels);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, int, int, int, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[234])(texture, target, level, xoffset, yoffset, zoffset, width, height, depth, format, type, (nint)pixels);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, int, uint, uint, uint, GLPixelFormat, GLPixelType, nint, void>)funcTable[234])(texture, target, level, xoffset, yoffset, zoffset, width, height, depth, format, type, (nint)pixels);
 			#endif
 		}
 
@@ -2592,7 +2613,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void TextureSubImage3DEXT(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, GLPixelFormat format, GLPixelType type, void* pixels)
+		public void TextureSubImage3DEXT(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			TextureSubImage3DEXTNative(texture, target, level, xoffset, yoffset, zoffset, width, height, depth, format, type, pixels);
 		}
@@ -2601,7 +2622,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void TextureSubImage3DEXT(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, GLPixelFormat format, GLPixelType type, nint pixels)
+		public void TextureSubImage3DEXT(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, GLPixelFormat format, GLPixelType type, nint pixels)
 		{
 			TextureSubImage3DEXTNative(texture, target, level, xoffset, yoffset, zoffset, width, height, depth, format, type, (void*)pixels);
 		}
@@ -2610,7 +2631,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void TextureSubImage3DEXT<TPixels>(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
+		public void TextureSubImage3DEXT<TPixels>(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
 		{
 			fixed (TPixels* ppixels0 = pixels)
 			{
@@ -2639,12 +2660,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexArrayBindVertexBufferEXTNative(uint vaobj, uint bindingindex, uint buffer, nint offset, int stride)
+		internal void VertexArrayBindVertexBufferEXTNative(uint vaobj, uint bindingindex, uint buffer, nint offset, uint stride)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, int, void>)funcTable[236])(vaobj, bindingindex, buffer, offset, stride);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, uint, void>)funcTable[236])(vaobj, bindingindex, buffer, offset, stride);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, int, void>)funcTable[236])(vaobj, bindingindex, buffer, offset, stride);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, uint, void>)funcTable[236])(vaobj, bindingindex, buffer, offset, stride);
 			#endif
 		}
 
@@ -2652,18 +2673,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void VertexArrayBindVertexBufferEXT(uint vaobj, uint bindingindex, uint buffer, nint offset, int stride)
+		public void VertexArrayBindVertexBufferEXT(uint vaobj, uint bindingindex, uint buffer, nint offset, uint stride)
 		{
 			VertexArrayBindVertexBufferEXTNative(vaobj, bindingindex, buffer, offset, stride);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexArrayColorOffsetEXTNative(uint vaobj, uint buffer, int size, GLColorPointerType type, int stride, nint offset)
+		internal void VertexArrayColorOffsetEXTNative(uint vaobj, uint buffer, int size, GLColorPointerType type, uint stride, nint offset)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, int, GLColorPointerType, int, nint, void>)funcTable[237])(vaobj, buffer, size, type, stride, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, int, GLColorPointerType, uint, nint, void>)funcTable[237])(vaobj, buffer, size, type, stride, offset);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, int, GLColorPointerType, int, nint, void>)funcTable[237])(vaobj, buffer, size, type, stride, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, int, GLColorPointerType, uint, nint, void>)funcTable[237])(vaobj, buffer, size, type, stride, offset);
 			#endif
 		}
 
@@ -2671,18 +2692,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void VertexArrayColorOffsetEXT(uint vaobj, uint buffer, int size, GLColorPointerType type, int stride, nint offset)
+		public void VertexArrayColorOffsetEXT(uint vaobj, uint buffer, int size, GLColorPointerType type, uint stride, nint offset)
 		{
 			VertexArrayColorOffsetEXTNative(vaobj, buffer, size, type, stride, offset);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexArrayEdgeFlagOffsetEXTNative(uint vaobj, uint buffer, int stride, nint offset)
+		internal void VertexArrayEdgeFlagOffsetEXTNative(uint vaobj, uint buffer, uint stride, nint offset)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, int, nint, void>)funcTable[238])(vaobj, buffer, stride, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, void>)funcTable[238])(vaobj, buffer, stride, offset);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, int, nint, void>)funcTable[238])(vaobj, buffer, stride, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, void>)funcTable[238])(vaobj, buffer, stride, offset);
 			#endif
 		}
 
@@ -2690,18 +2711,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void VertexArrayEdgeFlagOffsetEXT(uint vaobj, uint buffer, int stride, nint offset)
+		public void VertexArrayEdgeFlagOffsetEXT(uint vaobj, uint buffer, uint stride, nint offset)
 		{
 			VertexArrayEdgeFlagOffsetEXTNative(vaobj, buffer, stride, offset);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexArrayFogCoordOffsetEXTNative(uint vaobj, uint buffer, GLFogCoordinatePointerType type, int stride, nint offset)
+		internal void VertexArrayFogCoordOffsetEXTNative(uint vaobj, uint buffer, GLFogCoordinatePointerType type, uint stride, nint offset)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, GLFogCoordinatePointerType, int, nint, void>)funcTable[239])(vaobj, buffer, type, stride, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLFogCoordinatePointerType, uint, nint, void>)funcTable[239])(vaobj, buffer, type, stride, offset);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, GLFogCoordinatePointerType, int, nint, void>)funcTable[239])(vaobj, buffer, type, stride, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLFogCoordinatePointerType, uint, nint, void>)funcTable[239])(vaobj, buffer, type, stride, offset);
 			#endif
 		}
 
@@ -2709,18 +2730,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void VertexArrayFogCoordOffsetEXT(uint vaobj, uint buffer, GLFogCoordinatePointerType type, int stride, nint offset)
+		public void VertexArrayFogCoordOffsetEXT(uint vaobj, uint buffer, GLFogCoordinatePointerType type, uint stride, nint offset)
 		{
 			VertexArrayFogCoordOffsetEXTNative(vaobj, buffer, type, stride, offset);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexArrayIndexOffsetEXTNative(uint vaobj, uint buffer, GLIndexPointerType type, int stride, nint offset)
+		internal void VertexArrayIndexOffsetEXTNative(uint vaobj, uint buffer, GLIndexPointerType type, uint stride, nint offset)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, GLIndexPointerType, int, nint, void>)funcTable[240])(vaobj, buffer, type, stride, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLIndexPointerType, uint, nint, void>)funcTable[240])(vaobj, buffer, type, stride, offset);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, GLIndexPointerType, int, nint, void>)funcTable[240])(vaobj, buffer, type, stride, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLIndexPointerType, uint, nint, void>)funcTable[240])(vaobj, buffer, type, stride, offset);
 			#endif
 		}
 
@@ -2728,18 +2749,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void VertexArrayIndexOffsetEXT(uint vaobj, uint buffer, GLIndexPointerType type, int stride, nint offset)
+		public void VertexArrayIndexOffsetEXT(uint vaobj, uint buffer, GLIndexPointerType type, uint stride, nint offset)
 		{
 			VertexArrayIndexOffsetEXTNative(vaobj, buffer, type, stride, offset);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexArrayMultiTexCoordOffsetEXTNative(uint vaobj, uint buffer, GLEnum texunit, int size, GLTexCoordPointerType type, int stride, nint offset)
+		internal void VertexArrayMultiTexCoordOffsetEXTNative(uint vaobj, uint buffer, GLEnum texunit, int size, GLTexCoordPointerType type, uint stride, nint offset)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, GLEnum, int, GLTexCoordPointerType, int, nint, void>)funcTable[241])(vaobj, buffer, texunit, size, type, stride, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLEnum, int, GLTexCoordPointerType, uint, nint, void>)funcTable[241])(vaobj, buffer, texunit, size, type, stride, offset);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, GLEnum, int, GLTexCoordPointerType, int, nint, void>)funcTable[241])(vaobj, buffer, texunit, size, type, stride, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLEnum, int, GLTexCoordPointerType, uint, nint, void>)funcTable[241])(vaobj, buffer, texunit, size, type, stride, offset);
 			#endif
 		}
 
@@ -2747,18 +2768,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void VertexArrayMultiTexCoordOffsetEXT(uint vaobj, uint buffer, GLEnum texunit, int size, GLTexCoordPointerType type, int stride, nint offset)
+		public void VertexArrayMultiTexCoordOffsetEXT(uint vaobj, uint buffer, GLEnum texunit, int size, GLTexCoordPointerType type, uint stride, nint offset)
 		{
 			VertexArrayMultiTexCoordOffsetEXTNative(vaobj, buffer, texunit, size, type, stride, offset);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexArrayNormalOffsetEXTNative(uint vaobj, uint buffer, GLNormalPointerType type, int stride, nint offset)
+		internal void VertexArrayNormalOffsetEXTNative(uint vaobj, uint buffer, GLNormalPointerType type, uint stride, nint offset)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, GLNormalPointerType, int, nint, void>)funcTable[242])(vaobj, buffer, type, stride, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLNormalPointerType, uint, nint, void>)funcTable[242])(vaobj, buffer, type, stride, offset);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, GLNormalPointerType, int, nint, void>)funcTable[242])(vaobj, buffer, type, stride, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLNormalPointerType, uint, nint, void>)funcTable[242])(vaobj, buffer, type, stride, offset);
 			#endif
 		}
 
@@ -2766,18 +2787,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void VertexArrayNormalOffsetEXT(uint vaobj, uint buffer, GLNormalPointerType type, int stride, nint offset)
+		public void VertexArrayNormalOffsetEXT(uint vaobj, uint buffer, GLNormalPointerType type, uint stride, nint offset)
 		{
 			VertexArrayNormalOffsetEXTNative(vaobj, buffer, type, stride, offset);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexArraySecondaryColorOffsetEXTNative(uint vaobj, uint buffer, int size, GLColorPointerType type, int stride, nint offset)
+		internal void VertexArraySecondaryColorOffsetEXTNative(uint vaobj, uint buffer, int size, GLColorPointerType type, uint stride, nint offset)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, int, GLColorPointerType, int, nint, void>)funcTable[243])(vaobj, buffer, size, type, stride, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, int, GLColorPointerType, uint, nint, void>)funcTable[243])(vaobj, buffer, size, type, stride, offset);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, int, GLColorPointerType, int, nint, void>)funcTable[243])(vaobj, buffer, size, type, stride, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, int, GLColorPointerType, uint, nint, void>)funcTable[243])(vaobj, buffer, size, type, stride, offset);
 			#endif
 		}
 
@@ -2785,18 +2806,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void VertexArraySecondaryColorOffsetEXT(uint vaobj, uint buffer, int size, GLColorPointerType type, int stride, nint offset)
+		public void VertexArraySecondaryColorOffsetEXT(uint vaobj, uint buffer, int size, GLColorPointerType type, uint stride, nint offset)
 		{
 			VertexArraySecondaryColorOffsetEXTNative(vaobj, buffer, size, type, stride, offset);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexArrayTexCoordOffsetEXTNative(uint vaobj, uint buffer, int size, GLTexCoordPointerType type, int stride, nint offset)
+		internal void VertexArrayTexCoordOffsetEXTNative(uint vaobj, uint buffer, int size, GLTexCoordPointerType type, uint stride, nint offset)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, int, GLTexCoordPointerType, int, nint, void>)funcTable[244])(vaobj, buffer, size, type, stride, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, int, GLTexCoordPointerType, uint, nint, void>)funcTable[244])(vaobj, buffer, size, type, stride, offset);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, int, GLTexCoordPointerType, int, nint, void>)funcTable[244])(vaobj, buffer, size, type, stride, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, int, GLTexCoordPointerType, uint, nint, void>)funcTable[244])(vaobj, buffer, size, type, stride, offset);
 			#endif
 		}
 
@@ -2804,7 +2825,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void VertexArrayTexCoordOffsetEXT(uint vaobj, uint buffer, int size, GLTexCoordPointerType type, int stride, nint offset)
+		public void VertexArrayTexCoordOffsetEXT(uint vaobj, uint buffer, int size, GLTexCoordPointerType type, uint stride, nint offset)
 		{
 			VertexArrayTexCoordOffsetEXTNative(vaobj, buffer, size, type, stride, offset);
 		}
@@ -2886,12 +2907,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexArrayVertexAttribIOffsetEXTNative(uint vaobj, uint buffer, uint index, int size, GLVertexAttribType type, int stride, nint offset)
+		internal void VertexArrayVertexAttribIOffsetEXTNative(uint vaobj, uint buffer, uint index, int size, GLVertexAttribType type, uint stride, nint offset)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, uint, int, GLVertexAttribType, int, nint, void>)funcTable[249])(vaobj, buffer, index, size, type, stride, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, int, GLVertexAttribType, uint, nint, void>)funcTable[249])(vaobj, buffer, index, size, type, stride, offset);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, uint, int, GLVertexAttribType, int, nint, void>)funcTable[249])(vaobj, buffer, index, size, type, stride, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, int, GLVertexAttribType, uint, nint, void>)funcTable[249])(vaobj, buffer, index, size, type, stride, offset);
 			#endif
 		}
 
@@ -2899,7 +2920,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void VertexArrayVertexAttribIOffsetEXT(uint vaobj, uint buffer, uint index, int size, GLVertexAttribType type, int stride, nint offset)
+		public void VertexArrayVertexAttribIOffsetEXT(uint vaobj, uint buffer, uint index, int size, GLVertexAttribType type, uint stride, nint offset)
 		{
 			VertexArrayVertexAttribIOffsetEXTNative(vaobj, buffer, index, size, type, stride, offset);
 		}
@@ -2924,12 +2945,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexArrayVertexAttribLOffsetEXTNative(uint vaobj, uint buffer, uint index, int size, GLVertexAttribLType type, int stride, nint offset)
+		internal void VertexArrayVertexAttribLOffsetEXTNative(uint vaobj, uint buffer, uint index, int size, GLVertexAttribLType type, uint stride, nint offset)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, uint, int, GLVertexAttribLType, int, nint, void>)funcTable[251])(vaobj, buffer, index, size, type, stride, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, int, GLVertexAttribLType, uint, nint, void>)funcTable[251])(vaobj, buffer, index, size, type, stride, offset);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, uint, int, GLVertexAttribLType, int, nint, void>)funcTable[251])(vaobj, buffer, index, size, type, stride, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, int, GLVertexAttribLType, uint, nint, void>)funcTable[251])(vaobj, buffer, index, size, type, stride, offset);
 			#endif
 		}
 
@@ -2937,18 +2958,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void VertexArrayVertexAttribLOffsetEXT(uint vaobj, uint buffer, uint index, int size, GLVertexAttribLType type, int stride, nint offset)
+		public void VertexArrayVertexAttribLOffsetEXT(uint vaobj, uint buffer, uint index, int size, GLVertexAttribLType type, uint stride, nint offset)
 		{
 			VertexArrayVertexAttribLOffsetEXTNative(vaobj, buffer, index, size, type, stride, offset);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexArrayVertexAttribOffsetEXTNative(uint vaobj, uint buffer, uint index, int size, GLVertexAttribPointerType type, bool normalized, int stride, nint offset)
+		internal void VertexArrayVertexAttribOffsetEXTNative(uint vaobj, uint buffer, uint index, int size, GLVertexAttribPointerType type, bool normalized, uint stride, nint offset)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, uint, int, GLVertexAttribPointerType, byte, int, nint, void>)funcTable[252])(vaobj, buffer, index, size, type, *((byte*)(&normalized)), stride, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, int, GLVertexAttribPointerType, byte, uint, nint, void>)funcTable[252])(vaobj, buffer, index, size, type, *((byte*)(&normalized)), stride, offset);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, uint, int, GLVertexAttribPointerType, byte, int, nint, void>)funcTable[252])(vaobj, buffer, index, size, type, *((byte*)(&normalized)), stride, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, int, GLVertexAttribPointerType, byte, uint, nint, void>)funcTable[252])(vaobj, buffer, index, size, type, *((byte*)(&normalized)), stride, offset);
 			#endif
 		}
 
@@ -2956,7 +2977,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void VertexArrayVertexAttribOffsetEXT(uint vaobj, uint buffer, uint index, int size, GLVertexAttribPointerType type, bool normalized, int stride, nint offset)
+		public void VertexArrayVertexAttribOffsetEXT(uint vaobj, uint buffer, uint index, int size, GLVertexAttribPointerType type, bool normalized, uint stride, nint offset)
 		{
 			VertexArrayVertexAttribOffsetEXTNative(vaobj, buffer, index, size, type, normalized, stride, offset);
 		}
@@ -2981,12 +3002,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexArrayVertexOffsetEXTNative(uint vaobj, uint buffer, int size, GLVertexPointerType type, int stride, nint offset)
+		internal void VertexArrayVertexOffsetEXTNative(uint vaobj, uint buffer, int size, GLVertexPointerType type, uint stride, nint offset)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, int, GLVertexPointerType, int, nint, void>)funcTable[254])(vaobj, buffer, size, type, stride, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, int, GLVertexPointerType, uint, nint, void>)funcTable[254])(vaobj, buffer, size, type, stride, offset);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, int, GLVertexPointerType, int, nint, void>)funcTable[254])(vaobj, buffer, size, type, stride, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, int, GLVertexPointerType, uint, nint, void>)funcTable[254])(vaobj, buffer, size, type, stride, offset);
 			#endif
 		}
 
@@ -2994,7 +3015,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void VertexArrayVertexOffsetEXT(uint vaobj, uint buffer, int size, GLVertexPointerType type, int stride, nint offset)
+		public void VertexArrayVertexOffsetEXT(uint vaobj, uint buffer, int size, GLVertexPointerType type, uint stride, nint offset)
 		{
 			VertexArrayVertexOffsetEXTNative(vaobj, buffer, size, type, stride, offset);
 		}

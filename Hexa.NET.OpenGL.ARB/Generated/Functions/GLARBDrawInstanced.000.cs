@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.ARB
 	public unsafe partial class GLARBDrawInstanced
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawArraysInstancedARBNative(GLPrimitiveType mode, int first, int count, int primcount)
+		internal void DrawArraysInstancedARBNative(GLPrimitiveType mode, int first, uint count, uint primcount)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, int, int, void>)funcTable[0])(mode, first, count, primcount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, uint, uint, void>)funcTable[0])(mode, first, count, primcount);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, int, int, void>)funcTable[0])(mode, first, count, primcount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, uint, uint, void>)funcTable[0])(mode, first, count, primcount);
 			#endif
 		}
 
@@ -30,18 +30,18 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_draw_instanced</remarks>
-		public void DrawArraysInstancedARB(GLPrimitiveType mode, int first, int count, int primcount)
+		public void DrawArraysInstancedARB(GLPrimitiveType mode, int first, uint count, uint primcount)
 		{
 			DrawArraysInstancedARBNative(mode, first, count, primcount);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawElementsInstancedARBNative(GLPrimitiveType mode, int count, GLDrawElementsType type, void* indices, int primcount)
+		internal void DrawElementsInstancedARBNative(GLPrimitiveType mode, uint count, GLDrawElementsType type, void* indices, uint primcount)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, GLDrawElementsType, void*, int, void>)funcTable[1])(mode, count, type, indices, primcount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, GLDrawElementsType, void*, uint, void>)funcTable[1])(mode, count, type, indices, primcount);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, GLDrawElementsType, nint, int, void>)funcTable[1])(mode, count, type, (nint)indices, primcount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, GLDrawElementsType, nint, uint, void>)funcTable[1])(mode, count, type, (nint)indices, primcount);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_draw_instanced</remarks>
-		public void DrawElementsInstancedARB(GLPrimitiveType mode, int count, GLDrawElementsType type, void* indices, int primcount)
+		public void DrawElementsInstancedARB(GLPrimitiveType mode, uint count, GLDrawElementsType type, void* indices, uint primcount)
 		{
 			DrawElementsInstancedARBNative(mode, count, type, indices, primcount);
 		}
@@ -58,7 +58,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_draw_instanced</remarks>
-		public void DrawElementsInstancedARB(GLPrimitiveType mode, int count, GLDrawElementsType type, nint indices, int primcount)
+		public void DrawElementsInstancedARB(GLPrimitiveType mode, uint count, GLDrawElementsType type, nint indices, uint primcount)
 		{
 			DrawElementsInstancedARBNative(mode, count, type, (void*)indices, primcount);
 		}
@@ -67,7 +67,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_draw_instanced</remarks>
-		public void DrawElementsInstancedARB<TIndices>(GLPrimitiveType mode, int count, GLDrawElementsType type, Span<TIndices> indices, int primcount) where TIndices : unmanaged
+		public void DrawElementsInstancedARB<TIndices>(GLPrimitiveType mode, uint count, GLDrawElementsType type, Span<TIndices> indices, uint primcount) where TIndices : unmanaged
 		{
 			fixed (TIndices* pindices0 = indices)
 			{

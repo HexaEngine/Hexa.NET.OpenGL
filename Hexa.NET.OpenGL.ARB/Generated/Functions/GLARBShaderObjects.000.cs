@@ -133,12 +133,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetActiveUniformARBNative(uint programObj, uint index, int maxLength, int* length, int* size, GLUniformType type, byte* name)
+		internal void GetActiveUniformARBNative(uint programObj, uint index, uint maxLength, uint* length, int* size, GLUniformType* type, byte* name)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, int, int*, int*, GLUniformType, byte*, void>)funcTable[6])(programObj, index, maxLength, length, size, type, name);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, uint*, int*, GLUniformType*, byte*, void>)funcTable[6])(programObj, index, maxLength, length, size, type, name);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, int, nint, nint, GLUniformType, nint, void>)funcTable[6])(programObj, index, maxLength, (nint)length, (nint)size, type, (nint)name);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, nint, nint, nint, void>)funcTable[6])(programObj, index, maxLength, (nint)length, (nint)size, (nint)type, (nint)name);
 			#endif
 		}
 
@@ -146,7 +146,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, int* size, GLUniformType type, byte* name)
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, uint* length, int* size, GLUniformType* type, byte* name)
 		{
 			GetActiveUniformARBNative(programObj, index, maxLength, length, size, type, name);
 		}
@@ -155,9 +155,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, Span<int> length, int* size, GLUniformType type, byte* name)
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, Span<uint> length, int* size, GLUniformType* type, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetActiveUniformARBNative(programObj, index, maxLength, plength0, size, type, name);
 			}
@@ -167,9 +167,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, ref int length, int* size, GLUniformType type, byte* name)
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, ref uint length, int* size, GLUniformType* type, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetActiveUniformARBNative(programObj, index, maxLength, plength0, size, type, name);
 			}
@@ -179,7 +179,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, Span<int> size, GLUniformType type, byte* name)
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, uint* length, Span<int> size, GLUniformType* type, byte* name)
 		{
 			fixed (int* psize0 = size)
 			{
@@ -191,7 +191,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, ref int size, GLUniformType type, byte* name)
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, uint* length, ref int size, GLUniformType* type, byte* name)
 		{
 			fixed (int* psize0 = &size)
 			{
@@ -203,9 +203,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, Span<int> length, Span<int> size, GLUniformType type, byte* name)
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, Span<uint> length, Span<int> size, GLUniformType* type, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (int* psize1 = size)
 				{
@@ -218,9 +218,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, ref int length, ref int size, GLUniformType type, byte* name)
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, ref uint length, ref int size, GLUniformType* type, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (int* psize1 = &size)
 				{
@@ -233,7 +233,127 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, int* size, GLUniformType type, string name)
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, uint* length, int* size, Span<GLUniformType> type, byte* name)
+		{
+			fixed (GLUniformType* ptype0 = type)
+			{
+				GetActiveUniformARBNative(programObj, index, maxLength, length, size, ptype0, name);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, uint* length, int* size, ref GLUniformType type, byte* name)
+		{
+			fixed (GLUniformType* ptype0 = &type)
+			{
+				GetActiveUniformARBNative(programObj, index, maxLength, length, size, ptype0, name);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, Span<uint> length, int* size, Span<GLUniformType> type, byte* name)
+		{
+			fixed (uint* plength0 = length)
+			{
+				fixed (GLUniformType* ptype1 = type)
+				{
+					GetActiveUniformARBNative(programObj, index, maxLength, plength0, size, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, ref uint length, int* size, ref GLUniformType type, byte* name)
+		{
+			fixed (uint* plength0 = &length)
+			{
+				fixed (GLUniformType* ptype1 = &type)
+				{
+					GetActiveUniformARBNative(programObj, index, maxLength, plength0, size, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, uint* length, Span<int> size, Span<GLUniformType> type, byte* name)
+		{
+			fixed (int* psize0 = size)
+			{
+				fixed (GLUniformType* ptype1 = type)
+				{
+					GetActiveUniformARBNative(programObj, index, maxLength, length, psize0, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, uint* length, ref int size, ref GLUniformType type, byte* name)
+		{
+			fixed (int* psize0 = &size)
+			{
+				fixed (GLUniformType* ptype1 = &type)
+				{
+					GetActiveUniformARBNative(programObj, index, maxLength, length, psize0, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, Span<uint> length, Span<int> size, Span<GLUniformType> type, byte* name)
+		{
+			fixed (uint* plength0 = length)
+			{
+				fixed (int* psize1 = size)
+				{
+					fixed (GLUniformType* ptype2 = type)
+					{
+						GetActiveUniformARBNative(programObj, index, maxLength, plength0, psize1, ptype2, name);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, ref uint length, ref int size, ref GLUniformType type, byte* name)
+		{
+			fixed (uint* plength0 = &length)
+			{
+				fixed (int* psize1 = &size)
+				{
+					fixed (GLUniformType* ptype2 = &type)
+					{
+						GetActiveUniformARBNative(programObj, index, maxLength, plength0, psize1, ptype2, name);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, uint* length, int* size, GLUniformType* type, string name)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -263,7 +383,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, int* size, GLUniformType type, Span<byte> name)
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, uint* length, int* size, GLUniformType* type, Span<byte> name)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -275,7 +395,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, int* size, GLUniformType type, ref byte name)
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, uint* length, int* size, GLUniformType* type, ref byte name)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -287,9 +407,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, Span<int> length, int* size, GLUniformType type, Span<byte> name)
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, Span<uint> length, int* size, GLUniformType* type, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* pname1 = name)
 				{
@@ -302,9 +422,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, ref int length, int* size, GLUniformType type, ref byte name)
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, ref uint length, int* size, GLUniformType* type, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* pname1 = &name)
 				{
@@ -317,7 +437,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, Span<int> size, GLUniformType type, Span<byte> name)
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, uint* length, Span<int> size, GLUniformType* type, Span<byte> name)
 		{
 			fixed (int* psize0 = size)
 			{
@@ -332,7 +452,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, ref int size, GLUniformType type, ref byte name)
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, uint* length, ref int size, GLUniformType* type, ref byte name)
 		{
 			fixed (int* psize0 = &size)
 			{
@@ -347,9 +467,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, Span<int> length, Span<int> size, GLUniformType type, Span<byte> name)
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, Span<uint> length, Span<int> size, GLUniformType* type, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (int* psize1 = size)
 				{
@@ -365,9 +485,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, ref int length, ref int size, GLUniformType type, ref byte name)
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, ref uint length, ref int size, GLUniformType* type, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (int* psize1 = &size)
 				{
@@ -379,13 +499,157 @@ namespace Hexa.NET.OpenGL.ARB
 			}
 		}
 
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, uint* length, int* size, Span<GLUniformType> type, Span<byte> name)
+		{
+			fixed (GLUniformType* ptype0 = type)
+			{
+				fixed (byte* pname1 = name)
+				{
+					GetActiveUniformARBNative(programObj, index, maxLength, length, size, ptype0, pname1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, uint* length, int* size, ref GLUniformType type, ref byte name)
+		{
+			fixed (GLUniformType* ptype0 = &type)
+			{
+				fixed (byte* pname1 = &name)
+				{
+					GetActiveUniformARBNative(programObj, index, maxLength, length, size, ptype0, pname1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, Span<uint> length, int* size, Span<GLUniformType> type, Span<byte> name)
+		{
+			fixed (uint* plength0 = length)
+			{
+				fixed (GLUniformType* ptype1 = type)
+				{
+					fixed (byte* pname2 = name)
+					{
+						GetActiveUniformARBNative(programObj, index, maxLength, plength0, size, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, ref uint length, int* size, ref GLUniformType type, ref byte name)
+		{
+			fixed (uint* plength0 = &length)
+			{
+				fixed (GLUniformType* ptype1 = &type)
+				{
+					fixed (byte* pname2 = &name)
+					{
+						GetActiveUniformARBNative(programObj, index, maxLength, plength0, size, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, uint* length, Span<int> size, Span<GLUniformType> type, Span<byte> name)
+		{
+			fixed (int* psize0 = size)
+			{
+				fixed (GLUniformType* ptype1 = type)
+				{
+					fixed (byte* pname2 = name)
+					{
+						GetActiveUniformARBNative(programObj, index, maxLength, length, psize0, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, uint* length, ref int size, ref GLUniformType type, ref byte name)
+		{
+			fixed (int* psize0 = &size)
+			{
+				fixed (GLUniformType* ptype1 = &type)
+				{
+					fixed (byte* pname2 = &name)
+					{
+						GetActiveUniformARBNative(programObj, index, maxLength, length, psize0, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, Span<uint> length, Span<int> size, Span<GLUniformType> type, Span<byte> name)
+		{
+			fixed (uint* plength0 = length)
+			{
+				fixed (int* psize1 = size)
+				{
+					fixed (GLUniformType* ptype2 = type)
+					{
+						fixed (byte* pname3 = name)
+						{
+							GetActiveUniformARBNative(programObj, index, maxLength, plength0, psize1, ptype2, pname3);
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, uint maxLength, ref uint length, ref int size, ref GLUniformType type, ref byte name)
+		{
+			fixed (uint* plength0 = &length)
+			{
+				fixed (int* psize1 = &size)
+				{
+					fixed (GLUniformType* ptype2 = &type)
+					{
+						fixed (byte* pname3 = &name)
+						{
+							GetActiveUniformARBNative(programObj, index, maxLength, plength0, psize1, ptype2, pname3);
+						}
+					}
+				}
+			}
+		}
+
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetAttachedObjectsARBNative(uint containerObj, int maxCount, int* count, uint* obj)
+		internal void GetAttachedObjectsARBNative(uint containerObj, uint maxCount, uint* count, uint* obj)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int*, uint*, void>)funcTable[7])(containerObj, maxCount, count, obj);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint*, uint*, void>)funcTable[7])(containerObj, maxCount, count, obj);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, nint, void>)funcTable[7])(containerObj, maxCount, (nint)count, (nint)obj);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, void>)funcTable[7])(containerObj, maxCount, (nint)count, (nint)obj);
 			#endif
 		}
 
@@ -393,7 +657,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetAttachedObjectsARB(uint containerObj, int maxCount, int* count, uint* obj)
+		public void GetAttachedObjectsARB(uint containerObj, uint maxCount, uint* count, uint* obj)
 		{
 			GetAttachedObjectsARBNative(containerObj, maxCount, count, obj);
 		}
@@ -402,9 +666,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetAttachedObjectsARB(uint containerObj, int maxCount, Span<int> count, uint* obj)
+		public void GetAttachedObjectsARB(uint containerObj, uint maxCount, Span<uint> count, uint* obj)
 		{
-			fixed (int* pcount0 = count)
+			fixed (uint* pcount0 = count)
 			{
 				GetAttachedObjectsARBNative(containerObj, maxCount, pcount0, obj);
 			}
@@ -414,9 +678,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetAttachedObjectsARB(uint containerObj, int maxCount, ref int count, uint* obj)
+		public void GetAttachedObjectsARB(uint containerObj, uint maxCount, ref uint count, uint* obj)
 		{
-			fixed (int* pcount0 = &count)
+			fixed (uint* pcount0 = &count)
 			{
 				GetAttachedObjectsARBNative(containerObj, maxCount, pcount0, obj);
 			}
@@ -426,7 +690,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetAttachedObjectsARB(uint containerObj, int maxCount, int* count, Span<uint> obj)
+		public void GetAttachedObjectsARB(uint containerObj, uint maxCount, uint* count, Span<uint> obj)
 		{
 			fixed (uint* pobj0 = obj)
 			{
@@ -438,7 +702,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetAttachedObjectsARB(uint containerObj, int maxCount, int* count, ref uint obj)
+		public void GetAttachedObjectsARB(uint containerObj, uint maxCount, uint* count, ref uint obj)
 		{
 			fixed (uint* pobj0 = &obj)
 			{
@@ -450,9 +714,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetAttachedObjectsARB(uint containerObj, int maxCount, Span<int> count, Span<uint> obj)
+		public void GetAttachedObjectsARB(uint containerObj, uint maxCount, Span<uint> count, Span<uint> obj)
 		{
-			fixed (int* pcount0 = count)
+			fixed (uint* pcount0 = count)
 			{
 				fixed (uint* pobj1 = obj)
 				{
@@ -465,9 +729,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetAttachedObjectsARB(uint containerObj, int maxCount, ref int count, ref uint obj)
+		public void GetAttachedObjectsARB(uint containerObj, uint maxCount, ref uint count, ref uint obj)
 		{
-			fixed (int* pcount0 = &count)
+			fixed (uint* pcount0 = &count)
 			{
 				fixed (uint* pobj1 = &obj)
 				{
@@ -497,12 +761,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetInfoLogARBNative(uint obj, int maxLength, int* length, byte* infoLog)
+		internal void GetInfoLogARBNative(uint obj, uint maxLength, uint* length, byte* infoLog)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int*, byte*, void>)funcTable[9])(obj, maxLength, length, infoLog);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint*, byte*, void>)funcTable[9])(obj, maxLength, length, infoLog);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, nint, void>)funcTable[9])(obj, maxLength, (nint)length, (nint)infoLog);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, void>)funcTable[9])(obj, maxLength, (nint)length, (nint)infoLog);
 			#endif
 		}
 
@@ -510,7 +774,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetInfoLogARB(uint obj, int maxLength, int* length, byte* infoLog)
+		public void GetInfoLogARB(uint obj, uint maxLength, uint* length, byte* infoLog)
 		{
 			GetInfoLogARBNative(obj, maxLength, length, infoLog);
 		}
@@ -519,9 +783,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetInfoLogARB(uint obj, int maxLength, Span<int> length, byte* infoLog)
+		public void GetInfoLogARB(uint obj, uint maxLength, Span<uint> length, byte* infoLog)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetInfoLogARBNative(obj, maxLength, plength0, infoLog);
 			}
@@ -531,9 +795,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetInfoLogARB(uint obj, int maxLength, ref int length, byte* infoLog)
+		public void GetInfoLogARB(uint obj, uint maxLength, ref uint length, byte* infoLog)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetInfoLogARBNative(obj, maxLength, plength0, infoLog);
 			}
@@ -543,7 +807,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetInfoLogARB(uint obj, int maxLength, int* length, string infoLog)
+		public void GetInfoLogARB(uint obj, uint maxLength, uint* length, string infoLog)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -573,7 +837,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetInfoLogARB(uint obj, int maxLength, int* length, Span<byte> infoLog)
+		public void GetInfoLogARB(uint obj, uint maxLength, uint* length, Span<byte> infoLog)
 		{
 			fixed (byte* pinfoLog0 = infoLog)
 			{
@@ -585,7 +849,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetInfoLogARB(uint obj, int maxLength, int* length, ref byte infoLog)
+		public void GetInfoLogARB(uint obj, uint maxLength, uint* length, ref byte infoLog)
 		{
 			fixed (byte* pinfoLog0 = &infoLog)
 			{
@@ -597,9 +861,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetInfoLogARB(uint obj, int maxLength, Span<int> length, Span<byte> infoLog)
+		public void GetInfoLogARB(uint obj, uint maxLength, Span<uint> length, Span<byte> infoLog)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* pinfoLog1 = infoLog)
 				{
@@ -612,9 +876,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetInfoLogARB(uint obj, int maxLength, ref int length, ref byte infoLog)
+		public void GetInfoLogARB(uint obj, uint maxLength, ref uint length, ref byte infoLog)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* pinfoLog1 = &infoLog)
 				{
@@ -710,12 +974,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetShaderSourceARBNative(uint obj, int maxLength, int* length, byte* source)
+		internal void GetShaderSourceARBNative(uint obj, uint maxLength, uint* length, byte* source)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int*, byte*, void>)funcTable[12])(obj, maxLength, length, source);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint*, byte*, void>)funcTable[12])(obj, maxLength, length, source);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, nint, void>)funcTable[12])(obj, maxLength, (nint)length, (nint)source);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, void>)funcTable[12])(obj, maxLength, (nint)length, (nint)source);
 			#endif
 		}
 
@@ -723,7 +987,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetShaderSourceARB(uint obj, int maxLength, int* length, byte* source)
+		public void GetShaderSourceARB(uint obj, uint maxLength, uint* length, byte* source)
 		{
 			GetShaderSourceARBNative(obj, maxLength, length, source);
 		}
@@ -732,9 +996,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetShaderSourceARB(uint obj, int maxLength, Span<int> length, byte* source)
+		public void GetShaderSourceARB(uint obj, uint maxLength, Span<uint> length, byte* source)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetShaderSourceARBNative(obj, maxLength, plength0, source);
 			}
@@ -744,9 +1008,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetShaderSourceARB(uint obj, int maxLength, ref int length, byte* source)
+		public void GetShaderSourceARB(uint obj, uint maxLength, ref uint length, byte* source)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetShaderSourceARBNative(obj, maxLength, plength0, source);
 			}
@@ -756,7 +1020,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetShaderSourceARB(uint obj, int maxLength, int* length, string source)
+		public void GetShaderSourceARB(uint obj, uint maxLength, uint* length, string source)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -786,7 +1050,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetShaderSourceARB(uint obj, int maxLength, int* length, Span<byte> source)
+		public void GetShaderSourceARB(uint obj, uint maxLength, uint* length, Span<byte> source)
 		{
 			fixed (byte* psource0 = source)
 			{
@@ -798,7 +1062,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetShaderSourceARB(uint obj, int maxLength, int* length, ref byte source)
+		public void GetShaderSourceARB(uint obj, uint maxLength, uint* length, ref byte source)
 		{
 			fixed (byte* psource0 = &source)
 			{
@@ -810,9 +1074,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetShaderSourceARB(uint obj, int maxLength, Span<int> length, Span<byte> source)
+		public void GetShaderSourceARB(uint obj, uint maxLength, Span<uint> length, Span<byte> source)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* psource1 = source)
 				{
@@ -825,9 +1089,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetShaderSourceARB(uint obj, int maxLength, ref int length, ref byte source)
+		public void GetShaderSourceARB(uint obj, uint maxLength, ref uint length, ref byte source)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* psource1 = &source)
 				{
@@ -1019,12 +1283,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ShaderSourceARBNative(uint shaderObj, int count, byte** str, int* length)
+		internal void ShaderSourceARBNative(uint shaderObj, uint count, byte** str, int* length)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, byte**, int*, void>)funcTable[17])(shaderObj, count, str, length);
+			((delegate* unmanaged[Cdecl]<uint, uint, byte**, int*, void>)funcTable[17])(shaderObj, count, str, length);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, nint, void>)funcTable[17])(shaderObj, count, (nint)str, (nint)length);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, void>)funcTable[17])(shaderObj, count, (nint)str, (nint)length);
 			#endif
 		}
 
@@ -1032,7 +1296,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void ShaderSourceARB(uint shaderObj, int count, byte** str, int* length)
+		public void ShaderSourceARB(uint shaderObj, uint count, byte** str, int* length)
 		{
 			ShaderSourceARBNative(shaderObj, count, str, length);
 		}
@@ -1041,78 +1305,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void ShaderSourceARB(uint shaderObj, string source)
-		{
-			byte* pStr0 = null;
-			int pStrSize0 = 0;
-			if (source != null)
-			{
-				pStrSize0 = Utils.GetByteCountUTF8(source);
-				if (pStrSize0 >= Utils.MaxStackallocSize)
-				{
-					pStr0 = Utils.Alloc<byte>(pStrSize0 + 1);
-				}
-				else
-				{
-					byte* pStrStack0 = stackalloc byte[pStrSize0 + 1];
-					pStr0 = pStrStack0;
-				}
-				int pStrOffset0 = Utils.EncodeStringUTF8(source, pStr0, pStrSize0);
-				pStr0[pStrOffset0] = 0;
-			}
-			ShaderSourceARBNative(shaderObj, 1, &pStr0, &pStrSize0);
-			if (pStrSize0 >= Utils.MaxStackallocSize)
-			{
-				Utils.Free(pStr0);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void ShaderSourceARB(uint shaderObj, string[] sources)
-		{
-			byte** pStrArray0 = null;
-			int* pStrArraySizes0 = null;
-			int pStrArraySize0 = Utils.GetByteCountArray(sources) + sources.Length * sizeof(int);
-			if (sources != null)
-			{
-				if (pStrArraySize0 > Utils.MaxStackallocSize)
-				{
-					pStrArraySizes0 = (int*)Utils.Alloc<int>(sources.Length);
-					pStrArray0 = (byte**)Utils.Alloc<byte>(pStrArraySize0);
-				}
-				else
-				{
-					byte* pStrArraySizesStack0 = stackalloc byte[sources.Length * sizeof(int)];
-					pStrArraySizes0 = (int*)pStrArraySizesStack0;
-					byte* pStrArrayStack0 = stackalloc byte[pStrArraySize0];
-					pStrArray0 = (byte**)pStrArrayStack0;
-				}
-			}
-			for (int i = 0; i < sources.Length; i++)
-			{
-				pStrArraySizes0[i] = Utils.GetByteCountUTF8(sources[i]);
-				pStrArray0[i] = (byte*)Utils.StringToUTF8Ptr(sources[i]);
-			}
-			ShaderSourceARBNative(shaderObj, sources.Length, pStrArray0, pStrArraySizes0);
-			for (int i = 0; i < sources.Length; i++)
-			{
-				Utils.Free(pStrArray0[i]);
-			}
-			if (pStrArraySize0 >= Utils.MaxStackallocSize)
-			{
-				Utils.Free(pStrArray0);
-				Utils.Free(pStrArraySizes0);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void ShaderSourceARB(uint shaderObj, int count, byte** str, Span<int> length)
+		public void ShaderSourceARB(uint shaderObj, uint count, byte** str, Span<int> length)
 		{
 			fixed (int* plength0 = length)
 			{
@@ -1124,7 +1317,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void ShaderSourceARB(uint shaderObj, int count, byte** str, ref int length)
+		public void ShaderSourceARB(uint shaderObj, uint count, byte** str, ref int length)
 		{
 			fixed (int* plength0 = &length)
 			{
@@ -1152,12 +1345,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform1fvARBNative(int location, int count, float* value)
+		internal void Uniform1fvARBNative(int location, uint count, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, float*, void>)funcTable[19])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, float*, void>)funcTable[19])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[19])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[19])(location, count, (nint)value);
 			#endif
 		}
 
@@ -1165,7 +1358,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void Uniform1fvARB(int location, int count, float* value)
+		public void Uniform1fvARB(int location, uint count, float* value)
 		{
 			Uniform1fvARBNative(location, count, value);
 		}
@@ -1174,7 +1367,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void Uniform1fvARB(int location, int count, Span<float> value)
+		public void Uniform1fvARB(int location, uint count, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1186,7 +1379,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void Uniform1fvARB(int location, int count, ref float value)
+		public void Uniform1fvARB(int location, uint count, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1214,12 +1407,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform1ivARBNative(int location, int count, int* value)
+		internal void Uniform1ivARBNative(int location, uint count, int* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, int*, void>)funcTable[21])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, int*, void>)funcTable[21])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[21])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[21])(location, count, (nint)value);
 			#endif
 		}
 
@@ -1227,7 +1420,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void Uniform1ivARB(int location, int count, int* value)
+		public void Uniform1ivARB(int location, uint count, int* value)
 		{
 			Uniform1ivARBNative(location, count, value);
 		}
@@ -1236,7 +1429,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void Uniform1ivARB(int location, int count, Span<int> value)
+		public void Uniform1ivARB(int location, uint count, Span<int> value)
 		{
 			fixed (int* pvalue0 = value)
 			{
@@ -1248,7 +1441,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void Uniform1ivARB(int location, int count, ref int value)
+		public void Uniform1ivARB(int location, uint count, ref int value)
 		{
 			fixed (int* pvalue0 = &value)
 			{
@@ -1276,12 +1469,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform2fvARBNative(int location, int count, float* value)
+		internal void Uniform2fvARBNative(int location, uint count, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, float*, void>)funcTable[23])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, float*, void>)funcTable[23])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[23])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[23])(location, count, (nint)value);
 			#endif
 		}
 
@@ -1289,7 +1482,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void Uniform2fvARB(int location, int count, float* value)
+		public void Uniform2fvARB(int location, uint count, float* value)
 		{
 			Uniform2fvARBNative(location, count, value);
 		}
@@ -1298,7 +1491,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void Uniform2fvARB(int location, int count, Span<float> value)
+		public void Uniform2fvARB(int location, uint count, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1310,7 +1503,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void Uniform2fvARB(int location, int count, ref float value)
+		public void Uniform2fvARB(int location, uint count, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1338,12 +1531,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform2ivARBNative(int location, int count, int* value)
+		internal void Uniform2ivARBNative(int location, uint count, int* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, int*, void>)funcTable[25])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, int*, void>)funcTable[25])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[25])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[25])(location, count, (nint)value);
 			#endif
 		}
 
@@ -1351,7 +1544,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void Uniform2ivARB(int location, int count, int* value)
+		public void Uniform2ivARB(int location, uint count, int* value)
 		{
 			Uniform2ivARBNative(location, count, value);
 		}
@@ -1360,7 +1553,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void Uniform2ivARB(int location, int count, Span<int> value)
+		public void Uniform2ivARB(int location, uint count, Span<int> value)
 		{
 			fixed (int* pvalue0 = value)
 			{
@@ -1372,7 +1565,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void Uniform2ivARB(int location, int count, ref int value)
+		public void Uniform2ivARB(int location, uint count, ref int value)
 		{
 			fixed (int* pvalue0 = &value)
 			{
@@ -1400,12 +1593,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform3fvARBNative(int location, int count, float* value)
+		internal void Uniform3fvARBNative(int location, uint count, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, float*, void>)funcTable[27])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, float*, void>)funcTable[27])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[27])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[27])(location, count, (nint)value);
 			#endif
 		}
 
@@ -1413,7 +1606,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void Uniform3fvARB(int location, int count, float* value)
+		public void Uniform3fvARB(int location, uint count, float* value)
 		{
 			Uniform3fvARBNative(location, count, value);
 		}
@@ -1422,7 +1615,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void Uniform3fvARB(int location, int count, Span<float> value)
+		public void Uniform3fvARB(int location, uint count, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1434,7 +1627,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void Uniform3fvARB(int location, int count, ref float value)
+		public void Uniform3fvARB(int location, uint count, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1462,12 +1655,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform3ivARBNative(int location, int count, int* value)
+		internal void Uniform3ivARBNative(int location, uint count, int* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, int*, void>)funcTable[29])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, int*, void>)funcTable[29])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[29])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[29])(location, count, (nint)value);
 			#endif
 		}
 
@@ -1475,7 +1668,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void Uniform3ivARB(int location, int count, int* value)
+		public void Uniform3ivARB(int location, uint count, int* value)
 		{
 			Uniform3ivARBNative(location, count, value);
 		}
@@ -1484,7 +1677,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void Uniform3ivARB(int location, int count, Span<int> value)
+		public void Uniform3ivARB(int location, uint count, Span<int> value)
 		{
 			fixed (int* pvalue0 = value)
 			{
@@ -1496,7 +1689,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void Uniform3ivARB(int location, int count, ref int value)
+		public void Uniform3ivARB(int location, uint count, ref int value)
 		{
 			fixed (int* pvalue0 = &value)
 			{
@@ -1524,12 +1717,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform4fvARBNative(int location, int count, float* value)
+		internal void Uniform4fvARBNative(int location, uint count, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, float*, void>)funcTable[31])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, float*, void>)funcTable[31])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[31])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[31])(location, count, (nint)value);
 			#endif
 		}
 
@@ -1537,7 +1730,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void Uniform4fvARB(int location, int count, float* value)
+		public void Uniform4fvARB(int location, uint count, float* value)
 		{
 			Uniform4fvARBNative(location, count, value);
 		}
@@ -1546,7 +1739,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void Uniform4fvARB(int location, int count, Span<float> value)
+		public void Uniform4fvARB(int location, uint count, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1558,7 +1751,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void Uniform4fvARB(int location, int count, ref float value)
+		public void Uniform4fvARB(int location, uint count, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1586,12 +1779,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform4ivARBNative(int location, int count, int* value)
+		internal void Uniform4ivARBNative(int location, uint count, int* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, int*, void>)funcTable[33])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, int*, void>)funcTable[33])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[33])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[33])(location, count, (nint)value);
 			#endif
 		}
 
@@ -1599,7 +1792,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void Uniform4ivARB(int location, int count, int* value)
+		public void Uniform4ivARB(int location, uint count, int* value)
 		{
 			Uniform4ivARBNative(location, count, value);
 		}
@@ -1608,7 +1801,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void Uniform4ivARB(int location, int count, Span<int> value)
+		public void Uniform4ivARB(int location, uint count, Span<int> value)
 		{
 			fixed (int* pvalue0 = value)
 			{
@@ -1620,7 +1813,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void Uniform4ivARB(int location, int count, ref int value)
+		public void Uniform4ivARB(int location, uint count, ref int value)
 		{
 			fixed (int* pvalue0 = &value)
 			{
@@ -1629,12 +1822,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix2fvARBNative(int location, int count, bool transpose, float* value)
+		internal void UniformMatrix2fvARBNative(int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, float*, void>)funcTable[34])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, float*, void>)funcTable[34])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[34])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[34])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1642,7 +1835,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void UniformMatrix2fvARB(int location, int count, bool transpose, float* value)
+		public void UniformMatrix2fvARB(int location, uint count, bool transpose, float* value)
 		{
 			UniformMatrix2fvARBNative(location, count, transpose, value);
 		}
@@ -1651,7 +1844,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void UniformMatrix2fvARB(int location, int count, bool transpose, Span<float> value)
+		public void UniformMatrix2fvARB(int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1663,7 +1856,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void UniformMatrix2fvARB(int location, int count, bool transpose, ref float value)
+		public void UniformMatrix2fvARB(int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1672,12 +1865,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix3fvARBNative(int location, int count, bool transpose, float* value)
+		internal void UniformMatrix3fvARBNative(int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, float*, void>)funcTable[35])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, float*, void>)funcTable[35])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[35])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[35])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1685,7 +1878,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void UniformMatrix3fvARB(int location, int count, bool transpose, float* value)
+		public void UniformMatrix3fvARB(int location, uint count, bool transpose, float* value)
 		{
 			UniformMatrix3fvARBNative(location, count, transpose, value);
 		}
@@ -1694,7 +1887,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void UniformMatrix3fvARB(int location, int count, bool transpose, Span<float> value)
+		public void UniformMatrix3fvARB(int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1706,7 +1899,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void UniformMatrix3fvARB(int location, int count, bool transpose, ref float value)
+		public void UniformMatrix3fvARB(int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1715,12 +1908,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix4fvARBNative(int location, int count, bool transpose, float* value)
+		internal void UniformMatrix4fvARBNative(int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, float*, void>)funcTable[36])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, float*, void>)funcTable[36])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[36])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[36])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1728,7 +1921,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void UniformMatrix4fvARB(int location, int count, bool transpose, float* value)
+		public void UniformMatrix4fvARB(int location, uint count, bool transpose, float* value)
 		{
 			UniformMatrix4fvARBNative(location, count, transpose, value);
 		}
@@ -1737,7 +1930,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void UniformMatrix4fvARB(int location, int count, bool transpose, Span<float> value)
+		public void UniformMatrix4fvARB(int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1749,7 +1942,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void UniformMatrix4fvARB(int location, int count, bool transpose, ref float value)
+		public void UniformMatrix4fvARB(int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{

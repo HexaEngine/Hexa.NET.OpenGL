@@ -36,12 +36,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteQueriesARBNative(int n, uint* ids)
+		internal void DeleteQueriesARBNative(uint n, uint* ids)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[1])(n, ids);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[1])(n, ids);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[1])(n, (nint)ids);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[1])(n, (nint)ids);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_occlusion_query</remarks>
-		public void DeleteQueriesARB(int n, uint* ids)
+		public void DeleteQueriesARB(uint n, uint* ids)
 		{
 			DeleteQueriesARBNative(n, ids);
 		}
@@ -58,16 +58,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_occlusion_query</remarks>
-		public void DeleteQueriesAR(uint id)
-		{
-			DeleteQueriesARBNative(1, &id);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_ARB_occlusion_query</remarks>
-		public void DeleteQueriesARB(int n, Span<uint> ids)
+		public void DeleteQueriesARB(uint n, Span<uint> ids)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -79,7 +70,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_occlusion_query</remarks>
-		public void DeleteQueriesARB(int n, ref uint ids)
+		public void DeleteQueriesARB(uint n, ref uint ids)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -107,12 +98,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenQueriesARBNative(int n, uint* ids)
+		internal void GenQueriesARBNative(uint n, uint* ids)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[3])(n, ids);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[3])(n, ids);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[3])(n, (nint)ids);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[3])(n, (nint)ids);
 			#endif
 		}
 
@@ -120,7 +111,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_occlusion_query</remarks>
-		public void GenQueriesARB(int n, uint* ids)
+		public void GenQueriesARB(uint n, uint* ids)
 		{
 			GenQueriesARBNative(n, ids);
 		}
@@ -129,18 +120,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_occlusion_query</remarks>
-		public uint GenQueriesAR()
-		{
-			uint result;
-			GenQueriesARBNative(1, &result);
-			return result;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_ARB_occlusion_query</remarks>
-		public void GenQueriesARB(int n, Span<uint> ids)
+		public void GenQueriesARB(uint n, Span<uint> ids)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -152,7 +132,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_occlusion_query</remarks>
-		public void GenQueriesARB(int n, ref uint ids)
+		public void GenQueriesARB(uint n, ref uint ids)
 		{
 			fixed (uint* pids0 = &ids)
 			{

@@ -36,12 +36,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void BufferDataARBNative(GLBufferTargetARB target, nint size, void* data, GLBufferUsageARB usage)
+		internal void BufferDataARBNative(GLBufferTargetARB target, nuint size, void* data, GLBufferUsageARB usage)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, void*, GLBufferUsageARB, void>)funcTable[1])(target, size, data, usage);
+			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nuint, void*, GLBufferUsageARB, void>)funcTable[1])(target, size, data, usage);
 			#else
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nint, GLBufferUsageARB, void>)funcTable[1])(target, size, (nint)data, usage);
+			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nuint, nint, GLBufferUsageARB, void>)funcTable[1])(target, size, (nint)data, usage);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_buffer_object</remarks>
-		public void BufferDataARB(GLBufferTargetARB target, nint size, void* data, GLBufferUsageARB usage)
+		public void BufferDataARB(GLBufferTargetARB target, nuint size, void* data, GLBufferUsageARB usage)
 		{
 			BufferDataARBNative(target, size, data, usage);
 		}
@@ -58,7 +58,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_buffer_object</remarks>
-		public void BufferDataARB(GLBufferTargetARB target, nint size, nint data, GLBufferUsageARB usage)
+		public void BufferDataARB(GLBufferTargetARB target, nuint size, nint data, GLBufferUsageARB usage)
 		{
 			BufferDataARBNative(target, size, (void*)data, usage);
 		}
@@ -67,7 +67,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_buffer_object</remarks>
-		public void BufferDataARB<TData>(GLBufferTargetARB target, nint size, Span<TData> data, GLBufferUsageARB usage) where TData : unmanaged
+		public void BufferDataARB<TData>(GLBufferTargetARB target, nuint size, Span<TData> data, GLBufferUsageARB usage) where TData : unmanaged
 		{
 			fixed (TData* pdata0 = data)
 			{
@@ -76,12 +76,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void BufferSubDataARBNative(GLBufferTargetARB target, nint offset, nint size, void* data)
+		internal void BufferSubDataARBNative(GLBufferTargetARB target, nint offset, nuint size, void* data)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nint, void*, void>)funcTable[2])(target, offset, size, data);
+			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nuint, void*, void>)funcTable[2])(target, offset, size, data);
 			#else
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nint, nint, void>)funcTable[2])(target, offset, size, (nint)data);
+			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nuint, nint, void>)funcTable[2])(target, offset, size, (nint)data);
 			#endif
 		}
 
@@ -89,7 +89,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_buffer_object</remarks>
-		public void BufferSubDataARB(GLBufferTargetARB target, nint offset, nint size, void* data)
+		public void BufferSubDataARB(GLBufferTargetARB target, nint offset, nuint size, void* data)
 		{
 			BufferSubDataARBNative(target, offset, size, data);
 		}
@@ -98,7 +98,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_buffer_object</remarks>
-		public void BufferSubDataARB(GLBufferTargetARB target, nint offset, nint size, nint data)
+		public void BufferSubDataARB(GLBufferTargetARB target, nint offset, nuint size, nint data)
 		{
 			BufferSubDataARBNative(target, offset, size, (void*)data);
 		}
@@ -107,7 +107,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_buffer_object</remarks>
-		public void BufferSubDataARB<TData>(GLBufferTargetARB target, nint offset, nint size, Span<TData> data) where TData : unmanaged
+		public void BufferSubDataARB<TData>(GLBufferTargetARB target, nint offset, nuint size, Span<TData> data) where TData : unmanaged
 		{
 			fixed (TData* pdata0 = data)
 			{
@@ -116,12 +116,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteBuffersARBNative(int n, uint* buffers)
+		internal void DeleteBuffersARBNative(uint n, uint* buffers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[3])(n, buffers);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[3])(n, buffers);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[3])(n, (nint)buffers);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[3])(n, (nint)buffers);
 			#endif
 		}
 
@@ -129,7 +129,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_buffer_object</remarks>
-		public void DeleteBuffersARB(int n, uint* buffers)
+		public void DeleteBuffersARB(uint n, uint* buffers)
 		{
 			DeleteBuffersARBNative(n, buffers);
 		}
@@ -138,16 +138,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_buffer_object</remarks>
-		public void DeleteBuffersAR(uint buffer)
-		{
-			DeleteBuffersARBNative(1, &buffer);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_buffer_object</remarks>
-		public void DeleteBuffersARB(int n, Span<uint> buffers)
+		public void DeleteBuffersARB(uint n, Span<uint> buffers)
 		{
 			fixed (uint* pbuffers0 = buffers)
 			{
@@ -159,7 +150,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_buffer_object</remarks>
-		public void DeleteBuffersARB(int n, ref uint buffers)
+		public void DeleteBuffersARB(uint n, ref uint buffers)
 		{
 			fixed (uint* pbuffers0 = &buffers)
 			{
@@ -168,12 +159,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenBuffersARBNative(int n, uint* buffers)
+		internal void GenBuffersARBNative(uint n, uint* buffers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[4])(n, buffers);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[4])(n, buffers);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[4])(n, (nint)buffers);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[4])(n, (nint)buffers);
 			#endif
 		}
 
@@ -181,7 +172,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_buffer_object</remarks>
-		public void GenBuffersARB(int n, uint* buffers)
+		public void GenBuffersARB(uint n, uint* buffers)
 		{
 			GenBuffersARBNative(n, buffers);
 		}
@@ -190,18 +181,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_buffer_object</remarks>
-		public uint GenBuffersAR()
-		{
-			uint result;
-			GenBuffersARBNative(1, &result);
-			return result;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_buffer_object</remarks>
-		public void GenBuffersARB(int n, Span<uint> buffers)
+		public void GenBuffersARB(uint n, Span<uint> buffers)
 		{
 			fixed (uint* pbuffers0 = buffers)
 			{
@@ -213,7 +193,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_buffer_object</remarks>
-		public void GenBuffersARB(int n, ref uint buffers)
+		public void GenBuffersARB(uint n, ref uint buffers)
 		{
 			fixed (uint* pbuffers0 = &buffers)
 			{
@@ -284,12 +264,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetBufferSubDataARBNative(GLBufferTargetARB target, nint offset, nint size, void* data)
+		internal void GetBufferSubDataARBNative(GLBufferTargetARB target, nint offset, nuint size, void* data)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nint, void*, void>)funcTable[7])(target, offset, size, data);
+			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nuint, void*, void>)funcTable[7])(target, offset, size, data);
 			#else
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nint, nint, void>)funcTable[7])(target, offset, size, (nint)data);
+			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nuint, nint, void>)funcTable[7])(target, offset, size, (nint)data);
 			#endif
 		}
 
@@ -297,7 +277,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_buffer_object</remarks>
-		public void GetBufferSubDataARB(GLBufferTargetARB target, nint offset, nint size, void* data)
+		public void GetBufferSubDataARB(GLBufferTargetARB target, nint offset, nuint size, void* data)
 		{
 			GetBufferSubDataARBNative(target, offset, size, data);
 		}
@@ -306,7 +286,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_buffer_object</remarks>
-		public void GetBufferSubDataARB(GLBufferTargetARB target, nint offset, nint size, nint data)
+		public void GetBufferSubDataARB(GLBufferTargetARB target, nint offset, nuint size, nint data)
 		{
 			GetBufferSubDataARBNative(target, offset, size, (void*)data);
 		}
@@ -315,7 +295,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_buffer_object</remarks>
-		public void GetBufferSubDataARB<TData>(GLBufferTargetARB target, nint offset, nint size, Span<TData> data) where TData : unmanaged
+		public void GetBufferSubDataARB<TData>(GLBufferTargetARB target, nint offset, nuint size, Span<TData> data) where TData : unmanaged
 		{
 			fixed (TData* pdata0 = data)
 			{

@@ -55,12 +55,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal uint CreateShaderProgramvNative(GLShaderType type, int count, byte** strings)
+		internal uint CreateShaderProgramvNative(GLShaderType type, uint count, byte** strings)
 		{
 			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<GLShaderType, int, byte**, uint>)funcTable[2])(type, count, strings);
+			return ((delegate* unmanaged[Cdecl]<GLShaderType, uint, byte**, uint>)funcTable[2])(type, count, strings);
 			#else
-			return (uint)((delegate* unmanaged[Cdecl]<GLShaderType, int, nint, uint>)funcTable[2])(type, count, (nint)strings);
+			return (uint)((delegate* unmanaged[Cdecl]<GLShaderType, uint, nint, uint>)funcTable[2])(type, count, (nint)strings);
 			#endif
 		}
 
@@ -68,19 +68,19 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Create a stand-alone program from an array of null-terminated source code strings
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public uint CreateShaderProgramv(GLShaderType type, int count, byte** strings)
+		public uint CreateShaderProgramv(GLShaderType type, uint count, byte** strings)
 		{
 			uint ret = CreateShaderProgramvNative(type, count, strings);
 			return ret;
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteProgramPipelinesNative(int n, uint* pipelines)
+		internal void DeleteProgramPipelinesNative(uint n, uint* pipelines)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[3])(n, pipelines);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[3])(n, pipelines);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[3])(n, (nint)pipelines);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[3])(n, (nint)pipelines);
 			#endif
 		}
 
@@ -88,7 +88,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Delete program pipeline objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void DeleteProgramPipelines(int n, uint* pipelines)
+		public void DeleteProgramPipelines(uint n, uint* pipelines)
 		{
 			DeleteProgramPipelinesNative(n, pipelines);
 		}
@@ -97,16 +97,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Delete program pipeline objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void DeleteProgramPipeline(uint pipeline)
-		{
-			DeleteProgramPipelinesNative(1, &pipeline);
-		}
-
-		/// <summary>
-		/// Delete program pipeline objects
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void DeleteProgramPipelines(int n, Span<uint> pipelines)
+		public void DeleteProgramPipelines(uint n, Span<uint> pipelines)
 		{
 			fixed (uint* ppipelines0 = pipelines)
 			{
@@ -118,7 +109,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Delete program pipeline objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void DeleteProgramPipelines(int n, ref uint pipelines)
+		public void DeleteProgramPipelines(uint n, ref uint pipelines)
 		{
 			fixed (uint* ppipelines0 = &pipelines)
 			{
@@ -127,12 +118,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenProgramPipelinesNative(int n, uint* pipelines)
+		internal void GenProgramPipelinesNative(uint n, uint* pipelines)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[4])(n, pipelines);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[4])(n, pipelines);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[4])(n, (nint)pipelines);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[4])(n, (nint)pipelines);
 			#endif
 		}
 
@@ -140,7 +131,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Reserve program pipeline object names
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void GenProgramPipelines(int n, uint* pipelines)
+		public void GenProgramPipelines(uint n, uint* pipelines)
 		{
 			GenProgramPipelinesNative(n, pipelines);
 		}
@@ -149,18 +140,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Reserve program pipeline object names
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public uint GenProgramPipeline()
-		{
-			uint result;
-			GenProgramPipelinesNative(1, &result);
-			return result;
-		}
-
-		/// <summary>
-		/// Reserve program pipeline object names
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void GenProgramPipelines(int n, Span<uint> pipelines)
+		public void GenProgramPipelines(uint n, Span<uint> pipelines)
 		{
 			fixed (uint* ppipelines0 = pipelines)
 			{
@@ -172,7 +152,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Reserve program pipeline object names
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void GenProgramPipelines(int n, ref uint pipelines)
+		public void GenProgramPipelines(uint n, ref uint pipelines)
 		{
 			fixed (uint* ppipelines0 = &pipelines)
 			{
@@ -181,12 +161,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetProgramPipelineInfoLogNative(uint pipeline, int bufSize, int* length, byte* infoLog)
+		internal void GetProgramPipelineInfoLogNative(uint pipeline, uint bufSize, uint* length, byte* infoLog)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int*, byte*, void>)funcTable[5])(pipeline, bufSize, length, infoLog);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint*, byte*, void>)funcTable[5])(pipeline, bufSize, length, infoLog);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, nint, void>)funcTable[5])(pipeline, bufSize, (nint)length, (nint)infoLog);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, void>)funcTable[5])(pipeline, bufSize, (nint)length, (nint)infoLog);
 			#endif
 		}
 
@@ -194,7 +174,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Retrieve the info log string from a program pipeline object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void GetProgramPipelineInfoLog(uint pipeline, int bufSize, int* length, byte* infoLog)
+		public void GetProgramPipelineInfoLog(uint pipeline, uint bufSize, uint* length, byte* infoLog)
 		{
 			GetProgramPipelineInfoLogNative(pipeline, bufSize, length, infoLog);
 		}
@@ -203,37 +183,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Retrieve the info log string from a program pipeline object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public string GetProgramPipelineInfoLog(uint pipeline)
+		public void GetProgramPipelineInfoLog(uint pipeline, uint bufSize, Span<uint> length, byte* infoLog)
 		{
-			int pStrSize0;
-			GetProgramPipelineiv(pipeline, GLPipelineParameterName.InfoLogLength, &pStrSize0);
-
-			byte* pStr0 = null;
-			if (pStrSize0 >= Utils.MaxStackallocSize)
-			{
-				pStr0 = Utils.Alloc<byte>(pStrSize0 + 1);
-			}
-			else
-			{
-				byte* pStrStack0 = stackalloc byte[pStrSize0 + 1];
-				pStr0 = pStrStack0;
-			}
-			GetProgramPipelineInfoLogNative(pipeline, pStrSize0, null, pStr0);
-			string ret = Utils.DecodeStringUTF8(pStr0);
-			if (pStrSize0 >= Utils.MaxStackallocSize)
-			{
-				Utils.Free(pStr0);
-			}
-			return ret;
-		}
-
-		/// <summary>
-		/// Retrieve the info log string from a program pipeline object
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void GetProgramPipelineInfoLog(uint pipeline, int bufSize, Span<int> length, byte* infoLog)
-		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetProgramPipelineInfoLogNative(pipeline, bufSize, plength0, infoLog);
 			}
@@ -243,9 +195,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Retrieve the info log string from a program pipeline object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void GetProgramPipelineInfoLog(uint pipeline, int bufSize, ref int length, byte* infoLog)
+		public void GetProgramPipelineInfoLog(uint pipeline, uint bufSize, ref uint length, byte* infoLog)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetProgramPipelineInfoLogNative(pipeline, bufSize, plength0, infoLog);
 			}
@@ -255,7 +207,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Retrieve the info log string from a program pipeline object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void GetProgramPipelineInfoLog(uint pipeline, int bufSize, int* length, string infoLog)
+		public void GetProgramPipelineInfoLog(uint pipeline, uint bufSize, uint* length, string infoLog)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -285,7 +237,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Retrieve the info log string from a program pipeline object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void GetProgramPipelineInfoLog(uint pipeline, int bufSize, int* length, Span<byte> infoLog)
+		public void GetProgramPipelineInfoLog(uint pipeline, uint bufSize, uint* length, Span<byte> infoLog)
 		{
 			fixed (byte* pinfoLog0 = infoLog)
 			{
@@ -297,7 +249,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Retrieve the info log string from a program pipeline object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void GetProgramPipelineInfoLog(uint pipeline, int bufSize, int* length, ref byte infoLog)
+		public void GetProgramPipelineInfoLog(uint pipeline, uint bufSize, uint* length, ref byte infoLog)
 		{
 			fixed (byte* pinfoLog0 = &infoLog)
 			{
@@ -309,9 +261,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Retrieve the info log string from a program pipeline object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void GetProgramPipelineInfoLog(uint pipeline, int bufSize, Span<int> length, Span<byte> infoLog)
+		public void GetProgramPipelineInfoLog(uint pipeline, uint bufSize, Span<uint> length, Span<byte> infoLog)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* pinfoLog1 = infoLog)
 				{
@@ -324,9 +276,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Retrieve the info log string from a program pipeline object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void GetProgramPipelineInfoLog(uint pipeline, int bufSize, ref int length, ref byte infoLog)
+		public void GetProgramPipelineInfoLog(uint pipeline, uint bufSize, ref uint length, ref byte infoLog)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* pinfoLog1 = &infoLog)
 				{
@@ -436,12 +388,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform1dvNative(uint program, int location, int count, double* value)
+		internal void ProgramUniform1dvNative(uint program, int location, uint count, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, double*, void>)funcTable[10])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, double*, void>)funcTable[10])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[10])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[10])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -449,7 +401,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform1dv(uint program, int location, int count, double* value)
+		public void ProgramUniform1dv(uint program, int location, uint count, double* value)
 		{
 			ProgramUniform1dvNative(program, location, count, value);
 		}
@@ -458,7 +410,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform1dv(uint program, int location, int count, Span<double> value)
+		public void ProgramUniform1dv(uint program, int location, uint count, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -470,7 +422,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform1dv(uint program, int location, int count, ref double value)
+		public void ProgramUniform1dv(uint program, int location, uint count, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -498,12 +450,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform1fvNative(uint program, int location, int count, float* value)
+		internal void ProgramUniform1fvNative(uint program, int location, uint count, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, float*, void>)funcTable[12])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, float*, void>)funcTable[12])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[12])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[12])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -511,7 +463,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform1fv(uint program, int location, int count, float* value)
+		public void ProgramUniform1fv(uint program, int location, uint count, float* value)
 		{
 			ProgramUniform1fvNative(program, location, count, value);
 		}
@@ -520,7 +472,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform1fv(uint program, int location, int count, Span<float> value)
+		public void ProgramUniform1fv(uint program, int location, uint count, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -532,7 +484,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform1fv(uint program, int location, int count, ref float value)
+		public void ProgramUniform1fv(uint program, int location, uint count, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -560,12 +512,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform1ivNative(uint program, int location, int count, int* value)
+		internal void ProgramUniform1ivNative(uint program, int location, uint count, int* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int*, void>)funcTable[14])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, int*, void>)funcTable[14])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[14])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[14])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -573,7 +525,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform1iv(uint program, int location, int count, int* value)
+		public void ProgramUniform1iv(uint program, int location, uint count, int* value)
 		{
 			ProgramUniform1ivNative(program, location, count, value);
 		}
@@ -582,7 +534,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform1iv(uint program, int location, int count, Span<int> value)
+		public void ProgramUniform1iv(uint program, int location, uint count, Span<int> value)
 		{
 			fixed (int* pvalue0 = value)
 			{
@@ -594,7 +546,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform1iv(uint program, int location, int count, ref int value)
+		public void ProgramUniform1iv(uint program, int location, uint count, ref int value)
 		{
 			fixed (int* pvalue0 = &value)
 			{
@@ -622,12 +574,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform1uivNative(uint program, int location, int count, uint* value)
+		internal void ProgramUniform1uivNative(uint program, int location, uint count, uint* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, uint*, void>)funcTable[16])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, uint*, void>)funcTable[16])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[16])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[16])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -635,7 +587,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform1uiv(uint program, int location, int count, uint* value)
+		public void ProgramUniform1uiv(uint program, int location, uint count, uint* value)
 		{
 			ProgramUniform1uivNative(program, location, count, value);
 		}
@@ -644,7 +596,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform1uiv(uint program, int location, int count, Span<uint> value)
+		public void ProgramUniform1uiv(uint program, int location, uint count, Span<uint> value)
 		{
 			fixed (uint* pvalue0 = value)
 			{
@@ -656,7 +608,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform1uiv(uint program, int location, int count, ref uint value)
+		public void ProgramUniform1uiv(uint program, int location, uint count, ref uint value)
 		{
 			fixed (uint* pvalue0 = &value)
 			{
@@ -684,12 +636,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform2dvNative(uint program, int location, int count, double* value)
+		internal void ProgramUniform2dvNative(uint program, int location, uint count, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, double*, void>)funcTable[18])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, double*, void>)funcTable[18])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[18])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[18])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -697,7 +649,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform2dv(uint program, int location, int count, double* value)
+		public void ProgramUniform2dv(uint program, int location, uint count, double* value)
 		{
 			ProgramUniform2dvNative(program, location, count, value);
 		}
@@ -706,7 +658,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform2dv(uint program, int location, int count, Span<double> value)
+		public void ProgramUniform2dv(uint program, int location, uint count, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -718,7 +670,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform2dv(uint program, int location, int count, ref double value)
+		public void ProgramUniform2dv(uint program, int location, uint count, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -746,12 +698,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform2fvNative(uint program, int location, int count, float* value)
+		internal void ProgramUniform2fvNative(uint program, int location, uint count, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, float*, void>)funcTable[20])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, float*, void>)funcTable[20])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[20])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[20])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -759,7 +711,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform2fv(uint program, int location, int count, float* value)
+		public void ProgramUniform2fv(uint program, int location, uint count, float* value)
 		{
 			ProgramUniform2fvNative(program, location, count, value);
 		}
@@ -768,7 +720,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform2fv(uint program, int location, int count, Span<float> value)
+		public void ProgramUniform2fv(uint program, int location, uint count, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -780,7 +732,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform2fv(uint program, int location, int count, ref float value)
+		public void ProgramUniform2fv(uint program, int location, uint count, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -808,12 +760,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform2ivNative(uint program, int location, int count, int* value)
+		internal void ProgramUniform2ivNative(uint program, int location, uint count, int* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int*, void>)funcTable[22])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, int*, void>)funcTable[22])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[22])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[22])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -821,7 +773,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform2iv(uint program, int location, int count, int* value)
+		public void ProgramUniform2iv(uint program, int location, uint count, int* value)
 		{
 			ProgramUniform2ivNative(program, location, count, value);
 		}
@@ -830,7 +782,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform2iv(uint program, int location, int count, Span<int> value)
+		public void ProgramUniform2iv(uint program, int location, uint count, Span<int> value)
 		{
 			fixed (int* pvalue0 = value)
 			{
@@ -842,7 +794,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform2iv(uint program, int location, int count, ref int value)
+		public void ProgramUniform2iv(uint program, int location, uint count, ref int value)
 		{
 			fixed (int* pvalue0 = &value)
 			{
@@ -870,12 +822,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform2uivNative(uint program, int location, int count, uint* value)
+		internal void ProgramUniform2uivNative(uint program, int location, uint count, uint* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, uint*, void>)funcTable[24])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, uint*, void>)funcTable[24])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[24])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[24])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -883,7 +835,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform2uiv(uint program, int location, int count, uint* value)
+		public void ProgramUniform2uiv(uint program, int location, uint count, uint* value)
 		{
 			ProgramUniform2uivNative(program, location, count, value);
 		}
@@ -892,7 +844,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform2uiv(uint program, int location, int count, Span<uint> value)
+		public void ProgramUniform2uiv(uint program, int location, uint count, Span<uint> value)
 		{
 			fixed (uint* pvalue0 = value)
 			{
@@ -904,7 +856,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform2uiv(uint program, int location, int count, ref uint value)
+		public void ProgramUniform2uiv(uint program, int location, uint count, ref uint value)
 		{
 			fixed (uint* pvalue0 = &value)
 			{
@@ -932,12 +884,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform3dvNative(uint program, int location, int count, double* value)
+		internal void ProgramUniform3dvNative(uint program, int location, uint count, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, double*, void>)funcTable[26])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, double*, void>)funcTable[26])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[26])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[26])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -945,7 +897,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform3dv(uint program, int location, int count, double* value)
+		public void ProgramUniform3dv(uint program, int location, uint count, double* value)
 		{
 			ProgramUniform3dvNative(program, location, count, value);
 		}
@@ -954,7 +906,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform3dv(uint program, int location, int count, Span<double> value)
+		public void ProgramUniform3dv(uint program, int location, uint count, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -966,7 +918,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform3dv(uint program, int location, int count, ref double value)
+		public void ProgramUniform3dv(uint program, int location, uint count, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -994,12 +946,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform3fvNative(uint program, int location, int count, float* value)
+		internal void ProgramUniform3fvNative(uint program, int location, uint count, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, float*, void>)funcTable[28])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, float*, void>)funcTable[28])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[28])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[28])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -1007,7 +959,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform3fv(uint program, int location, int count, float* value)
+		public void ProgramUniform3fv(uint program, int location, uint count, float* value)
 		{
 			ProgramUniform3fvNative(program, location, count, value);
 		}
@@ -1016,7 +968,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform3fv(uint program, int location, int count, Span<float> value)
+		public void ProgramUniform3fv(uint program, int location, uint count, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1028,7 +980,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform3fv(uint program, int location, int count, ref float value)
+		public void ProgramUniform3fv(uint program, int location, uint count, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1056,12 +1008,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform3ivNative(uint program, int location, int count, int* value)
+		internal void ProgramUniform3ivNative(uint program, int location, uint count, int* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int*, void>)funcTable[30])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, int*, void>)funcTable[30])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[30])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[30])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -1069,7 +1021,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform3iv(uint program, int location, int count, int* value)
+		public void ProgramUniform3iv(uint program, int location, uint count, int* value)
 		{
 			ProgramUniform3ivNative(program, location, count, value);
 		}
@@ -1078,7 +1030,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform3iv(uint program, int location, int count, Span<int> value)
+		public void ProgramUniform3iv(uint program, int location, uint count, Span<int> value)
 		{
 			fixed (int* pvalue0 = value)
 			{
@@ -1090,7 +1042,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform3iv(uint program, int location, int count, ref int value)
+		public void ProgramUniform3iv(uint program, int location, uint count, ref int value)
 		{
 			fixed (int* pvalue0 = &value)
 			{
@@ -1118,12 +1070,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform3uivNative(uint program, int location, int count, uint* value)
+		internal void ProgramUniform3uivNative(uint program, int location, uint count, uint* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, uint*, void>)funcTable[32])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, uint*, void>)funcTable[32])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[32])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[32])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -1131,7 +1083,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform3uiv(uint program, int location, int count, uint* value)
+		public void ProgramUniform3uiv(uint program, int location, uint count, uint* value)
 		{
 			ProgramUniform3uivNative(program, location, count, value);
 		}
@@ -1140,7 +1092,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform3uiv(uint program, int location, int count, Span<uint> value)
+		public void ProgramUniform3uiv(uint program, int location, uint count, Span<uint> value)
 		{
 			fixed (uint* pvalue0 = value)
 			{
@@ -1152,7 +1104,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform3uiv(uint program, int location, int count, ref uint value)
+		public void ProgramUniform3uiv(uint program, int location, uint count, ref uint value)
 		{
 			fixed (uint* pvalue0 = &value)
 			{
@@ -1180,12 +1132,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform4dvNative(uint program, int location, int count, double* value)
+		internal void ProgramUniform4dvNative(uint program, int location, uint count, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, double*, void>)funcTable[34])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, double*, void>)funcTable[34])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[34])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[34])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -1193,7 +1145,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform4dv(uint program, int location, int count, double* value)
+		public void ProgramUniform4dv(uint program, int location, uint count, double* value)
 		{
 			ProgramUniform4dvNative(program, location, count, value);
 		}
@@ -1202,7 +1154,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform4dv(uint program, int location, int count, Span<double> value)
+		public void ProgramUniform4dv(uint program, int location, uint count, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -1214,7 +1166,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform4dv(uint program, int location, int count, ref double value)
+		public void ProgramUniform4dv(uint program, int location, uint count, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -1242,12 +1194,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform4fvNative(uint program, int location, int count, float* value)
+		internal void ProgramUniform4fvNative(uint program, int location, uint count, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, float*, void>)funcTable[36])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, float*, void>)funcTable[36])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[36])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[36])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -1255,7 +1207,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform4fv(uint program, int location, int count, float* value)
+		public void ProgramUniform4fv(uint program, int location, uint count, float* value)
 		{
 			ProgramUniform4fvNative(program, location, count, value);
 		}
@@ -1264,7 +1216,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform4fv(uint program, int location, int count, Span<float> value)
+		public void ProgramUniform4fv(uint program, int location, uint count, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1276,7 +1228,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform4fv(uint program, int location, int count, ref float value)
+		public void ProgramUniform4fv(uint program, int location, uint count, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1304,12 +1256,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform4ivNative(uint program, int location, int count, int* value)
+		internal void ProgramUniform4ivNative(uint program, int location, uint count, int* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int*, void>)funcTable[38])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, int*, void>)funcTable[38])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[38])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[38])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -1317,7 +1269,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform4iv(uint program, int location, int count, int* value)
+		public void ProgramUniform4iv(uint program, int location, uint count, int* value)
 		{
 			ProgramUniform4ivNative(program, location, count, value);
 		}
@@ -1326,7 +1278,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform4iv(uint program, int location, int count, Span<int> value)
+		public void ProgramUniform4iv(uint program, int location, uint count, Span<int> value)
 		{
 			fixed (int* pvalue0 = value)
 			{
@@ -1338,7 +1290,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform4iv(uint program, int location, int count, ref int value)
+		public void ProgramUniform4iv(uint program, int location, uint count, ref int value)
 		{
 			fixed (int* pvalue0 = &value)
 			{
@@ -1366,12 +1318,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform4uivNative(uint program, int location, int count, uint* value)
+		internal void ProgramUniform4uivNative(uint program, int location, uint count, uint* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, uint*, void>)funcTable[40])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, uint*, void>)funcTable[40])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[40])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[40])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -1379,7 +1331,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform4uiv(uint program, int location, int count, uint* value)
+		public void ProgramUniform4uiv(uint program, int location, uint count, uint* value)
 		{
 			ProgramUniform4uivNative(program, location, count, value);
 		}
@@ -1388,7 +1340,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform4uiv(uint program, int location, int count, Span<uint> value)
+		public void ProgramUniform4uiv(uint program, int location, uint count, Span<uint> value)
 		{
 			fixed (uint* pvalue0 = value)
 			{
@@ -1400,7 +1352,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniform4uiv(uint program, int location, int count, ref uint value)
+		public void ProgramUniform4uiv(uint program, int location, uint count, ref uint value)
 		{
 			fixed (uint* pvalue0 = &value)
 			{
@@ -1409,12 +1361,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix2dvNative(uint program, int location, int count, bool transpose, double* value)
+		internal void ProgramUniformMatrix2dvNative(uint program, int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, double*, void>)funcTable[41])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, double*, void>)funcTable[41])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[41])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[41])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1422,7 +1374,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix2dv(uint program, int location, int count, bool transpose, double* value)
+		public void ProgramUniformMatrix2dv(uint program, int location, uint count, bool transpose, double* value)
 		{
 			ProgramUniformMatrix2dvNative(program, location, count, transpose, value);
 		}
@@ -1431,7 +1383,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix2dv(uint program, int location, int count, bool transpose, Span<double> value)
+		public void ProgramUniformMatrix2dv(uint program, int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -1443,7 +1395,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix2dv(uint program, int location, int count, bool transpose, ref double value)
+		public void ProgramUniformMatrix2dv(uint program, int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -1452,12 +1404,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix2fvNative(uint program, int location, int count, bool transpose, float* value)
+		internal void ProgramUniformMatrix2fvNative(uint program, int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, float*, void>)funcTable[42])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, float*, void>)funcTable[42])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[42])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[42])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1465,7 +1417,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix2fv(uint program, int location, int count, bool transpose, float* value)
+		public void ProgramUniformMatrix2fv(uint program, int location, uint count, bool transpose, float* value)
 		{
 			ProgramUniformMatrix2fvNative(program, location, count, transpose, value);
 		}
@@ -1474,7 +1426,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix2fv(uint program, int location, int count, bool transpose, Span<float> value)
+		public void ProgramUniformMatrix2fv(uint program, int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1486,7 +1438,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix2fv(uint program, int location, int count, bool transpose, ref float value)
+		public void ProgramUniformMatrix2fv(uint program, int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1495,12 +1447,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix2x3dvNative(uint program, int location, int count, bool transpose, double* value)
+		internal void ProgramUniformMatrix2x3dvNative(uint program, int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, double*, void>)funcTable[43])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, double*, void>)funcTable[43])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[43])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[43])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1508,7 +1460,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix2x3dv(uint program, int location, int count, bool transpose, double* value)
+		public void ProgramUniformMatrix2x3dv(uint program, int location, uint count, bool transpose, double* value)
 		{
 			ProgramUniformMatrix2x3dvNative(program, location, count, transpose, value);
 		}
@@ -1517,7 +1469,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix2x3dv(uint program, int location, int count, bool transpose, Span<double> value)
+		public void ProgramUniformMatrix2x3dv(uint program, int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -1529,7 +1481,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix2x3dv(uint program, int location, int count, bool transpose, ref double value)
+		public void ProgramUniformMatrix2x3dv(uint program, int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -1538,12 +1490,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix2x3fvNative(uint program, int location, int count, bool transpose, float* value)
+		internal void ProgramUniformMatrix2x3fvNative(uint program, int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, float*, void>)funcTable[44])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, float*, void>)funcTable[44])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[44])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[44])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1551,7 +1503,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix2x3fv(uint program, int location, int count, bool transpose, float* value)
+		public void ProgramUniformMatrix2x3fv(uint program, int location, uint count, bool transpose, float* value)
 		{
 			ProgramUniformMatrix2x3fvNative(program, location, count, transpose, value);
 		}
@@ -1560,7 +1512,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix2x3fv(uint program, int location, int count, bool transpose, Span<float> value)
+		public void ProgramUniformMatrix2x3fv(uint program, int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1572,7 +1524,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix2x3fv(uint program, int location, int count, bool transpose, ref float value)
+		public void ProgramUniformMatrix2x3fv(uint program, int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1581,12 +1533,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix2x4dvNative(uint program, int location, int count, bool transpose, double* value)
+		internal void ProgramUniformMatrix2x4dvNative(uint program, int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, double*, void>)funcTable[45])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, double*, void>)funcTable[45])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[45])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[45])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1594,7 +1546,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix2x4dv(uint program, int location, int count, bool transpose, double* value)
+		public void ProgramUniformMatrix2x4dv(uint program, int location, uint count, bool transpose, double* value)
 		{
 			ProgramUniformMatrix2x4dvNative(program, location, count, transpose, value);
 		}
@@ -1603,7 +1555,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix2x4dv(uint program, int location, int count, bool transpose, Span<double> value)
+		public void ProgramUniformMatrix2x4dv(uint program, int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -1615,7 +1567,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix2x4dv(uint program, int location, int count, bool transpose, ref double value)
+		public void ProgramUniformMatrix2x4dv(uint program, int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -1624,12 +1576,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix2x4fvNative(uint program, int location, int count, bool transpose, float* value)
+		internal void ProgramUniformMatrix2x4fvNative(uint program, int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, float*, void>)funcTable[46])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, float*, void>)funcTable[46])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[46])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[46])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1637,7 +1589,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix2x4fv(uint program, int location, int count, bool transpose, float* value)
+		public void ProgramUniformMatrix2x4fv(uint program, int location, uint count, bool transpose, float* value)
 		{
 			ProgramUniformMatrix2x4fvNative(program, location, count, transpose, value);
 		}
@@ -1646,7 +1598,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix2x4fv(uint program, int location, int count, bool transpose, Span<float> value)
+		public void ProgramUniformMatrix2x4fv(uint program, int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1658,7 +1610,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix2x4fv(uint program, int location, int count, bool transpose, ref float value)
+		public void ProgramUniformMatrix2x4fv(uint program, int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1667,12 +1619,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix3dvNative(uint program, int location, int count, bool transpose, double* value)
+		internal void ProgramUniformMatrix3dvNative(uint program, int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, double*, void>)funcTable[47])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, double*, void>)funcTable[47])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[47])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[47])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1680,7 +1632,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix3dv(uint program, int location, int count, bool transpose, double* value)
+		public void ProgramUniformMatrix3dv(uint program, int location, uint count, bool transpose, double* value)
 		{
 			ProgramUniformMatrix3dvNative(program, location, count, transpose, value);
 		}
@@ -1689,7 +1641,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix3dv(uint program, int location, int count, bool transpose, Span<double> value)
+		public void ProgramUniformMatrix3dv(uint program, int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -1701,7 +1653,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix3dv(uint program, int location, int count, bool transpose, ref double value)
+		public void ProgramUniformMatrix3dv(uint program, int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -1710,12 +1662,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix3fvNative(uint program, int location, int count, bool transpose, float* value)
+		internal void ProgramUniformMatrix3fvNative(uint program, int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, float*, void>)funcTable[48])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, float*, void>)funcTable[48])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[48])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[48])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1723,7 +1675,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix3fv(uint program, int location, int count, bool transpose, float* value)
+		public void ProgramUniformMatrix3fv(uint program, int location, uint count, bool transpose, float* value)
 		{
 			ProgramUniformMatrix3fvNative(program, location, count, transpose, value);
 		}
@@ -1732,7 +1684,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix3fv(uint program, int location, int count, bool transpose, Span<float> value)
+		public void ProgramUniformMatrix3fv(uint program, int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1744,7 +1696,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix3fv(uint program, int location, int count, bool transpose, ref float value)
+		public void ProgramUniformMatrix3fv(uint program, int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1753,12 +1705,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix3x2dvNative(uint program, int location, int count, bool transpose, double* value)
+		internal void ProgramUniformMatrix3x2dvNative(uint program, int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, double*, void>)funcTable[49])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, double*, void>)funcTable[49])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[49])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[49])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1766,7 +1718,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix3x2dv(uint program, int location, int count, bool transpose, double* value)
+		public void ProgramUniformMatrix3x2dv(uint program, int location, uint count, bool transpose, double* value)
 		{
 			ProgramUniformMatrix3x2dvNative(program, location, count, transpose, value);
 		}
@@ -1775,7 +1727,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix3x2dv(uint program, int location, int count, bool transpose, Span<double> value)
+		public void ProgramUniformMatrix3x2dv(uint program, int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -1787,7 +1739,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix3x2dv(uint program, int location, int count, bool transpose, ref double value)
+		public void ProgramUniformMatrix3x2dv(uint program, int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -1796,12 +1748,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix3x2fvNative(uint program, int location, int count, bool transpose, float* value)
+		internal void ProgramUniformMatrix3x2fvNative(uint program, int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, float*, void>)funcTable[50])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, float*, void>)funcTable[50])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[50])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[50])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1809,7 +1761,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix3x2fv(uint program, int location, int count, bool transpose, float* value)
+		public void ProgramUniformMatrix3x2fv(uint program, int location, uint count, bool transpose, float* value)
 		{
 			ProgramUniformMatrix3x2fvNative(program, location, count, transpose, value);
 		}
@@ -1818,7 +1770,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix3x2fv(uint program, int location, int count, bool transpose, Span<float> value)
+		public void ProgramUniformMatrix3x2fv(uint program, int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1830,7 +1782,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix3x2fv(uint program, int location, int count, bool transpose, ref float value)
+		public void ProgramUniformMatrix3x2fv(uint program, int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1839,12 +1791,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix3x4dvNative(uint program, int location, int count, bool transpose, double* value)
+		internal void ProgramUniformMatrix3x4dvNative(uint program, int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, double*, void>)funcTable[51])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, double*, void>)funcTable[51])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[51])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[51])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1852,7 +1804,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix3x4dv(uint program, int location, int count, bool transpose, double* value)
+		public void ProgramUniformMatrix3x4dv(uint program, int location, uint count, bool transpose, double* value)
 		{
 			ProgramUniformMatrix3x4dvNative(program, location, count, transpose, value);
 		}
@@ -1861,7 +1813,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix3x4dv(uint program, int location, int count, bool transpose, Span<double> value)
+		public void ProgramUniformMatrix3x4dv(uint program, int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -1873,7 +1825,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix3x4dv(uint program, int location, int count, bool transpose, ref double value)
+		public void ProgramUniformMatrix3x4dv(uint program, int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -1882,12 +1834,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix3x4fvNative(uint program, int location, int count, bool transpose, float* value)
+		internal void ProgramUniformMatrix3x4fvNative(uint program, int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, float*, void>)funcTable[52])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, float*, void>)funcTable[52])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[52])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[52])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1895,7 +1847,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix3x4fv(uint program, int location, int count, bool transpose, float* value)
+		public void ProgramUniformMatrix3x4fv(uint program, int location, uint count, bool transpose, float* value)
 		{
 			ProgramUniformMatrix3x4fvNative(program, location, count, transpose, value);
 		}
@@ -1904,7 +1856,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix3x4fv(uint program, int location, int count, bool transpose, Span<float> value)
+		public void ProgramUniformMatrix3x4fv(uint program, int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1916,7 +1868,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix3x4fv(uint program, int location, int count, bool transpose, ref float value)
+		public void ProgramUniformMatrix3x4fv(uint program, int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1925,12 +1877,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix4dvNative(uint program, int location, int count, bool transpose, double* value)
+		internal void ProgramUniformMatrix4dvNative(uint program, int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, double*, void>)funcTable[53])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, double*, void>)funcTable[53])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[53])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[53])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1938,7 +1890,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix4dv(uint program, int location, int count, bool transpose, double* value)
+		public void ProgramUniformMatrix4dv(uint program, int location, uint count, bool transpose, double* value)
 		{
 			ProgramUniformMatrix4dvNative(program, location, count, transpose, value);
 		}
@@ -1947,7 +1899,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix4dv(uint program, int location, int count, bool transpose, Span<double> value)
+		public void ProgramUniformMatrix4dv(uint program, int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -1959,7 +1911,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix4dv(uint program, int location, int count, bool transpose, ref double value)
+		public void ProgramUniformMatrix4dv(uint program, int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -1968,12 +1920,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix4fvNative(uint program, int location, int count, bool transpose, float* value)
+		internal void ProgramUniformMatrix4fvNative(uint program, int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, float*, void>)funcTable[54])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, float*, void>)funcTable[54])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[54])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[54])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1981,7 +1933,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix4fv(uint program, int location, int count, bool transpose, float* value)
+		public void ProgramUniformMatrix4fv(uint program, int location, uint count, bool transpose, float* value)
 		{
 			ProgramUniformMatrix4fvNative(program, location, count, transpose, value);
 		}
@@ -1990,7 +1942,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix4fv(uint program, int location, int count, bool transpose, Span<float> value)
+		public void ProgramUniformMatrix4fv(uint program, int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -2002,7 +1954,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix4fv(uint program, int location, int count, bool transpose, ref float value)
+		public void ProgramUniformMatrix4fv(uint program, int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -2011,12 +1963,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix4x2dvNative(uint program, int location, int count, bool transpose, double* value)
+		internal void ProgramUniformMatrix4x2dvNative(uint program, int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, double*, void>)funcTable[55])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, double*, void>)funcTable[55])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[55])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[55])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -2024,7 +1976,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix4x2dv(uint program, int location, int count, bool transpose, double* value)
+		public void ProgramUniformMatrix4x2dv(uint program, int location, uint count, bool transpose, double* value)
 		{
 			ProgramUniformMatrix4x2dvNative(program, location, count, transpose, value);
 		}
@@ -2033,7 +1985,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix4x2dv(uint program, int location, int count, bool transpose, Span<double> value)
+		public void ProgramUniformMatrix4x2dv(uint program, int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -2045,7 +1997,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix4x2dv(uint program, int location, int count, bool transpose, ref double value)
+		public void ProgramUniformMatrix4x2dv(uint program, int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -2054,12 +2006,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix4x2fvNative(uint program, int location, int count, bool transpose, float* value)
+		internal void ProgramUniformMatrix4x2fvNative(uint program, int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, float*, void>)funcTable[56])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, float*, void>)funcTable[56])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[56])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[56])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -2067,7 +2019,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix4x2fv(uint program, int location, int count, bool transpose, float* value)
+		public void ProgramUniformMatrix4x2fv(uint program, int location, uint count, bool transpose, float* value)
 		{
 			ProgramUniformMatrix4x2fvNative(program, location, count, transpose, value);
 		}
@@ -2076,7 +2028,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix4x2fv(uint program, int location, int count, bool transpose, Span<float> value)
+		public void ProgramUniformMatrix4x2fv(uint program, int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -2088,7 +2040,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix4x2fv(uint program, int location, int count, bool transpose, ref float value)
+		public void ProgramUniformMatrix4x2fv(uint program, int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -2097,12 +2049,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix4x3dvNative(uint program, int location, int count, bool transpose, double* value)
+		internal void ProgramUniformMatrix4x3dvNative(uint program, int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, double*, void>)funcTable[57])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, double*, void>)funcTable[57])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[57])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[57])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -2110,7 +2062,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix4x3dv(uint program, int location, int count, bool transpose, double* value)
+		public void ProgramUniformMatrix4x3dv(uint program, int location, uint count, bool transpose, double* value)
 		{
 			ProgramUniformMatrix4x3dvNative(program, location, count, transpose, value);
 		}
@@ -2119,7 +2071,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix4x3dv(uint program, int location, int count, bool transpose, Span<double> value)
+		public void ProgramUniformMatrix4x3dv(uint program, int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -2131,7 +2083,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix4x3dv(uint program, int location, int count, bool transpose, ref double value)
+		public void ProgramUniformMatrix4x3dv(uint program, int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -2140,12 +2092,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformMatrix4x3fvNative(uint program, int location, int count, bool transpose, float* value)
+		internal void ProgramUniformMatrix4x3fvNative(uint program, int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, float*, void>)funcTable[58])(program, location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, float*, void>)funcTable[58])(program, location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, byte, nint, void>)funcTable[58])(program, location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, byte, nint, void>)funcTable[58])(program, location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -2153,7 +2105,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix4x3fv(uint program, int location, int count, bool transpose, float* value)
+		public void ProgramUniformMatrix4x3fv(uint program, int location, uint count, bool transpose, float* value)
 		{
 			ProgramUniformMatrix4x3fvNative(program, location, count, transpose, value);
 		}
@@ -2162,7 +2114,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix4x3fv(uint program, int location, int count, bool transpose, Span<float> value)
+		public void ProgramUniformMatrix4x3fv(uint program, int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -2174,7 +2126,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void ProgramUniformMatrix4x3fv(uint program, int location, int count, bool transpose, ref float value)
+		public void ProgramUniformMatrix4x3fv(uint program, int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{

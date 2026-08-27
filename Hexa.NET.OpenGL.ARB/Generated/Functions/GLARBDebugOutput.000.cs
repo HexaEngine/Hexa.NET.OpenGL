@@ -57,12 +57,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DebugMessageControlARBNative(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, int count, uint* ids, bool enabled)
+		internal void DebugMessageControlARBNative(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, uint count, uint* ids, bool enabled)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, GLDebugSeverity, int, uint*, byte, void>)funcTable[1])(source, type, severity, count, ids, *((byte*)(&enabled)));
+			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, GLDebugSeverity, uint, uint*, byte, void>)funcTable[1])(source, type, severity, count, ids, *((byte*)(&enabled)));
 			#else
-			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, GLDebugSeverity, int, nint, byte, void>)funcTable[1])(source, type, severity, count, (nint)ids, *((byte*)(&enabled)));
+			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, GLDebugSeverity, uint, nint, byte, void>)funcTable[1])(source, type, severity, count, (nint)ids, *((byte*)(&enabled)));
 			#endif
 		}
 
@@ -70,7 +70,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
-		public void DebugMessageControlARB(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, int count, uint* ids, bool enabled)
+		public void DebugMessageControlARB(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, uint count, uint* ids, bool enabled)
 		{
 			DebugMessageControlARBNative(source, type, severity, count, ids, enabled);
 		}
@@ -79,7 +79,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
-		public void DebugMessageControlARB(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, int count, Span<uint> ids, bool enabled)
+		public void DebugMessageControlARB(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, uint count, Span<uint> ids, bool enabled)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -91,7 +91,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
-		public void DebugMessageControlARB(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, int count, ref uint ids, bool enabled)
+		public void DebugMessageControlARB(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, uint count, ref uint ids, bool enabled)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -100,12 +100,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DebugMessageInsertARBNative(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, int length, byte* buf)
+		internal void DebugMessageInsertARBNative(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, uint length, byte* buf)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, uint, GLDebugSeverity, int, byte*, void>)funcTable[2])(source, type, id, severity, length, buf);
+			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, uint, GLDebugSeverity, uint, byte*, void>)funcTable[2])(source, type, id, severity, length, buf);
 			#else
-			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, uint, GLDebugSeverity, int, nint, void>)funcTable[2])(source, type, id, severity, length, (nint)buf);
+			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, uint, GLDebugSeverity, uint, nint, void>)funcTable[2])(source, type, id, severity, length, (nint)buf);
 			#endif
 		}
 
@@ -113,7 +113,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
-		public void DebugMessageInsertARB(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, int length, byte* buf)
+		public void DebugMessageInsertARB(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, uint length, byte* buf)
 		{
 			DebugMessageInsertARBNative(source, type, id, severity, length, buf);
 		}
@@ -122,7 +122,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
-		public void DebugMessageInsertARB(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, int length, string buf)
+		public void DebugMessageInsertARB(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, uint length, string buf)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -152,7 +152,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
-		public void DebugMessageInsertARB(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, int length, Span<byte> buf)
+		public void DebugMessageInsertARB(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, uint length, Span<byte> buf)
 		{
 			fixed (byte* pbuf0 = buf)
 			{
@@ -164,7 +164,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
-		public void DebugMessageInsertARB(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, int length, ref byte buf)
+		public void DebugMessageInsertARB(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, uint length, ref byte buf)
 		{
 			fixed (byte* pbuf0 = &buf)
 			{
@@ -173,12 +173,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal uint GetDebugMessageLogARBNative(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, int* lengths, byte* messageLog)
+		internal uint GetDebugMessageLogARBNative(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<uint, int, GLDebugSource, GLDebugType, uint*, GLDebugSeverity, int*, byte*, uint>)funcTable[3])(count, bufSize, sources, types, ids, severities, lengths, messageLog);
+			return ((delegate* unmanaged[Cdecl]<uint, uint, GLDebugSource*, GLDebugType*, uint*, GLDebugSeverity*, uint*, byte*, uint>)funcTable[3])(count, bufSize, sources, types, ids, severities, lengths, messageLog);
 			#else
-			return (uint)((delegate* unmanaged[Cdecl]<uint, int, GLDebugSource, GLDebugType, nint, GLDebugSeverity, nint, nint, uint>)funcTable[3])(count, bufSize, sources, types, (nint)ids, severities, (nint)lengths, (nint)messageLog);
+			return (uint)((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, nint, nint, nint, nint, uint>)funcTable[3])(count, bufSize, (nint)sources, (nint)types, (nint)ids, (nint)severities, (nint)lengths, (nint)messageLog);
 			#endif
 		}
 
@@ -186,7 +186,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
-		public uint GetDebugMessageLogARB(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, types, ids, severities, lengths, messageLog);
 			return ret;
@@ -196,7 +196,91 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
-		public uint GetDebugMessageLogARB(uint count, int bufSize, GLDebugSource sources, GLDebugType types, Span<uint> ids, GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, ids, severities, lengths, messageLog);
+				return ret;
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, ids, severities, lengths, messageLog);
+				return ret;
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, ids, severities, lengths, messageLog);
+				return ret;
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, ids, severities, lengths, messageLog);
+				return ret;
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, ids, severities, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, ids, severities, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -209,7 +293,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
-		public uint GetDebugMessageLogARB(uint count, int bufSize, GLDebugSource sources, GLDebugType types, ref uint ids, GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -222,11 +306,113 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
-		public uint GetDebugMessageLogARB(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
-			fixed (int* plengths0 = lengths)
+			fixed (GLDebugSource* psources0 = sources)
 			{
-				uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, types, ids, severities, plengths0, messageLog);
+				fixed (uint* pids1 = ids)
+				{
+					uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, pids1, severities, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, pids1, severities, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, pids1, severities, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, pids1, severities, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (uint* pids2 = ids)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, pids2, severities, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, pids2, severities, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSeverity* pseverities0 = severities)
+			{
+				uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, types, ids, pseverities0, lengths, messageLog);
 				return ret;
 			}
 		}
@@ -235,11 +421,11 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
-		public uint GetDebugMessageLogARB(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
 		{
-			fixed (int* plengths0 = &lengths)
+			fixed (GLDebugSeverity* pseverities0 = &severities)
 			{
-				uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, types, ids, severities, plengths0, messageLog);
+				uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, types, ids, pseverities0, lengths, messageLog);
 				return ret;
 			}
 		}
@@ -248,13 +434,115 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
-		public uint GetDebugMessageLogARB(uint count, int bufSize, GLDebugSource sources, GLDebugType types, Span<uint> ids, GLDebugSeverity severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, ids, pseverities1, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, ids, pseverities1, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, ids, pseverities1, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, ids, pseverities1, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, ids, pseverities2, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, ids, pseverities2, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
-				fixed (int* plengths1 = lengths)
+				fixed (GLDebugSeverity* pseverities1 = severities)
 				{
-					uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, types, pids0, severities, plengths1, messageLog);
+					uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, types, pids0, pseverities1, lengths, messageLog);
 					return ret;
 				}
 			}
@@ -264,11 +552,275 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
-		public uint GetDebugMessageLogARB(uint count, int bufSize, GLDebugSource sources, GLDebugType types, ref uint ids, GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
-				fixed (int* plengths1 = &lengths)
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, types, pids0, pseverities1, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, pids1, pseverities2, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, pids1, pseverities2, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, pids1, pseverities2, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, pids1, pseverities2, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (uint* pids2 = ids)
+					{
+						fixed (GLDebugSeverity* pseverities3 = severities)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, lengths, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						fixed (GLDebugSeverity* pseverities3 = &severities)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, lengths, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
+		{
+			fixed (uint* plengths0 = lengths)
+			{
+				uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, types, ids, severities, plengths0, messageLog);
+				return ret;
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
+		{
+			fixed (uint* plengths0 = &lengths)
+			{
+				uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, types, ids, severities, plengths0, messageLog);
+				return ret;
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (uint* plengths1 = lengths)
+				{
+					uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, ids, severities, plengths1, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (uint* plengths1 = &lengths)
+				{
+					uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, ids, severities, plengths1, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (uint* plengths1 = lengths)
+				{
+					uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, ids, severities, plengths1, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (uint* plengths1 = &lengths)
+				{
+					uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, ids, severities, plengths1, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (uint* plengths2 = lengths)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, ids, severities, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (uint* plengths2 = &lengths)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, ids, severities, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
+		{
+			fixed (uint* pids0 = ids)
+			{
+				fixed (uint* plengths1 = lengths)
 				{
 					uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, types, pids0, severities, plengths1, messageLog);
 					return ret;
@@ -280,7 +832,471 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
-		public uint GetDebugMessageLogARB(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, int* lengths, string messageLog)
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
+		{
+			fixed (uint* pids0 = &ids)
+			{
+				fixed (uint* plengths1 = &lengths)
+				{
+					uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, types, pids0, severities, plengths1, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (uint* plengths2 = lengths)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, pids1, severities, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (uint* plengths2 = &lengths)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, pids1, severities, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (uint* plengths2 = lengths)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, pids1, severities, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (uint* plengths2 = &lengths)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, pids1, severities, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (uint* pids2 = ids)
+					{
+						fixed (uint* plengths3 = lengths)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, pids2, severities, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						fixed (uint* plengths3 = &lengths)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, pids2, severities, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSeverity* pseverities0 = severities)
+			{
+				fixed (uint* plengths1 = lengths)
+				{
+					uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, types, ids, pseverities0, plengths1, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
+		{
+			fixed (GLDebugSeverity* pseverities0 = &severities)
+			{
+				fixed (uint* plengths1 = &lengths)
+				{
+					uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, types, ids, pseverities0, plengths1, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (uint* plengths2 = lengths)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, ids, pseverities1, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (uint* plengths2 = &lengths)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, ids, pseverities1, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (uint* plengths2 = lengths)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, ids, pseverities1, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (uint* plengths2 = &lengths)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, ids, pseverities1, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						fixed (uint* plengths3 = lengths)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, ids, pseverities2, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						fixed (uint* plengths3 = &lengths)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, ids, pseverities2, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
+		{
+			fixed (uint* pids0 = ids)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (uint* plengths2 = lengths)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, types, pids0, pseverities1, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
+		{
+			fixed (uint* pids0 = &ids)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (uint* plengths2 = &lengths)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, types, pids0, pseverities1, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						fixed (uint* plengths3 = lengths)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, pids1, pseverities2, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						fixed (uint* plengths3 = &lengths)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, pids1, pseverities2, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						fixed (uint* plengths3 = lengths)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, pids1, pseverities2, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						fixed (uint* plengths3 = &lengths)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, pids1, pseverities2, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (uint* pids2 = ids)
+					{
+						fixed (GLDebugSeverity* pseverities3 = severities)
+						{
+							fixed (uint* plengths4 = lengths)
+							{
+								uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, plengths4, messageLog);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						fixed (GLDebugSeverity* pseverities3 = &severities)
+						{
+							fixed (uint* plengths4 = &lengths)
+							{
+								uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, plengths4, messageLog);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, string messageLog)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -311,7 +1327,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
-		public uint GetDebugMessageLogARB(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (byte* pmessageLog0 = messageLog)
 			{
@@ -324,7 +1340,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
-		public uint GetDebugMessageLogARB(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (byte* pmessageLog0 = &messageLog)
 			{
@@ -337,7 +1353,109 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
-		public uint GetDebugMessageLogARB(uint count, int bufSize, GLDebugSource sources, GLDebugType types, Span<uint> ids, GLDebugSeverity severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (byte* pmessageLog1 = messageLog)
+				{
+					uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, ids, severities, lengths, pmessageLog1);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (byte* pmessageLog1 = &messageLog)
+				{
+					uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, ids, severities, lengths, pmessageLog1);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, uint* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (byte* pmessageLog1 = messageLog)
+				{
+					uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, ids, severities, lengths, pmessageLog1);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, uint* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (byte* pmessageLog1 = &messageLog)
+				{
+					uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, ids, severities, lengths, pmessageLog1);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, uint* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (byte* pmessageLog2 = messageLog)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, ids, severities, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, uint* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (byte* pmessageLog2 = &messageLog)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, ids, severities, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -353,7 +1471,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
-		public uint GetDebugMessageLogARB(uint count, int bufSize, GLDebugSource sources, GLDebugType types, ref uint ids, GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -369,9 +1487,457 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
-		public uint GetDebugMessageLogARB(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, uint* lengths, Span<byte> messageLog)
 		{
-			fixed (int* plengths0 = lengths)
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (byte* pmessageLog2 = messageLog)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, pids1, severities, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, uint* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (byte* pmessageLog2 = &messageLog)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, pids1, severities, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, uint* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (byte* pmessageLog2 = messageLog)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, pids1, severities, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, uint* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (byte* pmessageLog2 = &messageLog)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, pids1, severities, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, uint* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (uint* pids2 = ids)
+					{
+						fixed (byte* pmessageLog3 = messageLog)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, pids2, severities, lengths, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, uint* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						fixed (byte* pmessageLog3 = &messageLog)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, pids2, severities, lengths, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, uint* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSeverity* pseverities0 = severities)
+			{
+				fixed (byte* pmessageLog1 = messageLog)
+				{
+					uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, types, ids, pseverities0, lengths, pmessageLog1);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, uint* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSeverity* pseverities0 = &severities)
+			{
+				fixed (byte* pmessageLog1 = &messageLog)
+				{
+					uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, types, ids, pseverities0, lengths, pmessageLog1);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, uint* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (byte* pmessageLog2 = messageLog)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, ids, pseverities1, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, uint* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (byte* pmessageLog2 = &messageLog)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, ids, pseverities1, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, uint* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (byte* pmessageLog2 = messageLog)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, ids, pseverities1, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, uint* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (byte* pmessageLog2 = &messageLog)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, ids, pseverities1, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, uint* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						fixed (byte* pmessageLog3 = messageLog)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, ids, pseverities2, lengths, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, uint* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						fixed (byte* pmessageLog3 = &messageLog)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, ids, pseverities2, lengths, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, uint* lengths, Span<byte> messageLog)
+		{
+			fixed (uint* pids0 = ids)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (byte* pmessageLog2 = messageLog)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, types, pids0, pseverities1, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, uint* lengths, ref byte messageLog)
+		{
+			fixed (uint* pids0 = &ids)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (byte* pmessageLog2 = &messageLog)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, types, pids0, pseverities1, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, uint* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						fixed (byte* pmessageLog3 = messageLog)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, pids1, pseverities2, lengths, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, uint* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						fixed (byte* pmessageLog3 = &messageLog)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, pids1, pseverities2, lengths, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, uint* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						fixed (byte* pmessageLog3 = messageLog)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, pids1, pseverities2, lengths, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, uint* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						fixed (byte* pmessageLog3 = &messageLog)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, pids1, pseverities2, lengths, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, uint* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (uint* pids2 = ids)
+					{
+						fixed (GLDebugSeverity* pseverities3 = severities)
+						{
+							fixed (byte* pmessageLog4 = messageLog)
+							{
+								uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, lengths, pmessageLog4);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, uint* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						fixed (GLDebugSeverity* pseverities3 = &severities)
+						{
+							fixed (byte* pmessageLog4 = &messageLog)
+							{
+								uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, lengths, pmessageLog4);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<uint> lengths, Span<byte> messageLog)
+		{
+			fixed (uint* plengths0 = lengths)
 			{
 				fixed (byte* pmessageLog1 = messageLog)
 				{
@@ -385,9 +1951,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
-		public uint GetDebugMessageLogARB(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref uint lengths, ref byte messageLog)
 		{
-			fixed (int* plengths0 = &lengths)
+			fixed (uint* plengths0 = &lengths)
 			{
 				fixed (byte* pmessageLog1 = &messageLog)
 				{
@@ -401,11 +1967,131 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
-		public uint GetDebugMessageLogARB(uint count, int bufSize, GLDebugSource sources, GLDebugType types, Span<uint> ids, GLDebugSeverity severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<uint> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (uint* plengths1 = lengths)
+				{
+					fixed (byte* pmessageLog2 = messageLog)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, ids, severities, plengths1, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref uint lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (uint* plengths1 = &lengths)
+				{
+					fixed (byte* pmessageLog2 = &messageLog)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, ids, severities, plengths1, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<uint> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (uint* plengths1 = lengths)
+				{
+					fixed (byte* pmessageLog2 = messageLog)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, ids, severities, plengths1, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref uint lengths, ref byte messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (uint* plengths1 = &lengths)
+				{
+					fixed (byte* pmessageLog2 = &messageLog)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, ids, severities, plengths1, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<uint> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (uint* plengths2 = lengths)
+					{
+						fixed (byte* pmessageLog3 = messageLog)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, ids, severities, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref uint lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (uint* plengths2 = &lengths)
+					{
+						fixed (byte* pmessageLog3 = &messageLog)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, ids, severities, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
-				fixed (int* plengths1 = lengths)
+				fixed (uint* plengths1 = lengths)
 				{
 					fixed (byte* pmessageLog2 = messageLog)
 					{
@@ -420,16 +2106,530 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
-		public uint GetDebugMessageLogARB(uint count, int bufSize, GLDebugSource sources, GLDebugType types, ref uint ids, GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
-				fixed (int* plengths1 = &lengths)
+				fixed (uint* plengths1 = &lengths)
 				{
 					fixed (byte* pmessageLog2 = &messageLog)
 					{
 						uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, types, pids0, severities, plengths1, pmessageLog2);
 						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (uint* plengths2 = lengths)
+					{
+						fixed (byte* pmessageLog3 = messageLog)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, pids1, severities, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (uint* plengths2 = &lengths)
+					{
+						fixed (byte* pmessageLog3 = &messageLog)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, pids1, severities, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (uint* plengths2 = lengths)
+					{
+						fixed (byte* pmessageLog3 = messageLog)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, pids1, severities, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, ref byte messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (uint* plengths2 = &lengths)
+					{
+						fixed (byte* pmessageLog3 = &messageLog)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, pids1, severities, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (uint* pids2 = ids)
+					{
+						fixed (uint* plengths3 = lengths)
+						{
+							fixed (byte* pmessageLog4 = messageLog)
+							{
+								uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, pids2, severities, plengths3, pmessageLog4);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						fixed (uint* plengths3 = &lengths)
+						{
+							fixed (byte* pmessageLog4 = &messageLog)
+							{
+								uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, pids2, severities, plengths3, pmessageLog4);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<uint> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSeverity* pseverities0 = severities)
+			{
+				fixed (uint* plengths1 = lengths)
+				{
+					fixed (byte* pmessageLog2 = messageLog)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, types, ids, pseverities0, plengths1, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref uint lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSeverity* pseverities0 = &severities)
+			{
+				fixed (uint* plengths1 = &lengths)
+				{
+					fixed (byte* pmessageLog2 = &messageLog)
+					{
+						uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, types, ids, pseverities0, plengths1, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<uint> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (uint* plengths2 = lengths)
+					{
+						fixed (byte* pmessageLog3 = messageLog)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, ids, pseverities1, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref uint lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (uint* plengths2 = &lengths)
+					{
+						fixed (byte* pmessageLog3 = &messageLog)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, ids, pseverities1, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<uint> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (uint* plengths2 = lengths)
+					{
+						fixed (byte* pmessageLog3 = messageLog)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, ids, pseverities1, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref uint lengths, ref byte messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (uint* plengths2 = &lengths)
+					{
+						fixed (byte* pmessageLog3 = &messageLog)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, ids, pseverities1, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<uint> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						fixed (uint* plengths3 = lengths)
+						{
+							fixed (byte* pmessageLog4 = messageLog)
+							{
+								uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, ids, pseverities2, plengths3, pmessageLog4);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref uint lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						fixed (uint* plengths3 = &lengths)
+						{
+							fixed (byte* pmessageLog4 = &messageLog)
+							{
+								uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, ids, pseverities2, plengths3, pmessageLog4);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<uint> lengths, Span<byte> messageLog)
+		{
+			fixed (uint* pids0 = ids)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (uint* plengths2 = lengths)
+					{
+						fixed (byte* pmessageLog3 = messageLog)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, types, pids0, pseverities1, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref uint lengths, ref byte messageLog)
+		{
+			fixed (uint* pids0 = &ids)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (uint* plengths2 = &lengths)
+					{
+						fixed (byte* pmessageLog3 = &messageLog)
+						{
+							uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, types, pids0, pseverities1, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<uint> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						fixed (uint* plengths3 = lengths)
+						{
+							fixed (byte* pmessageLog4 = messageLog)
+							{
+								uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, pids1, pseverities2, plengths3, pmessageLog4);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref uint lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						fixed (uint* plengths3 = &lengths)
+						{
+							fixed (byte* pmessageLog4 = &messageLog)
+							{
+								uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, types, pids1, pseverities2, plengths3, pmessageLog4);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<uint> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						fixed (uint* plengths3 = lengths)
+						{
+							fixed (byte* pmessageLog4 = messageLog)
+							{
+								uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, pids1, pseverities2, plengths3, pmessageLog4);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref uint lengths, ref byte messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						fixed (uint* plengths3 = &lengths)
+						{
+							fixed (byte* pmessageLog4 = &messageLog)
+							{
+								uint ret = GetDebugMessageLogARBNative(count, bufSize, sources, ptypes0, pids1, pseverities2, plengths3, pmessageLog4);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<uint> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (uint* pids2 = ids)
+					{
+						fixed (GLDebugSeverity* pseverities3 = severities)
+						{
+							fixed (uint* plengths4 = lengths)
+							{
+								fixed (byte* pmessageLog5 = messageLog)
+								{
+									uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, plengths4, pmessageLog5);
+									return ret;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_debug_output</remarks>
+		public uint GetDebugMessageLogARB(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref uint lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						fixed (GLDebugSeverity* pseverities3 = &severities)
+						{
+							fixed (uint* plengths4 = &lengths)
+							{
+								fixed (byte* pmessageLog5 = &messageLog)
+								{
+									uint ret = GetDebugMessageLogARBNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, plengths4, pmessageLog5);
+									return ret;
+								}
+							}
+						}
 					}
 				}
 			}

@@ -122,12 +122,12 @@ namespace Hexa.NET.OpenGL.AMD
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform1i64vNVNative(uint program, int location, int count, long* value)
+		internal void ProgramUniform1i64vNVNative(uint program, int location, uint count, long* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, long*, void>)funcTable[3])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, long*, void>)funcTable[3])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[3])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[3])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -135,7 +135,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void ProgramUniform1i64vNV(uint program, int location, int count, long* value)
+		public void ProgramUniform1i64vNV(uint program, int location, uint count, long* value)
 		{
 			ProgramUniform1i64vNVNative(program, location, count, value);
 		}
@@ -144,7 +144,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void ProgramUniform1i64vNV(uint program, int location, int count, Span<long> value)
+		public void ProgramUniform1i64vNV(uint program, int location, uint count, Span<long> value)
 		{
 			fixed (long* pvalue0 = value)
 			{
@@ -156,7 +156,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void ProgramUniform1i64vNV(uint program, int location, int count, ref long value)
+		public void ProgramUniform1i64vNV(uint program, int location, uint count, ref long value)
 		{
 			fixed (long* pvalue0 = &value)
 			{
@@ -184,12 +184,12 @@ namespace Hexa.NET.OpenGL.AMD
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform1ui64vNVNative(uint program, int location, int count, ulong* value)
+		internal void ProgramUniform1ui64vNVNative(uint program, int location, uint count, ulong* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, ulong*, void>)funcTable[5])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, ulong*, void>)funcTable[5])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[5])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[5])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -197,7 +197,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void ProgramUniform1ui64vNV(uint program, int location, int count, ulong* value)
+		public void ProgramUniform1ui64vNV(uint program, int location, uint count, ulong* value)
 		{
 			ProgramUniform1ui64vNVNative(program, location, count, value);
 		}
@@ -206,7 +206,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void ProgramUniform1ui64vNV(uint program, int location, int count, Span<ulong> value)
+		public void ProgramUniform1ui64vNV(uint program, int location, uint count, Span<ulong> value)
 		{
 			fixed (ulong* pvalue0 = value)
 			{
@@ -218,7 +218,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void ProgramUniform1ui64vNV(uint program, int location, int count, ref ulong value)
+		public void ProgramUniform1ui64vNV(uint program, int location, uint count, ref ulong value)
 		{
 			fixed (ulong* pvalue0 = &value)
 			{
@@ -246,12 +246,12 @@ namespace Hexa.NET.OpenGL.AMD
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform2i64vNVNative(uint program, int location, int count, long* value)
+		internal void ProgramUniform2i64vNVNative(uint program, int location, uint count, long* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, long*, void>)funcTable[7])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, long*, void>)funcTable[7])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[7])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[7])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -259,7 +259,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void ProgramUniform2i64vNV(uint program, int location, int count, long* value)
+		public void ProgramUniform2i64vNV(uint program, int location, uint count, long* value)
 		{
 			ProgramUniform2i64vNVNative(program, location, count, value);
 		}
@@ -268,7 +268,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void ProgramUniform2i64vNV(uint program, int location, int count, Span<long> value)
+		public void ProgramUniform2i64vNV(uint program, int location, uint count, Span<long> value)
 		{
 			fixed (long* pvalue0 = value)
 			{
@@ -280,7 +280,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void ProgramUniform2i64vNV(uint program, int location, int count, ref long value)
+		public void ProgramUniform2i64vNV(uint program, int location, uint count, ref long value)
 		{
 			fixed (long* pvalue0 = &value)
 			{
@@ -308,12 +308,12 @@ namespace Hexa.NET.OpenGL.AMD
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform2ui64vNVNative(uint program, int location, int count, ulong* value)
+		internal void ProgramUniform2ui64vNVNative(uint program, int location, uint count, ulong* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, ulong*, void>)funcTable[9])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, ulong*, void>)funcTable[9])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[9])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[9])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -321,7 +321,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void ProgramUniform2ui64vNV(uint program, int location, int count, ulong* value)
+		public void ProgramUniform2ui64vNV(uint program, int location, uint count, ulong* value)
 		{
 			ProgramUniform2ui64vNVNative(program, location, count, value);
 		}
@@ -330,7 +330,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void ProgramUniform2ui64vNV(uint program, int location, int count, Span<ulong> value)
+		public void ProgramUniform2ui64vNV(uint program, int location, uint count, Span<ulong> value)
 		{
 			fixed (ulong* pvalue0 = value)
 			{
@@ -342,7 +342,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void ProgramUniform2ui64vNV(uint program, int location, int count, ref ulong value)
+		public void ProgramUniform2ui64vNV(uint program, int location, uint count, ref ulong value)
 		{
 			fixed (ulong* pvalue0 = &value)
 			{
@@ -370,12 +370,12 @@ namespace Hexa.NET.OpenGL.AMD
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform3i64vNVNative(uint program, int location, int count, long* value)
+		internal void ProgramUniform3i64vNVNative(uint program, int location, uint count, long* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, long*, void>)funcTable[11])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, long*, void>)funcTable[11])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[11])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[11])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -383,7 +383,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void ProgramUniform3i64vNV(uint program, int location, int count, long* value)
+		public void ProgramUniform3i64vNV(uint program, int location, uint count, long* value)
 		{
 			ProgramUniform3i64vNVNative(program, location, count, value);
 		}
@@ -392,7 +392,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void ProgramUniform3i64vNV(uint program, int location, int count, Span<long> value)
+		public void ProgramUniform3i64vNV(uint program, int location, uint count, Span<long> value)
 		{
 			fixed (long* pvalue0 = value)
 			{
@@ -404,7 +404,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void ProgramUniform3i64vNV(uint program, int location, int count, ref long value)
+		public void ProgramUniform3i64vNV(uint program, int location, uint count, ref long value)
 		{
 			fixed (long* pvalue0 = &value)
 			{
@@ -432,12 +432,12 @@ namespace Hexa.NET.OpenGL.AMD
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform3ui64vNVNative(uint program, int location, int count, ulong* value)
+		internal void ProgramUniform3ui64vNVNative(uint program, int location, uint count, ulong* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, ulong*, void>)funcTable[13])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, ulong*, void>)funcTable[13])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[13])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[13])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -445,7 +445,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void ProgramUniform3ui64vNV(uint program, int location, int count, ulong* value)
+		public void ProgramUniform3ui64vNV(uint program, int location, uint count, ulong* value)
 		{
 			ProgramUniform3ui64vNVNative(program, location, count, value);
 		}
@@ -454,7 +454,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void ProgramUniform3ui64vNV(uint program, int location, int count, Span<ulong> value)
+		public void ProgramUniform3ui64vNV(uint program, int location, uint count, Span<ulong> value)
 		{
 			fixed (ulong* pvalue0 = value)
 			{
@@ -466,7 +466,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void ProgramUniform3ui64vNV(uint program, int location, int count, ref ulong value)
+		public void ProgramUniform3ui64vNV(uint program, int location, uint count, ref ulong value)
 		{
 			fixed (ulong* pvalue0 = &value)
 			{
@@ -494,12 +494,12 @@ namespace Hexa.NET.OpenGL.AMD
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform4i64vNVNative(uint program, int location, int count, long* value)
+		internal void ProgramUniform4i64vNVNative(uint program, int location, uint count, long* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, long*, void>)funcTable[15])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, long*, void>)funcTable[15])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[15])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[15])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -507,7 +507,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void ProgramUniform4i64vNV(uint program, int location, int count, long* value)
+		public void ProgramUniform4i64vNV(uint program, int location, uint count, long* value)
 		{
 			ProgramUniform4i64vNVNative(program, location, count, value);
 		}
@@ -516,7 +516,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void ProgramUniform4i64vNV(uint program, int location, int count, Span<long> value)
+		public void ProgramUniform4i64vNV(uint program, int location, uint count, Span<long> value)
 		{
 			fixed (long* pvalue0 = value)
 			{
@@ -528,7 +528,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void ProgramUniform4i64vNV(uint program, int location, int count, ref long value)
+		public void ProgramUniform4i64vNV(uint program, int location, uint count, ref long value)
 		{
 			fixed (long* pvalue0 = &value)
 			{
@@ -556,12 +556,12 @@ namespace Hexa.NET.OpenGL.AMD
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniform4ui64vNVNative(uint program, int location, int count, ulong* value)
+		internal void ProgramUniform4ui64vNVNative(uint program, int location, uint count, ulong* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, ulong*, void>)funcTable[17])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, ulong*, void>)funcTable[17])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[17])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[17])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -569,7 +569,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void ProgramUniform4ui64vNV(uint program, int location, int count, ulong* value)
+		public void ProgramUniform4ui64vNV(uint program, int location, uint count, ulong* value)
 		{
 			ProgramUniform4ui64vNVNative(program, location, count, value);
 		}
@@ -578,7 +578,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void ProgramUniform4ui64vNV(uint program, int location, int count, Span<ulong> value)
+		public void ProgramUniform4ui64vNV(uint program, int location, uint count, Span<ulong> value)
 		{
 			fixed (ulong* pvalue0 = value)
 			{
@@ -590,7 +590,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void ProgramUniform4ui64vNV(uint program, int location, int count, ref ulong value)
+		public void ProgramUniform4ui64vNV(uint program, int location, uint count, ref ulong value)
 		{
 			fixed (ulong* pvalue0 = &value)
 			{
@@ -618,12 +618,12 @@ namespace Hexa.NET.OpenGL.AMD
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform1i64vNVNative(int location, int count, long* value)
+		internal void Uniform1i64vNVNative(int location, uint count, long* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, long*, void>)funcTable[19])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, long*, void>)funcTable[19])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[19])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[19])(location, count, (nint)value);
 			#endif
 		}
 
@@ -631,7 +631,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void Uniform1i64vNV(int location, int count, long* value)
+		public void Uniform1i64vNV(int location, uint count, long* value)
 		{
 			Uniform1i64vNVNative(location, count, value);
 		}
@@ -640,7 +640,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void Uniform1i64vNV(int location, int count, Span<long> value)
+		public void Uniform1i64vNV(int location, uint count, Span<long> value)
 		{
 			fixed (long* pvalue0 = value)
 			{
@@ -652,7 +652,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void Uniform1i64vNV(int location, int count, ref long value)
+		public void Uniform1i64vNV(int location, uint count, ref long value)
 		{
 			fixed (long* pvalue0 = &value)
 			{
@@ -680,12 +680,12 @@ namespace Hexa.NET.OpenGL.AMD
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform1ui64vNVNative(int location, int count, ulong* value)
+		internal void Uniform1ui64vNVNative(int location, uint count, ulong* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, ulong*, void>)funcTable[21])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, ulong*, void>)funcTable[21])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[21])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[21])(location, count, (nint)value);
 			#endif
 		}
 
@@ -693,7 +693,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void Uniform1ui64vNV(int location, int count, ulong* value)
+		public void Uniform1ui64vNV(int location, uint count, ulong* value)
 		{
 			Uniform1ui64vNVNative(location, count, value);
 		}
@@ -702,7 +702,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void Uniform1ui64vNV(int location, int count, Span<ulong> value)
+		public void Uniform1ui64vNV(int location, uint count, Span<ulong> value)
 		{
 			fixed (ulong* pvalue0 = value)
 			{
@@ -714,7 +714,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void Uniform1ui64vNV(int location, int count, ref ulong value)
+		public void Uniform1ui64vNV(int location, uint count, ref ulong value)
 		{
 			fixed (ulong* pvalue0 = &value)
 			{
@@ -742,12 +742,12 @@ namespace Hexa.NET.OpenGL.AMD
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform2i64vNVNative(int location, int count, long* value)
+		internal void Uniform2i64vNVNative(int location, uint count, long* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, long*, void>)funcTable[23])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, long*, void>)funcTable[23])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[23])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[23])(location, count, (nint)value);
 			#endif
 		}
 
@@ -755,7 +755,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void Uniform2i64vNV(int location, int count, long* value)
+		public void Uniform2i64vNV(int location, uint count, long* value)
 		{
 			Uniform2i64vNVNative(location, count, value);
 		}
@@ -764,7 +764,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void Uniform2i64vNV(int location, int count, Span<long> value)
+		public void Uniform2i64vNV(int location, uint count, Span<long> value)
 		{
 			fixed (long* pvalue0 = value)
 			{
@@ -776,7 +776,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void Uniform2i64vNV(int location, int count, ref long value)
+		public void Uniform2i64vNV(int location, uint count, ref long value)
 		{
 			fixed (long* pvalue0 = &value)
 			{
@@ -804,12 +804,12 @@ namespace Hexa.NET.OpenGL.AMD
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform2ui64vNVNative(int location, int count, ulong* value)
+		internal void Uniform2ui64vNVNative(int location, uint count, ulong* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, ulong*, void>)funcTable[25])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, ulong*, void>)funcTable[25])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[25])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[25])(location, count, (nint)value);
 			#endif
 		}
 
@@ -817,7 +817,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void Uniform2ui64vNV(int location, int count, ulong* value)
+		public void Uniform2ui64vNV(int location, uint count, ulong* value)
 		{
 			Uniform2ui64vNVNative(location, count, value);
 		}
@@ -826,7 +826,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void Uniform2ui64vNV(int location, int count, Span<ulong> value)
+		public void Uniform2ui64vNV(int location, uint count, Span<ulong> value)
 		{
 			fixed (ulong* pvalue0 = value)
 			{
@@ -838,7 +838,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void Uniform2ui64vNV(int location, int count, ref ulong value)
+		public void Uniform2ui64vNV(int location, uint count, ref ulong value)
 		{
 			fixed (ulong* pvalue0 = &value)
 			{
@@ -866,12 +866,12 @@ namespace Hexa.NET.OpenGL.AMD
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform3i64vNVNative(int location, int count, long* value)
+		internal void Uniform3i64vNVNative(int location, uint count, long* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, long*, void>)funcTable[27])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, long*, void>)funcTable[27])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[27])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[27])(location, count, (nint)value);
 			#endif
 		}
 
@@ -879,7 +879,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void Uniform3i64vNV(int location, int count, long* value)
+		public void Uniform3i64vNV(int location, uint count, long* value)
 		{
 			Uniform3i64vNVNative(location, count, value);
 		}
@@ -888,7 +888,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void Uniform3i64vNV(int location, int count, Span<long> value)
+		public void Uniform3i64vNV(int location, uint count, Span<long> value)
 		{
 			fixed (long* pvalue0 = value)
 			{
@@ -900,7 +900,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void Uniform3i64vNV(int location, int count, ref long value)
+		public void Uniform3i64vNV(int location, uint count, ref long value)
 		{
 			fixed (long* pvalue0 = &value)
 			{
@@ -928,12 +928,12 @@ namespace Hexa.NET.OpenGL.AMD
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform3ui64vNVNative(int location, int count, ulong* value)
+		internal void Uniform3ui64vNVNative(int location, uint count, ulong* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, ulong*, void>)funcTable[29])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, ulong*, void>)funcTable[29])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[29])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[29])(location, count, (nint)value);
 			#endif
 		}
 
@@ -941,7 +941,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void Uniform3ui64vNV(int location, int count, ulong* value)
+		public void Uniform3ui64vNV(int location, uint count, ulong* value)
 		{
 			Uniform3ui64vNVNative(location, count, value);
 		}
@@ -950,7 +950,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void Uniform3ui64vNV(int location, int count, Span<ulong> value)
+		public void Uniform3ui64vNV(int location, uint count, Span<ulong> value)
 		{
 			fixed (ulong* pvalue0 = value)
 			{
@@ -962,7 +962,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void Uniform3ui64vNV(int location, int count, ref ulong value)
+		public void Uniform3ui64vNV(int location, uint count, ref ulong value)
 		{
 			fixed (ulong* pvalue0 = &value)
 			{
@@ -990,12 +990,12 @@ namespace Hexa.NET.OpenGL.AMD
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform4i64vNVNative(int location, int count, long* value)
+		internal void Uniform4i64vNVNative(int location, uint count, long* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, long*, void>)funcTable[31])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, long*, void>)funcTable[31])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[31])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[31])(location, count, (nint)value);
 			#endif
 		}
 
@@ -1003,7 +1003,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void Uniform4i64vNV(int location, int count, long* value)
+		public void Uniform4i64vNV(int location, uint count, long* value)
 		{
 			Uniform4i64vNVNative(location, count, value);
 		}
@@ -1012,7 +1012,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void Uniform4i64vNV(int location, int count, Span<long> value)
+		public void Uniform4i64vNV(int location, uint count, Span<long> value)
 		{
 			fixed (long* pvalue0 = value)
 			{
@@ -1024,7 +1024,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void Uniform4i64vNV(int location, int count, ref long value)
+		public void Uniform4i64vNV(int location, uint count, ref long value)
 		{
 			fixed (long* pvalue0 = &value)
 			{
@@ -1052,12 +1052,12 @@ namespace Hexa.NET.OpenGL.AMD
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform4ui64vNVNative(int location, int count, ulong* value)
+		internal void Uniform4ui64vNVNative(int location, uint count, ulong* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, ulong*, void>)funcTable[33])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, ulong*, void>)funcTable[33])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[33])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[33])(location, count, (nint)value);
 			#endif
 		}
 
@@ -1065,7 +1065,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void Uniform4ui64vNV(int location, int count, ulong* value)
+		public void Uniform4ui64vNV(int location, uint count, ulong* value)
 		{
 			Uniform4ui64vNVNative(location, count, value);
 		}
@@ -1074,7 +1074,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void Uniform4ui64vNV(int location, int count, Span<ulong> value)
+		public void Uniform4ui64vNV(int location, uint count, Span<ulong> value)
 		{
 			fixed (ulong* pvalue0 = value)
 			{
@@ -1086,7 +1086,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_shader5<br/>GL_AMD_gpu_shader_int64</remarks>
-		public void Uniform4ui64vNV(int location, int count, ref ulong value)
+		public void Uniform4ui64vNV(int location, uint count, ref ulong value)
 		{
 			fixed (ulong* pvalue0 = &value)
 			{

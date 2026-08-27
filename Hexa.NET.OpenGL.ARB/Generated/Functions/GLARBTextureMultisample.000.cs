@@ -78,12 +78,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexImage2DMultisampleNative(GLTextureTarget target, int samples, GLInternalFormat internalformat, int width, int height, bool fixedsamplelocations)
+		internal void TexImage2DMultisampleNative(GLTextureTarget target, uint samples, GLInternalFormat internalformat, uint width, uint height, bool fixedsamplelocations)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLInternalFormat, int, int, byte, void>)funcTable[2])(target, samples, internalformat, width, height, *((byte*)(&fixedsamplelocations)));
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, uint, GLInternalFormat, uint, uint, byte, void>)funcTable[2])(target, samples, internalformat, width, height, *((byte*)(&fixedsamplelocations)));
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLInternalFormat, int, int, byte, void>)funcTable[2])(target, samples, internalformat, width, height, *((byte*)(&fixedsamplelocations)));
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, uint, GLInternalFormat, uint, uint, byte, void>)funcTable[2])(target, samples, internalformat, width, height, *((byte*)(&fixedsamplelocations)));
 			#endif
 		}
 
@@ -91,18 +91,18 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Establish the data storage, format, dimensions, and number of samples of a multisample texture's image
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.2 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_texture_multisample</remarks>
-		public void TexImage2DMultisample(GLTextureTarget target, int samples, GLInternalFormat internalformat, int width, int height, bool fixedsamplelocations)
+		public void TexImage2DMultisample(GLTextureTarget target, uint samples, GLInternalFormat internalformat, uint width, uint height, bool fixedsamplelocations)
 		{
 			TexImage2DMultisampleNative(target, samples, internalformat, width, height, fixedsamplelocations);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexImage3DMultisampleNative(GLTextureTarget target, int samples, GLInternalFormat internalformat, int width, int height, int depth, bool fixedsamplelocations)
+		internal void TexImage3DMultisampleNative(GLTextureTarget target, uint samples, GLInternalFormat internalformat, uint width, uint height, uint depth, bool fixedsamplelocations)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLInternalFormat, int, int, int, byte, void>)funcTable[3])(target, samples, internalformat, width, height, depth, *((byte*)(&fixedsamplelocations)));
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, uint, GLInternalFormat, uint, uint, uint, byte, void>)funcTable[3])(target, samples, internalformat, width, height, depth, *((byte*)(&fixedsamplelocations)));
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLInternalFormat, int, int, int, byte, void>)funcTable[3])(target, samples, internalformat, width, height, depth, *((byte*)(&fixedsamplelocations)));
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, uint, GLInternalFormat, uint, uint, uint, byte, void>)funcTable[3])(target, samples, internalformat, width, height, depth, *((byte*)(&fixedsamplelocations)));
 			#endif
 		}
 
@@ -110,7 +110,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Establish the data storage, format, dimensions, and number of samples of a multisample texture's image
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.2 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_texture_multisample</remarks>
-		public void TexImage3DMultisample(GLTextureTarget target, int samples, GLInternalFormat internalformat, int width, int height, int depth, bool fixedsamplelocations)
+		public void TexImage3DMultisample(GLTextureTarget target, uint samples, GLInternalFormat internalformat, uint width, uint height, uint depth, bool fixedsamplelocations)
 		{
 			TexImage3DMultisampleNative(target, samples, internalformat, width, height, depth, fixedsamplelocations);
 		}

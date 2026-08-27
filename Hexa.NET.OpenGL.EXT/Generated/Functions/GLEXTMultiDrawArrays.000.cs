@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.EXT
 	public unsafe partial class GLEXTMultiDrawArrays
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiDrawArraysEXTNative(GLPrimitiveType mode, int* first, int* count, int primcount)
+		internal void MultiDrawArraysEXTNative(GLPrimitiveType mode, int* first, uint* count, uint primcount)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int*, int*, int, void>)funcTable[0])(mode, first, count, primcount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int*, uint*, uint, void>)funcTable[0])(mode, first, count, primcount);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, nint, int, void>)funcTable[0])(mode, (nint)first, (nint)count, primcount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, nint, uint, void>)funcTable[0])(mode, (nint)first, (nint)count, primcount);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_multi_draw_arrays</remarks>
-		public void MultiDrawArraysEXT(GLPrimitiveType mode, int* first, int* count, int primcount)
+		public void MultiDrawArraysEXT(GLPrimitiveType mode, int* first, uint* count, uint primcount)
 		{
 			MultiDrawArraysEXTNative(mode, first, count, primcount);
 		}
@@ -39,7 +39,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_multi_draw_arrays</remarks>
-		public void MultiDrawArraysEXT(GLPrimitiveType mode, Span<int> first, int* count, int primcount)
+		public void MultiDrawArraysEXT(GLPrimitiveType mode, Span<int> first, uint* count, uint primcount)
 		{
 			fixed (int* pfirst0 = first)
 			{
@@ -51,7 +51,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_multi_draw_arrays</remarks>
-		public void MultiDrawArraysEXT(GLPrimitiveType mode, ref int first, int* count, int primcount)
+		public void MultiDrawArraysEXT(GLPrimitiveType mode, ref int first, uint* count, uint primcount)
 		{
 			fixed (int* pfirst0 = &first)
 			{
@@ -63,9 +63,9 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_multi_draw_arrays</remarks>
-		public void MultiDrawArraysEXT(GLPrimitiveType mode, int* first, Span<int> count, int primcount)
+		public void MultiDrawArraysEXT(GLPrimitiveType mode, int* first, Span<uint> count, uint primcount)
 		{
-			fixed (int* pcount0 = count)
+			fixed (uint* pcount0 = count)
 			{
 				MultiDrawArraysEXTNative(mode, first, pcount0, primcount);
 			}
@@ -75,9 +75,9 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_multi_draw_arrays</remarks>
-		public void MultiDrawArraysEXT(GLPrimitiveType mode, int* first, ref int count, int primcount)
+		public void MultiDrawArraysEXT(GLPrimitiveType mode, int* first, ref uint count, uint primcount)
 		{
-			fixed (int* pcount0 = &count)
+			fixed (uint* pcount0 = &count)
 			{
 				MultiDrawArraysEXTNative(mode, first, pcount0, primcount);
 			}
@@ -87,11 +87,11 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_multi_draw_arrays</remarks>
-		public void MultiDrawArraysEXT(GLPrimitiveType mode, Span<int> first, Span<int> count, int primcount)
+		public void MultiDrawArraysEXT(GLPrimitiveType mode, Span<int> first, Span<uint> count, uint primcount)
 		{
 			fixed (int* pfirst0 = first)
 			{
-				fixed (int* pcount1 = count)
+				fixed (uint* pcount1 = count)
 				{
 					MultiDrawArraysEXTNative(mode, pfirst0, pcount1, primcount);
 				}
@@ -102,11 +102,11 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_multi_draw_arrays</remarks>
-		public void MultiDrawArraysEXT(GLPrimitiveType mode, ref int first, ref int count, int primcount)
+		public void MultiDrawArraysEXT(GLPrimitiveType mode, ref int first, ref uint count, uint primcount)
 		{
 			fixed (int* pfirst0 = &first)
 			{
-				fixed (int* pcount1 = &count)
+				fixed (uint* pcount1 = &count)
 				{
 					MultiDrawArraysEXTNative(mode, pfirst0, pcount1, primcount);
 				}
@@ -114,12 +114,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiDrawElementsEXTNative(GLPrimitiveType mode, int* count, GLDrawElementsType type, void** indices, int primcount)
+		internal void MultiDrawElementsEXTNative(GLPrimitiveType mode, uint* count, GLDrawElementsType type, void** indices, uint primcount)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int*, GLDrawElementsType, void**, int, void>)funcTable[1])(mode, count, type, indices, primcount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint*, GLDrawElementsType, void**, uint, void>)funcTable[1])(mode, count, type, indices, primcount);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, GLDrawElementsType, nint, int, void>)funcTable[1])(mode, (nint)count, type, (nint)indices, primcount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, GLDrawElementsType, nint, uint, void>)funcTable[1])(mode, (nint)count, type, (nint)indices, primcount);
 			#endif
 		}
 
@@ -127,7 +127,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_multi_draw_arrays</remarks>
-		public void MultiDrawElementsEXT(GLPrimitiveType mode, int* count, GLDrawElementsType type, void** indices, int primcount)
+		public void MultiDrawElementsEXT(GLPrimitiveType mode, uint* count, GLDrawElementsType type, void** indices, uint primcount)
 		{
 			MultiDrawElementsEXTNative(mode, count, type, indices, primcount);
 		}
@@ -136,9 +136,9 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_multi_draw_arrays</remarks>
-		public void MultiDrawElementsEXT(GLPrimitiveType mode, Span<int> count, GLDrawElementsType type, void** indices, int primcount)
+		public void MultiDrawElementsEXT(GLPrimitiveType mode, Span<uint> count, GLDrawElementsType type, void** indices, uint primcount)
 		{
-			fixed (int* pcount0 = count)
+			fixed (uint* pcount0 = count)
 			{
 				MultiDrawElementsEXTNative(mode, pcount0, type, indices, primcount);
 			}
@@ -148,9 +148,9 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_multi_draw_arrays</remarks>
-		public void MultiDrawElementsEXT(GLPrimitiveType mode, ref int count, GLDrawElementsType type, void** indices, int primcount)
+		public void MultiDrawElementsEXT(GLPrimitiveType mode, ref uint count, GLDrawElementsType type, void** indices, uint primcount)
 		{
-			fixed (int* pcount0 = &count)
+			fixed (uint* pcount0 = &count)
 			{
 				MultiDrawElementsEXTNative(mode, pcount0, type, indices, primcount);
 			}

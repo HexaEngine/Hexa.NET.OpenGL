@@ -36,12 +36,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MatrixIndexPointerARBNative(int size, GLMatrixIndexPointerTypeARB type, int stride, void* pointer)
+		internal void MatrixIndexPointerARBNative(int size, GLMatrixIndexPointerTypeARB type, uint stride, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLMatrixIndexPointerTypeARB, int, void*, void>)funcTable[1])(size, type, stride, pointer);
+			((delegate* unmanaged[Cdecl]<int, GLMatrixIndexPointerTypeARB, uint, void*, void>)funcTable[1])(size, type, stride, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<int, GLMatrixIndexPointerTypeARB, int, nint, void>)funcTable[1])(size, type, stride, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<int, GLMatrixIndexPointerTypeARB, uint, nint, void>)funcTable[1])(size, type, stride, (nint)pointer);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_matrix_palette</remarks>
-		public void MatrixIndexPointerARB(int size, GLMatrixIndexPointerTypeARB type, int stride, void* pointer)
+		public void MatrixIndexPointerARB(int size, GLMatrixIndexPointerTypeARB type, uint stride, void* pointer)
 		{
 			MatrixIndexPointerARBNative(size, type, stride, pointer);
 		}
@@ -58,7 +58,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_matrix_palette</remarks>
-		public void MatrixIndexPointerARB(int size, GLMatrixIndexPointerTypeARB type, int stride, nint pointer)
+		public void MatrixIndexPointerARB(int size, GLMatrixIndexPointerTypeARB type, uint stride, nint pointer)
 		{
 			MatrixIndexPointerARBNative(size, type, stride, (void*)pointer);
 		}
@@ -67,7 +67,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_matrix_palette</remarks>
-		public void MatrixIndexPointerARB<TPointer>(int size, GLMatrixIndexPointerTypeARB type, int stride, Span<TPointer> pointer) where TPointer : unmanaged
+		public void MatrixIndexPointerARB<TPointer>(int size, GLMatrixIndexPointerTypeARB type, uint stride, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{

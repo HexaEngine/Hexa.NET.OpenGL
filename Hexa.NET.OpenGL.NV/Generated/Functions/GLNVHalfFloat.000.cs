@@ -1257,12 +1257,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexAttribs1hvNVNative(uint index, int n, Half* v)
+		internal void VertexAttribs1hvNVNative(uint index, uint n, Half* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, Half*, void>)funcTable[40])(index, n, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, Half*, void>)funcTable[40])(index, n, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[40])(index, n, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[40])(index, n, (nint)v);
 			#endif
 		}
 
@@ -1270,7 +1270,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_half_float</remarks>
-		public void VertexAttribs1hvNV(uint index, int n, Half* v)
+		public void VertexAttribs1hvNV(uint index, uint n, Half* v)
 		{
 			VertexAttribs1hvNVNative(index, n, v);
 		}
@@ -1279,7 +1279,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_half_float</remarks>
-		public void VertexAttribs1hvNV(uint index, int n, Span<Half> v)
+		public void VertexAttribs1hvNV(uint index, uint n, Span<Half> v)
 		{
 			fixed (Half* pv0 = v)
 			{
@@ -1291,7 +1291,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_half_float</remarks>
-		public void VertexAttribs1hvNV(uint index, int n, ref Half v)
+		public void VertexAttribs1hvNV(uint index, uint n, ref Half v)
 		{
 			fixed (Half* pv0 = &v)
 			{
@@ -1300,12 +1300,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexAttribs2hvNVNative(uint index, int n, Half* v)
+		internal void VertexAttribs2hvNVNative(uint index, uint n, Half* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, Half*, void>)funcTable[41])(index, n, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, Half*, void>)funcTable[41])(index, n, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[41])(index, n, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[41])(index, n, (nint)v);
 			#endif
 		}
 
@@ -1313,7 +1313,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_half_float</remarks>
-		public void VertexAttribs2hvNV(uint index, int n, Half* v)
+		public void VertexAttribs2hvNV(uint index, uint n, Half* v)
 		{
 			VertexAttribs2hvNVNative(index, n, v);
 		}
@@ -1322,7 +1322,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_half_float</remarks>
-		public void VertexAttribs2hvNV(uint index, int n, Span<Half> v)
+		public void VertexAttribs2hvNV(uint index, uint n, Span<Half> v)
 		{
 			fixed (Half* pv0 = v)
 			{
@@ -1334,7 +1334,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_half_float</remarks>
-		public void VertexAttribs2hvNV(uint index, int n, ref Half v)
+		public void VertexAttribs2hvNV(uint index, uint n, ref Half v)
 		{
 			fixed (Half* pv0 = &v)
 			{
@@ -1343,12 +1343,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexAttribs3hvNVNative(uint index, int n, Half* v)
+		internal void VertexAttribs3hvNVNative(uint index, uint n, Half* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, Half*, void>)funcTable[42])(index, n, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, Half*, void>)funcTable[42])(index, n, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[42])(index, n, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[42])(index, n, (nint)v);
 			#endif
 		}
 
@@ -1356,7 +1356,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_half_float</remarks>
-		public void VertexAttribs3hvNV(uint index, int n, Half* v)
+		public void VertexAttribs3hvNV(uint index, uint n, Half* v)
 		{
 			VertexAttribs3hvNVNative(index, n, v);
 		}
@@ -1365,7 +1365,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_half_float</remarks>
-		public void VertexAttribs3hvNV(uint index, int n, Span<Half> v)
+		public void VertexAttribs3hvNV(uint index, uint n, Span<Half> v)
 		{
 			fixed (Half* pv0 = v)
 			{
@@ -1377,7 +1377,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_half_float</remarks>
-		public void VertexAttribs3hvNV(uint index, int n, ref Half v)
+		public void VertexAttribs3hvNV(uint index, uint n, ref Half v)
 		{
 			fixed (Half* pv0 = &v)
 			{
@@ -1386,12 +1386,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexAttribs4hvNVNative(uint index, int n, Half* v)
+		internal void VertexAttribs4hvNVNative(uint index, uint n, Half* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, Half*, void>)funcTable[43])(index, n, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, Half*, void>)funcTable[43])(index, n, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[43])(index, n, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[43])(index, n, (nint)v);
 			#endif
 		}
 
@@ -1399,7 +1399,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_half_float</remarks>
-		public void VertexAttribs4hvNV(uint index, int n, Half* v)
+		public void VertexAttribs4hvNV(uint index, uint n, Half* v)
 		{
 			VertexAttribs4hvNVNative(index, n, v);
 		}
@@ -1408,7 +1408,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_half_float</remarks>
-		public void VertexAttribs4hvNV(uint index, int n, Span<Half> v)
+		public void VertexAttribs4hvNV(uint index, uint n, Span<Half> v)
 		{
 			fixed (Half* pv0 = v)
 			{
@@ -1420,7 +1420,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_half_float</remarks>
-		public void VertexAttribs4hvNV(uint index, int n, ref Half v)
+		public void VertexAttribs4hvNV(uint index, uint n, ref Half v)
 		{
 			fixed (Half* pv0 = &v)
 			{

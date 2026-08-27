@@ -18,12 +18,12 @@ namespace Hexa.NET.OpenGL
 	{
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CreateVertexArraysNative(int n, uint* arrays)
+		internal void CreateVertexArraysNative(uint n, uint* arrays)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[152])(n, arrays);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[152])(n, arrays);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[152])(n, (nint)arrays);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[152])(n, (nint)arrays);
 			#endif
 		}
 
@@ -31,7 +31,7 @@ namespace Hexa.NET.OpenGL
 		/// Create vertex array objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateVertexArrays(int n, uint* arrays)
+		public void CreateVertexArrays(uint n, uint* arrays)
 		{
 			CreateVertexArraysNative(n, arrays);
 		}
@@ -40,7 +40,7 @@ namespace Hexa.NET.OpenGL
 		/// Create vertex array objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateVertexArrays(int n, Span<uint> arrays)
+		public void CreateVertexArrays(uint n, Span<uint> arrays)
 		{
 			fixed (uint* parrays0 = arrays)
 			{
@@ -52,7 +52,7 @@ namespace Hexa.NET.OpenGL
 		/// Create vertex array objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateVertexArrays(int n, ref uint arrays)
+		public void CreateVertexArrays(uint n, ref uint arrays)
 		{
 			fixed (uint* parrays0 = &arrays)
 			{
@@ -120,12 +120,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DebugMessageControlNative(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, int count, uint* ids, bool enabled)
+		internal void DebugMessageControlNative(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, uint count, uint* ids, bool enabled)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, GLDebugSeverity, int, uint*, byte, void>)funcTable[155])(source, type, severity, count, ids, *((byte*)(&enabled)));
+			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, GLDebugSeverity, uint, uint*, byte, void>)funcTable[155])(source, type, severity, count, ids, *((byte*)(&enabled)));
 			#else
-			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, GLDebugSeverity, int, nint, byte, void>)funcTable[155])(source, type, severity, count, (nint)ids, *((byte*)(&enabled)));
+			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, GLDebugSeverity, uint, nint, byte, void>)funcTable[155])(source, type, severity, count, (nint)ids, *((byte*)(&enabled)));
 			#endif
 		}
 
@@ -133,7 +133,7 @@ namespace Hexa.NET.OpenGL
 		/// Control the reporting of debug messages in a debug context
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void DebugMessageControl(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, int count, uint* ids, bool enabled)
+		public void DebugMessageControl(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, uint count, uint* ids, bool enabled)
 		{
 			DebugMessageControlNative(source, type, severity, count, ids, enabled);
 		}
@@ -142,7 +142,7 @@ namespace Hexa.NET.OpenGL
 		/// Control the reporting of debug messages in a debug context
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void DebugMessageControl(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, int count, Span<uint> ids, bool enabled)
+		public void DebugMessageControl(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, uint count, Span<uint> ids, bool enabled)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -154,7 +154,7 @@ namespace Hexa.NET.OpenGL
 		/// Control the reporting of debug messages in a debug context
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void DebugMessageControl(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, int count, ref uint ids, bool enabled)
+		public void DebugMessageControl(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, uint count, ref uint ids, bool enabled)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -163,12 +163,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DebugMessageInsertNative(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, int length, byte* buf)
+		internal void DebugMessageInsertNative(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, uint length, byte* buf)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, uint, GLDebugSeverity, int, byte*, void>)funcTable[156])(source, type, id, severity, length, buf);
+			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, uint, GLDebugSeverity, uint, byte*, void>)funcTable[156])(source, type, id, severity, length, buf);
 			#else
-			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, uint, GLDebugSeverity, int, nint, void>)funcTable[156])(source, type, id, severity, length, (nint)buf);
+			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, uint, GLDebugSeverity, uint, nint, void>)funcTable[156])(source, type, id, severity, length, (nint)buf);
 			#endif
 		}
 
@@ -176,7 +176,7 @@ namespace Hexa.NET.OpenGL
 		/// Inject an application-supplied message into the debug message queue
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void DebugMessageInsert(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, int length, byte* buf)
+		public void DebugMessageInsert(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, uint length, byte* buf)
 		{
 			DebugMessageInsertNative(source, type, id, severity, length, buf);
 		}
@@ -185,7 +185,7 @@ namespace Hexa.NET.OpenGL
 		/// Inject an application-supplied message into the debug message queue
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void DebugMessageInsert(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, int length, string buf)
+		public void DebugMessageInsert(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, uint length, string buf)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -215,7 +215,7 @@ namespace Hexa.NET.OpenGL
 		/// Inject an application-supplied message into the debug message queue
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void DebugMessageInsert(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, int length, Span<byte> buf)
+		public void DebugMessageInsert(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, uint length, Span<byte> buf)
 		{
 			fixed (byte* pbuf0 = buf)
 			{
@@ -227,7 +227,7 @@ namespace Hexa.NET.OpenGL
 		/// Inject an application-supplied message into the debug message queue
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void DebugMessageInsert(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, int length, ref byte buf)
+		public void DebugMessageInsert(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, uint length, ref byte buf)
 		{
 			fixed (byte* pbuf0 = &buf)
 			{
@@ -236,12 +236,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteBuffersNative(int n, uint* buffers)
+		internal void DeleteBuffersNative(uint n, uint* buffers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[157])(n, buffers);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[157])(n, buffers);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[157])(n, (nint)buffers);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[157])(n, (nint)buffers);
 			#endif
 		}
 
@@ -249,7 +249,7 @@ namespace Hexa.NET.OpenGL
 		/// Delete named buffer objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void DeleteBuffers(int n, uint* buffers)
+		public void DeleteBuffers(uint n, uint* buffers)
 		{
 			DeleteBuffersNative(n, buffers);
 		}
@@ -258,16 +258,7 @@ namespace Hexa.NET.OpenGL
 		/// Delete named buffer objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void DeleteBuffer(uint buffer)
-		{
-			DeleteBuffersNative(1, &buffer);
-		}
-
-		/// <summary>
-		/// Delete named buffer objects
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void DeleteBuffers(int n, Span<uint> buffers)
+		public void DeleteBuffers(uint n, Span<uint> buffers)
 		{
 			fixed (uint* pbuffers0 = buffers)
 			{
@@ -279,7 +270,7 @@ namespace Hexa.NET.OpenGL
 		/// Delete named buffer objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void DeleteBuffers(int n, ref uint buffers)
+		public void DeleteBuffers(uint n, ref uint buffers)
 		{
 			fixed (uint* pbuffers0 = &buffers)
 			{
@@ -288,12 +279,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteFramebuffersNative(int n, uint* framebuffers)
+		internal void DeleteFramebuffersNative(uint n, uint* framebuffers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[158])(n, framebuffers);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[158])(n, framebuffers);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[158])(n, (nint)framebuffers);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[158])(n, (nint)framebuffers);
 			#endif
 		}
 
@@ -301,7 +292,7 @@ namespace Hexa.NET.OpenGL
 		/// Delete framebuffer objects
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
-		public void DeleteFramebuffers(int n, uint* framebuffers)
+		public void DeleteFramebuffers(uint n, uint* framebuffers)
 		{
 			DeleteFramebuffersNative(n, framebuffers);
 		}
@@ -310,16 +301,7 @@ namespace Hexa.NET.OpenGL
 		/// Delete framebuffer objects
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
-		public void DeleteFramebuffer(uint framebuffer)
-		{
-			DeleteFramebuffersNative(1, &framebuffer);
-		}
-
-		/// <summary>
-		/// Delete framebuffer objects
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
-		public void DeleteFramebuffers(int n, Span<uint> framebuffers)
+		public void DeleteFramebuffers(uint n, Span<uint> framebuffers)
 		{
 			fixed (uint* pframebuffers0 = framebuffers)
 			{
@@ -331,7 +313,7 @@ namespace Hexa.NET.OpenGL
 		/// Delete framebuffer objects
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
-		public void DeleteFramebuffers(int n, ref uint framebuffers)
+		public void DeleteFramebuffers(uint n, ref uint framebuffers)
 		{
 			fixed (uint* pframebuffers0 = &framebuffers)
 			{
@@ -340,12 +322,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteListsNative(uint list, int range)
+		internal void DeleteListsNative(uint list, uint range)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, void>)funcTable[159])(list, range);
+			((delegate* unmanaged[Cdecl]<uint, uint, void>)funcTable[159])(list, range);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, void>)funcTable[159])(list, range);
+			((delegate* unmanaged[Cdecl]<uint, uint, void>)funcTable[159])(list, range);
 			#endif
 		}
 
@@ -353,7 +335,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void DeleteLists(uint list, int range)
+		public void DeleteLists(uint list, uint range)
 		{
 			DeleteListsNative(list, range);
 		}
@@ -378,12 +360,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteProgramPipelinesNative(int n, uint* pipelines)
+		internal void DeleteProgramPipelinesNative(uint n, uint* pipelines)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[161])(n, pipelines);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[161])(n, pipelines);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[161])(n, (nint)pipelines);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[161])(n, (nint)pipelines);
 			#endif
 		}
 
@@ -391,7 +373,7 @@ namespace Hexa.NET.OpenGL
 		/// Delete program pipeline objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void DeleteProgramPipelines(int n, uint* pipelines)
+		public void DeleteProgramPipelines(uint n, uint* pipelines)
 		{
 			DeleteProgramPipelinesNative(n, pipelines);
 		}
@@ -400,16 +382,7 @@ namespace Hexa.NET.OpenGL
 		/// Delete program pipeline objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void DeleteProgramPipeline(uint pipeline)
-		{
-			DeleteProgramPipelinesNative(1, &pipeline);
-		}
-
-		/// <summary>
-		/// Delete program pipeline objects
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void DeleteProgramPipelines(int n, Span<uint> pipelines)
+		public void DeleteProgramPipelines(uint n, Span<uint> pipelines)
 		{
 			fixed (uint* ppipelines0 = pipelines)
 			{
@@ -421,7 +394,7 @@ namespace Hexa.NET.OpenGL
 		/// Delete program pipeline objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void DeleteProgramPipelines(int n, ref uint pipelines)
+		public void DeleteProgramPipelines(uint n, ref uint pipelines)
 		{
 			fixed (uint* ppipelines0 = &pipelines)
 			{
@@ -430,12 +403,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteQueriesNative(int n, uint* ids)
+		internal void DeleteQueriesNative(uint n, uint* ids)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[162])(n, ids);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[162])(n, ids);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[162])(n, (nint)ids);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[162])(n, (nint)ids);
 			#endif
 		}
 
@@ -443,7 +416,7 @@ namespace Hexa.NET.OpenGL
 		/// Delete named query objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void DeleteQueries(int n, uint* ids)
+		public void DeleteQueries(uint n, uint* ids)
 		{
 			DeleteQueriesNative(n, ids);
 		}
@@ -452,16 +425,7 @@ namespace Hexa.NET.OpenGL
 		/// Delete named query objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void DeleteQuerie(uint id)
-		{
-			DeleteQueriesNative(1, &id);
-		}
-
-		/// <summary>
-		/// Delete named query objects
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void DeleteQueries(int n, Span<uint> ids)
+		public void DeleteQueries(uint n, Span<uint> ids)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -473,7 +437,7 @@ namespace Hexa.NET.OpenGL
 		/// Delete named query objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void DeleteQueries(int n, ref uint ids)
+		public void DeleteQueries(uint n, ref uint ids)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -482,12 +446,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteRenderbuffersNative(int n, uint* renderbuffers)
+		internal void DeleteRenderbuffersNative(uint n, uint* renderbuffers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[163])(n, renderbuffers);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[163])(n, renderbuffers);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[163])(n, (nint)renderbuffers);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[163])(n, (nint)renderbuffers);
 			#endif
 		}
 
@@ -495,7 +459,7 @@ namespace Hexa.NET.OpenGL
 		/// Delete renderbuffer objects
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
-		public void DeleteRenderbuffers(int n, uint* renderbuffers)
+		public void DeleteRenderbuffers(uint n, uint* renderbuffers)
 		{
 			DeleteRenderbuffersNative(n, renderbuffers);
 		}
@@ -504,16 +468,7 @@ namespace Hexa.NET.OpenGL
 		/// Delete renderbuffer objects
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
-		public void DeleteRenderbuffer(uint renderbuffer)
-		{
-			DeleteRenderbuffersNative(1, &renderbuffer);
-		}
-
-		/// <summary>
-		/// Delete renderbuffer objects
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
-		public void DeleteRenderbuffers(int n, Span<uint> renderbuffers)
+		public void DeleteRenderbuffers(uint n, Span<uint> renderbuffers)
 		{
 			fixed (uint* prenderbuffers0 = renderbuffers)
 			{
@@ -525,7 +480,7 @@ namespace Hexa.NET.OpenGL
 		/// Delete renderbuffer objects
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
-		public void DeleteRenderbuffers(int n, ref uint renderbuffers)
+		public void DeleteRenderbuffers(uint n, ref uint renderbuffers)
 		{
 			fixed (uint* prenderbuffers0 = &renderbuffers)
 			{
@@ -534,12 +489,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteSamplersNative(int count, uint* samplers)
+		internal void DeleteSamplersNative(uint count, uint* samplers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[164])(count, samplers);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[164])(count, samplers);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[164])(count, (nint)samplers);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[164])(count, (nint)samplers);
 			#endif
 		}
 
@@ -547,7 +502,7 @@ namespace Hexa.NET.OpenGL
 		/// Delete named sampler objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_sampler_objects</remarks>
-		public void DeleteSamplers(int count, uint* samplers)
+		public void DeleteSamplers(uint count, uint* samplers)
 		{
 			DeleteSamplersNative(count, samplers);
 		}
@@ -556,16 +511,7 @@ namespace Hexa.NET.OpenGL
 		/// Delete named sampler objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_sampler_objects</remarks>
-		public void DeleteSampler(uint sampler)
-		{
-			DeleteSamplersNative(1, &sampler);
-		}
-
-		/// <summary>
-		/// Delete named sampler objects
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_sampler_objects</remarks>
-		public void DeleteSamplers(int count, Span<uint> samplers)
+		public void DeleteSamplers(uint count, Span<uint> samplers)
 		{
 			fixed (uint* psamplers0 = samplers)
 			{
@@ -577,7 +523,7 @@ namespace Hexa.NET.OpenGL
 		/// Delete named sampler objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_sampler_objects</remarks>
-		public void DeleteSamplers(int count, ref uint samplers)
+		public void DeleteSamplers(uint count, ref uint samplers)
 		{
 			fixed (uint* psamplers0 = &samplers)
 			{
@@ -624,12 +570,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteTexturesNative(int n, uint* textures)
+		internal void DeleteTexturesNative(uint n, uint* textures)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[167])(n, textures);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[167])(n, textures);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[167])(n, (nint)textures);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[167])(n, (nint)textures);
 			#endif
 		}
 
@@ -637,7 +583,7 @@ namespace Hexa.NET.OpenGL
 		/// Delete named textures
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void DeleteTextures(int n, uint* textures)
+		public void DeleteTextures(uint n, uint* textures)
 		{
 			DeleteTexturesNative(n, textures);
 		}
@@ -646,16 +592,7 @@ namespace Hexa.NET.OpenGL
 		/// Delete named textures
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void DeleteTexture(uint texture)
-		{
-			DeleteTexturesNative(1, &texture);
-		}
-
-		/// <summary>
-		/// Delete named textures
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void DeleteTextures(int n, Span<uint> textures)
+		public void DeleteTextures(uint n, Span<uint> textures)
 		{
 			fixed (uint* ptextures0 = textures)
 			{
@@ -667,7 +604,7 @@ namespace Hexa.NET.OpenGL
 		/// Delete named textures
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void DeleteTextures(int n, ref uint textures)
+		public void DeleteTextures(uint n, ref uint textures)
 		{
 			fixed (uint* ptextures0 = &textures)
 			{
@@ -676,12 +613,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteTransformFeedbacksNative(int n, uint* ids)
+		internal void DeleteTransformFeedbacksNative(uint n, uint* ids)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[168])(n, ids);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[168])(n, ids);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[168])(n, (nint)ids);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[168])(n, (nint)ids);
 			#endif
 		}
 
@@ -689,7 +626,7 @@ namespace Hexa.NET.OpenGL
 		/// Delete transform feedback objects
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
-		public void DeleteTransformFeedbacks(int n, uint* ids)
+		public void DeleteTransformFeedbacks(uint n, uint* ids)
 		{
 			DeleteTransformFeedbacksNative(n, ids);
 		}
@@ -698,16 +635,7 @@ namespace Hexa.NET.OpenGL
 		/// Delete transform feedback objects
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
-		public void DeleteTransformFeedback(uint id)
-		{
-			DeleteTransformFeedbacksNative(1, &id);
-		}
-
-		/// <summary>
-		/// Delete transform feedback objects
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
-		public void DeleteTransformFeedbacks(int n, Span<uint> ids)
+		public void DeleteTransformFeedbacks(uint n, Span<uint> ids)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -719,7 +647,7 @@ namespace Hexa.NET.OpenGL
 		/// Delete transform feedback objects
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
-		public void DeleteTransformFeedbacks(int n, ref uint ids)
+		public void DeleteTransformFeedbacks(uint n, ref uint ids)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -728,12 +656,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteVertexArraysNative(int n, uint* arrays)
+		internal void DeleteVertexArraysNative(uint n, uint* arrays)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[169])(n, arrays);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[169])(n, arrays);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[169])(n, (nint)arrays);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[169])(n, (nint)arrays);
 			#endif
 		}
 
@@ -741,7 +669,7 @@ namespace Hexa.NET.OpenGL
 		/// Delete vertex array objects
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_array_object</remarks>
-		public void DeleteVertexArrays(int n, uint* arrays)
+		public void DeleteVertexArrays(uint n, uint* arrays)
 		{
 			DeleteVertexArraysNative(n, arrays);
 		}
@@ -750,16 +678,7 @@ namespace Hexa.NET.OpenGL
 		/// Delete vertex array objects
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_array_object</remarks>
-		public void DeleteVertexArray(uint array)
-		{
-			DeleteVertexArraysNative(1, &array);
-		}
-
-		/// <summary>
-		/// Delete vertex array objects
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_array_object</remarks>
-		public void DeleteVertexArrays(int n, Span<uint> arrays)
+		public void DeleteVertexArrays(uint n, Span<uint> arrays)
 		{
 			fixed (uint* parrays0 = arrays)
 			{
@@ -771,7 +690,7 @@ namespace Hexa.NET.OpenGL
 		/// Delete vertex array objects
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_array_object</remarks>
-		public void DeleteVertexArrays(int n, ref uint arrays)
+		public void DeleteVertexArrays(uint n, ref uint arrays)
 		{
 			fixed (uint* parrays0 = &arrays)
 			{
@@ -837,12 +756,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DepthRangeArrayvNative(uint first, int count, double* v)
+		internal void DepthRangeArrayvNative(uint first, uint count, double* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, double*, void>)funcTable[173])(first, count, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, double*, void>)funcTable[173])(first, count, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[173])(first, count, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[173])(first, count, (nint)v);
 			#endif
 		}
 
@@ -850,7 +769,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_viewport_array</remarks>
-		public void DepthRangeArrayv(uint first, int count, double* v)
+		public void DepthRangeArrayv(uint first, uint count, double* v)
 		{
 			DepthRangeArrayvNative(first, count, v);
 		}
@@ -859,7 +778,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_viewport_array</remarks>
-		public void DepthRangeArrayv(uint first, int count, Span<double> v)
+		public void DepthRangeArrayv(uint first, uint count, Span<double> v)
 		{
 			fixed (double* pv0 = v)
 			{
@@ -871,7 +790,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_viewport_array</remarks>
-		public void DepthRangeArrayv(uint first, int count, ref double v)
+		public void DepthRangeArrayv(uint first, uint count, ref double v)
 		{
 			fixed (double* pv0 = &v)
 			{
@@ -1070,12 +989,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawArraysNative(GLPrimitiveType mode, int first, int count)
+		internal void DrawArraysNative(GLPrimitiveType mode, int first, uint count)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, int, void>)funcTable[184])(mode, first, count);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, uint, void>)funcTable[184])(mode, first, count);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, int, void>)funcTable[184])(mode, first, count);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, uint, void>)funcTable[184])(mode, first, count);
 			#endif
 		}
 
@@ -1083,7 +1002,7 @@ namespace Hexa.NET.OpenGL
 		/// Render primitives from array data
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void DrawArrays(GLPrimitiveType mode, int first, int count)
+		public void DrawArrays(GLPrimitiveType mode, int first, uint count)
 		{
 			DrawArraysNative(mode, first, count);
 		}
@@ -1129,12 +1048,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawArraysInstancedNative(GLPrimitiveType mode, int first, int count, int instancecount)
+		internal void DrawArraysInstancedNative(GLPrimitiveType mode, int first, uint count, uint instancecount)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, int, int, void>)funcTable[186])(mode, first, count, instancecount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, uint, uint, void>)funcTable[186])(mode, first, count, instancecount);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, int, int, void>)funcTable[186])(mode, first, count, instancecount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, uint, uint, void>)funcTable[186])(mode, first, count, instancecount);
 			#endif
 		}
 
@@ -1142,18 +1061,18 @@ namespace Hexa.NET.OpenGL
 		/// Draw multiple instances of a range of elements
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X</remarks>
-		public void DrawArraysInstanced(GLPrimitiveType mode, int first, int count, int instancecount)
+		public void DrawArraysInstanced(GLPrimitiveType mode, int first, uint count, uint instancecount)
 		{
 			DrawArraysInstancedNative(mode, first, count, instancecount);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawArraysInstancedBaseInstanceNative(GLPrimitiveType mode, int first, int count, int instancecount, uint baseinstance)
+		internal void DrawArraysInstancedBaseInstanceNative(GLPrimitiveType mode, int first, uint count, uint instancecount, uint baseinstance)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, int, int, uint, void>)funcTable[187])(mode, first, count, instancecount, baseinstance);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, uint, uint, uint, void>)funcTable[187])(mode, first, count, instancecount, baseinstance);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, int, int, uint, void>)funcTable[187])(mode, first, count, instancecount, baseinstance);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, uint, uint, uint, void>)funcTable[187])(mode, first, count, instancecount, baseinstance);
 			#endif
 		}
 
@@ -1161,7 +1080,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.2 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_base_instance</remarks>
-		public void DrawArraysInstancedBaseInstance(GLPrimitiveType mode, int first, int count, int instancecount, uint baseinstance)
+		public void DrawArraysInstancedBaseInstance(GLPrimitiveType mode, int first, uint count, uint instancecount, uint baseinstance)
 		{
 			DrawArraysInstancedBaseInstanceNative(mode, first, count, instancecount, baseinstance);
 		}
@@ -1186,12 +1105,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawBuffersNative(int n, GLDrawBufferMode bufs)
+		internal void DrawBuffersNative(uint n, GLDrawBufferMode* bufs)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLDrawBufferMode, void>)funcTable[189])(n, bufs);
+			((delegate* unmanaged[Cdecl]<uint, GLDrawBufferMode*, void>)funcTable[189])(n, bufs);
 			#else
-			((delegate* unmanaged[Cdecl]<int, GLDrawBufferMode, void>)funcTable[189])(n, bufs);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[189])(n, (nint)bufs);
 			#endif
 		}
 
@@ -1200,18 +1119,44 @@ namespace Hexa.NET.OpenGL
 		///     into
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void DrawBuffers(int n, GLDrawBufferMode bufs)
+		public void DrawBuffers(uint n, GLDrawBufferMode* bufs)
 		{
 			DrawBuffersNative(n, bufs);
 		}
 
+		/// <summary>
+		/// Specifies a list of color buffers to be drawn
+		///     into
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void DrawBuffers(uint n, Span<GLDrawBufferMode> bufs)
+		{
+			fixed (GLDrawBufferMode* pbufs0 = bufs)
+			{
+				DrawBuffersNative(n, pbufs0);
+			}
+		}
+
+		/// <summary>
+		/// Specifies a list of color buffers to be drawn
+		///     into
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void DrawBuffers(uint n, ref GLDrawBufferMode bufs)
+		{
+			fixed (GLDrawBufferMode* pbufs0 = &bufs)
+			{
+				DrawBuffersNative(n, pbufs0);
+			}
+		}
+
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawElementsNative(GLPrimitiveType mode, int count, GLDrawElementsType type, void* indices)
+		internal void DrawElementsNative(GLPrimitiveType mode, uint count, GLDrawElementsType type, void* indices)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, GLDrawElementsType, void*, void>)funcTable[190])(mode, count, type, indices);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, GLDrawElementsType, void*, void>)funcTable[190])(mode, count, type, indices);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, GLDrawElementsType, nint, void>)funcTable[190])(mode, count, type, (nint)indices);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, GLDrawElementsType, nint, void>)funcTable[190])(mode, count, type, (nint)indices);
 			#endif
 		}
 
@@ -1219,7 +1164,7 @@ namespace Hexa.NET.OpenGL
 		/// Render primitives from array data
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void DrawElements(GLPrimitiveType mode, int count, GLDrawElementsType type, void* indices)
+		public void DrawElements(GLPrimitiveType mode, uint count, GLDrawElementsType type, void* indices)
 		{
 			DrawElementsNative(mode, count, type, indices);
 		}
@@ -1228,7 +1173,7 @@ namespace Hexa.NET.OpenGL
 		/// Render primitives from array data
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void DrawElements(GLPrimitiveType mode, int count, GLDrawElementsType type, nint indices)
+		public void DrawElements(GLPrimitiveType mode, uint count, GLDrawElementsType type, nint indices)
 		{
 			DrawElementsNative(mode, count, type, (void*)indices);
 		}
@@ -1237,7 +1182,7 @@ namespace Hexa.NET.OpenGL
 		/// Render primitives from array data
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void DrawElements<TIndices>(GLPrimitiveType mode, int count, GLDrawElementsType type, Span<TIndices> indices) where TIndices : unmanaged
+		public void DrawElements<TIndices>(GLPrimitiveType mode, uint count, GLDrawElementsType type, Span<TIndices> indices) where TIndices : unmanaged
 		{
 			fixed (TIndices* pindices0 = indices)
 			{
@@ -1246,12 +1191,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawElementsBaseVertexNative(GLPrimitiveType mode, int count, GLDrawElementsType type, void* indices, int basevertex)
+		internal void DrawElementsBaseVertexNative(GLPrimitiveType mode, uint count, GLDrawElementsType type, void* indices, int basevertex)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, GLDrawElementsType, void*, int, void>)funcTable[191])(mode, count, type, indices, basevertex);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, GLDrawElementsType, void*, int, void>)funcTable[191])(mode, count, type, indices, basevertex);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, GLDrawElementsType, nint, int, void>)funcTable[191])(mode, count, type, (nint)indices, basevertex);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, GLDrawElementsType, nint, int, void>)funcTable[191])(mode, count, type, (nint)indices, basevertex);
 			#endif
 		}
 
@@ -1259,7 +1204,7 @@ namespace Hexa.NET.OpenGL
 		/// Render primitives from array data with a per-element offset
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.2 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void DrawElementsBaseVertex(GLPrimitiveType mode, int count, GLDrawElementsType type, void* indices, int basevertex)
+		public void DrawElementsBaseVertex(GLPrimitiveType mode, uint count, GLDrawElementsType type, void* indices, int basevertex)
 		{
 			DrawElementsBaseVertexNative(mode, count, type, indices, basevertex);
 		}
@@ -1268,7 +1213,7 @@ namespace Hexa.NET.OpenGL
 		/// Render primitives from array data with a per-element offset
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.2 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void DrawElementsBaseVertex(GLPrimitiveType mode, int count, GLDrawElementsType type, nint indices, int basevertex)
+		public void DrawElementsBaseVertex(GLPrimitiveType mode, uint count, GLDrawElementsType type, nint indices, int basevertex)
 		{
 			DrawElementsBaseVertexNative(mode, count, type, (void*)indices, basevertex);
 		}
@@ -1277,7 +1222,7 @@ namespace Hexa.NET.OpenGL
 		/// Render primitives from array data with a per-element offset
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.2 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void DrawElementsBaseVertex<TIndices>(GLPrimitiveType mode, int count, GLDrawElementsType type, Span<TIndices> indices, int basevertex) where TIndices : unmanaged
+		public void DrawElementsBaseVertex<TIndices>(GLPrimitiveType mode, uint count, GLDrawElementsType type, Span<TIndices> indices, int basevertex) where TIndices : unmanaged
 		{
 			fixed (TIndices* pindices0 = indices)
 			{
@@ -1326,12 +1271,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawElementsInstancedNative(GLPrimitiveType mode, int count, GLDrawElementsType type, void* indices, int instancecount)
+		internal void DrawElementsInstancedNative(GLPrimitiveType mode, uint count, GLDrawElementsType type, void* indices, uint instancecount)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, GLDrawElementsType, void*, int, void>)funcTable[193])(mode, count, type, indices, instancecount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, GLDrawElementsType, void*, uint, void>)funcTable[193])(mode, count, type, indices, instancecount);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, GLDrawElementsType, nint, int, void>)funcTable[193])(mode, count, type, (nint)indices, instancecount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, GLDrawElementsType, nint, uint, void>)funcTable[193])(mode, count, type, (nint)indices, instancecount);
 			#endif
 		}
 
@@ -1339,7 +1284,7 @@ namespace Hexa.NET.OpenGL
 		/// Draw multiple instances of a set of elements
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X</remarks>
-		public void DrawElementsInstanced(GLPrimitiveType mode, int count, GLDrawElementsType type, void* indices, int instancecount)
+		public void DrawElementsInstanced(GLPrimitiveType mode, uint count, GLDrawElementsType type, void* indices, uint instancecount)
 		{
 			DrawElementsInstancedNative(mode, count, type, indices, instancecount);
 		}
@@ -1348,7 +1293,7 @@ namespace Hexa.NET.OpenGL
 		/// Draw multiple instances of a set of elements
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X</remarks>
-		public void DrawElementsInstanced(GLPrimitiveType mode, int count, GLDrawElementsType type, nint indices, int instancecount)
+		public void DrawElementsInstanced(GLPrimitiveType mode, uint count, GLDrawElementsType type, nint indices, uint instancecount)
 		{
 			DrawElementsInstancedNative(mode, count, type, (void*)indices, instancecount);
 		}
@@ -1357,7 +1302,7 @@ namespace Hexa.NET.OpenGL
 		/// Draw multiple instances of a set of elements
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X</remarks>
-		public void DrawElementsInstanced<TIndices>(GLPrimitiveType mode, int count, GLDrawElementsType type, Span<TIndices> indices, int instancecount) where TIndices : unmanaged
+		public void DrawElementsInstanced<TIndices>(GLPrimitiveType mode, uint count, GLDrawElementsType type, Span<TIndices> indices, uint instancecount) where TIndices : unmanaged
 		{
 			fixed (TIndices* pindices0 = indices)
 			{
@@ -1366,12 +1311,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawElementsInstancedBaseInstanceNative(GLPrimitiveType mode, int count, GLDrawElementsType type, void* indices, int instancecount, uint baseinstance)
+		internal void DrawElementsInstancedBaseInstanceNative(GLPrimitiveType mode, uint count, GLDrawElementsType type, void* indices, uint instancecount, uint baseinstance)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, GLDrawElementsType, void*, int, uint, void>)funcTable[194])(mode, count, type, indices, instancecount, baseinstance);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, GLDrawElementsType, void*, uint, uint, void>)funcTable[194])(mode, count, type, indices, instancecount, baseinstance);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, GLDrawElementsType, nint, int, uint, void>)funcTable[194])(mode, count, type, (nint)indices, instancecount, baseinstance);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, GLDrawElementsType, nint, uint, uint, void>)funcTable[194])(mode, count, type, (nint)indices, instancecount, baseinstance);
 			#endif
 		}
 
@@ -1379,7 +1324,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.2 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_base_instance</remarks>
-		public void DrawElementsInstancedBaseInstance(GLPrimitiveType mode, int count, GLDrawElementsType type, void* indices, int instancecount, uint baseinstance)
+		public void DrawElementsInstancedBaseInstance(GLPrimitiveType mode, uint count, GLDrawElementsType type, void* indices, uint instancecount, uint baseinstance)
 		{
 			DrawElementsInstancedBaseInstanceNative(mode, count, type, indices, instancecount, baseinstance);
 		}
@@ -1388,7 +1333,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.2 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_base_instance</remarks>
-		public void DrawElementsInstancedBaseInstance(GLPrimitiveType mode, int count, GLDrawElementsType type, nint indices, int instancecount, uint baseinstance)
+		public void DrawElementsInstancedBaseInstance(GLPrimitiveType mode, uint count, GLDrawElementsType type, nint indices, uint instancecount, uint baseinstance)
 		{
 			DrawElementsInstancedBaseInstanceNative(mode, count, type, (void*)indices, instancecount, baseinstance);
 		}
@@ -1397,7 +1342,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.2 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_base_instance</remarks>
-		public void DrawElementsInstancedBaseInstance<TIndices>(GLPrimitiveType mode, int count, GLDrawElementsType type, Span<TIndices> indices, int instancecount, uint baseinstance) where TIndices : unmanaged
+		public void DrawElementsInstancedBaseInstance<TIndices>(GLPrimitiveType mode, uint count, GLDrawElementsType type, Span<TIndices> indices, uint instancecount, uint baseinstance) where TIndices : unmanaged
 		{
 			fixed (TIndices* pindices0 = indices)
 			{
@@ -1406,12 +1351,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawElementsInstancedBaseVertexNative(GLPrimitiveType mode, int count, GLDrawElementsType type, void* indices, int instancecount, int basevertex)
+		internal void DrawElementsInstancedBaseVertexNative(GLPrimitiveType mode, uint count, GLDrawElementsType type, void* indices, uint instancecount, int basevertex)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, GLDrawElementsType, void*, int, int, void>)funcTable[195])(mode, count, type, indices, instancecount, basevertex);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, GLDrawElementsType, void*, uint, int, void>)funcTable[195])(mode, count, type, indices, instancecount, basevertex);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, GLDrawElementsType, nint, int, int, void>)funcTable[195])(mode, count, type, (nint)indices, instancecount, basevertex);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, GLDrawElementsType, nint, uint, int, void>)funcTable[195])(mode, count, type, (nint)indices, instancecount, basevertex);
 			#endif
 		}
 
@@ -1419,7 +1364,7 @@ namespace Hexa.NET.OpenGL
 		/// Render multiple instances of a set of primitives from array data with a per-element offset
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.2 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void DrawElementsInstancedBaseVertex(GLPrimitiveType mode, int count, GLDrawElementsType type, void* indices, int instancecount, int basevertex)
+		public void DrawElementsInstancedBaseVertex(GLPrimitiveType mode, uint count, GLDrawElementsType type, void* indices, uint instancecount, int basevertex)
 		{
 			DrawElementsInstancedBaseVertexNative(mode, count, type, indices, instancecount, basevertex);
 		}
@@ -1428,7 +1373,7 @@ namespace Hexa.NET.OpenGL
 		/// Render multiple instances of a set of primitives from array data with a per-element offset
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.2 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void DrawElementsInstancedBaseVertex(GLPrimitiveType mode, int count, GLDrawElementsType type, nint indices, int instancecount, int basevertex)
+		public void DrawElementsInstancedBaseVertex(GLPrimitiveType mode, uint count, GLDrawElementsType type, nint indices, uint instancecount, int basevertex)
 		{
 			DrawElementsInstancedBaseVertexNative(mode, count, type, (void*)indices, instancecount, basevertex);
 		}
@@ -1437,7 +1382,7 @@ namespace Hexa.NET.OpenGL
 		/// Render multiple instances of a set of primitives from array data with a per-element offset
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.2 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void DrawElementsInstancedBaseVertex<TIndices>(GLPrimitiveType mode, int count, GLDrawElementsType type, Span<TIndices> indices, int instancecount, int basevertex) where TIndices : unmanaged
+		public void DrawElementsInstancedBaseVertex<TIndices>(GLPrimitiveType mode, uint count, GLDrawElementsType type, Span<TIndices> indices, uint instancecount, int basevertex) where TIndices : unmanaged
 		{
 			fixed (TIndices* pindices0 = indices)
 			{
@@ -1446,12 +1391,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawElementsInstancedBaseVertexBaseInstanceNative(GLPrimitiveType mode, int count, GLDrawElementsType type, void* indices, int instancecount, int basevertex, uint baseinstance)
+		internal void DrawElementsInstancedBaseVertexBaseInstanceNative(GLPrimitiveType mode, uint count, GLDrawElementsType type, void* indices, uint instancecount, int basevertex, uint baseinstance)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, GLDrawElementsType, void*, int, int, uint, void>)funcTable[196])(mode, count, type, indices, instancecount, basevertex, baseinstance);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, GLDrawElementsType, void*, uint, int, uint, void>)funcTable[196])(mode, count, type, indices, instancecount, basevertex, baseinstance);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, GLDrawElementsType, nint, int, int, uint, void>)funcTable[196])(mode, count, type, (nint)indices, instancecount, basevertex, baseinstance);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, GLDrawElementsType, nint, uint, int, uint, void>)funcTable[196])(mode, count, type, (nint)indices, instancecount, basevertex, baseinstance);
 			#endif
 		}
 
@@ -1459,7 +1404,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.2 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_base_instance</remarks>
-		public void DrawElementsInstancedBaseVertexBaseInstance(GLPrimitiveType mode, int count, GLDrawElementsType type, void* indices, int instancecount, int basevertex, uint baseinstance)
+		public void DrawElementsInstancedBaseVertexBaseInstance(GLPrimitiveType mode, uint count, GLDrawElementsType type, void* indices, uint instancecount, int basevertex, uint baseinstance)
 		{
 			DrawElementsInstancedBaseVertexBaseInstanceNative(mode, count, type, indices, instancecount, basevertex, baseinstance);
 		}
@@ -1468,7 +1413,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.2 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_base_instance</remarks>
-		public void DrawElementsInstancedBaseVertexBaseInstance(GLPrimitiveType mode, int count, GLDrawElementsType type, nint indices, int instancecount, int basevertex, uint baseinstance)
+		public void DrawElementsInstancedBaseVertexBaseInstance(GLPrimitiveType mode, uint count, GLDrawElementsType type, nint indices, uint instancecount, int basevertex, uint baseinstance)
 		{
 			DrawElementsInstancedBaseVertexBaseInstanceNative(mode, count, type, (void*)indices, instancecount, basevertex, baseinstance);
 		}
@@ -1477,7 +1422,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.2 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_base_instance</remarks>
-		public void DrawElementsInstancedBaseVertexBaseInstance<TIndices>(GLPrimitiveType mode, int count, GLDrawElementsType type, Span<TIndices> indices, int instancecount, int basevertex, uint baseinstance) where TIndices : unmanaged
+		public void DrawElementsInstancedBaseVertexBaseInstance<TIndices>(GLPrimitiveType mode, uint count, GLDrawElementsType type, Span<TIndices> indices, uint instancecount, int basevertex, uint baseinstance) where TIndices : unmanaged
 		{
 			fixed (TIndices* pindices0 = indices)
 			{
@@ -1486,12 +1431,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawPixelsNative(int width, int height, GLPixelFormat format, GLPixelType type, void* pixels)
+		internal void DrawPixelsNative(uint width, uint height, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[197])(width, height, format, type, pixels);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLPixelFormat, GLPixelType, void*, void>)funcTable[197])(width, height, format, type, pixels);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[197])(width, height, format, type, (nint)pixels);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLPixelFormat, GLPixelType, nint, void>)funcTable[197])(width, height, format, type, (nint)pixels);
 			#endif
 		}
 
@@ -1499,7 +1444,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void DrawPixels(int width, int height, GLPixelFormat format, GLPixelType type, void* pixels)
+		public void DrawPixels(uint width, uint height, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			DrawPixelsNative(width, height, format, type, pixels);
 		}
@@ -1508,7 +1453,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void DrawPixels(int width, int height, GLPixelFormat format, GLPixelType type, nint pixels)
+		public void DrawPixels(uint width, uint height, GLPixelFormat format, GLPixelType type, nint pixels)
 		{
 			DrawPixelsNative(width, height, format, type, (void*)pixels);
 		}
@@ -1517,7 +1462,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void DrawPixels<TPixels>(int width, int height, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
+		public void DrawPixels<TPixels>(uint width, uint height, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
 		{
 			fixed (TPixels* ppixels0 = pixels)
 			{
@@ -1526,12 +1471,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawRangeElementsNative(GLPrimitiveType mode, uint start, uint end, int count, GLDrawElementsType type, void* indices)
+		internal void DrawRangeElementsNative(GLPrimitiveType mode, uint start, uint end, uint count, GLDrawElementsType type, void* indices)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, int, GLDrawElementsType, void*, void>)funcTable[198])(mode, start, end, count, type, indices);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, uint, GLDrawElementsType, void*, void>)funcTable[198])(mode, start, end, count, type, indices);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, int, GLDrawElementsType, nint, void>)funcTable[198])(mode, start, end, count, type, (nint)indices);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, uint, GLDrawElementsType, nint, void>)funcTable[198])(mode, start, end, count, type, (nint)indices);
 			#endif
 		}
 
@@ -1539,7 +1484,7 @@ namespace Hexa.NET.OpenGL
 		/// Render primitives from array data
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.2 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void DrawRangeElements(GLPrimitiveType mode, uint start, uint end, int count, GLDrawElementsType type, void* indices)
+		public void DrawRangeElements(GLPrimitiveType mode, uint start, uint end, uint count, GLDrawElementsType type, void* indices)
 		{
 			DrawRangeElementsNative(mode, start, end, count, type, indices);
 		}
@@ -1548,7 +1493,7 @@ namespace Hexa.NET.OpenGL
 		/// Render primitives from array data
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.2 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void DrawRangeElements(GLPrimitiveType mode, uint start, uint end, int count, GLDrawElementsType type, nint indices)
+		public void DrawRangeElements(GLPrimitiveType mode, uint start, uint end, uint count, GLDrawElementsType type, nint indices)
 		{
 			DrawRangeElementsNative(mode, start, end, count, type, (void*)indices);
 		}
@@ -1557,7 +1502,7 @@ namespace Hexa.NET.OpenGL
 		/// Render primitives from array data
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.2 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void DrawRangeElements<TIndices>(GLPrimitiveType mode, uint start, uint end, int count, GLDrawElementsType type, Span<TIndices> indices) where TIndices : unmanaged
+		public void DrawRangeElements<TIndices>(GLPrimitiveType mode, uint start, uint end, uint count, GLDrawElementsType type, Span<TIndices> indices) where TIndices : unmanaged
 		{
 			fixed (TIndices* pindices0 = indices)
 			{
@@ -1566,12 +1511,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawRangeElementsBaseVertexNative(GLPrimitiveType mode, uint start, uint end, int count, GLDrawElementsType type, void* indices, int basevertex)
+		internal void DrawRangeElementsBaseVertexNative(GLPrimitiveType mode, uint start, uint end, uint count, GLDrawElementsType type, void* indices, int basevertex)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, int, GLDrawElementsType, void*, int, void>)funcTable[199])(mode, start, end, count, type, indices, basevertex);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, uint, GLDrawElementsType, void*, int, void>)funcTable[199])(mode, start, end, count, type, indices, basevertex);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, int, GLDrawElementsType, nint, int, void>)funcTable[199])(mode, start, end, count, type, (nint)indices, basevertex);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, uint, GLDrawElementsType, nint, int, void>)funcTable[199])(mode, start, end, count, type, (nint)indices, basevertex);
 			#endif
 		}
 
@@ -1579,7 +1524,7 @@ namespace Hexa.NET.OpenGL
 		/// Render primitives from array data with a per-element offset
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.2 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void DrawRangeElementsBaseVertex(GLPrimitiveType mode, uint start, uint end, int count, GLDrawElementsType type, void* indices, int basevertex)
+		public void DrawRangeElementsBaseVertex(GLPrimitiveType mode, uint start, uint end, uint count, GLDrawElementsType type, void* indices, int basevertex)
 		{
 			DrawRangeElementsBaseVertexNative(mode, start, end, count, type, indices, basevertex);
 		}
@@ -1588,7 +1533,7 @@ namespace Hexa.NET.OpenGL
 		/// Render primitives from array data with a per-element offset
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.2 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void DrawRangeElementsBaseVertex(GLPrimitiveType mode, uint start, uint end, int count, GLDrawElementsType type, nint indices, int basevertex)
+		public void DrawRangeElementsBaseVertex(GLPrimitiveType mode, uint start, uint end, uint count, GLDrawElementsType type, nint indices, int basevertex)
 		{
 			DrawRangeElementsBaseVertexNative(mode, start, end, count, type, (void*)indices, basevertex);
 		}
@@ -1597,7 +1542,7 @@ namespace Hexa.NET.OpenGL
 		/// Render primitives from array data with a per-element offset
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.2 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void DrawRangeElementsBaseVertex<TIndices>(GLPrimitiveType mode, uint start, uint end, int count, GLDrawElementsType type, Span<TIndices> indices, int basevertex) where TIndices : unmanaged
+		public void DrawRangeElementsBaseVertex<TIndices>(GLPrimitiveType mode, uint start, uint end, uint count, GLDrawElementsType type, Span<TIndices> indices, int basevertex) where TIndices : unmanaged
 		{
 			fixed (TIndices* pindices0 = indices)
 			{
@@ -1625,12 +1570,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawTransformFeedbackInstancedNative(GLPrimitiveType mode, uint id, int instancecount)
+		internal void DrawTransformFeedbackInstancedNative(GLPrimitiveType mode, uint id, uint instancecount)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, int, void>)funcTable[201])(mode, id, instancecount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, void>)funcTable[201])(mode, id, instancecount);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, int, void>)funcTable[201])(mode, id, instancecount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, void>)funcTable[201])(mode, id, instancecount);
 			#endif
 		}
 
@@ -1638,7 +1583,7 @@ namespace Hexa.NET.OpenGL
 		/// Render multiple instances of primitives using a count derived from a transform feedback object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.2 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback_instanced</remarks>
-		public void DrawTransformFeedbackInstanced(GLPrimitiveType mode, uint id, int instancecount)
+		public void DrawTransformFeedbackInstanced(GLPrimitiveType mode, uint id, uint instancecount)
 		{
 			DrawTransformFeedbackInstancedNative(mode, id, instancecount);
 		}
@@ -1663,12 +1608,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawTransformFeedbackStreamInstancedNative(GLPrimitiveType mode, uint id, uint stream, int instancecount)
+		internal void DrawTransformFeedbackStreamInstancedNative(GLPrimitiveType mode, uint id, uint stream, uint instancecount)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, int, void>)funcTable[203])(mode, id, stream, instancecount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, uint, void>)funcTable[203])(mode, id, stream, instancecount);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, int, void>)funcTable[203])(mode, id, stream, instancecount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, uint, void>)funcTable[203])(mode, id, stream, instancecount);
 			#endif
 		}
 
@@ -1676,7 +1621,7 @@ namespace Hexa.NET.OpenGL
 		/// Render multiple instances of primitives using a count derived from a specifed stream of a transform feedback object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.2 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback_instanced</remarks>
-		public void DrawTransformFeedbackStreamInstanced(GLPrimitiveType mode, uint id, uint stream, int instancecount)
+		public void DrawTransformFeedbackStreamInstanced(GLPrimitiveType mode, uint id, uint stream, uint instancecount)
 		{
 			DrawTransformFeedbackStreamInstancedNative(mode, id, stream, instancecount);
 		}
@@ -1701,12 +1646,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void EdgeFlagPointerNative(int stride, void* pointer)
+		internal void EdgeFlagPointerNative(uint stride, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, void*, void>)funcTable[205])(stride, pointer);
+			((delegate* unmanaged[Cdecl]<uint, void*, void>)funcTable[205])(stride, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[205])(stride, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[205])(stride, (nint)pointer);
 			#endif
 		}
 
@@ -1714,7 +1659,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void EdgeFlagPointer(int stride, void* pointer)
+		public void EdgeFlagPointer(uint stride, void* pointer)
 		{
 			EdgeFlagPointerNative(stride, pointer);
 		}
@@ -1723,7 +1668,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void EdgeFlagPointer(int stride, nint pointer)
+		public void EdgeFlagPointer(uint stride, nint pointer)
 		{
 			EdgeFlagPointerNative(stride, (void*)pointer);
 		}
@@ -1732,7 +1677,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void EdgeFlagPointer<TPointer>(int stride, Span<TPointer> pointer) where TPointer : unmanaged
+		public void EdgeFlagPointer<TPointer>(uint stride, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{
@@ -2348,12 +2293,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void FeedbackBufferNative(int size, GLFeedbackType type, float* buffer)
+		internal void FeedbackBufferNative(uint size, GLFeedbackType type, float* buffer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLFeedbackType, float*, void>)funcTable[230])(size, type, buffer);
+			((delegate* unmanaged[Cdecl]<uint, GLFeedbackType, float*, void>)funcTable[230])(size, type, buffer);
 			#else
-			((delegate* unmanaged[Cdecl]<int, GLFeedbackType, nint, void>)funcTable[230])(size, type, (nint)buffer);
+			((delegate* unmanaged[Cdecl]<uint, GLFeedbackType, nint, void>)funcTable[230])(size, type, (nint)buffer);
 			#endif
 		}
 
@@ -2361,7 +2306,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void FeedbackBuffer(int size, GLFeedbackType type, float* buffer)
+		public void FeedbackBuffer(uint size, GLFeedbackType type, float* buffer)
 		{
 			FeedbackBufferNative(size, type, buffer);
 		}
@@ -2370,7 +2315,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void FeedbackBuffer(int size, GLFeedbackType type, Span<float> buffer)
+		public void FeedbackBuffer(uint size, GLFeedbackType type, Span<float> buffer)
 		{
 			fixed (float* pbuffer0 = buffer)
 			{
@@ -2382,7 +2327,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void FeedbackBuffer(int size, GLFeedbackType type, ref float buffer)
+		public void FeedbackBuffer(uint size, GLFeedbackType type, ref float buffer)
 		{
 			fixed (float* pbuffer0 = &buffer)
 			{
@@ -2449,12 +2394,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void FlushMappedBufferRangeNative(GLBufferTargetARB target, nint offset, nint length)
+		internal void FlushMappedBufferRangeNative(GLBufferTargetARB target, nint offset, nuint length)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nint, void>)funcTable[234])(target, offset, length);
+			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nuint, void>)funcTable[234])(target, offset, length);
 			#else
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nint, void>)funcTable[234])(target, offset, length);
+			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nuint, void>)funcTable[234])(target, offset, length);
 			#endif
 		}
 
@@ -2462,18 +2407,18 @@ namespace Hexa.NET.OpenGL
 		/// Indicate modifications to a range of a mapped buffer
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_map_buffer_range</remarks>
-		public void FlushMappedBufferRange(GLBufferTargetARB target, nint offset, nint length)
+		public void FlushMappedBufferRange(GLBufferTargetARB target, nint offset, nuint length)
 		{
 			FlushMappedBufferRangeNative(target, offset, length);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void FlushMappedNamedBufferRangeNative(uint buffer, nint offset, nint length)
+		internal void FlushMappedNamedBufferRangeNative(uint buffer, nint offset, nuint length)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, void>)funcTable[235])(buffer, offset, length);
+			((delegate* unmanaged[Cdecl]<uint, nint, nuint, void>)funcTable[235])(buffer, offset, length);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, void>)funcTable[235])(buffer, offset, length);
+			((delegate* unmanaged[Cdecl]<uint, nint, nuint, void>)funcTable[235])(buffer, offset, length);
 			#endif
 		}
 
@@ -2481,18 +2426,18 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void FlushMappedNamedBufferRange(uint buffer, nint offset, nint length)
+		public void FlushMappedNamedBufferRange(uint buffer, nint offset, nuint length)
 		{
 			FlushMappedNamedBufferRangeNative(buffer, offset, length);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void FogCoordPointerNative(GLFogPointerTypeEXT type, int stride, void* pointer)
+		internal void FogCoordPointerNative(GLFogPointerTypeEXT type, uint stride, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLFogPointerTypeEXT, int, void*, void>)funcTable[236])(type, stride, pointer);
+			((delegate* unmanaged[Cdecl]<GLFogPointerTypeEXT, uint, void*, void>)funcTable[236])(type, stride, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<GLFogPointerTypeEXT, int, nint, void>)funcTable[236])(type, stride, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<GLFogPointerTypeEXT, uint, nint, void>)funcTable[236])(type, stride, (nint)pointer);
 			#endif
 		}
 
@@ -2500,7 +2445,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.4 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void FogCoordPointer(GLFogPointerTypeEXT type, int stride, void* pointer)
+		public void FogCoordPointer(GLFogPointerTypeEXT type, uint stride, void* pointer)
 		{
 			FogCoordPointerNative(type, stride, pointer);
 		}
@@ -2509,7 +2454,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.4 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void FogCoordPointer(GLFogPointerTypeEXT type, int stride, nint pointer)
+		public void FogCoordPointer(GLFogPointerTypeEXT type, uint stride, nint pointer)
 		{
 			FogCoordPointerNative(type, stride, (void*)pointer);
 		}
@@ -2518,7 +2463,7 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.4 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public void FogCoordPointer<TPointer>(GLFogPointerTypeEXT type, int stride, Span<TPointer> pointer) where TPointer : unmanaged
+		public void FogCoordPointer<TPointer>(GLFogPointerTypeEXT type, uint stride, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{
@@ -2946,12 +2891,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenBuffersNative(int n, uint* buffers)
+		internal void GenBuffersNative(uint n, uint* buffers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[254])(n, buffers);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[254])(n, buffers);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[254])(n, (nint)buffers);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[254])(n, (nint)buffers);
 			#endif
 		}
 
@@ -2959,7 +2904,7 @@ namespace Hexa.NET.OpenGL
 		/// Generate buffer object names
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void GenBuffers(int n, uint* buffers)
+		public void GenBuffers(uint n, uint* buffers)
 		{
 			GenBuffersNative(n, buffers);
 		}
@@ -2968,18 +2913,7 @@ namespace Hexa.NET.OpenGL
 		/// Generate buffer object names
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public uint GenBuffer()
-		{
-			uint result;
-			GenBuffersNative(1, &result);
-			return result;
-		}
-
-		/// <summary>
-		/// Generate buffer object names
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void GenBuffers(int n, Span<uint> buffers)
+		public void GenBuffers(uint n, Span<uint> buffers)
 		{
 			fixed (uint* pbuffers0 = buffers)
 			{
@@ -2991,7 +2925,7 @@ namespace Hexa.NET.OpenGL
 		/// Generate buffer object names
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void GenBuffers(int n, ref uint buffers)
+		public void GenBuffers(uint n, ref uint buffers)
 		{
 			fixed (uint* pbuffers0 = &buffers)
 			{
@@ -3000,12 +2934,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenFramebuffersNative(int n, uint* framebuffers)
+		internal void GenFramebuffersNative(uint n, uint* framebuffers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[255])(n, framebuffers);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[255])(n, framebuffers);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[255])(n, (nint)framebuffers);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[255])(n, (nint)framebuffers);
 			#endif
 		}
 
@@ -3013,7 +2947,7 @@ namespace Hexa.NET.OpenGL
 		/// Generate framebuffer object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
-		public void GenFramebuffers(int n, uint* framebuffers)
+		public void GenFramebuffers(uint n, uint* framebuffers)
 		{
 			GenFramebuffersNative(n, framebuffers);
 		}
@@ -3022,18 +2956,7 @@ namespace Hexa.NET.OpenGL
 		/// Generate framebuffer object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
-		public uint GenFramebuffer()
-		{
-			uint result;
-			GenFramebuffersNative(1, &result);
-			return result;
-		}
-
-		/// <summary>
-		/// Generate framebuffer object names
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
-		public void GenFramebuffers(int n, Span<uint> framebuffers)
+		public void GenFramebuffers(uint n, Span<uint> framebuffers)
 		{
 			fixed (uint* pframebuffers0 = framebuffers)
 			{
@@ -3045,7 +2968,7 @@ namespace Hexa.NET.OpenGL
 		/// Generate framebuffer object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
-		public void GenFramebuffers(int n, ref uint framebuffers)
+		public void GenFramebuffers(uint n, ref uint framebuffers)
 		{
 			fixed (uint* pframebuffers0 = &framebuffers)
 			{
@@ -3054,12 +2977,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal uint GenListsNative(int range)
+		internal uint GenListsNative(uint range)
 		{
 			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<int, uint>)funcTable[256])(range);
+			return ((delegate* unmanaged[Cdecl]<uint, uint>)funcTable[256])(range);
 			#else
-			return (uint)((delegate* unmanaged[Cdecl]<int, uint>)funcTable[256])(range);
+			return (uint)((delegate* unmanaged[Cdecl]<uint, uint>)funcTable[256])(range);
 			#endif
 		}
 
@@ -3067,19 +2990,19 @@ namespace Hexa.NET.OpenGL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.X<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
-		public uint GenLists(int range)
+		public uint GenLists(uint range)
 		{
 			uint ret = GenListsNative(range);
 			return ret;
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenProgramPipelinesNative(int n, uint* pipelines)
+		internal void GenProgramPipelinesNative(uint n, uint* pipelines)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[257])(n, pipelines);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[257])(n, pipelines);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[257])(n, (nint)pipelines);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[257])(n, (nint)pipelines);
 			#endif
 		}
 
@@ -3087,7 +3010,7 @@ namespace Hexa.NET.OpenGL
 		/// Reserve program pipeline object names
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void GenProgramPipelines(int n, uint* pipelines)
+		public void GenProgramPipelines(uint n, uint* pipelines)
 		{
 			GenProgramPipelinesNative(n, pipelines);
 		}
@@ -3096,18 +3019,7 @@ namespace Hexa.NET.OpenGL
 		/// Reserve program pipeline object names
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public uint GenProgramPipeline()
-		{
-			uint result;
-			GenProgramPipelinesNative(1, &result);
-			return result;
-		}
-
-		/// <summary>
-		/// Reserve program pipeline object names
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void GenProgramPipelines(int n, Span<uint> pipelines)
+		public void GenProgramPipelines(uint n, Span<uint> pipelines)
 		{
 			fixed (uint* ppipelines0 = pipelines)
 			{
@@ -3119,7 +3031,7 @@ namespace Hexa.NET.OpenGL
 		/// Reserve program pipeline object names
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void GenProgramPipelines(int n, ref uint pipelines)
+		public void GenProgramPipelines(uint n, ref uint pipelines)
 		{
 			fixed (uint* ppipelines0 = &pipelines)
 			{
@@ -3128,12 +3040,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenQueriesNative(int n, uint* ids)
+		internal void GenQueriesNative(uint n, uint* ids)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[258])(n, ids);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[258])(n, ids);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[258])(n, (nint)ids);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[258])(n, (nint)ids);
 			#endif
 		}
 
@@ -3141,7 +3053,7 @@ namespace Hexa.NET.OpenGL
 		/// Generate query object names
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void GenQueries(int n, uint* ids)
+		public void GenQueries(uint n, uint* ids)
 		{
 			GenQueriesNative(n, ids);
 		}
@@ -3150,18 +3062,7 @@ namespace Hexa.NET.OpenGL
 		/// Generate query object names
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public uint GenQuerie()
-		{
-			uint result;
-			GenQueriesNative(1, &result);
-			return result;
-		}
-
-		/// <summary>
-		/// Generate query object names
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void GenQueries(int n, Span<uint> ids)
+		public void GenQueries(uint n, Span<uint> ids)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -3173,7 +3074,7 @@ namespace Hexa.NET.OpenGL
 		/// Generate query object names
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void GenQueries(int n, ref uint ids)
+		public void GenQueries(uint n, ref uint ids)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -3182,12 +3083,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenRenderbuffersNative(int n, uint* renderbuffers)
+		internal void GenRenderbuffersNative(uint n, uint* renderbuffers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[259])(n, renderbuffers);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[259])(n, renderbuffers);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[259])(n, (nint)renderbuffers);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[259])(n, (nint)renderbuffers);
 			#endif
 		}
 
@@ -3195,7 +3096,7 @@ namespace Hexa.NET.OpenGL
 		/// Generate renderbuffer object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
-		public void GenRenderbuffers(int n, uint* renderbuffers)
+		public void GenRenderbuffers(uint n, uint* renderbuffers)
 		{
 			GenRenderbuffersNative(n, renderbuffers);
 		}
@@ -3204,18 +3105,7 @@ namespace Hexa.NET.OpenGL
 		/// Generate renderbuffer object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
-		public uint GenRenderbuffer()
-		{
-			uint result;
-			GenRenderbuffersNative(1, &result);
-			return result;
-		}
-
-		/// <summary>
-		/// Generate renderbuffer object names
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
-		public void GenRenderbuffers(int n, Span<uint> renderbuffers)
+		public void GenRenderbuffers(uint n, Span<uint> renderbuffers)
 		{
 			fixed (uint* prenderbuffers0 = renderbuffers)
 			{
@@ -3227,7 +3117,7 @@ namespace Hexa.NET.OpenGL
 		/// Generate renderbuffer object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
-		public void GenRenderbuffers(int n, ref uint renderbuffers)
+		public void GenRenderbuffers(uint n, ref uint renderbuffers)
 		{
 			fixed (uint* prenderbuffers0 = &renderbuffers)
 			{
@@ -3236,12 +3126,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenSamplersNative(int count, uint* samplers)
+		internal void GenSamplersNative(uint count, uint* samplers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[260])(count, samplers);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[260])(count, samplers);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[260])(count, (nint)samplers);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[260])(count, (nint)samplers);
 			#endif
 		}
 
@@ -3249,7 +3139,7 @@ namespace Hexa.NET.OpenGL
 		/// Generate sampler object names
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_sampler_objects</remarks>
-		public void GenSamplers(int count, uint* samplers)
+		public void GenSamplers(uint count, uint* samplers)
 		{
 			GenSamplersNative(count, samplers);
 		}
@@ -3258,18 +3148,7 @@ namespace Hexa.NET.OpenGL
 		/// Generate sampler object names
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_sampler_objects</remarks>
-		public uint GenSampler()
-		{
-			uint result;
-			GenSamplersNative(1, &result);
-			return result;
-		}
-
-		/// <summary>
-		/// Generate sampler object names
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_sampler_objects</remarks>
-		public void GenSamplers(int count, Span<uint> samplers)
+		public void GenSamplers(uint count, Span<uint> samplers)
 		{
 			fixed (uint* psamplers0 = samplers)
 			{
@@ -3281,7 +3160,7 @@ namespace Hexa.NET.OpenGL
 		/// Generate sampler object names
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_sampler_objects</remarks>
-		public void GenSamplers(int count, ref uint samplers)
+		public void GenSamplers(uint count, ref uint samplers)
 		{
 			fixed (uint* psamplers0 = &samplers)
 			{
@@ -3290,12 +3169,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenTexturesNative(int n, uint* textures)
+		internal void GenTexturesNative(uint n, uint* textures)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[261])(n, textures);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[261])(n, textures);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[261])(n, (nint)textures);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[261])(n, (nint)textures);
 			#endif
 		}
 
@@ -3303,7 +3182,7 @@ namespace Hexa.NET.OpenGL
 		/// Generate texture names
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void GenTextures(int n, uint* textures)
+		public void GenTextures(uint n, uint* textures)
 		{
 			GenTexturesNative(n, textures);
 		}
@@ -3312,18 +3191,7 @@ namespace Hexa.NET.OpenGL
 		/// Generate texture names
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public uint GenTexture()
-		{
-			uint result;
-			GenTexturesNative(1, &result);
-			return result;
-		}
-
-		/// <summary>
-		/// Generate texture names
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void GenTextures(int n, Span<uint> textures)
+		public void GenTextures(uint n, Span<uint> textures)
 		{
 			fixed (uint* ptextures0 = textures)
 			{
@@ -3335,7 +3203,7 @@ namespace Hexa.NET.OpenGL
 		/// Generate texture names
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void GenTextures(int n, ref uint textures)
+		public void GenTextures(uint n, ref uint textures)
 		{
 			fixed (uint* ptextures0 = &textures)
 			{
@@ -3344,12 +3212,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenTransformFeedbacksNative(int n, uint* ids)
+		internal void GenTransformFeedbacksNative(uint n, uint* ids)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[262])(n, ids);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[262])(n, ids);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[262])(n, (nint)ids);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[262])(n, (nint)ids);
 			#endif
 		}
 
@@ -3357,7 +3225,7 @@ namespace Hexa.NET.OpenGL
 		/// Reserve transform feedback object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
-		public void GenTransformFeedbacks(int n, uint* ids)
+		public void GenTransformFeedbacks(uint n, uint* ids)
 		{
 			GenTransformFeedbacksNative(n, ids);
 		}
@@ -3366,18 +3234,7 @@ namespace Hexa.NET.OpenGL
 		/// Reserve transform feedback object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
-		public uint GenTransformFeedback()
-		{
-			uint result;
-			GenTransformFeedbacksNative(1, &result);
-			return result;
-		}
-
-		/// <summary>
-		/// Reserve transform feedback object names
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
-		public void GenTransformFeedbacks(int n, Span<uint> ids)
+		public void GenTransformFeedbacks(uint n, Span<uint> ids)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -3389,7 +3246,7 @@ namespace Hexa.NET.OpenGL
 		/// Reserve transform feedback object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
-		public void GenTransformFeedbacks(int n, ref uint ids)
+		public void GenTransformFeedbacks(uint n, ref uint ids)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -3398,12 +3255,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenVertexArraysNative(int n, uint* arrays)
+		internal void GenVertexArraysNative(uint n, uint* arrays)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[263])(n, arrays);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[263])(n, arrays);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[263])(n, (nint)arrays);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[263])(n, (nint)arrays);
 			#endif
 		}
 
@@ -3411,7 +3268,7 @@ namespace Hexa.NET.OpenGL
 		/// Generate vertex array object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_array_object</remarks>
-		public void GenVertexArrays(int n, uint* arrays)
+		public void GenVertexArrays(uint n, uint* arrays)
 		{
 			GenVertexArraysNative(n, arrays);
 		}
@@ -3420,18 +3277,7 @@ namespace Hexa.NET.OpenGL
 		/// Generate vertex array object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_array_object</remarks>
-		public uint GenVertexArray()
-		{
-			uint result;
-			GenVertexArraysNative(1, &result);
-			return result;
-		}
-
-		/// <summary>
-		/// Generate vertex array object names
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_array_object</remarks>
-		public void GenVertexArrays(int n, Span<uint> arrays)
+		public void GenVertexArrays(uint n, Span<uint> arrays)
 		{
 			fixed (uint* parrays0 = arrays)
 			{
@@ -3443,7 +3289,7 @@ namespace Hexa.NET.OpenGL
 		/// Generate vertex array object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_array_object</remarks>
-		public void GenVertexArrays(int n, ref uint arrays)
+		public void GenVertexArrays(uint n, ref uint arrays)
 		{
 			fixed (uint* parrays0 = &arrays)
 			{
@@ -3532,12 +3378,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetActiveAttribNative(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType type, byte* name)
+		internal void GetActiveAttribNative(uint program, uint index, uint bufSize, uint* length, int* size, GLAttributeType* type, byte* name)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, int, int*, int*, GLAttributeType, byte*, void>)funcTable[267])(program, index, bufSize, length, size, type, name);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, uint*, int*, GLAttributeType*, byte*, void>)funcTable[267])(program, index, bufSize, length, size, type, name);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, int, nint, nint, GLAttributeType, nint, void>)funcTable[267])(program, index, bufSize, (nint)length, (nint)size, type, (nint)name);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, nint, nint, nint, void>)funcTable[267])(program, index, bufSize, (nint)length, (nint)size, (nint)type, (nint)name);
 			#endif
 		}
 
@@ -3545,7 +3391,7 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType type, byte* name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, int* size, GLAttributeType* type, byte* name)
 		{
 			GetActiveAttribNative(program, index, bufSize, length, size, type, name);
 		}
@@ -3554,9 +3400,9 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, Span<int> length, int* size, GLAttributeType type, byte* name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, Span<uint> length, int* size, GLAttributeType* type, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetActiveAttribNative(program, index, bufSize, plength0, size, type, name);
 			}
@@ -3566,9 +3412,9 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, ref int length, int* size, GLAttributeType type, byte* name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, ref uint length, int* size, GLAttributeType* type, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetActiveAttribNative(program, index, bufSize, plength0, size, type, name);
 			}
@@ -3578,7 +3424,7 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, Span<int> size, GLAttributeType type, byte* name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, Span<int> size, GLAttributeType* type, byte* name)
 		{
 			fixed (int* psize0 = size)
 			{
@@ -3590,7 +3436,7 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, ref int size, GLAttributeType type, byte* name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, ref int size, GLAttributeType* type, byte* name)
 		{
 			fixed (int* psize0 = &size)
 			{
@@ -3602,9 +3448,9 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, Span<int> length, Span<int> size, GLAttributeType type, byte* name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, Span<uint> length, Span<int> size, GLAttributeType* type, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (int* psize1 = size)
 				{
@@ -3617,9 +3463,9 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, ref int length, ref int size, GLAttributeType type, byte* name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, ref uint length, ref int size, GLAttributeType* type, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (int* psize1 = &size)
 				{
@@ -3632,7 +3478,127 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType type, string name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, int* size, Span<GLAttributeType> type, byte* name)
+		{
+			fixed (GLAttributeType* ptype0 = type)
+			{
+				GetActiveAttribNative(program, index, bufSize, length, size, ptype0, name);
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, int* size, ref GLAttributeType type, byte* name)
+		{
+			fixed (GLAttributeType* ptype0 = &type)
+			{
+				GetActiveAttribNative(program, index, bufSize, length, size, ptype0, name);
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, Span<uint> length, int* size, Span<GLAttributeType> type, byte* name)
+		{
+			fixed (uint* plength0 = length)
+			{
+				fixed (GLAttributeType* ptype1 = type)
+				{
+					GetActiveAttribNative(program, index, bufSize, plength0, size, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, ref uint length, int* size, ref GLAttributeType type, byte* name)
+		{
+			fixed (uint* plength0 = &length)
+			{
+				fixed (GLAttributeType* ptype1 = &type)
+				{
+					GetActiveAttribNative(program, index, bufSize, plength0, size, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, Span<int> size, Span<GLAttributeType> type, byte* name)
+		{
+			fixed (int* psize0 = size)
+			{
+				fixed (GLAttributeType* ptype1 = type)
+				{
+					GetActiveAttribNative(program, index, bufSize, length, psize0, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, ref int size, ref GLAttributeType type, byte* name)
+		{
+			fixed (int* psize0 = &size)
+			{
+				fixed (GLAttributeType* ptype1 = &type)
+				{
+					GetActiveAttribNative(program, index, bufSize, length, psize0, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, Span<uint> length, Span<int> size, Span<GLAttributeType> type, byte* name)
+		{
+			fixed (uint* plength0 = length)
+			{
+				fixed (int* psize1 = size)
+				{
+					fixed (GLAttributeType* ptype2 = type)
+					{
+						GetActiveAttribNative(program, index, bufSize, plength0, psize1, ptype2, name);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, ref uint length, ref int size, ref GLAttributeType type, byte* name)
+		{
+			fixed (uint* plength0 = &length)
+			{
+				fixed (int* psize1 = &size)
+				{
+					fixed (GLAttributeType* ptype2 = &type)
+					{
+						GetActiveAttribNative(program, index, bufSize, plength0, psize1, ptype2, name);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, int* size, GLAttributeType* type, string name)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -3662,7 +3628,7 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType type, Span<byte> name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, int* size, GLAttributeType* type, Span<byte> name)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -3674,7 +3640,7 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType type, ref byte name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, int* size, GLAttributeType* type, ref byte name)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -3686,9 +3652,9 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, Span<int> length, int* size, GLAttributeType type, Span<byte> name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, Span<uint> length, int* size, GLAttributeType* type, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* pname1 = name)
 				{
@@ -3701,9 +3667,9 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, ref int length, int* size, GLAttributeType type, ref byte name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, ref uint length, int* size, GLAttributeType* type, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* pname1 = &name)
 				{
@@ -3716,7 +3682,7 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, Span<int> size, GLAttributeType type, Span<byte> name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, Span<int> size, GLAttributeType* type, Span<byte> name)
 		{
 			fixed (int* psize0 = size)
 			{
@@ -3731,7 +3697,7 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, ref int size, GLAttributeType type, ref byte name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, ref int size, GLAttributeType* type, ref byte name)
 		{
 			fixed (int* psize0 = &size)
 			{
@@ -3746,9 +3712,9 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, Span<int> length, Span<int> size, GLAttributeType type, Span<byte> name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, Span<uint> length, Span<int> size, GLAttributeType* type, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (int* psize1 = size)
 				{
@@ -3764,9 +3730,9 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, ref int length, ref int size, GLAttributeType type, ref byte name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, ref uint length, ref int size, GLAttributeType* type, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (int* psize1 = &size)
 				{
@@ -3778,13 +3744,157 @@ namespace Hexa.NET.OpenGL
 			}
 		}
 
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, int* size, Span<GLAttributeType> type, Span<byte> name)
+		{
+			fixed (GLAttributeType* ptype0 = type)
+			{
+				fixed (byte* pname1 = name)
+				{
+					GetActiveAttribNative(program, index, bufSize, length, size, ptype0, pname1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, int* size, ref GLAttributeType type, ref byte name)
+		{
+			fixed (GLAttributeType* ptype0 = &type)
+			{
+				fixed (byte* pname1 = &name)
+				{
+					GetActiveAttribNative(program, index, bufSize, length, size, ptype0, pname1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, Span<uint> length, int* size, Span<GLAttributeType> type, Span<byte> name)
+		{
+			fixed (uint* plength0 = length)
+			{
+				fixed (GLAttributeType* ptype1 = type)
+				{
+					fixed (byte* pname2 = name)
+					{
+						GetActiveAttribNative(program, index, bufSize, plength0, size, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, ref uint length, int* size, ref GLAttributeType type, ref byte name)
+		{
+			fixed (uint* plength0 = &length)
+			{
+				fixed (GLAttributeType* ptype1 = &type)
+				{
+					fixed (byte* pname2 = &name)
+					{
+						GetActiveAttribNative(program, index, bufSize, plength0, size, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, Span<int> size, Span<GLAttributeType> type, Span<byte> name)
+		{
+			fixed (int* psize0 = size)
+			{
+				fixed (GLAttributeType* ptype1 = type)
+				{
+					fixed (byte* pname2 = name)
+					{
+						GetActiveAttribNative(program, index, bufSize, length, psize0, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, ref int size, ref GLAttributeType type, ref byte name)
+		{
+			fixed (int* psize0 = &size)
+			{
+				fixed (GLAttributeType* ptype1 = &type)
+				{
+					fixed (byte* pname2 = &name)
+					{
+						GetActiveAttribNative(program, index, bufSize, length, psize0, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, Span<uint> length, Span<int> size, Span<GLAttributeType> type, Span<byte> name)
+		{
+			fixed (uint* plength0 = length)
+			{
+				fixed (int* psize1 = size)
+				{
+					fixed (GLAttributeType* ptype2 = type)
+					{
+						fixed (byte* pname3 = name)
+						{
+							GetActiveAttribNative(program, index, bufSize, plength0, psize1, ptype2, pname3);
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, ref uint length, ref int size, ref GLAttributeType type, ref byte name)
+		{
+			fixed (uint* plength0 = &length)
+			{
+				fixed (int* psize1 = &size)
+				{
+					fixed (GLAttributeType* ptype2 = &type)
+					{
+						fixed (byte* pname3 = &name)
+						{
+							GetActiveAttribNative(program, index, bufSize, plength0, psize1, ptype2, pname3);
+						}
+					}
+				}
+			}
+		}
+
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetActiveSubroutineNameNative(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, byte* name)
+		internal void GetActiveSubroutineNameNative(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, byte* name)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLShaderType, uint, int, int*, byte*, void>)funcTable[268])(program, shadertype, index, bufSize, length, name);
+			((delegate* unmanaged[Cdecl]<uint, GLShaderType, uint, uint, uint*, byte*, void>)funcTable[268])(program, shadertype, index, bufSize, length, name);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLShaderType, uint, int, nint, nint, void>)funcTable[268])(program, shadertype, index, bufSize, (nint)length, (nint)name);
+			((delegate* unmanaged[Cdecl]<uint, GLShaderType, uint, uint, nint, nint, void>)funcTable[268])(program, shadertype, index, bufSize, (nint)length, (nint)name);
 			#endif
 		}
 
@@ -3792,7 +3902,7 @@ namespace Hexa.NET.OpenGL
 		/// Query the name of an active shader subroutine
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, byte* name)
+		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, byte* name)
 		{
 			GetActiveSubroutineNameNative(program, shadertype, index, bufSize, length, name);
 		}
@@ -3801,9 +3911,9 @@ namespace Hexa.NET.OpenGL
 		/// Query the name of an active shader subroutine
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, int bufSize, Span<int> length, byte* name)
+		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, uint bufSize, Span<uint> length, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetActiveSubroutineNameNative(program, shadertype, index, bufSize, plength0, name);
 			}
@@ -3813,9 +3923,9 @@ namespace Hexa.NET.OpenGL
 		/// Query the name of an active shader subroutine
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, int bufSize, ref int length, byte* name)
+		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, uint bufSize, ref uint length, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetActiveSubroutineNameNative(program, shadertype, index, bufSize, plength0, name);
 			}
@@ -3825,7 +3935,7 @@ namespace Hexa.NET.OpenGL
 		/// Query the name of an active shader subroutine
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, string name)
+		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, string name)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -3855,7 +3965,7 @@ namespace Hexa.NET.OpenGL
 		/// Query the name of an active shader subroutine
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, Span<byte> name)
+		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, Span<byte> name)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -3867,7 +3977,7 @@ namespace Hexa.NET.OpenGL
 		/// Query the name of an active shader subroutine
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, ref byte name)
+		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, ref byte name)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -3879,9 +3989,9 @@ namespace Hexa.NET.OpenGL
 		/// Query the name of an active shader subroutine
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, int bufSize, Span<int> length, Span<byte> name)
+		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, uint bufSize, Span<uint> length, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* pname1 = name)
 				{
@@ -3894,9 +4004,9 @@ namespace Hexa.NET.OpenGL
 		/// Query the name of an active shader subroutine
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, int bufSize, ref int length, ref byte name)
+		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, uint bufSize, ref uint length, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* pname1 = &name)
 				{
@@ -3906,12 +4016,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetActiveSubroutineUniformNameNative(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, byte* name)
+		internal void GetActiveSubroutineUniformNameNative(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, byte* name)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLShaderType, uint, int, int*, byte*, void>)funcTable[269])(program, shadertype, index, bufSize, length, name);
+			((delegate* unmanaged[Cdecl]<uint, GLShaderType, uint, uint, uint*, byte*, void>)funcTable[269])(program, shadertype, index, bufSize, length, name);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLShaderType, uint, int, nint, nint, void>)funcTable[269])(program, shadertype, index, bufSize, (nint)length, (nint)name);
+			((delegate* unmanaged[Cdecl]<uint, GLShaderType, uint, uint, nint, nint, void>)funcTable[269])(program, shadertype, index, bufSize, (nint)length, (nint)name);
 			#endif
 		}
 
@@ -3919,7 +4029,7 @@ namespace Hexa.NET.OpenGL
 		/// Query the name of an active shader subroutine uniform
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, byte* name)
+		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, byte* name)
 		{
 			GetActiveSubroutineUniformNameNative(program, shadertype, index, bufSize, length, name);
 		}
@@ -3928,9 +4038,9 @@ namespace Hexa.NET.OpenGL
 		/// Query the name of an active shader subroutine uniform
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, int bufSize, Span<int> length, byte* name)
+		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, uint bufSize, Span<uint> length, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetActiveSubroutineUniformNameNative(program, shadertype, index, bufSize, plength0, name);
 			}
@@ -3940,9 +4050,9 @@ namespace Hexa.NET.OpenGL
 		/// Query the name of an active shader subroutine uniform
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, int bufSize, ref int length, byte* name)
+		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, uint bufSize, ref uint length, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetActiveSubroutineUniformNameNative(program, shadertype, index, bufSize, plength0, name);
 			}
@@ -3952,7 +4062,7 @@ namespace Hexa.NET.OpenGL
 		/// Query the name of an active shader subroutine uniform
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, string name)
+		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, string name)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -3982,7 +4092,7 @@ namespace Hexa.NET.OpenGL
 		/// Query the name of an active shader subroutine uniform
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, Span<byte> name)
+		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, Span<byte> name)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -3994,7 +4104,7 @@ namespace Hexa.NET.OpenGL
 		/// Query the name of an active shader subroutine uniform
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, ref byte name)
+		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, ref byte name)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -4006,9 +4116,9 @@ namespace Hexa.NET.OpenGL
 		/// Query the name of an active shader subroutine uniform
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, int bufSize, Span<int> length, Span<byte> name)
+		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, uint bufSize, Span<uint> length, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* pname1 = name)
 				{
@@ -4021,9 +4131,9 @@ namespace Hexa.NET.OpenGL
 		/// Query the name of an active shader subroutine uniform
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, int bufSize, ref int length, ref byte name)
+		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, uint bufSize, ref uint length, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* pname1 = &name)
 				{
@@ -4075,12 +4185,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetActiveUniformNative(uint program, uint index, int bufSize, int* length, int* size, GLUniformType type, byte* name)
+		internal void GetActiveUniformNative(uint program, uint index, uint bufSize, uint* length, int* size, GLUniformType* type, byte* name)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, int, int*, int*, GLUniformType, byte*, void>)funcTable[271])(program, index, bufSize, length, size, type, name);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, uint*, int*, GLUniformType*, byte*, void>)funcTable[271])(program, index, bufSize, length, size, type, name);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, int, nint, nint, GLUniformType, nint, void>)funcTable[271])(program, index, bufSize, (nint)length, (nint)size, type, (nint)name);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, nint, nint, nint, void>)funcTable[271])(program, index, bufSize, (nint)length, (nint)size, (nint)type, (nint)name);
 			#endif
 		}
 
@@ -4088,7 +4198,7 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, int* size, GLUniformType type, byte* name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, int* size, GLUniformType* type, byte* name)
 		{
 			GetActiveUniformNative(program, index, bufSize, length, size, type, name);
 		}
@@ -4097,9 +4207,9 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, Span<int> length, int* size, GLUniformType type, byte* name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, Span<uint> length, int* size, GLUniformType* type, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetActiveUniformNative(program, index, bufSize, plength0, size, type, name);
 			}
@@ -4109,9 +4219,9 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, ref int length, int* size, GLUniformType type, byte* name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, ref uint length, int* size, GLUniformType* type, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetActiveUniformNative(program, index, bufSize, plength0, size, type, name);
 			}
@@ -4121,7 +4231,7 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, Span<int> size, GLUniformType type, byte* name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, Span<int> size, GLUniformType* type, byte* name)
 		{
 			fixed (int* psize0 = size)
 			{
@@ -4133,7 +4243,7 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, ref int size, GLUniformType type, byte* name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, ref int size, GLUniformType* type, byte* name)
 		{
 			fixed (int* psize0 = &size)
 			{
@@ -4145,9 +4255,9 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, Span<int> length, Span<int> size, GLUniformType type, byte* name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, Span<uint> length, Span<int> size, GLUniformType* type, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (int* psize1 = size)
 				{
@@ -4160,9 +4270,9 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, ref int length, ref int size, GLUniformType type, byte* name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, ref uint length, ref int size, GLUniformType* type, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (int* psize1 = &size)
 				{
@@ -4175,7 +4285,127 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, int* size, GLUniformType type, string name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, int* size, Span<GLUniformType> type, byte* name)
+		{
+			fixed (GLUniformType* ptype0 = type)
+			{
+				GetActiveUniformNative(program, index, bufSize, length, size, ptype0, name);
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, int* size, ref GLUniformType type, byte* name)
+		{
+			fixed (GLUniformType* ptype0 = &type)
+			{
+				GetActiveUniformNative(program, index, bufSize, length, size, ptype0, name);
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, uint bufSize, Span<uint> length, int* size, Span<GLUniformType> type, byte* name)
+		{
+			fixed (uint* plength0 = length)
+			{
+				fixed (GLUniformType* ptype1 = type)
+				{
+					GetActiveUniformNative(program, index, bufSize, plength0, size, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, uint bufSize, ref uint length, int* size, ref GLUniformType type, byte* name)
+		{
+			fixed (uint* plength0 = &length)
+			{
+				fixed (GLUniformType* ptype1 = &type)
+				{
+					GetActiveUniformNative(program, index, bufSize, plength0, size, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, Span<int> size, Span<GLUniformType> type, byte* name)
+		{
+			fixed (int* psize0 = size)
+			{
+				fixed (GLUniformType* ptype1 = type)
+				{
+					GetActiveUniformNative(program, index, bufSize, length, psize0, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, ref int size, ref GLUniformType type, byte* name)
+		{
+			fixed (int* psize0 = &size)
+			{
+				fixed (GLUniformType* ptype1 = &type)
+				{
+					GetActiveUniformNative(program, index, bufSize, length, psize0, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, uint bufSize, Span<uint> length, Span<int> size, Span<GLUniformType> type, byte* name)
+		{
+			fixed (uint* plength0 = length)
+			{
+				fixed (int* psize1 = size)
+				{
+					fixed (GLUniformType* ptype2 = type)
+					{
+						GetActiveUniformNative(program, index, bufSize, plength0, psize1, ptype2, name);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, uint bufSize, ref uint length, ref int size, ref GLUniformType type, byte* name)
+		{
+			fixed (uint* plength0 = &length)
+			{
+				fixed (int* psize1 = &size)
+				{
+					fixed (GLUniformType* ptype2 = &type)
+					{
+						GetActiveUniformNative(program, index, bufSize, plength0, psize1, ptype2, name);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, int* size, GLUniformType* type, string name)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -4205,7 +4435,7 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, int* size, GLUniformType type, Span<byte> name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, int* size, GLUniformType* type, Span<byte> name)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -4217,7 +4447,7 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, int* size, GLUniformType type, ref byte name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, int* size, GLUniformType* type, ref byte name)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -4229,9 +4459,9 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, Span<int> length, int* size, GLUniformType type, Span<byte> name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, Span<uint> length, int* size, GLUniformType* type, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* pname1 = name)
 				{
@@ -4244,9 +4474,9 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, ref int length, int* size, GLUniformType type, ref byte name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, ref uint length, int* size, GLUniformType* type, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* pname1 = &name)
 				{
@@ -4259,7 +4489,7 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, Span<int> size, GLUniformType type, Span<byte> name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, Span<int> size, GLUniformType* type, Span<byte> name)
 		{
 			fixed (int* psize0 = size)
 			{
@@ -4274,7 +4504,7 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, ref int size, GLUniformType type, ref byte name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, ref int size, GLUniformType* type, ref byte name)
 		{
 			fixed (int* psize0 = &size)
 			{
@@ -4289,9 +4519,9 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, Span<int> length, Span<int> size, GLUniformType type, Span<byte> name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, Span<uint> length, Span<int> size, GLUniformType* type, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (int* psize1 = size)
 				{
@@ -4307,9 +4537,9 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, ref int length, ref int size, GLUniformType type, ref byte name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, ref uint length, ref int size, GLUniformType* type, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (int* psize1 = &size)
 				{
@@ -4321,13 +4551,157 @@ namespace Hexa.NET.OpenGL
 			}
 		}
 
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, int* size, Span<GLUniformType> type, Span<byte> name)
+		{
+			fixed (GLUniformType* ptype0 = type)
+			{
+				fixed (byte* pname1 = name)
+				{
+					GetActiveUniformNative(program, index, bufSize, length, size, ptype0, pname1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, int* size, ref GLUniformType type, ref byte name)
+		{
+			fixed (GLUniformType* ptype0 = &type)
+			{
+				fixed (byte* pname1 = &name)
+				{
+					GetActiveUniformNative(program, index, bufSize, length, size, ptype0, pname1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, uint bufSize, Span<uint> length, int* size, Span<GLUniformType> type, Span<byte> name)
+		{
+			fixed (uint* plength0 = length)
+			{
+				fixed (GLUniformType* ptype1 = type)
+				{
+					fixed (byte* pname2 = name)
+					{
+						GetActiveUniformNative(program, index, bufSize, plength0, size, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, uint bufSize, ref uint length, int* size, ref GLUniformType type, ref byte name)
+		{
+			fixed (uint* plength0 = &length)
+			{
+				fixed (GLUniformType* ptype1 = &type)
+				{
+					fixed (byte* pname2 = &name)
+					{
+						GetActiveUniformNative(program, index, bufSize, plength0, size, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, Span<int> size, Span<GLUniformType> type, Span<byte> name)
+		{
+			fixed (int* psize0 = size)
+			{
+				fixed (GLUniformType* ptype1 = type)
+				{
+					fixed (byte* pname2 = name)
+					{
+						GetActiveUniformNative(program, index, bufSize, length, psize0, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, ref int size, ref GLUniformType type, ref byte name)
+		{
+			fixed (int* psize0 = &size)
+			{
+				fixed (GLUniformType* ptype1 = &type)
+				{
+					fixed (byte* pname2 = &name)
+					{
+						GetActiveUniformNative(program, index, bufSize, length, psize0, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, uint bufSize, Span<uint> length, Span<int> size, Span<GLUniformType> type, Span<byte> name)
+		{
+			fixed (uint* plength0 = length)
+			{
+				fixed (int* psize1 = size)
+				{
+					fixed (GLUniformType* ptype2 = type)
+					{
+						fixed (byte* pname3 = name)
+						{
+							GetActiveUniformNative(program, index, bufSize, plength0, psize1, ptype2, pname3);
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, uint bufSize, ref uint length, ref int size, ref GLUniformType type, ref byte name)
+		{
+			fixed (uint* plength0 = &length)
+			{
+				fixed (int* psize1 = &size)
+				{
+					fixed (GLUniformType* ptype2 = &type)
+					{
+						fixed (byte* pname3 = &name)
+						{
+							GetActiveUniformNative(program, index, bufSize, plength0, psize1, ptype2, pname3);
+						}
+					}
+				}
+			}
+		}
+
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetActiveUniformBlockNameNative(uint program, uint uniformBlockIndex, int bufSize, int* length, byte* uniformBlockName)
+		internal void GetActiveUniformBlockNameNative(uint program, uint uniformBlockIndex, uint bufSize, uint* length, byte* uniformBlockName)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, int, int*, byte*, void>)funcTable[272])(program, uniformBlockIndex, bufSize, length, uniformBlockName);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, uint*, byte*, void>)funcTable[272])(program, uniformBlockIndex, bufSize, length, uniformBlockName);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, int, nint, nint, void>)funcTable[272])(program, uniformBlockIndex, bufSize, (nint)length, (nint)uniformBlockName);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, nint, void>)funcTable[272])(program, uniformBlockIndex, bufSize, (nint)length, (nint)uniformBlockName);
 			#endif
 		}
 
@@ -4335,7 +4709,7 @@ namespace Hexa.NET.OpenGL
 		/// Retrieve the name of an active uniform block
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, int bufSize, int* length, byte* uniformBlockName)
+		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, uint bufSize, uint* length, byte* uniformBlockName)
 		{
 			GetActiveUniformBlockNameNative(program, uniformBlockIndex, bufSize, length, uniformBlockName);
 		}
@@ -4344,9 +4718,9 @@ namespace Hexa.NET.OpenGL
 		/// Retrieve the name of an active uniform block
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, int bufSize, Span<int> length, byte* uniformBlockName)
+		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, uint bufSize, Span<uint> length, byte* uniformBlockName)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetActiveUniformBlockNameNative(program, uniformBlockIndex, bufSize, plength0, uniformBlockName);
 			}
@@ -4356,9 +4730,9 @@ namespace Hexa.NET.OpenGL
 		/// Retrieve the name of an active uniform block
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, int bufSize, ref int length, byte* uniformBlockName)
+		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, uint bufSize, ref uint length, byte* uniformBlockName)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetActiveUniformBlockNameNative(program, uniformBlockIndex, bufSize, plength0, uniformBlockName);
 			}
@@ -4368,7 +4742,7 @@ namespace Hexa.NET.OpenGL
 		/// Retrieve the name of an active uniform block
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, int bufSize, int* length, string uniformBlockName)
+		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, uint bufSize, uint* length, string uniformBlockName)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -4398,7 +4772,7 @@ namespace Hexa.NET.OpenGL
 		/// Retrieve the name of an active uniform block
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, int bufSize, int* length, Span<byte> uniformBlockName)
+		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, uint bufSize, uint* length, Span<byte> uniformBlockName)
 		{
 			fixed (byte* puniformBlockName0 = uniformBlockName)
 			{
@@ -4410,7 +4784,7 @@ namespace Hexa.NET.OpenGL
 		/// Retrieve the name of an active uniform block
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, int bufSize, int* length, ref byte uniformBlockName)
+		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, uint bufSize, uint* length, ref byte uniformBlockName)
 		{
 			fixed (byte* puniformBlockName0 = &uniformBlockName)
 			{
@@ -4422,9 +4796,9 @@ namespace Hexa.NET.OpenGL
 		/// Retrieve the name of an active uniform block
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, int bufSize, Span<int> length, Span<byte> uniformBlockName)
+		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, uint bufSize, Span<uint> length, Span<byte> uniformBlockName)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* puniformBlockName1 = uniformBlockName)
 				{
@@ -4437,9 +4811,9 @@ namespace Hexa.NET.OpenGL
 		/// Retrieve the name of an active uniform block
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, int bufSize, ref int length, ref byte uniformBlockName)
+		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, uint bufSize, ref uint length, ref byte uniformBlockName)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* puniformBlockName1 = &uniformBlockName)
 				{
@@ -4491,12 +4865,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetActiveUniformNameNative(uint program, uint uniformIndex, int bufSize, int* length, byte* uniformName)
+		internal void GetActiveUniformNameNative(uint program, uint uniformIndex, uint bufSize, uint* length, byte* uniformName)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, int, int*, byte*, void>)funcTable[274])(program, uniformIndex, bufSize, length, uniformName);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, uint*, byte*, void>)funcTable[274])(program, uniformIndex, bufSize, length, uniformName);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, int, nint, nint, void>)funcTable[274])(program, uniformIndex, bufSize, (nint)length, (nint)uniformName);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, nint, void>)funcTable[274])(program, uniformIndex, bufSize, (nint)length, (nint)uniformName);
 			#endif
 		}
 
@@ -4504,7 +4878,7 @@ namespace Hexa.NET.OpenGL
 		/// Query the name of an active uniform
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, int bufSize, int* length, byte* uniformName)
+		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, uint* length, byte* uniformName)
 		{
 			GetActiveUniformNameNative(program, uniformIndex, bufSize, length, uniformName);
 		}
@@ -4513,9 +4887,9 @@ namespace Hexa.NET.OpenGL
 		/// Query the name of an active uniform
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, int bufSize, Span<int> length, byte* uniformName)
+		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, Span<uint> length, byte* uniformName)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetActiveUniformNameNative(program, uniformIndex, bufSize, plength0, uniformName);
 			}
@@ -4525,9 +4899,9 @@ namespace Hexa.NET.OpenGL
 		/// Query the name of an active uniform
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, int bufSize, ref int length, byte* uniformName)
+		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, ref uint length, byte* uniformName)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetActiveUniformNameNative(program, uniformIndex, bufSize, plength0, uniformName);
 			}
@@ -4537,7 +4911,7 @@ namespace Hexa.NET.OpenGL
 		/// Query the name of an active uniform
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, int bufSize, int* length, string uniformName)
+		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, uint* length, string uniformName)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -4567,7 +4941,7 @@ namespace Hexa.NET.OpenGL
 		/// Query the name of an active uniform
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, int bufSize, int* length, Span<byte> uniformName)
+		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, uint* length, Span<byte> uniformName)
 		{
 			fixed (byte* puniformName0 = uniformName)
 			{
@@ -4579,7 +4953,7 @@ namespace Hexa.NET.OpenGL
 		/// Query the name of an active uniform
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, int bufSize, int* length, ref byte uniformName)
+		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, uint* length, ref byte uniformName)
 		{
 			fixed (byte* puniformName0 = &uniformName)
 			{
@@ -4591,9 +4965,9 @@ namespace Hexa.NET.OpenGL
 		/// Query the name of an active uniform
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, int bufSize, Span<int> length, Span<byte> uniformName)
+		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, Span<uint> length, Span<byte> uniformName)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* puniformName1 = uniformName)
 				{
@@ -4606,9 +4980,9 @@ namespace Hexa.NET.OpenGL
 		/// Query the name of an active uniform
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, int bufSize, ref int length, ref byte uniformName)
+		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, ref uint length, ref byte uniformName)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* puniformName1 = &uniformName)
 				{
@@ -4618,12 +4992,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetActiveUniformsivNative(uint program, int uniformCount, uint* uniformIndices, GLUniformPName pname, int* @params)
+		internal void GetActiveUniformsivNative(uint program, uint uniformCount, uint* uniformIndices, GLUniformPName pname, int* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, uint*, GLUniformPName, int*, void>)funcTable[275])(program, uniformCount, uniformIndices, pname, @params);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint*, GLUniformPName, int*, void>)funcTable[275])(program, uniformCount, uniformIndices, pname, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, GLUniformPName, nint, void>)funcTable[275])(program, uniformCount, (nint)uniformIndices, pname, (nint)@params);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, GLUniformPName, nint, void>)funcTable[275])(program, uniformCount, (nint)uniformIndices, pname, (nint)@params);
 			#endif
 		}
 
@@ -4631,7 +5005,7 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about several active uniform variables for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformsiv(uint program, int uniformCount, uint* uniformIndices, GLUniformPName pname, int* @params)
+		public void GetActiveUniformsiv(uint program, uint uniformCount, uint* uniformIndices, GLUniformPName pname, int* @params)
 		{
 			GetActiveUniformsivNative(program, uniformCount, uniformIndices, pname, @params);
 		}
@@ -4640,389 +5014,11 @@ namespace Hexa.NET.OpenGL
 		/// Returns information about several active uniform variables for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformsiv(uint program, int uniformCount, uint* uniformIndices, GLUniformPName pname, out int @params)
+		public void GetActiveUniformsiv(uint program, uint uniformCount, uint* uniformIndices, GLUniformPName pname, out int @params)
 		{
 			int pparam;
 			GetActiveUniformsivNative(program, uniformCount, uniformIndices, pname, &pparam);
 			@params = pparam;
-		}
-
-		/// <summary>
-		/// Returns information about several active uniform variables for the specified program object
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformsiv(uint program, int uniformCount, uint* uniformIndices, GLUniformPName pname, Span<int> @params)
-		{
-			fixed (int* pparams = @params)
-			{
-				GetActiveUniformsivNative(program, uniformCount, uniformIndices, pname, pparams);
-			}
-		}
-
-		/// <summary>
-		/// Returns information about several active uniform variables for the specified program object
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformsiv(uint program, int uniformCount, Span<uint> uniformIndices, GLUniformPName pname, int* @params)
-		{
-			fixed (uint* puniformIndices0 = uniformIndices)
-			{
-				GetActiveUniformsivNative(program, uniformCount, puniformIndices0, pname, @params);
-			}
-		}
-
-		/// <summary>
-		/// Returns information about several active uniform variables for the specified program object
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformsiv(uint program, int uniformCount, ref uint uniformIndices, GLUniformPName pname, int* @params)
-		{
-			fixed (uint* puniformIndices0 = &uniformIndices)
-			{
-				GetActiveUniformsivNative(program, uniformCount, puniformIndices0, pname, @params);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetAttachedShadersNative(uint program, int maxCount, int* count, uint* shaders)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int*, uint*, void>)funcTable[276])(program, maxCount, count, shaders);
-			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, nint, void>)funcTable[276])(program, maxCount, (nint)count, (nint)shaders);
-			#endif
-		}
-
-		/// <summary>
-		/// Returns the handles of the shader objects attached to a program object
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetAttachedShaders(uint program, int maxCount, int* count, uint* shaders)
-		{
-			GetAttachedShadersNative(program, maxCount, count, shaders);
-		}
-
-		/// <summary>
-		/// Returns the handles of the shader objects attached to a program object
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetAttachedShaders(uint program, int maxCount, Span<int> count, uint* shaders)
-		{
-			fixed (int* pcount0 = count)
-			{
-				GetAttachedShadersNative(program, maxCount, pcount0, shaders);
-			}
-		}
-
-		/// <summary>
-		/// Returns the handles of the shader objects attached to a program object
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetAttachedShaders(uint program, int maxCount, ref int count, uint* shaders)
-		{
-			fixed (int* pcount0 = &count)
-			{
-				GetAttachedShadersNative(program, maxCount, pcount0, shaders);
-			}
-		}
-
-		/// <summary>
-		/// Returns the handles of the shader objects attached to a program object
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetAttachedShaders(uint program, int maxCount, int* count, Span<uint> shaders)
-		{
-			fixed (uint* pshaders0 = shaders)
-			{
-				GetAttachedShadersNative(program, maxCount, count, pshaders0);
-			}
-		}
-
-		/// <summary>
-		/// Returns the handles of the shader objects attached to a program object
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetAttachedShaders(uint program, int maxCount, int* count, ref uint shaders)
-		{
-			fixed (uint* pshaders0 = &shaders)
-			{
-				GetAttachedShadersNative(program, maxCount, count, pshaders0);
-			}
-		}
-
-		/// <summary>
-		/// Returns the handles of the shader objects attached to a program object
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetAttachedShaders(uint program, int maxCount, Span<int> count, Span<uint> shaders)
-		{
-			fixed (int* pcount0 = count)
-			{
-				fixed (uint* pshaders1 = shaders)
-				{
-					GetAttachedShadersNative(program, maxCount, pcount0, pshaders1);
-				}
-			}
-		}
-
-		/// <summary>
-		/// Returns the handles of the shader objects attached to a program object
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetAttachedShaders(uint program, int maxCount, ref int count, ref uint shaders)
-		{
-			fixed (int* pcount0 = &count)
-			{
-				fixed (uint* pshaders1 = &shaders)
-				{
-					GetAttachedShadersNative(program, maxCount, pcount0, pshaders1);
-				}
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal int GetAttribLocationNative(uint program, byte* name)
-		{
-			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<uint, byte*, int>)funcTable[277])(program, name);
-			#else
-			return (int)((delegate* unmanaged[Cdecl]<uint, nint, int>)funcTable[277])(program, (nint)name);
-			#endif
-		}
-
-		/// <summary>
-		/// Returns the location of an attribute variable
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public int GetAttribLocation(uint program, byte* name)
-		{
-			int ret = GetAttribLocationNative(program, name);
-			return ret;
-		}
-
-		/// <summary>
-		/// Returns the location of an attribute variable
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public int GetAttribLocation(uint program, string name)
-		{
-			byte* pStr0 = null;
-			int pStrSize0 = 0;
-			if (name != null)
-			{
-				pStrSize0 = Utils.GetByteCountUTF8(name);
-				if (pStrSize0 >= Utils.MaxStackallocSize)
-				{
-					pStr0 = Utils.Alloc<byte>(pStrSize0 + 1);
-				}
-				else
-				{
-					byte* pStrStack0 = stackalloc byte[pStrSize0 + 1];
-					pStr0 = pStrStack0;
-				}
-				int pStrOffset0 = Utils.EncodeStringUTF8(name, pStr0, pStrSize0);
-				pStr0[pStrOffset0] = 0;
-			}
-			int ret = GetAttribLocationNative(program, pStr0);
-			if (pStrSize0 >= Utils.MaxStackallocSize)
-			{
-				Utils.Free(pStr0);
-			}
-			return ret;
-		}
-
-		/// <summary>
-		/// Returns the location of an attribute variable
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public int GetAttribLocation(uint program, Span<byte> name)
-		{
-			fixed (byte* pname0 = name)
-			{
-				int ret = GetAttribLocationNative(program, pname0);
-				return ret;
-			}
-		}
-
-		/// <summary>
-		/// Returns the location of an attribute variable
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public int GetAttribLocation(uint program, ref byte name)
-		{
-			fixed (byte* pname0 = &name)
-			{
-				int ret = GetAttribLocationNative(program, pname0);
-				return ret;
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetBooleani_vNative(GLBufferTargetARB target, uint index, byte* data)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, uint, byte*, void>)funcTable[278])(target, index, data);
-			#else
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, uint, nint, void>)funcTable[278])(target, index, (nint)data);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetBooleani_v(GLBufferTargetARB target, uint index, byte* data)
-		{
-			GetBooleani_vNative(target, index, data);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetBooleani_v(GLBufferTargetARB target, uint index, out byte data)
-		{
-			byte pparam;
-			GetBooleani_vNative(target, index, &pparam);
-			data = pparam;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetBooleani_v(GLBufferTargetARB target, uint index, Span<byte> data)
-		{
-			fixed (byte* pparams = data)
-			{
-				GetBooleani_vNative(target, index, pparams);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetBooleani_v(GLBufferTargetARB target, uint index, string data)
-		{
-			byte* pStr0 = null;
-			int pStrSize0 = 0;
-			if (data != null)
-			{
-				pStrSize0 = Utils.GetByteCountUTF8(data);
-				if (pStrSize0 >= Utils.MaxStackallocSize)
-				{
-					pStr0 = Utils.Alloc<byte>(pStrSize0 + 1);
-				}
-				else
-				{
-					byte* pStrStack0 = stackalloc byte[pStrSize0 + 1];
-					pStr0 = pStrStack0;
-				}
-				int pStrOffset0 = Utils.EncodeStringUTF8(data, pStr0, pStrSize0);
-				pStr0[pStrOffset0] = 0;
-			}
-			GetBooleani_vNative(target, index, pStr0);
-			if (pStrSize0 >= Utils.MaxStackallocSize)
-			{
-				Utils.Free(pStr0);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetBooleani_v(GLBufferTargetARB target, uint index, ReadOnlySpan<byte> data)
-		{
-			fixed (byte* pdata0 = data)
-			{
-				GetBooleani_vNative(target, index, pdata0);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetBooleanvNative(GLGetPName pname, byte* data)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLGetPName, byte*, void>)funcTable[279])(pname, data);
-			#else
-			((delegate* unmanaged[Cdecl]<GLGetPName, nint, void>)funcTable[279])(pname, (nint)data);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetBooleanv(GLGetPName pname, byte* data)
-		{
-			GetBooleanvNative(pname, data);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetBooleanv(GLGetPName pname, out byte data)
-		{
-			byte pparam;
-			GetBooleanvNative(pname, &pparam);
-			data = pparam;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetBooleanv(GLGetPName pname, Span<byte> data)
-		{
-			fixed (byte* pparams = data)
-			{
-				GetBooleanvNative(pname, pparams);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetBooleanv(GLGetPName pname, string data)
-		{
-			byte* pStr0 = null;
-			int pStrSize0 = 0;
-			if (data != null)
-			{
-				pStrSize0 = Utils.GetByteCountUTF8(data);
-				if (pStrSize0 >= Utils.MaxStackallocSize)
-				{
-					pStr0 = Utils.Alloc<byte>(pStrSize0 + 1);
-				}
-				else
-				{
-					byte* pStrStack0 = stackalloc byte[pStrSize0 + 1];
-					pStr0 = pStrStack0;
-				}
-				int pStrOffset0 = Utils.EncodeStringUTF8(data, pStr0, pStrSize0);
-				pStr0[pStrOffset0] = 0;
-			}
-			GetBooleanvNative(pname, pStr0);
-			if (pStrSize0 >= Utils.MaxStackallocSize)
-			{
-				Utils.Free(pStr0);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetBooleanv(GLGetPName pname, ReadOnlySpan<byte> data)
-		{
-			fixed (byte* pdata0 = data)
-			{
-				GetBooleanvNative(pname, pdata0);
-			}
 		}
 	}
 }

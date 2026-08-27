@@ -57,12 +57,12 @@ namespace Hexa.NET.OpenGL.AMD
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DebugMessageEnableAMDNative(GLEnum category, GLDebugSeverity severity, int count, uint* ids, bool enabled)
+		internal void DebugMessageEnableAMDNative(GLEnum category, GLDebugSeverity severity, uint count, uint* ids, bool enabled)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLEnum, GLDebugSeverity, int, uint*, byte, void>)funcTable[1])(category, severity, count, ids, *((byte*)(&enabled)));
+			((delegate* unmanaged[Cdecl]<GLEnum, GLDebugSeverity, uint, uint*, byte, void>)funcTable[1])(category, severity, count, ids, *((byte*)(&enabled)));
 			#else
-			((delegate* unmanaged[Cdecl]<GLEnum, GLDebugSeverity, int, nint, byte, void>)funcTable[1])(category, severity, count, (nint)ids, *((byte*)(&enabled)));
+			((delegate* unmanaged[Cdecl]<GLEnum, GLDebugSeverity, uint, nint, byte, void>)funcTable[1])(category, severity, count, (nint)ids, *((byte*)(&enabled)));
 			#endif
 		}
 
@@ -70,7 +70,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public void DebugMessageEnableAMD(GLEnum category, GLDebugSeverity severity, int count, uint* ids, bool enabled)
+		public void DebugMessageEnableAMD(GLEnum category, GLDebugSeverity severity, uint count, uint* ids, bool enabled)
 		{
 			DebugMessageEnableAMDNative(category, severity, count, ids, enabled);
 		}
@@ -79,7 +79,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public void DebugMessageEnableAMD(GLEnum category, GLDebugSeverity severity, int count, Span<uint> ids, bool enabled)
+		public void DebugMessageEnableAMD(GLEnum category, GLDebugSeverity severity, uint count, Span<uint> ids, bool enabled)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -91,7 +91,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public void DebugMessageEnableAMD(GLEnum category, GLDebugSeverity severity, int count, ref uint ids, bool enabled)
+		public void DebugMessageEnableAMD(GLEnum category, GLDebugSeverity severity, uint count, ref uint ids, bool enabled)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -100,12 +100,12 @@ namespace Hexa.NET.OpenGL.AMD
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DebugMessageInsertAMDNative(GLEnum category, GLDebugSeverity severity, uint id, int length, byte* buf)
+		internal void DebugMessageInsertAMDNative(GLEnum category, GLDebugSeverity severity, uint id, uint length, byte* buf)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLEnum, GLDebugSeverity, uint, int, byte*, void>)funcTable[2])(category, severity, id, length, buf);
+			((delegate* unmanaged[Cdecl]<GLEnum, GLDebugSeverity, uint, uint, byte*, void>)funcTable[2])(category, severity, id, length, buf);
 			#else
-			((delegate* unmanaged[Cdecl]<GLEnum, GLDebugSeverity, uint, int, nint, void>)funcTable[2])(category, severity, id, length, (nint)buf);
+			((delegate* unmanaged[Cdecl]<GLEnum, GLDebugSeverity, uint, uint, nint, void>)funcTable[2])(category, severity, id, length, (nint)buf);
 			#endif
 		}
 
@@ -113,7 +113,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public void DebugMessageInsertAMD(GLEnum category, GLDebugSeverity severity, uint id, int length, byte* buf)
+		public void DebugMessageInsertAMD(GLEnum category, GLDebugSeverity severity, uint id, uint length, byte* buf)
 		{
 			DebugMessageInsertAMDNative(category, severity, id, length, buf);
 		}
@@ -122,7 +122,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public void DebugMessageInsertAMD(GLEnum category, GLDebugSeverity severity, uint id, int length, string buf)
+		public void DebugMessageInsertAMD(GLEnum category, GLDebugSeverity severity, uint id, uint length, string buf)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -152,7 +152,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public void DebugMessageInsertAMD(GLEnum category, GLDebugSeverity severity, uint id, int length, Span<byte> buf)
+		public void DebugMessageInsertAMD(GLEnum category, GLDebugSeverity severity, uint id, uint length, Span<byte> buf)
 		{
 			fixed (byte* pbuf0 = buf)
 			{
@@ -164,7 +164,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public void DebugMessageInsertAMD(GLEnum category, GLDebugSeverity severity, uint id, int length, ref byte buf)
+		public void DebugMessageInsertAMD(GLEnum category, GLDebugSeverity severity, uint id, uint length, ref byte buf)
 		{
 			fixed (byte* pbuf0 = &buf)
 			{
@@ -173,12 +173,12 @@ namespace Hexa.NET.OpenGL.AMD
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal uint GetDebugMessageLogAMDNative(uint count, int bufSize, GLEnum* categories, GLDebugSeverity severities, uint* ids, int* lengths, byte* message)
+		internal uint GetDebugMessageLogAMDNative(uint count, uint bufSize, GLEnum* categories, GLDebugSeverity* severities, uint* ids, uint* lengths, byte* message)
 		{
 			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<uint, int, GLEnum*, GLDebugSeverity, uint*, int*, byte*, uint>)funcTable[3])(count, bufSize, categories, severities, ids, lengths, message);
+			return ((delegate* unmanaged[Cdecl]<uint, uint, GLEnum*, GLDebugSeverity*, uint*, uint*, byte*, uint>)funcTable[3])(count, bufSize, categories, severities, ids, lengths, message);
 			#else
-			return (uint)((delegate* unmanaged[Cdecl]<uint, int, nint, GLDebugSeverity, nint, nint, nint, uint>)funcTable[3])(count, bufSize, (nint)categories, severities, (nint)ids, (nint)lengths, (nint)message);
+			return (uint)((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, nint, nint, nint, uint>)funcTable[3])(count, bufSize, (nint)categories, (nint)severities, (nint)ids, (nint)lengths, (nint)message);
 			#endif
 		}
 
@@ -186,7 +186,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, GLEnum* categories, GLDebugSeverity severities, uint* ids, int* lengths, byte* message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, GLDebugSeverity* severities, uint* ids, uint* lengths, byte* message)
 		{
 			uint ret = GetDebugMessageLogAMDNative(count, bufSize, categories, severities, ids, lengths, message);
 			return ret;
@@ -196,7 +196,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, Span<GLEnum> categories, GLDebugSeverity severities, uint* ids, int* lengths, byte* message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, Span<GLEnum> categories, GLDebugSeverity* severities, uint* ids, uint* lengths, byte* message)
 		{
 			fixed (GLEnum* pcategories0 = categories)
 			{
@@ -209,7 +209,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, ref GLEnum categories, GLDebugSeverity severities, uint* ids, int* lengths, byte* message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, ref GLEnum categories, GLDebugSeverity* severities, uint* ids, uint* lengths, byte* message)
 		{
 			fixed (GLEnum* pcategories0 = &categories)
 			{
@@ -222,7 +222,65 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, GLEnum* categories, GLDebugSeverity severities, Span<uint> ids, int* lengths, byte* message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, Span<GLDebugSeverity> severities, uint* ids, uint* lengths, byte* message)
+		{
+			fixed (GLDebugSeverity* pseverities0 = severities)
+			{
+				uint ret = GetDebugMessageLogAMDNative(count, bufSize, categories, pseverities0, ids, lengths, message);
+				return ret;
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, ref GLDebugSeverity severities, uint* ids, uint* lengths, byte* message)
+		{
+			fixed (GLDebugSeverity* pseverities0 = &severities)
+			{
+				uint ret = GetDebugMessageLogAMDNative(count, bufSize, categories, pseverities0, ids, lengths, message);
+				return ret;
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, Span<GLEnum> categories, Span<GLDebugSeverity> severities, uint* ids, uint* lengths, byte* message)
+		{
+			fixed (GLEnum* pcategories0 = categories)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					uint ret = GetDebugMessageLogAMDNative(count, bufSize, pcategories0, pseverities1, ids, lengths, message);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, ref GLEnum categories, ref GLDebugSeverity severities, uint* ids, uint* lengths, byte* message)
+		{
+			fixed (GLEnum* pcategories0 = &categories)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					uint ret = GetDebugMessageLogAMDNative(count, bufSize, pcategories0, pseverities1, ids, lengths, message);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, GLDebugSeverity* severities, Span<uint> ids, uint* lengths, byte* message)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -235,7 +293,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, GLEnum* categories, GLDebugSeverity severities, ref uint ids, int* lengths, byte* message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, GLDebugSeverity* severities, ref uint ids, uint* lengths, byte* message)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -248,7 +306,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, Span<GLEnum> categories, GLDebugSeverity severities, Span<uint> ids, int* lengths, byte* message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, Span<GLEnum> categories, GLDebugSeverity* severities, Span<uint> ids, uint* lengths, byte* message)
 		{
 			fixed (GLEnum* pcategories0 = categories)
 			{
@@ -264,7 +322,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, ref GLEnum categories, GLDebugSeverity severities, ref uint ids, int* lengths, byte* message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, ref GLEnum categories, GLDebugSeverity* severities, ref uint ids, uint* lengths, byte* message)
 		{
 			fixed (GLEnum* pcategories0 = &categories)
 			{
@@ -280,12 +338,15 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, GLEnum* categories, GLDebugSeverity severities, uint* ids, Span<int> lengths, byte* message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, Span<GLDebugSeverity> severities, Span<uint> ids, uint* lengths, byte* message)
 		{
-			fixed (int* plengths0 = lengths)
+			fixed (GLDebugSeverity* pseverities0 = severities)
 			{
-				uint ret = GetDebugMessageLogAMDNative(count, bufSize, categories, severities, ids, plengths0, message);
-				return ret;
+				fixed (uint* pids1 = ids)
+				{
+					uint ret = GetDebugMessageLogAMDNative(count, bufSize, categories, pseverities0, pids1, lengths, message);
+					return ret;
+				}
 			}
 		}
 
@@ -293,12 +354,15 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, GLEnum* categories, GLDebugSeverity severities, uint* ids, ref int lengths, byte* message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, ref GLDebugSeverity severities, ref uint ids, uint* lengths, byte* message)
 		{
-			fixed (int* plengths0 = &lengths)
+			fixed (GLDebugSeverity* pseverities0 = &severities)
 			{
-				uint ret = GetDebugMessageLogAMDNative(count, bufSize, categories, severities, ids, plengths0, message);
-				return ret;
+				fixed (uint* pids1 = &ids)
+				{
+					uint ret = GetDebugMessageLogAMDNative(count, bufSize, categories, pseverities0, pids1, lengths, message);
+					return ret;
+				}
 			}
 		}
 
@@ -306,14 +370,17 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, Span<GLEnum> categories, GLDebugSeverity severities, uint* ids, Span<int> lengths, byte* message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, Span<GLEnum> categories, Span<GLDebugSeverity> severities, Span<uint> ids, uint* lengths, byte* message)
 		{
 			fixed (GLEnum* pcategories0 = categories)
 			{
-				fixed (int* plengths1 = lengths)
+				fixed (GLDebugSeverity* pseverities1 = severities)
 				{
-					uint ret = GetDebugMessageLogAMDNative(count, bufSize, pcategories0, severities, ids, plengths1, message);
-					return ret;
+					fixed (uint* pids2 = ids)
+					{
+						uint ret = GetDebugMessageLogAMDNative(count, bufSize, pcategories0, pseverities1, pids2, lengths, message);
+						return ret;
+					}
 				}
 			}
 		}
@@ -322,11 +389,56 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, ref GLEnum categories, GLDebugSeverity severities, uint* ids, ref int lengths, byte* message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, ref GLEnum categories, ref GLDebugSeverity severities, ref uint ids, uint* lengths, byte* message)
 		{
 			fixed (GLEnum* pcategories0 = &categories)
 			{
-				fixed (int* plengths1 = &lengths)
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						uint ret = GetDebugMessageLogAMDNative(count, bufSize, pcategories0, pseverities1, pids2, lengths, message);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, GLDebugSeverity* severities, uint* ids, Span<uint> lengths, byte* message)
+		{
+			fixed (uint* plengths0 = lengths)
+			{
+				uint ret = GetDebugMessageLogAMDNative(count, bufSize, categories, severities, ids, plengths0, message);
+				return ret;
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, GLDebugSeverity* severities, uint* ids, ref uint lengths, byte* message)
+		{
+			fixed (uint* plengths0 = &lengths)
+			{
+				uint ret = GetDebugMessageLogAMDNative(count, bufSize, categories, severities, ids, plengths0, message);
+				return ret;
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, Span<GLEnum> categories, GLDebugSeverity* severities, uint* ids, Span<uint> lengths, byte* message)
+		{
+			fixed (GLEnum* pcategories0 = categories)
+			{
+				fixed (uint* plengths1 = lengths)
 				{
 					uint ret = GetDebugMessageLogAMDNative(count, bufSize, pcategories0, severities, ids, plengths1, message);
 					return ret;
@@ -338,11 +450,97 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, GLEnum* categories, GLDebugSeverity severities, Span<uint> ids, Span<int> lengths, byte* message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, ref GLEnum categories, GLDebugSeverity* severities, uint* ids, ref uint lengths, byte* message)
+		{
+			fixed (GLEnum* pcategories0 = &categories)
+			{
+				fixed (uint* plengths1 = &lengths)
+				{
+					uint ret = GetDebugMessageLogAMDNative(count, bufSize, pcategories0, severities, ids, plengths1, message);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, Span<GLDebugSeverity> severities, uint* ids, Span<uint> lengths, byte* message)
+		{
+			fixed (GLDebugSeverity* pseverities0 = severities)
+			{
+				fixed (uint* plengths1 = lengths)
+				{
+					uint ret = GetDebugMessageLogAMDNative(count, bufSize, categories, pseverities0, ids, plengths1, message);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, ref GLDebugSeverity severities, uint* ids, ref uint lengths, byte* message)
+		{
+			fixed (GLDebugSeverity* pseverities0 = &severities)
+			{
+				fixed (uint* plengths1 = &lengths)
+				{
+					uint ret = GetDebugMessageLogAMDNative(count, bufSize, categories, pseverities0, ids, plengths1, message);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, Span<GLEnum> categories, Span<GLDebugSeverity> severities, uint* ids, Span<uint> lengths, byte* message)
+		{
+			fixed (GLEnum* pcategories0 = categories)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (uint* plengths2 = lengths)
+					{
+						uint ret = GetDebugMessageLogAMDNative(count, bufSize, pcategories0, pseverities1, ids, plengths2, message);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, ref GLEnum categories, ref GLDebugSeverity severities, uint* ids, ref uint lengths, byte* message)
+		{
+			fixed (GLEnum* pcategories0 = &categories)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (uint* plengths2 = &lengths)
+					{
+						uint ret = GetDebugMessageLogAMDNative(count, bufSize, pcategories0, pseverities1, ids, plengths2, message);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, GLDebugSeverity* severities, Span<uint> ids, Span<uint> lengths, byte* message)
 		{
 			fixed (uint* pids0 = ids)
 			{
-				fixed (int* plengths1 = lengths)
+				fixed (uint* plengths1 = lengths)
 				{
 					uint ret = GetDebugMessageLogAMDNative(count, bufSize, categories, severities, pids0, plengths1, message);
 					return ret;
@@ -354,11 +552,11 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, GLEnum* categories, GLDebugSeverity severities, ref uint ids, ref int lengths, byte* message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, GLDebugSeverity* severities, ref uint ids, ref uint lengths, byte* message)
 		{
 			fixed (uint* pids0 = &ids)
 			{
-				fixed (int* plengths1 = &lengths)
+				fixed (uint* plengths1 = &lengths)
 				{
 					uint ret = GetDebugMessageLogAMDNative(count, bufSize, categories, severities, pids0, plengths1, message);
 					return ret;
@@ -370,13 +568,13 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, Span<GLEnum> categories, GLDebugSeverity severities, Span<uint> ids, Span<int> lengths, byte* message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, Span<GLEnum> categories, GLDebugSeverity* severities, Span<uint> ids, Span<uint> lengths, byte* message)
 		{
 			fixed (GLEnum* pcategories0 = categories)
 			{
 				fixed (uint* pids1 = ids)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						uint ret = GetDebugMessageLogAMDNative(count, bufSize, pcategories0, severities, pids1, plengths2, message);
 						return ret;
@@ -389,13 +587,13 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, ref GLEnum categories, GLDebugSeverity severities, ref uint ids, ref int lengths, byte* message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, ref GLEnum categories, GLDebugSeverity* severities, ref uint ids, ref uint lengths, byte* message)
 		{
 			fixed (GLEnum* pcategories0 = &categories)
 			{
 				fixed (uint* pids1 = &ids)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						uint ret = GetDebugMessageLogAMDNative(count, bufSize, pcategories0, severities, pids1, plengths2, message);
 						return ret;
@@ -408,7 +606,89 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, GLEnum* categories, GLDebugSeverity severities, uint* ids, int* lengths, string message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, Span<GLDebugSeverity> severities, Span<uint> ids, Span<uint> lengths, byte* message)
+		{
+			fixed (GLDebugSeverity* pseverities0 = severities)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (uint* plengths2 = lengths)
+					{
+						uint ret = GetDebugMessageLogAMDNative(count, bufSize, categories, pseverities0, pids1, plengths2, message);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, ref GLDebugSeverity severities, ref uint ids, ref uint lengths, byte* message)
+		{
+			fixed (GLDebugSeverity* pseverities0 = &severities)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (uint* plengths2 = &lengths)
+					{
+						uint ret = GetDebugMessageLogAMDNative(count, bufSize, categories, pseverities0, pids1, plengths2, message);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, Span<GLEnum> categories, Span<GLDebugSeverity> severities, Span<uint> ids, Span<uint> lengths, byte* message)
+		{
+			fixed (GLEnum* pcategories0 = categories)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (uint* pids2 = ids)
+					{
+						fixed (uint* plengths3 = lengths)
+						{
+							uint ret = GetDebugMessageLogAMDNative(count, bufSize, pcategories0, pseverities1, pids2, plengths3, message);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, ref GLEnum categories, ref GLDebugSeverity severities, ref uint ids, ref uint lengths, byte* message)
+		{
+			fixed (GLEnum* pcategories0 = &categories)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						fixed (uint* plengths3 = &lengths)
+						{
+							uint ret = GetDebugMessageLogAMDNative(count, bufSize, pcategories0, pseverities1, pids2, plengths3, message);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, GLDebugSeverity* severities, uint* ids, uint* lengths, string message)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -439,7 +719,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, GLEnum* categories, GLDebugSeverity severities, uint* ids, int* lengths, Span<byte> message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, GLDebugSeverity* severities, uint* ids, uint* lengths, Span<byte> message)
 		{
 			fixed (byte* pmessage0 = message)
 			{
@@ -452,7 +732,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, GLEnum* categories, GLDebugSeverity severities, uint* ids, int* lengths, ref byte message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, GLDebugSeverity* severities, uint* ids, uint* lengths, ref byte message)
 		{
 			fixed (byte* pmessage0 = &message)
 			{
@@ -465,7 +745,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, Span<GLEnum> categories, GLDebugSeverity severities, uint* ids, int* lengths, Span<byte> message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, Span<GLEnum> categories, GLDebugSeverity* severities, uint* ids, uint* lengths, Span<byte> message)
 		{
 			fixed (GLEnum* pcategories0 = categories)
 			{
@@ -481,7 +761,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, ref GLEnum categories, GLDebugSeverity severities, uint* ids, int* lengths, ref byte message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, ref GLEnum categories, GLDebugSeverity* severities, uint* ids, uint* lengths, ref byte message)
 		{
 			fixed (GLEnum* pcategories0 = &categories)
 			{
@@ -497,7 +777,77 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, GLEnum* categories, GLDebugSeverity severities, Span<uint> ids, int* lengths, Span<byte> message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, Span<GLDebugSeverity> severities, uint* ids, uint* lengths, Span<byte> message)
+		{
+			fixed (GLDebugSeverity* pseverities0 = severities)
+			{
+				fixed (byte* pmessage1 = message)
+				{
+					uint ret = GetDebugMessageLogAMDNative(count, bufSize, categories, pseverities0, ids, lengths, pmessage1);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, ref GLDebugSeverity severities, uint* ids, uint* lengths, ref byte message)
+		{
+			fixed (GLDebugSeverity* pseverities0 = &severities)
+			{
+				fixed (byte* pmessage1 = &message)
+				{
+					uint ret = GetDebugMessageLogAMDNative(count, bufSize, categories, pseverities0, ids, lengths, pmessage1);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, Span<GLEnum> categories, Span<GLDebugSeverity> severities, uint* ids, uint* lengths, Span<byte> message)
+		{
+			fixed (GLEnum* pcategories0 = categories)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (byte* pmessage2 = message)
+					{
+						uint ret = GetDebugMessageLogAMDNative(count, bufSize, pcategories0, pseverities1, ids, lengths, pmessage2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, ref GLEnum categories, ref GLDebugSeverity severities, uint* ids, uint* lengths, ref byte message)
+		{
+			fixed (GLEnum* pcategories0 = &categories)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (byte* pmessage2 = &message)
+					{
+						uint ret = GetDebugMessageLogAMDNative(count, bufSize, pcategories0, pseverities1, ids, lengths, pmessage2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, GLDebugSeverity* severities, Span<uint> ids, uint* lengths, Span<byte> message)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -513,7 +863,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, GLEnum* categories, GLDebugSeverity severities, ref uint ids, int* lengths, ref byte message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, GLDebugSeverity* severities, ref uint ids, uint* lengths, ref byte message)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -529,7 +879,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, Span<GLEnum> categories, GLDebugSeverity severities, Span<uint> ids, int* lengths, Span<byte> message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, Span<GLEnum> categories, GLDebugSeverity* severities, Span<uint> ids, uint* lengths, Span<byte> message)
 		{
 			fixed (GLEnum* pcategories0 = categories)
 			{
@@ -548,7 +898,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, ref GLEnum categories, GLDebugSeverity severities, ref uint ids, int* lengths, ref byte message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, ref GLEnum categories, GLDebugSeverity* severities, ref uint ids, uint* lengths, ref byte message)
 		{
 			fixed (GLEnum* pcategories0 = &categories)
 			{
@@ -567,9 +917,91 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, GLEnum* categories, GLDebugSeverity severities, uint* ids, Span<int> lengths, Span<byte> message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, Span<GLDebugSeverity> severities, Span<uint> ids, uint* lengths, Span<byte> message)
 		{
-			fixed (int* plengths0 = lengths)
+			fixed (GLDebugSeverity* pseverities0 = severities)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (byte* pmessage2 = message)
+					{
+						uint ret = GetDebugMessageLogAMDNative(count, bufSize, categories, pseverities0, pids1, lengths, pmessage2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, ref GLDebugSeverity severities, ref uint ids, uint* lengths, ref byte message)
+		{
+			fixed (GLDebugSeverity* pseverities0 = &severities)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (byte* pmessage2 = &message)
+					{
+						uint ret = GetDebugMessageLogAMDNative(count, bufSize, categories, pseverities0, pids1, lengths, pmessage2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, Span<GLEnum> categories, Span<GLDebugSeverity> severities, Span<uint> ids, uint* lengths, Span<byte> message)
+		{
+			fixed (GLEnum* pcategories0 = categories)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (uint* pids2 = ids)
+					{
+						fixed (byte* pmessage3 = message)
+						{
+							uint ret = GetDebugMessageLogAMDNative(count, bufSize, pcategories0, pseverities1, pids2, lengths, pmessage3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, ref GLEnum categories, ref GLDebugSeverity severities, ref uint ids, uint* lengths, ref byte message)
+		{
+			fixed (GLEnum* pcategories0 = &categories)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						fixed (byte* pmessage3 = &message)
+						{
+							uint ret = GetDebugMessageLogAMDNative(count, bufSize, pcategories0, pseverities1, pids2, lengths, pmessage3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, GLDebugSeverity* severities, uint* ids, Span<uint> lengths, Span<byte> message)
+		{
+			fixed (uint* plengths0 = lengths)
 			{
 				fixed (byte* pmessage1 = message)
 				{
@@ -583,9 +1015,9 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, GLEnum* categories, GLDebugSeverity severities, uint* ids, ref int lengths, ref byte message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, GLDebugSeverity* severities, uint* ids, ref uint lengths, ref byte message)
 		{
-			fixed (int* plengths0 = &lengths)
+			fixed (uint* plengths0 = &lengths)
 			{
 				fixed (byte* pmessage1 = &message)
 				{
@@ -599,11 +1031,11 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, Span<GLEnum> categories, GLDebugSeverity severities, uint* ids, Span<int> lengths, Span<byte> message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, Span<GLEnum> categories, GLDebugSeverity* severities, uint* ids, Span<uint> lengths, Span<byte> message)
 		{
 			fixed (GLEnum* pcategories0 = categories)
 			{
-				fixed (int* plengths1 = lengths)
+				fixed (uint* plengths1 = lengths)
 				{
 					fixed (byte* pmessage2 = message)
 					{
@@ -618,11 +1050,11 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, ref GLEnum categories, GLDebugSeverity severities, uint* ids, ref int lengths, ref byte message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, ref GLEnum categories, GLDebugSeverity* severities, uint* ids, ref uint lengths, ref byte message)
 		{
 			fixed (GLEnum* pcategories0 = &categories)
 			{
-				fixed (int* plengths1 = &lengths)
+				fixed (uint* plengths1 = &lengths)
 				{
 					fixed (byte* pmessage2 = &message)
 					{
@@ -637,11 +1069,93 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, GLEnum* categories, GLDebugSeverity severities, Span<uint> ids, Span<int> lengths, Span<byte> message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, Span<GLDebugSeverity> severities, uint* ids, Span<uint> lengths, Span<byte> message)
+		{
+			fixed (GLDebugSeverity* pseverities0 = severities)
+			{
+				fixed (uint* plengths1 = lengths)
+				{
+					fixed (byte* pmessage2 = message)
+					{
+						uint ret = GetDebugMessageLogAMDNative(count, bufSize, categories, pseverities0, ids, plengths1, pmessage2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, ref GLDebugSeverity severities, uint* ids, ref uint lengths, ref byte message)
+		{
+			fixed (GLDebugSeverity* pseverities0 = &severities)
+			{
+				fixed (uint* plengths1 = &lengths)
+				{
+					fixed (byte* pmessage2 = &message)
+					{
+						uint ret = GetDebugMessageLogAMDNative(count, bufSize, categories, pseverities0, ids, plengths1, pmessage2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, Span<GLEnum> categories, Span<GLDebugSeverity> severities, uint* ids, Span<uint> lengths, Span<byte> message)
+		{
+			fixed (GLEnum* pcategories0 = categories)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (uint* plengths2 = lengths)
+					{
+						fixed (byte* pmessage3 = message)
+						{
+							uint ret = GetDebugMessageLogAMDNative(count, bufSize, pcategories0, pseverities1, ids, plengths2, pmessage3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, ref GLEnum categories, ref GLDebugSeverity severities, uint* ids, ref uint lengths, ref byte message)
+		{
+			fixed (GLEnum* pcategories0 = &categories)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (uint* plengths2 = &lengths)
+					{
+						fixed (byte* pmessage3 = &message)
+						{
+							uint ret = GetDebugMessageLogAMDNative(count, bufSize, pcategories0, pseverities1, ids, plengths2, pmessage3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, GLDebugSeverity* severities, Span<uint> ids, Span<uint> lengths, Span<byte> message)
 		{
 			fixed (uint* pids0 = ids)
 			{
-				fixed (int* plengths1 = lengths)
+				fixed (uint* plengths1 = lengths)
 				{
 					fixed (byte* pmessage2 = message)
 					{
@@ -656,11 +1170,11 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, GLEnum* categories, GLDebugSeverity severities, ref uint ids, ref int lengths, ref byte message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, GLDebugSeverity* severities, ref uint ids, ref uint lengths, ref byte message)
 		{
 			fixed (uint* pids0 = &ids)
 			{
-				fixed (int* plengths1 = &lengths)
+				fixed (uint* plengths1 = &lengths)
 				{
 					fixed (byte* pmessage2 = &message)
 					{
@@ -675,13 +1189,13 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, Span<GLEnum> categories, GLDebugSeverity severities, Span<uint> ids, Span<int> lengths, Span<byte> message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, Span<GLEnum> categories, GLDebugSeverity* severities, Span<uint> ids, Span<uint> lengths, Span<byte> message)
 		{
 			fixed (GLEnum* pcategories0 = categories)
 			{
 				fixed (uint* pids1 = ids)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						fixed (byte* pmessage3 = message)
 						{
@@ -697,18 +1211,112 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
-		public uint GetDebugMessageLogAMD(uint count, int bufSize, ref GLEnum categories, GLDebugSeverity severities, ref uint ids, ref int lengths, ref byte message)
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, ref GLEnum categories, GLDebugSeverity* severities, ref uint ids, ref uint lengths, ref byte message)
 		{
 			fixed (GLEnum* pcategories0 = &categories)
 			{
 				fixed (uint* pids1 = &ids)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						fixed (byte* pmessage3 = &message)
 						{
 							uint ret = GetDebugMessageLogAMDNative(count, bufSize, pcategories0, severities, pids1, plengths2, pmessage3);
 							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, Span<GLDebugSeverity> severities, Span<uint> ids, Span<uint> lengths, Span<byte> message)
+		{
+			fixed (GLDebugSeverity* pseverities0 = severities)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (uint* plengths2 = lengths)
+					{
+						fixed (byte* pmessage3 = message)
+						{
+							uint ret = GetDebugMessageLogAMDNative(count, bufSize, categories, pseverities0, pids1, plengths2, pmessage3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, GLEnum* categories, ref GLDebugSeverity severities, ref uint ids, ref uint lengths, ref byte message)
+		{
+			fixed (GLDebugSeverity* pseverities0 = &severities)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (uint* plengths2 = &lengths)
+					{
+						fixed (byte* pmessage3 = &message)
+						{
+							uint ret = GetDebugMessageLogAMDNative(count, bufSize, categories, pseverities0, pids1, plengths2, pmessage3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, Span<GLEnum> categories, Span<GLDebugSeverity> severities, Span<uint> ids, Span<uint> lengths, Span<byte> message)
+		{
+			fixed (GLEnum* pcategories0 = categories)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (uint* pids2 = ids)
+					{
+						fixed (uint* plengths3 = lengths)
+						{
+							fixed (byte* pmessage4 = message)
+							{
+								uint ret = GetDebugMessageLogAMDNative(count, bufSize, pcategories0, pseverities1, pids2, plengths3, pmessage4);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_debug_output</remarks>
+		public uint GetDebugMessageLogAMD(uint count, uint bufSize, ref GLEnum categories, ref GLDebugSeverity severities, ref uint ids, ref uint lengths, ref byte message)
+		{
+			fixed (GLEnum* pcategories0 = &categories)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						fixed (uint* plengths3 = &lengths)
+						{
+							fixed (byte* pmessage4 = &message)
+							{
+								uint ret = GetDebugMessageLogAMDNative(count, bufSize, pcategories0, pseverities1, pids2, plengths3, pmessage4);
+								return ret;
+							}
 						}
 					}
 				}

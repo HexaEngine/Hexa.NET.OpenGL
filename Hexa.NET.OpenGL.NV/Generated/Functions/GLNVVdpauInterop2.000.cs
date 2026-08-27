@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.NV
 	public unsafe partial class GLNVVdpauInterop2
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal GLvdpauSurfaceNV VDPAURegisterVideoSurfaceWithPictureStructureNVNative(void* vdpSurface, GLEnum target, int numTextureNames, uint* textureNames, bool isFrameStructure)
+		internal GLvdpauSurfaceNV VDPAURegisterVideoSurfaceWithPictureStructureNVNative(void* vdpSurface, GLEnum target, uint numTextureNames, uint* textureNames, bool isFrameStructure)
 		{
 			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<void*, GLEnum, int, uint*, byte, GLvdpauSurfaceNV>)funcTable[0])(vdpSurface, target, numTextureNames, textureNames, *((byte*)(&isFrameStructure)));
+			return ((delegate* unmanaged[Cdecl]<void*, GLEnum, uint, uint*, byte, GLvdpauSurfaceNV>)funcTable[0])(vdpSurface, target, numTextureNames, textureNames, *((byte*)(&isFrameStructure)));
 			#else
-			return (GLvdpauSurfaceNV)((delegate* unmanaged[Cdecl]<nint, GLEnum, int, nint, byte, GLvdpauSurfaceNV>)funcTable[0])((nint)vdpSurface, target, numTextureNames, (nint)textureNames, *((byte*)(&isFrameStructure)));
+			return (GLvdpauSurfaceNV)((delegate* unmanaged[Cdecl]<nint, GLEnum, uint, nint, byte, GLvdpauSurfaceNV>)funcTable[0])((nint)vdpSurface, target, numTextureNames, (nint)textureNames, *((byte*)(&isFrameStructure)));
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vdpau_interop2</remarks>
-		public GLvdpauSurfaceNV VDPAURegisterVideoSurfaceWithPictureStructureNV(void* vdpSurface, GLEnum target, int numTextureNames, uint* textureNames, bool isFrameStructure)
+		public GLvdpauSurfaceNV VDPAURegisterVideoSurfaceWithPictureStructureNV(void* vdpSurface, GLEnum target, uint numTextureNames, uint* textureNames, bool isFrameStructure)
 		{
 			GLvdpauSurfaceNV ret = VDPAURegisterVideoSurfaceWithPictureStructureNVNative(vdpSurface, target, numTextureNames, textureNames, isFrameStructure);
 			return ret;
@@ -40,7 +40,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vdpau_interop2</remarks>
-		public GLvdpauSurfaceNV VDPAURegisterVideoSurfaceWithPictureStructureNV(nint vdpSurface, GLEnum target, int numTextureNames, uint* textureNames, bool isFrameStructure)
+		public GLvdpauSurfaceNV VDPAURegisterVideoSurfaceWithPictureStructureNV(nint vdpSurface, GLEnum target, uint numTextureNames, uint* textureNames, bool isFrameStructure)
 		{
 			GLvdpauSurfaceNV ret = VDPAURegisterVideoSurfaceWithPictureStructureNVNative((void*)vdpSurface, target, numTextureNames, textureNames, isFrameStructure);
 			return ret;
@@ -50,7 +50,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vdpau_interop2</remarks>
-		public GLvdpauSurfaceNV VDPAURegisterVideoSurfaceWithPictureStructureNV<TVdpSurface>(Span<TVdpSurface> vdpSurface, GLEnum target, int numTextureNames, uint* textureNames, bool isFrameStructure) where TVdpSurface : unmanaged
+		public GLvdpauSurfaceNV VDPAURegisterVideoSurfaceWithPictureStructureNV<TVdpSurface>(Span<TVdpSurface> vdpSurface, GLEnum target, uint numTextureNames, uint* textureNames, bool isFrameStructure) where TVdpSurface : unmanaged
 		{
 			fixed (TVdpSurface* pvdpSurface0 = vdpSurface)
 			{
@@ -63,7 +63,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vdpau_interop2</remarks>
-		public GLvdpauSurfaceNV VDPAURegisterVideoSurfaceWithPictureStructureNV(void* vdpSurface, GLEnum target, int numTextureNames, Span<uint> textureNames, bool isFrameStructure)
+		public GLvdpauSurfaceNV VDPAURegisterVideoSurfaceWithPictureStructureNV(void* vdpSurface, GLEnum target, uint numTextureNames, Span<uint> textureNames, bool isFrameStructure)
 		{
 			fixed (uint* ptextureNames0 = textureNames)
 			{
@@ -76,7 +76,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vdpau_interop2</remarks>
-		public GLvdpauSurfaceNV VDPAURegisterVideoSurfaceWithPictureStructureNV(void* vdpSurface, GLEnum target, int numTextureNames, ref uint textureNames, bool isFrameStructure)
+		public GLvdpauSurfaceNV VDPAURegisterVideoSurfaceWithPictureStructureNV(void* vdpSurface, GLEnum target, uint numTextureNames, ref uint textureNames, bool isFrameStructure)
 		{
 			fixed (uint* ptextureNames0 = &textureNames)
 			{

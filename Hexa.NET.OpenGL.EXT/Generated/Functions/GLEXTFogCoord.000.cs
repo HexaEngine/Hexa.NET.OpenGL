@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.EXT
 	public unsafe partial class GLEXTFogCoord
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void FogCoordPointerEXTNative(GLFogPointerTypeEXT type, int stride, void* pointer)
+		internal void FogCoordPointerEXTNative(GLFogPointerTypeEXT type, uint stride, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLFogPointerTypeEXT, int, void*, void>)funcTable[0])(type, stride, pointer);
+			((delegate* unmanaged[Cdecl]<GLFogPointerTypeEXT, uint, void*, void>)funcTable[0])(type, stride, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<GLFogPointerTypeEXT, int, nint, void>)funcTable[0])(type, stride, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<GLFogPointerTypeEXT, uint, nint, void>)funcTable[0])(type, stride, (nint)pointer);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_fog_coord</remarks>
-		public void FogCoordPointerEXT(GLFogPointerTypeEXT type, int stride, void* pointer)
+		public void FogCoordPointerEXT(GLFogPointerTypeEXT type, uint stride, void* pointer)
 		{
 			FogCoordPointerEXTNative(type, stride, pointer);
 		}
@@ -39,7 +39,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_fog_coord</remarks>
-		public void FogCoordPointerEXT(GLFogPointerTypeEXT type, int stride, nint pointer)
+		public void FogCoordPointerEXT(GLFogPointerTypeEXT type, uint stride, nint pointer)
 		{
 			FogCoordPointerEXTNative(type, stride, (void*)pointer);
 		}
@@ -48,7 +48,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_fog_coord</remarks>
-		public void FogCoordPointerEXT<TPointer>(GLFogPointerTypeEXT type, int stride, Span<TPointer> pointer) where TPointer : unmanaged
+		public void FogCoordPointerEXT<TPointer>(GLFogPointerTypeEXT type, uint stride, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{

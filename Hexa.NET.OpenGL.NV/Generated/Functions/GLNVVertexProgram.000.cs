@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.NV
 	public unsafe partial class GLNVVertexProgram
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal byte AreProgramsResidentNVNative(int n, uint* programs, byte* residences)
+		internal byte AreProgramsResidentNVNative(uint n, uint* programs, byte* residences)
 		{
 			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<int, uint*, byte*, byte>)funcTable[0])(n, programs, residences);
+			return ((delegate* unmanaged[Cdecl]<uint, uint*, byte*, byte>)funcTable[0])(n, programs, residences);
 			#else
-			return (byte)((delegate* unmanaged[Cdecl]<int, nint, nint, byte>)funcTable[0])(n, (nint)programs, (nint)residences);
+			return (byte)((delegate* unmanaged[Cdecl]<uint, nint, nint, byte>)funcTable[0])(n, (nint)programs, (nint)residences);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public bool AreProgramsResidentNV(int n, uint* programs, byte* residences)
+		public bool AreProgramsResidentNV(uint n, uint* programs, byte* residences)
 		{
 			byte ret = AreProgramsResidentNVNative(n, programs, residences);
 			return ret != 0;
@@ -40,7 +40,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public bool AreProgramsResidentNV(int n, Span<uint> programs, byte* residences)
+		public bool AreProgramsResidentNV(uint n, Span<uint> programs, byte* residences)
 		{
 			fixed (uint* pprograms0 = programs)
 			{
@@ -53,7 +53,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public bool AreProgramsResidentNV(int n, ref uint programs, byte* residences)
+		public bool AreProgramsResidentNV(uint n, ref uint programs, byte* residences)
 		{
 			fixed (uint* pprograms0 = &programs)
 			{
@@ -66,7 +66,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public bool AreProgramsResidentNV(int n, uint* programs, string residences)
+		public bool AreProgramsResidentNV(uint n, uint* programs, string residences)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -97,7 +97,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public bool AreProgramsResidentNV(int n, uint* programs, Span<byte> residences)
+		public bool AreProgramsResidentNV(uint n, uint* programs, Span<byte> residences)
 		{
 			fixed (byte* presidences0 = residences)
 			{
@@ -110,7 +110,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public bool AreProgramsResidentNV(int n, uint* programs, ref byte residences)
+		public bool AreProgramsResidentNV(uint n, uint* programs, ref byte residences)
 		{
 			fixed (byte* presidences0 = &residences)
 			{
@@ -123,7 +123,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public bool AreProgramsResidentNV(int n, Span<uint> programs, Span<byte> residences)
+		public bool AreProgramsResidentNV(uint n, Span<uint> programs, Span<byte> residences)
 		{
 			fixed (uint* pprograms0 = programs)
 			{
@@ -139,7 +139,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public bool AreProgramsResidentNV(int n, ref uint programs, ref byte residences)
+		public bool AreProgramsResidentNV(uint n, ref uint programs, ref byte residences)
 		{
 			fixed (uint* pprograms0 = &programs)
 			{
@@ -171,12 +171,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteProgramsNVNative(int n, uint* programs)
+		internal void DeleteProgramsNVNative(uint n, uint* programs)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[2])(n, programs);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[2])(n, programs);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[2])(n, (nint)programs);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[2])(n, (nint)programs);
 			#endif
 		}
 
@@ -184,7 +184,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void DeleteProgramsNV(int n, uint* programs)
+		public void DeleteProgramsNV(uint n, uint* programs)
 		{
 			DeleteProgramsNVNative(n, programs);
 		}
@@ -193,16 +193,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void DeleteProgramsN(uint program)
-		{
-			DeleteProgramsNVNative(1, &program);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void DeleteProgramsNV(int n, Span<uint> programs)
+		public void DeleteProgramsNV(uint n, Span<uint> programs)
 		{
 			fixed (uint* pprograms0 = programs)
 			{
@@ -214,7 +205,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void DeleteProgramsNV(int n, ref uint programs)
+		public void DeleteProgramsNV(uint n, ref uint programs)
 		{
 			fixed (uint* pprograms0 = &programs)
 			{
@@ -266,12 +257,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenProgramsNVNative(int n, uint* programs)
+		internal void GenProgramsNVNative(uint n, uint* programs)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[4])(n, programs);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[4])(n, programs);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[4])(n, (nint)programs);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[4])(n, (nint)programs);
 			#endif
 		}
 
@@ -279,7 +270,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void GenProgramsNV(int n, uint* programs)
+		public void GenProgramsNV(uint n, uint* programs)
 		{
 			GenProgramsNVNative(n, programs);
 		}
@@ -288,18 +279,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public uint GenProgramsN()
-		{
-			uint result;
-			GenProgramsNVNative(1, &result);
-			return result;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void GenProgramsNV(int n, Span<uint> programs)
+		public void GenProgramsNV(uint n, Span<uint> programs)
 		{
 			fixed (uint* pprograms0 = programs)
 			{
@@ -311,7 +291,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void GenProgramsNV(int n, ref uint programs)
+		public void GenProgramsNV(uint n, ref uint programs)
 		{
 			fixed (uint* pprograms0 = &programs)
 			{
@@ -733,12 +713,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void LoadProgramNVNative(GLVertexAttribEnumNV target, uint id, int len, byte* program)
+		internal void LoadProgramNVNative(GLVertexAttribEnumNV target, uint id, uint len, byte* program)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLVertexAttribEnumNV, uint, int, byte*, void>)funcTable[15])(target, id, len, program);
+			((delegate* unmanaged[Cdecl]<GLVertexAttribEnumNV, uint, uint, byte*, void>)funcTable[15])(target, id, len, program);
 			#else
-			((delegate* unmanaged[Cdecl]<GLVertexAttribEnumNV, uint, int, nint, void>)funcTable[15])(target, id, len, (nint)program);
+			((delegate* unmanaged[Cdecl]<GLVertexAttribEnumNV, uint, uint, nint, void>)funcTable[15])(target, id, len, (nint)program);
 			#endif
 		}
 
@@ -746,7 +726,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void LoadProgramNV(GLVertexAttribEnumNV target, uint id, int len, byte* program)
+		public void LoadProgramNV(GLVertexAttribEnumNV target, uint id, uint len, byte* program)
 		{
 			LoadProgramNVNative(target, id, len, program);
 		}
@@ -755,7 +735,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void LoadProgramNV(GLVertexAttribEnumNV target, uint id, int len, string program)
+		public void LoadProgramNV(GLVertexAttribEnumNV target, uint id, uint len, string program)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -785,7 +765,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void LoadProgramNV(GLVertexAttribEnumNV target, uint id, int len, Span<byte> program)
+		public void LoadProgramNV(GLVertexAttribEnumNV target, uint id, uint len, Span<byte> program)
 		{
 			fixed (byte* pprogram0 = program)
 			{
@@ -797,7 +777,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void LoadProgramNV(GLVertexAttribEnumNV target, uint id, int len, ref byte program)
+		public void LoadProgramNV(GLVertexAttribEnumNV target, uint id, uint len, ref byte program)
 		{
 			fixed (byte* pprogram0 = &program)
 			{
@@ -930,12 +910,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramParameters4dvNVNative(GLVertexAttribEnumNV target, uint index, int count, double* v)
+		internal void ProgramParameters4dvNVNative(GLVertexAttribEnumNV target, uint index, uint count, double* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLVertexAttribEnumNV, uint, int, double*, void>)funcTable[20])(target, index, count, v);
+			((delegate* unmanaged[Cdecl]<GLVertexAttribEnumNV, uint, uint, double*, void>)funcTable[20])(target, index, count, v);
 			#else
-			((delegate* unmanaged[Cdecl]<GLVertexAttribEnumNV, uint, int, nint, void>)funcTable[20])(target, index, count, (nint)v);
+			((delegate* unmanaged[Cdecl]<GLVertexAttribEnumNV, uint, uint, nint, void>)funcTable[20])(target, index, count, (nint)v);
 			#endif
 		}
 
@@ -943,7 +923,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void ProgramParameters4dvNV(GLVertexAttribEnumNV target, uint index, int count, double* v)
+		public void ProgramParameters4dvNV(GLVertexAttribEnumNV target, uint index, uint count, double* v)
 		{
 			ProgramParameters4dvNVNative(target, index, count, v);
 		}
@@ -952,7 +932,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void ProgramParameters4dvNV(GLVertexAttribEnumNV target, uint index, int count, Span<double> v)
+		public void ProgramParameters4dvNV(GLVertexAttribEnumNV target, uint index, uint count, Span<double> v)
 		{
 			fixed (double* pv0 = v)
 			{
@@ -964,7 +944,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void ProgramParameters4dvNV(GLVertexAttribEnumNV target, uint index, int count, ref double v)
+		public void ProgramParameters4dvNV(GLVertexAttribEnumNV target, uint index, uint count, ref double v)
 		{
 			fixed (double* pv0 = &v)
 			{
@@ -973,12 +953,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramParameters4fvNVNative(GLVertexAttribEnumNV target, uint index, int count, float* v)
+		internal void ProgramParameters4fvNVNative(GLVertexAttribEnumNV target, uint index, uint count, float* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLVertexAttribEnumNV, uint, int, float*, void>)funcTable[21])(target, index, count, v);
+			((delegate* unmanaged[Cdecl]<GLVertexAttribEnumNV, uint, uint, float*, void>)funcTable[21])(target, index, count, v);
 			#else
-			((delegate* unmanaged[Cdecl]<GLVertexAttribEnumNV, uint, int, nint, void>)funcTable[21])(target, index, count, (nint)v);
+			((delegate* unmanaged[Cdecl]<GLVertexAttribEnumNV, uint, uint, nint, void>)funcTable[21])(target, index, count, (nint)v);
 			#endif
 		}
 
@@ -986,7 +966,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void ProgramParameters4fvNV(GLVertexAttribEnumNV target, uint index, int count, float* v)
+		public void ProgramParameters4fvNV(GLVertexAttribEnumNV target, uint index, uint count, float* v)
 		{
 			ProgramParameters4fvNVNative(target, index, count, v);
 		}
@@ -995,7 +975,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void ProgramParameters4fvNV(GLVertexAttribEnumNV target, uint index, int count, Span<float> v)
+		public void ProgramParameters4fvNV(GLVertexAttribEnumNV target, uint index, uint count, Span<float> v)
 		{
 			fixed (float* pv0 = v)
 			{
@@ -1007,7 +987,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void ProgramParameters4fvNV(GLVertexAttribEnumNV target, uint index, int count, ref float v)
+		public void ProgramParameters4fvNV(GLVertexAttribEnumNV target, uint index, uint count, ref float v)
 		{
 			fixed (float* pv0 = &v)
 			{
@@ -1016,12 +996,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void RequestResidentProgramsNVNative(int n, uint* programs)
+		internal void RequestResidentProgramsNVNative(uint n, uint* programs)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[22])(n, programs);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[22])(n, programs);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[22])(n, (nint)programs);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[22])(n, (nint)programs);
 			#endif
 		}
 
@@ -1029,7 +1009,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void RequestResidentProgramsNV(int n, uint* programs)
+		public void RequestResidentProgramsNV(uint n, uint* programs)
 		{
 			RequestResidentProgramsNVNative(n, programs);
 		}
@@ -1038,7 +1018,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void RequestResidentProgramsNV(int n, Span<uint> programs)
+		public void RequestResidentProgramsNV(uint n, Span<uint> programs)
 		{
 			fixed (uint* pprograms0 = programs)
 			{
@@ -1050,7 +1030,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void RequestResidentProgramsNV(int n, ref uint programs)
+		public void RequestResidentProgramsNV(uint n, ref uint programs)
 		{
 			fixed (uint* pprograms0 = &programs)
 			{
@@ -1914,12 +1894,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexAttribPointerNVNative(uint index, int fsize, GLVertexAttribEnumNV type, int stride, void* pointer)
+		internal void VertexAttribPointerNVNative(uint index, int fsize, GLVertexAttribEnumNV type, uint stride, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribEnumNV, int, void*, void>)funcTable[50])(index, fsize, type, stride, pointer);
+			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribEnumNV, uint, void*, void>)funcTable[50])(index, fsize, type, stride, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribEnumNV, int, nint, void>)funcTable[50])(index, fsize, type, stride, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribEnumNV, uint, nint, void>)funcTable[50])(index, fsize, type, stride, (nint)pointer);
 			#endif
 		}
 
@@ -1927,7 +1907,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribPointerNV(uint index, int fsize, GLVertexAttribEnumNV type, int stride, void* pointer)
+		public void VertexAttribPointerNV(uint index, int fsize, GLVertexAttribEnumNV type, uint stride, void* pointer)
 		{
 			VertexAttribPointerNVNative(index, fsize, type, stride, pointer);
 		}
@@ -1936,7 +1916,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribPointerNV(uint index, int fsize, GLVertexAttribEnumNV type, int stride, nint pointer)
+		public void VertexAttribPointerNV(uint index, int fsize, GLVertexAttribEnumNV type, uint stride, nint pointer)
 		{
 			VertexAttribPointerNVNative(index, fsize, type, stride, (void*)pointer);
 		}
@@ -1945,7 +1925,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribPointerNV<TPointer>(uint index, int fsize, GLVertexAttribEnumNV type, int stride, Span<TPointer> pointer) where TPointer : unmanaged
+		public void VertexAttribPointerNV<TPointer>(uint index, int fsize, GLVertexAttribEnumNV type, uint stride, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{
@@ -1954,12 +1934,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexAttribs1dvNVNative(uint index, int count, double* v)
+		internal void VertexAttribs1dvNVNative(uint index, uint count, double* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, double*, void>)funcTable[51])(index, count, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, double*, void>)funcTable[51])(index, count, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[51])(index, count, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[51])(index, count, (nint)v);
 			#endif
 		}
 
@@ -1967,7 +1947,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs1dvNV(uint index, int count, double* v)
+		public void VertexAttribs1dvNV(uint index, uint count, double* v)
 		{
 			VertexAttribs1dvNVNative(index, count, v);
 		}
@@ -1976,7 +1956,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs1dvNV(uint index, int count, Span<double> v)
+		public void VertexAttribs1dvNV(uint index, uint count, Span<double> v)
 		{
 			fixed (double* pv0 = v)
 			{
@@ -1988,7 +1968,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs1dvNV(uint index, int count, ref double v)
+		public void VertexAttribs1dvNV(uint index, uint count, ref double v)
 		{
 			fixed (double* pv0 = &v)
 			{
@@ -1997,12 +1977,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexAttribs1fvNVNative(uint index, int count, float* v)
+		internal void VertexAttribs1fvNVNative(uint index, uint count, float* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, float*, void>)funcTable[52])(index, count, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, float*, void>)funcTable[52])(index, count, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[52])(index, count, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[52])(index, count, (nint)v);
 			#endif
 		}
 
@@ -2010,7 +1990,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs1fvNV(uint index, int count, float* v)
+		public void VertexAttribs1fvNV(uint index, uint count, float* v)
 		{
 			VertexAttribs1fvNVNative(index, count, v);
 		}
@@ -2019,7 +1999,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs1fvNV(uint index, int count, Span<float> v)
+		public void VertexAttribs1fvNV(uint index, uint count, Span<float> v)
 		{
 			fixed (float* pv0 = v)
 			{
@@ -2031,7 +2011,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs1fvNV(uint index, int count, ref float v)
+		public void VertexAttribs1fvNV(uint index, uint count, ref float v)
 		{
 			fixed (float* pv0 = &v)
 			{
@@ -2040,12 +2020,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexAttribs1svNVNative(uint index, int count, short* v)
+		internal void VertexAttribs1svNVNative(uint index, uint count, short* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, short*, void>)funcTable[53])(index, count, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, short*, void>)funcTable[53])(index, count, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[53])(index, count, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[53])(index, count, (nint)v);
 			#endif
 		}
 
@@ -2053,7 +2033,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs1svNV(uint index, int count, short* v)
+		public void VertexAttribs1svNV(uint index, uint count, short* v)
 		{
 			VertexAttribs1svNVNative(index, count, v);
 		}
@@ -2062,7 +2042,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs1svNV(uint index, int count, Span<short> v)
+		public void VertexAttribs1svNV(uint index, uint count, Span<short> v)
 		{
 			fixed (short* pv0 = v)
 			{
@@ -2074,7 +2054,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs1svNV(uint index, int count, ref short v)
+		public void VertexAttribs1svNV(uint index, uint count, ref short v)
 		{
 			fixed (short* pv0 = &v)
 			{
@@ -2083,12 +2063,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexAttribs2dvNVNative(uint index, int count, double* v)
+		internal void VertexAttribs2dvNVNative(uint index, uint count, double* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, double*, void>)funcTable[54])(index, count, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, double*, void>)funcTable[54])(index, count, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[54])(index, count, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[54])(index, count, (nint)v);
 			#endif
 		}
 
@@ -2096,7 +2076,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs2dvNV(uint index, int count, double* v)
+		public void VertexAttribs2dvNV(uint index, uint count, double* v)
 		{
 			VertexAttribs2dvNVNative(index, count, v);
 		}
@@ -2105,7 +2085,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs2dvNV(uint index, int count, Span<double> v)
+		public void VertexAttribs2dvNV(uint index, uint count, Span<double> v)
 		{
 			fixed (double* pv0 = v)
 			{
@@ -2117,7 +2097,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs2dvNV(uint index, int count, ref double v)
+		public void VertexAttribs2dvNV(uint index, uint count, ref double v)
 		{
 			fixed (double* pv0 = &v)
 			{
@@ -2126,12 +2106,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexAttribs2fvNVNative(uint index, int count, float* v)
+		internal void VertexAttribs2fvNVNative(uint index, uint count, float* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, float*, void>)funcTable[55])(index, count, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, float*, void>)funcTable[55])(index, count, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[55])(index, count, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[55])(index, count, (nint)v);
 			#endif
 		}
 
@@ -2139,7 +2119,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs2fvNV(uint index, int count, float* v)
+		public void VertexAttribs2fvNV(uint index, uint count, float* v)
 		{
 			VertexAttribs2fvNVNative(index, count, v);
 		}
@@ -2148,7 +2128,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs2fvNV(uint index, int count, Span<float> v)
+		public void VertexAttribs2fvNV(uint index, uint count, Span<float> v)
 		{
 			fixed (float* pv0 = v)
 			{
@@ -2160,7 +2140,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs2fvNV(uint index, int count, ref float v)
+		public void VertexAttribs2fvNV(uint index, uint count, ref float v)
 		{
 			fixed (float* pv0 = &v)
 			{
@@ -2169,12 +2149,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexAttribs2svNVNative(uint index, int count, short* v)
+		internal void VertexAttribs2svNVNative(uint index, uint count, short* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, short*, void>)funcTable[56])(index, count, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, short*, void>)funcTable[56])(index, count, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[56])(index, count, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[56])(index, count, (nint)v);
 			#endif
 		}
 
@@ -2182,7 +2162,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs2svNV(uint index, int count, short* v)
+		public void VertexAttribs2svNV(uint index, uint count, short* v)
 		{
 			VertexAttribs2svNVNative(index, count, v);
 		}
@@ -2191,7 +2171,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs2svNV(uint index, int count, Span<short> v)
+		public void VertexAttribs2svNV(uint index, uint count, Span<short> v)
 		{
 			fixed (short* pv0 = v)
 			{
@@ -2203,7 +2183,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs2svNV(uint index, int count, ref short v)
+		public void VertexAttribs2svNV(uint index, uint count, ref short v)
 		{
 			fixed (short* pv0 = &v)
 			{
@@ -2212,12 +2192,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexAttribs3dvNVNative(uint index, int count, double* v)
+		internal void VertexAttribs3dvNVNative(uint index, uint count, double* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, double*, void>)funcTable[57])(index, count, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, double*, void>)funcTable[57])(index, count, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[57])(index, count, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[57])(index, count, (nint)v);
 			#endif
 		}
 
@@ -2225,7 +2205,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs3dvNV(uint index, int count, double* v)
+		public void VertexAttribs3dvNV(uint index, uint count, double* v)
 		{
 			VertexAttribs3dvNVNative(index, count, v);
 		}
@@ -2234,7 +2214,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs3dvNV(uint index, int count, Span<double> v)
+		public void VertexAttribs3dvNV(uint index, uint count, Span<double> v)
 		{
 			fixed (double* pv0 = v)
 			{
@@ -2246,7 +2226,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs3dvNV(uint index, int count, ref double v)
+		public void VertexAttribs3dvNV(uint index, uint count, ref double v)
 		{
 			fixed (double* pv0 = &v)
 			{
@@ -2255,12 +2235,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexAttribs3fvNVNative(uint index, int count, float* v)
+		internal void VertexAttribs3fvNVNative(uint index, uint count, float* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, float*, void>)funcTable[58])(index, count, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, float*, void>)funcTable[58])(index, count, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[58])(index, count, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[58])(index, count, (nint)v);
 			#endif
 		}
 
@@ -2268,7 +2248,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs3fvNV(uint index, int count, float* v)
+		public void VertexAttribs3fvNV(uint index, uint count, float* v)
 		{
 			VertexAttribs3fvNVNative(index, count, v);
 		}
@@ -2277,7 +2257,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs3fvNV(uint index, int count, Span<float> v)
+		public void VertexAttribs3fvNV(uint index, uint count, Span<float> v)
 		{
 			fixed (float* pv0 = v)
 			{
@@ -2289,7 +2269,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs3fvNV(uint index, int count, ref float v)
+		public void VertexAttribs3fvNV(uint index, uint count, ref float v)
 		{
 			fixed (float* pv0 = &v)
 			{
@@ -2298,12 +2278,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexAttribs3svNVNative(uint index, int count, short* v)
+		internal void VertexAttribs3svNVNative(uint index, uint count, short* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, short*, void>)funcTable[59])(index, count, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, short*, void>)funcTable[59])(index, count, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[59])(index, count, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[59])(index, count, (nint)v);
 			#endif
 		}
 
@@ -2311,7 +2291,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs3svNV(uint index, int count, short* v)
+		public void VertexAttribs3svNV(uint index, uint count, short* v)
 		{
 			VertexAttribs3svNVNative(index, count, v);
 		}
@@ -2320,7 +2300,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs3svNV(uint index, int count, Span<short> v)
+		public void VertexAttribs3svNV(uint index, uint count, Span<short> v)
 		{
 			fixed (short* pv0 = v)
 			{
@@ -2332,7 +2312,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs3svNV(uint index, int count, ref short v)
+		public void VertexAttribs3svNV(uint index, uint count, ref short v)
 		{
 			fixed (short* pv0 = &v)
 			{
@@ -2341,12 +2321,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexAttribs4dvNVNative(uint index, int count, double* v)
+		internal void VertexAttribs4dvNVNative(uint index, uint count, double* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, double*, void>)funcTable[60])(index, count, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, double*, void>)funcTable[60])(index, count, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[60])(index, count, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[60])(index, count, (nint)v);
 			#endif
 		}
 
@@ -2354,7 +2334,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs4dvNV(uint index, int count, double* v)
+		public void VertexAttribs4dvNV(uint index, uint count, double* v)
 		{
 			VertexAttribs4dvNVNative(index, count, v);
 		}
@@ -2363,7 +2343,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs4dvNV(uint index, int count, Span<double> v)
+		public void VertexAttribs4dvNV(uint index, uint count, Span<double> v)
 		{
 			fixed (double* pv0 = v)
 			{
@@ -2375,7 +2355,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs4dvNV(uint index, int count, ref double v)
+		public void VertexAttribs4dvNV(uint index, uint count, ref double v)
 		{
 			fixed (double* pv0 = &v)
 			{
@@ -2384,12 +2364,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexAttribs4fvNVNative(uint index, int count, float* v)
+		internal void VertexAttribs4fvNVNative(uint index, uint count, float* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, float*, void>)funcTable[61])(index, count, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, float*, void>)funcTable[61])(index, count, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[61])(index, count, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[61])(index, count, (nint)v);
 			#endif
 		}
 
@@ -2397,7 +2377,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs4fvNV(uint index, int count, float* v)
+		public void VertexAttribs4fvNV(uint index, uint count, float* v)
 		{
 			VertexAttribs4fvNVNative(index, count, v);
 		}
@@ -2406,7 +2386,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs4fvNV(uint index, int count, Span<float> v)
+		public void VertexAttribs4fvNV(uint index, uint count, Span<float> v)
 		{
 			fixed (float* pv0 = v)
 			{
@@ -2418,7 +2398,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs4fvNV(uint index, int count, ref float v)
+		public void VertexAttribs4fvNV(uint index, uint count, ref float v)
 		{
 			fixed (float* pv0 = &v)
 			{
@@ -2427,12 +2407,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexAttribs4svNVNative(uint index, int count, short* v)
+		internal void VertexAttribs4svNVNative(uint index, uint count, short* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, short*, void>)funcTable[62])(index, count, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, short*, void>)funcTable[62])(index, count, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[62])(index, count, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[62])(index, count, (nint)v);
 			#endif
 		}
 
@@ -2440,7 +2420,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs4svNV(uint index, int count, short* v)
+		public void VertexAttribs4svNV(uint index, uint count, short* v)
 		{
 			VertexAttribs4svNVNative(index, count, v);
 		}
@@ -2449,7 +2429,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs4svNV(uint index, int count, Span<short> v)
+		public void VertexAttribs4svNV(uint index, uint count, Span<short> v)
 		{
 			fixed (short* pv0 = v)
 			{
@@ -2461,7 +2441,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs4svNV(uint index, int count, ref short v)
+		public void VertexAttribs4svNV(uint index, uint count, ref short v)
 		{
 			fixed (short* pv0 = &v)
 			{
@@ -2470,12 +2450,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexAttribs4ubvNVNative(uint index, int count, byte* v)
+		internal void VertexAttribs4ubvNVNative(uint index, uint count, byte* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, byte*, void>)funcTable[63])(index, count, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, byte*, void>)funcTable[63])(index, count, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[63])(index, count, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[63])(index, count, (nint)v);
 			#endif
 		}
 
@@ -2483,7 +2463,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs4ubvNV(uint index, int count, byte* v)
+		public void VertexAttribs4ubvNV(uint index, uint count, byte* v)
 		{
 			VertexAttribs4ubvNVNative(index, count, v);
 		}
@@ -2492,7 +2472,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs4ubvNV(uint index, int count, string v)
+		public void VertexAttribs4ubvNV(uint index, uint count, string v)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -2522,7 +2502,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs4ubvNV(uint index, int count, Span<byte> v)
+		public void VertexAttribs4ubvNV(uint index, uint count, Span<byte> v)
 		{
 			fixed (byte* pv0 = v)
 			{
@@ -2534,7 +2514,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
-		public void VertexAttribs4ubvNV(uint index, int count, ref byte v)
+		public void VertexAttribs4ubvNV(uint index, uint count, ref byte v)
 		{
 			fixed (byte* pv0 = &v)
 			{

@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.EXT
 	public unsafe partial class GLEXTTextureObject
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal byte AreTexturesResidentEXTNative(int n, uint* textures, byte* residences)
+		internal byte AreTexturesResidentEXTNative(uint n, uint* textures, byte* residences)
 		{
 			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<int, uint*, byte*, byte>)funcTable[0])(n, textures, residences);
+			return ((delegate* unmanaged[Cdecl]<uint, uint*, byte*, byte>)funcTable[0])(n, textures, residences);
 			#else
-			return (byte)((delegate* unmanaged[Cdecl]<int, nint, nint, byte>)funcTable[0])(n, (nint)textures, (nint)residences);
+			return (byte)((delegate* unmanaged[Cdecl]<uint, nint, nint, byte>)funcTable[0])(n, (nint)textures, (nint)residences);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_object</remarks>
-		public bool AreTexturesResidentEXT(int n, uint* textures, byte* residences)
+		public bool AreTexturesResidentEXT(uint n, uint* textures, byte* residences)
 		{
 			byte ret = AreTexturesResidentEXTNative(n, textures, residences);
 			return ret != 0;
@@ -40,7 +40,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_object</remarks>
-		public bool AreTexturesResidentEXT(int n, Span<uint> textures, byte* residences)
+		public bool AreTexturesResidentEXT(uint n, Span<uint> textures, byte* residences)
 		{
 			fixed (uint* ptextures0 = textures)
 			{
@@ -53,7 +53,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_object</remarks>
-		public bool AreTexturesResidentEXT(int n, ref uint textures, byte* residences)
+		public bool AreTexturesResidentEXT(uint n, ref uint textures, byte* residences)
 		{
 			fixed (uint* ptextures0 = &textures)
 			{
@@ -66,7 +66,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_object</remarks>
-		public bool AreTexturesResidentEXT(int n, uint* textures, string residences)
+		public bool AreTexturesResidentEXT(uint n, uint* textures, string residences)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -97,7 +97,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_object</remarks>
-		public bool AreTexturesResidentEXT(int n, uint* textures, Span<byte> residences)
+		public bool AreTexturesResidentEXT(uint n, uint* textures, Span<byte> residences)
 		{
 			fixed (byte* presidences0 = residences)
 			{
@@ -110,7 +110,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_object</remarks>
-		public bool AreTexturesResidentEXT(int n, uint* textures, ref byte residences)
+		public bool AreTexturesResidentEXT(uint n, uint* textures, ref byte residences)
 		{
 			fixed (byte* presidences0 = &residences)
 			{
@@ -123,7 +123,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_object</remarks>
-		public bool AreTexturesResidentEXT(int n, Span<uint> textures, Span<byte> residences)
+		public bool AreTexturesResidentEXT(uint n, Span<uint> textures, Span<byte> residences)
 		{
 			fixed (uint* ptextures0 = textures)
 			{
@@ -139,7 +139,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_object</remarks>
-		public bool AreTexturesResidentEXT(int n, ref uint textures, ref byte residences)
+		public bool AreTexturesResidentEXT(uint n, ref uint textures, ref byte residences)
 		{
 			fixed (uint* ptextures0 = &textures)
 			{
@@ -171,12 +171,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteTexturesEXTNative(int n, uint* textures)
+		internal void DeleteTexturesEXTNative(uint n, uint* textures)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[2])(n, textures);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[2])(n, textures);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[2])(n, (nint)textures);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[2])(n, (nint)textures);
 			#endif
 		}
 
@@ -184,7 +184,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_object</remarks>
-		public void DeleteTexturesEXT(int n, uint* textures)
+		public void DeleteTexturesEXT(uint n, uint* textures)
 		{
 			DeleteTexturesEXTNative(n, textures);
 		}
@@ -193,16 +193,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_object</remarks>
-		public void DeleteTexturesEX(uint texture)
-		{
-			DeleteTexturesEXTNative(1, &texture);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_object</remarks>
-		public void DeleteTexturesEXT(int n, Span<uint> textures)
+		public void DeleteTexturesEXT(uint n, Span<uint> textures)
 		{
 			fixed (uint* ptextures0 = textures)
 			{
@@ -214,7 +205,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_object</remarks>
-		public void DeleteTexturesEXT(int n, ref uint textures)
+		public void DeleteTexturesEXT(uint n, ref uint textures)
 		{
 			fixed (uint* ptextures0 = &textures)
 			{
@@ -223,12 +214,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenTexturesEXTNative(int n, uint* textures)
+		internal void GenTexturesEXTNative(uint n, uint* textures)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[3])(n, textures);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[3])(n, textures);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[3])(n, (nint)textures);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[3])(n, (nint)textures);
 			#endif
 		}
 
@@ -236,7 +227,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_object</remarks>
-		public void GenTexturesEXT(int n, uint* textures)
+		public void GenTexturesEXT(uint n, uint* textures)
 		{
 			GenTexturesEXTNative(n, textures);
 		}
@@ -245,18 +236,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_object</remarks>
-		public uint GenTexturesEX()
-		{
-			uint result;
-			GenTexturesEXTNative(1, &result);
-			return result;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_object</remarks>
-		public void GenTexturesEXT(int n, Span<uint> textures)
+		public void GenTexturesEXT(uint n, Span<uint> textures)
 		{
 			fixed (uint* ptextures0 = textures)
 			{
@@ -268,7 +248,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_object</remarks>
-		public void GenTexturesEXT(int n, ref uint textures)
+		public void GenTexturesEXT(uint n, ref uint textures)
 		{
 			fixed (uint* ptextures0 = &textures)
 			{
@@ -297,12 +277,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PrioritizeTexturesEXTNative(int n, uint* textures, float* priorities)
+		internal void PrioritizeTexturesEXTNative(uint n, uint* textures, float* priorities)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, float*, void>)funcTable[5])(n, textures, priorities);
+			((delegate* unmanaged[Cdecl]<uint, uint*, float*, void>)funcTable[5])(n, textures, priorities);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, nint, void>)funcTable[5])(n, (nint)textures, (nint)priorities);
+			((delegate* unmanaged[Cdecl]<uint, nint, nint, void>)funcTable[5])(n, (nint)textures, (nint)priorities);
 			#endif
 		}
 
@@ -310,7 +290,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_object</remarks>
-		public void PrioritizeTexturesEXT(int n, uint* textures, float* priorities)
+		public void PrioritizeTexturesEXT(uint n, uint* textures, float* priorities)
 		{
 			PrioritizeTexturesEXTNative(n, textures, priorities);
 		}
@@ -319,7 +299,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_object</remarks>
-		public void PrioritizeTexturesEXT(int n, Span<uint> textures, float* priorities)
+		public void PrioritizeTexturesEXT(uint n, Span<uint> textures, float* priorities)
 		{
 			fixed (uint* ptextures0 = textures)
 			{
@@ -331,7 +311,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_object</remarks>
-		public void PrioritizeTexturesEXT(int n, ref uint textures, float* priorities)
+		public void PrioritizeTexturesEXT(uint n, ref uint textures, float* priorities)
 		{
 			fixed (uint* ptextures0 = &textures)
 			{
@@ -343,7 +323,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_object</remarks>
-		public void PrioritizeTexturesEXT(int n, uint* textures, Span<float> priorities)
+		public void PrioritizeTexturesEXT(uint n, uint* textures, Span<float> priorities)
 		{
 			fixed (float* ppriorities0 = priorities)
 			{
@@ -355,7 +335,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_object</remarks>
-		public void PrioritizeTexturesEXT(int n, uint* textures, ref float priorities)
+		public void PrioritizeTexturesEXT(uint n, uint* textures, ref float priorities)
 		{
 			fixed (float* ppriorities0 = &priorities)
 			{
@@ -367,7 +347,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_object</remarks>
-		public void PrioritizeTexturesEXT(int n, Span<uint> textures, Span<float> priorities)
+		public void PrioritizeTexturesEXT(uint n, Span<uint> textures, Span<float> priorities)
 		{
 			fixed (uint* ptextures0 = textures)
 			{
@@ -382,7 +362,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_object</remarks>
-		public void PrioritizeTexturesEXT(int n, ref uint textures, ref float priorities)
+		public void PrioritizeTexturesEXT(uint n, ref uint textures, ref float priorities)
 		{
 			fixed (uint* ptextures0 = &textures)
 			{

@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.ARB
 	public unsafe partial class GLARBGetProgramBinary
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetProgramBinaryNative(uint program, int bufSize, int* length, GLEnum* binaryFormat, void* binary)
+		internal void GetProgramBinaryNative(uint program, uint bufSize, uint* length, GLEnum* binaryFormat, void* binary)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int*, GLEnum*, void*, void>)funcTable[0])(program, bufSize, length, binaryFormat, binary);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint*, GLEnum*, void*, void>)funcTable[0])(program, bufSize, length, binaryFormat, binary);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, nint, nint, void>)funcTable[0])(program, bufSize, (nint)length, (nint)binaryFormat, (nint)binary);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, nint, void>)funcTable[0])(program, bufSize, (nint)length, (nint)binaryFormat, (nint)binary);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Return a binary representation of a program object's compiled and linked executable source
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_get_program_binary</remarks>
-		public void GetProgramBinary(uint program, int bufSize, int* length, GLEnum* binaryFormat, void* binary)
+		public void GetProgramBinary(uint program, uint bufSize, uint* length, GLEnum* binaryFormat, void* binary)
 		{
 			GetProgramBinaryNative(program, bufSize, length, binaryFormat, binary);
 		}
@@ -39,9 +39,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Return a binary representation of a program object's compiled and linked executable source
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_get_program_binary</remarks>
-		public void GetProgramBinary(uint program, int bufSize, Span<int> length, GLEnum* binaryFormat, void* binary)
+		public void GetProgramBinary(uint program, uint bufSize, Span<uint> length, GLEnum* binaryFormat, void* binary)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetProgramBinaryNative(program, bufSize, plength0, binaryFormat, binary);
 			}
@@ -51,9 +51,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Return a binary representation of a program object's compiled and linked executable source
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_get_program_binary</remarks>
-		public void GetProgramBinary(uint program, int bufSize, ref int length, GLEnum* binaryFormat, void* binary)
+		public void GetProgramBinary(uint program, uint bufSize, ref uint length, GLEnum* binaryFormat, void* binary)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetProgramBinaryNative(program, bufSize, plength0, binaryFormat, binary);
 			}
@@ -63,7 +63,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Return a binary representation of a program object's compiled and linked executable source
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_get_program_binary</remarks>
-		public void GetProgramBinary(uint program, int bufSize, int* length, Span<GLEnum> binaryFormat, void* binary)
+		public void GetProgramBinary(uint program, uint bufSize, uint* length, Span<GLEnum> binaryFormat, void* binary)
 		{
 			fixed (GLEnum* pbinaryFormat0 = binaryFormat)
 			{
@@ -75,7 +75,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Return a binary representation of a program object's compiled and linked executable source
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_get_program_binary</remarks>
-		public void GetProgramBinary(uint program, int bufSize, int* length, ref GLEnum binaryFormat, void* binary)
+		public void GetProgramBinary(uint program, uint bufSize, uint* length, ref GLEnum binaryFormat, void* binary)
 		{
 			fixed (GLEnum* pbinaryFormat0 = &binaryFormat)
 			{
@@ -87,9 +87,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Return a binary representation of a program object's compiled and linked executable source
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_get_program_binary</remarks>
-		public void GetProgramBinary(uint program, int bufSize, Span<int> length, Span<GLEnum> binaryFormat, void* binary)
+		public void GetProgramBinary(uint program, uint bufSize, Span<uint> length, Span<GLEnum> binaryFormat, void* binary)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (GLEnum* pbinaryFormat1 = binaryFormat)
 				{
@@ -102,9 +102,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Return a binary representation of a program object's compiled and linked executable source
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_get_program_binary</remarks>
-		public void GetProgramBinary(uint program, int bufSize, ref int length, ref GLEnum binaryFormat, void* binary)
+		public void GetProgramBinary(uint program, uint bufSize, ref uint length, ref GLEnum binaryFormat, void* binary)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (GLEnum* pbinaryFormat1 = &binaryFormat)
 				{
@@ -117,7 +117,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Return a binary representation of a program object's compiled and linked executable source
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_get_program_binary</remarks>
-		public void GetProgramBinary(uint program, int bufSize, int* length, GLEnum* binaryFormat, nint binary)
+		public void GetProgramBinary(uint program, uint bufSize, uint* length, GLEnum* binaryFormat, nint binary)
 		{
 			GetProgramBinaryNative(program, bufSize, length, binaryFormat, (void*)binary);
 		}
@@ -126,7 +126,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Return a binary representation of a program object's compiled and linked executable source
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_get_program_binary</remarks>
-		public void GetProgramBinary<TBinary>(uint program, int bufSize, int* length, GLEnum* binaryFormat, Span<TBinary> binary) where TBinary : unmanaged
+		public void GetProgramBinary<TBinary>(uint program, uint bufSize, uint* length, GLEnum* binaryFormat, Span<TBinary> binary) where TBinary : unmanaged
 		{
 			fixed (TBinary* pbinary0 = binary)
 			{
@@ -135,12 +135,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramBinaryNative(uint program, GLEnum binaryFormat, void* binary, int length)
+		internal void ProgramBinaryNative(uint program, GLEnum binaryFormat, void* binary, uint length)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLEnum, void*, int, void>)funcTable[1])(program, binaryFormat, binary, length);
+			((delegate* unmanaged[Cdecl]<uint, GLEnum, void*, uint, void>)funcTable[1])(program, binaryFormat, binary, length);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLEnum, nint, int, void>)funcTable[1])(program, binaryFormat, (nint)binary, length);
+			((delegate* unmanaged[Cdecl]<uint, GLEnum, nint, uint, void>)funcTable[1])(program, binaryFormat, (nint)binary, length);
 			#endif
 		}
 
@@ -148,7 +148,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Load a program object with a program binary
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_get_program_binary</remarks>
-		public void ProgramBinary(uint program, GLEnum binaryFormat, void* binary, int length)
+		public void ProgramBinary(uint program, GLEnum binaryFormat, void* binary, uint length)
 		{
 			ProgramBinaryNative(program, binaryFormat, binary, length);
 		}
@@ -157,7 +157,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Load a program object with a program binary
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_get_program_binary</remarks>
-		public void ProgramBinary(uint program, GLEnum binaryFormat, nint binary, int length)
+		public void ProgramBinary(uint program, GLEnum binaryFormat, nint binary, uint length)
 		{
 			ProgramBinaryNative(program, binaryFormat, (void*)binary, length);
 		}
@@ -166,7 +166,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Load a program object with a program binary
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_get_program_binary</remarks>
-		public void ProgramBinary<TBinary>(uint program, GLEnum binaryFormat, Span<TBinary> binary, int length) where TBinary : unmanaged
+		public void ProgramBinary<TBinary>(uint program, GLEnum binaryFormat, Span<TBinary> binary, uint length) where TBinary : unmanaged
 		{
 			fixed (TBinary* pbinary0 = binary)
 			{

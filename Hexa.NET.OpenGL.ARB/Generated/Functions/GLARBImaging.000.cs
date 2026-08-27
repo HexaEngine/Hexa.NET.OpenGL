@@ -55,12 +55,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ColorSubTableNative(GLColorTableTarget target, int start, int count, GLPixelFormat format, GLPixelType type, void* data)
+		internal void ColorSubTableNative(GLColorTableTarget target, uint start, uint count, GLPixelFormat format, GLPixelType type, void* data)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLColorTableTarget, int, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[2])(target, start, count, format, type, data);
+			((delegate* unmanaged[Cdecl]<GLColorTableTarget, uint, uint, GLPixelFormat, GLPixelType, void*, void>)funcTable[2])(target, start, count, format, type, data);
 			#else
-			((delegate* unmanaged[Cdecl]<GLColorTableTarget, int, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[2])(target, start, count, format, type, (nint)data);
+			((delegate* unmanaged[Cdecl]<GLColorTableTarget, uint, uint, GLPixelFormat, GLPixelType, nint, void>)funcTable[2])(target, start, count, format, type, (nint)data);
 			#endif
 		}
 
@@ -68,7 +68,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_imaging</remarks>
-		public void ColorSubTable(GLColorTableTarget target, int start, int count, GLPixelFormat format, GLPixelType type, void* data)
+		public void ColorSubTable(GLColorTableTarget target, uint start, uint count, GLPixelFormat format, GLPixelType type, void* data)
 		{
 			ColorSubTableNative(target, start, count, format, type, data);
 		}
@@ -77,7 +77,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_imaging</remarks>
-		public void ColorSubTable(GLColorTableTarget target, int start, int count, GLPixelFormat format, GLPixelType type, nint data)
+		public void ColorSubTable(GLColorTableTarget target, uint start, uint count, GLPixelFormat format, GLPixelType type, nint data)
 		{
 			ColorSubTableNative(target, start, count, format, type, (void*)data);
 		}
@@ -86,7 +86,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_imaging</remarks>
-		public void ColorSubTable<TData>(GLColorTableTarget target, int start, int count, GLPixelFormat format, GLPixelType type, Span<TData> data) where TData : unmanaged
+		public void ColorSubTable<TData>(GLColorTableTarget target, uint start, uint count, GLPixelFormat format, GLPixelType type, Span<TData> data) where TData : unmanaged
 		{
 			fixed (TData* pdata0 = data)
 			{
@@ -95,12 +95,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ColorTableNative(GLColorTableTarget target, GLInternalFormat internalformat, int width, GLPixelFormat format, GLPixelType type, void* table)
+		internal void ColorTableNative(GLColorTableTarget target, GLInternalFormat internalformat, uint width, GLPixelFormat format, GLPixelType type, void* table)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLColorTableTarget, GLInternalFormat, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[3])(target, internalformat, width, format, type, table);
+			((delegate* unmanaged[Cdecl]<GLColorTableTarget, GLInternalFormat, uint, GLPixelFormat, GLPixelType, void*, void>)funcTable[3])(target, internalformat, width, format, type, table);
 			#else
-			((delegate* unmanaged[Cdecl]<GLColorTableTarget, GLInternalFormat, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[3])(target, internalformat, width, format, type, (nint)table);
+			((delegate* unmanaged[Cdecl]<GLColorTableTarget, GLInternalFormat, uint, GLPixelFormat, GLPixelType, nint, void>)funcTable[3])(target, internalformat, width, format, type, (nint)table);
 			#endif
 		}
 
@@ -108,7 +108,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_imaging</remarks>
-		public void ColorTable(GLColorTableTarget target, GLInternalFormat internalformat, int width, GLPixelFormat format, GLPixelType type, void* table)
+		public void ColorTable(GLColorTableTarget target, GLInternalFormat internalformat, uint width, GLPixelFormat format, GLPixelType type, void* table)
 		{
 			ColorTableNative(target, internalformat, width, format, type, table);
 		}
@@ -117,7 +117,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_imaging</remarks>
-		public void ColorTable(GLColorTableTarget target, GLInternalFormat internalformat, int width, GLPixelFormat format, GLPixelType type, nint table)
+		public void ColorTable(GLColorTableTarget target, GLInternalFormat internalformat, uint width, GLPixelFormat format, GLPixelType type, nint table)
 		{
 			ColorTableNative(target, internalformat, width, format, type, (void*)table);
 		}
@@ -126,7 +126,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_imaging</remarks>
-		public void ColorTable<TTable>(GLColorTableTarget target, GLInternalFormat internalformat, int width, GLPixelFormat format, GLPixelType type, Span<TTable> table) where TTable : unmanaged
+		public void ColorTable<TTable>(GLColorTableTarget target, GLInternalFormat internalformat, uint width, GLPixelFormat format, GLPixelType type, Span<TTable> table) where TTable : unmanaged
 		{
 			fixed (TTable* ptable0 = table)
 			{
@@ -221,12 +221,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ConvolutionFilter1DNative(GLConvolutionTarget target, GLInternalFormat internalformat, int width, GLPixelFormat format, GLPixelType type, void* image)
+		internal void ConvolutionFilter1DNative(GLConvolutionTarget target, GLInternalFormat internalformat, uint width, GLPixelFormat format, GLPixelType type, void* image)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLConvolutionTarget, GLInternalFormat, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[6])(target, internalformat, width, format, type, image);
+			((delegate* unmanaged[Cdecl]<GLConvolutionTarget, GLInternalFormat, uint, GLPixelFormat, GLPixelType, void*, void>)funcTable[6])(target, internalformat, width, format, type, image);
 			#else
-			((delegate* unmanaged[Cdecl]<GLConvolutionTarget, GLInternalFormat, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[6])(target, internalformat, width, format, type, (nint)image);
+			((delegate* unmanaged[Cdecl]<GLConvolutionTarget, GLInternalFormat, uint, GLPixelFormat, GLPixelType, nint, void>)funcTable[6])(target, internalformat, width, format, type, (nint)image);
 			#endif
 		}
 
@@ -234,7 +234,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_imaging</remarks>
-		public void ConvolutionFilter1D(GLConvolutionTarget target, GLInternalFormat internalformat, int width, GLPixelFormat format, GLPixelType type, void* image)
+		public void ConvolutionFilter1D(GLConvolutionTarget target, GLInternalFormat internalformat, uint width, GLPixelFormat format, GLPixelType type, void* image)
 		{
 			ConvolutionFilter1DNative(target, internalformat, width, format, type, image);
 		}
@@ -243,7 +243,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_imaging</remarks>
-		public void ConvolutionFilter1D(GLConvolutionTarget target, GLInternalFormat internalformat, int width, GLPixelFormat format, GLPixelType type, nint image)
+		public void ConvolutionFilter1D(GLConvolutionTarget target, GLInternalFormat internalformat, uint width, GLPixelFormat format, GLPixelType type, nint image)
 		{
 			ConvolutionFilter1DNative(target, internalformat, width, format, type, (void*)image);
 		}
@@ -252,7 +252,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_imaging</remarks>
-		public void ConvolutionFilter1D<TImage>(GLConvolutionTarget target, GLInternalFormat internalformat, int width, GLPixelFormat format, GLPixelType type, Span<TImage> image) where TImage : unmanaged
+		public void ConvolutionFilter1D<TImage>(GLConvolutionTarget target, GLInternalFormat internalformat, uint width, GLPixelFormat format, GLPixelType type, Span<TImage> image) where TImage : unmanaged
 		{
 			fixed (TImage* pimage0 = image)
 			{
@@ -261,12 +261,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ConvolutionFilter2DNative(GLConvolutionTarget target, GLInternalFormat internalformat, int width, int height, GLPixelFormat format, GLPixelType type, void* image)
+		internal void ConvolutionFilter2DNative(GLConvolutionTarget target, GLInternalFormat internalformat, uint width, uint height, GLPixelFormat format, GLPixelType type, void* image)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLConvolutionTarget, GLInternalFormat, int, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[7])(target, internalformat, width, height, format, type, image);
+			((delegate* unmanaged[Cdecl]<GLConvolutionTarget, GLInternalFormat, uint, uint, GLPixelFormat, GLPixelType, void*, void>)funcTable[7])(target, internalformat, width, height, format, type, image);
 			#else
-			((delegate* unmanaged[Cdecl]<GLConvolutionTarget, GLInternalFormat, int, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[7])(target, internalformat, width, height, format, type, (nint)image);
+			((delegate* unmanaged[Cdecl]<GLConvolutionTarget, GLInternalFormat, uint, uint, GLPixelFormat, GLPixelType, nint, void>)funcTable[7])(target, internalformat, width, height, format, type, (nint)image);
 			#endif
 		}
 
@@ -274,7 +274,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_imaging</remarks>
-		public void ConvolutionFilter2D(GLConvolutionTarget target, GLInternalFormat internalformat, int width, int height, GLPixelFormat format, GLPixelType type, void* image)
+		public void ConvolutionFilter2D(GLConvolutionTarget target, GLInternalFormat internalformat, uint width, uint height, GLPixelFormat format, GLPixelType type, void* image)
 		{
 			ConvolutionFilter2DNative(target, internalformat, width, height, format, type, image);
 		}
@@ -283,7 +283,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_imaging</remarks>
-		public void ConvolutionFilter2D(GLConvolutionTarget target, GLInternalFormat internalformat, int width, int height, GLPixelFormat format, GLPixelType type, nint image)
+		public void ConvolutionFilter2D(GLConvolutionTarget target, GLInternalFormat internalformat, uint width, uint height, GLPixelFormat format, GLPixelType type, nint image)
 		{
 			ConvolutionFilter2DNative(target, internalformat, width, height, format, type, (void*)image);
 		}
@@ -292,7 +292,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_imaging</remarks>
-		public void ConvolutionFilter2D<TImage>(GLConvolutionTarget target, GLInternalFormat internalformat, int width, int height, GLPixelFormat format, GLPixelType type, Span<TImage> image) where TImage : unmanaged
+		public void ConvolutionFilter2D<TImage>(GLConvolutionTarget target, GLInternalFormat internalformat, uint width, uint height, GLPixelFormat format, GLPixelType type, Span<TImage> image) where TImage : unmanaged
 		{
 			fixed (TImage* pimage0 = image)
 			{
@@ -425,12 +425,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CopyColorSubTableNative(GLColorTableTarget target, int start, int x, int y, int width)
+		internal void CopyColorSubTableNative(GLColorTableTarget target, uint start, int x, int y, uint width)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLColorTableTarget, int, int, int, int, void>)funcTable[12])(target, start, x, y, width);
+			((delegate* unmanaged[Cdecl]<GLColorTableTarget, uint, int, int, uint, void>)funcTable[12])(target, start, x, y, width);
 			#else
-			((delegate* unmanaged[Cdecl]<GLColorTableTarget, int, int, int, int, void>)funcTable[12])(target, start, x, y, width);
+			((delegate* unmanaged[Cdecl]<GLColorTableTarget, uint, int, int, uint, void>)funcTable[12])(target, start, x, y, width);
 			#endif
 		}
 
@@ -438,18 +438,18 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_imaging</remarks>
-		public void CopyColorSubTable(GLColorTableTarget target, int start, int x, int y, int width)
+		public void CopyColorSubTable(GLColorTableTarget target, uint start, int x, int y, uint width)
 		{
 			CopyColorSubTableNative(target, start, x, y, width);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CopyColorTableNative(GLColorTableTarget target, GLInternalFormat internalformat, int x, int y, int width)
+		internal void CopyColorTableNative(GLColorTableTarget target, GLInternalFormat internalformat, int x, int y, uint width)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLColorTableTarget, GLInternalFormat, int, int, int, void>)funcTable[13])(target, internalformat, x, y, width);
+			((delegate* unmanaged[Cdecl]<GLColorTableTarget, GLInternalFormat, int, int, uint, void>)funcTable[13])(target, internalformat, x, y, width);
 			#else
-			((delegate* unmanaged[Cdecl]<GLColorTableTarget, GLInternalFormat, int, int, int, void>)funcTable[13])(target, internalformat, x, y, width);
+			((delegate* unmanaged[Cdecl]<GLColorTableTarget, GLInternalFormat, int, int, uint, void>)funcTable[13])(target, internalformat, x, y, width);
 			#endif
 		}
 
@@ -457,18 +457,18 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_imaging</remarks>
-		public void CopyColorTable(GLColorTableTarget target, GLInternalFormat internalformat, int x, int y, int width)
+		public void CopyColorTable(GLColorTableTarget target, GLInternalFormat internalformat, int x, int y, uint width)
 		{
 			CopyColorTableNative(target, internalformat, x, y, width);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CopyConvolutionFilter1DNative(GLConvolutionTarget target, GLInternalFormat internalformat, int x, int y, int width)
+		internal void CopyConvolutionFilter1DNative(GLConvolutionTarget target, GLInternalFormat internalformat, int x, int y, uint width)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLConvolutionTarget, GLInternalFormat, int, int, int, void>)funcTable[14])(target, internalformat, x, y, width);
+			((delegate* unmanaged[Cdecl]<GLConvolutionTarget, GLInternalFormat, int, int, uint, void>)funcTable[14])(target, internalformat, x, y, width);
 			#else
-			((delegate* unmanaged[Cdecl]<GLConvolutionTarget, GLInternalFormat, int, int, int, void>)funcTable[14])(target, internalformat, x, y, width);
+			((delegate* unmanaged[Cdecl]<GLConvolutionTarget, GLInternalFormat, int, int, uint, void>)funcTable[14])(target, internalformat, x, y, width);
 			#endif
 		}
 
@@ -476,18 +476,18 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_imaging</remarks>
-		public void CopyConvolutionFilter1D(GLConvolutionTarget target, GLInternalFormat internalformat, int x, int y, int width)
+		public void CopyConvolutionFilter1D(GLConvolutionTarget target, GLInternalFormat internalformat, int x, int y, uint width)
 		{
 			CopyConvolutionFilter1DNative(target, internalformat, x, y, width);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CopyConvolutionFilter2DNative(GLConvolutionTarget target, GLInternalFormat internalformat, int x, int y, int width, int height)
+		internal void CopyConvolutionFilter2DNative(GLConvolutionTarget target, GLInternalFormat internalformat, int x, int y, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLConvolutionTarget, GLInternalFormat, int, int, int, int, void>)funcTable[15])(target, internalformat, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<GLConvolutionTarget, GLInternalFormat, int, int, uint, uint, void>)funcTable[15])(target, internalformat, x, y, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<GLConvolutionTarget, GLInternalFormat, int, int, int, int, void>)funcTable[15])(target, internalformat, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<GLConvolutionTarget, GLInternalFormat, int, int, uint, uint, void>)funcTable[15])(target, internalformat, x, y, width, height);
 			#endif
 		}
 
@@ -495,7 +495,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_imaging</remarks>
-		public void CopyConvolutionFilter2D(GLConvolutionTarget target, GLInternalFormat internalformat, int x, int y, int width, int height)
+		public void CopyConvolutionFilter2D(GLConvolutionTarget target, GLInternalFormat internalformat, int x, int y, uint width, uint height)
 		{
 			CopyConvolutionFilter2DNative(target, internalformat, x, y, width, height);
 		}
@@ -1178,12 +1178,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void HistogramNative(GLHistogramTargetEXT target, int width, GLInternalFormat internalformat, bool sink)
+		internal void HistogramNative(GLHistogramTargetEXT target, uint width, GLInternalFormat internalformat, bool sink)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLHistogramTargetEXT, int, GLInternalFormat, byte, void>)funcTable[29])(target, width, internalformat, *((byte*)(&sink)));
+			((delegate* unmanaged[Cdecl]<GLHistogramTargetEXT, uint, GLInternalFormat, byte, void>)funcTable[29])(target, width, internalformat, *((byte*)(&sink)));
 			#else
-			((delegate* unmanaged[Cdecl]<GLHistogramTargetEXT, int, GLInternalFormat, byte, void>)funcTable[29])(target, width, internalformat, *((byte*)(&sink)));
+			((delegate* unmanaged[Cdecl]<GLHistogramTargetEXT, uint, GLInternalFormat, byte, void>)funcTable[29])(target, width, internalformat, *((byte*)(&sink)));
 			#endif
 		}
 
@@ -1191,7 +1191,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_imaging</remarks>
-		public void Histogram(GLHistogramTargetEXT target, int width, GLInternalFormat internalformat, bool sink)
+		public void Histogram(GLHistogramTargetEXT target, uint width, GLInternalFormat internalformat, bool sink)
 		{
 			HistogramNative(target, width, internalformat, sink);
 		}
@@ -1254,12 +1254,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void SeparableFilter2DNative(GLSeparableTargetEXT target, GLInternalFormat internalformat, int width, int height, GLPixelFormat format, GLPixelType type, void* row, void* column)
+		internal void SeparableFilter2DNative(GLSeparableTargetEXT target, GLInternalFormat internalformat, uint width, uint height, GLPixelFormat format, GLPixelType type, void* row, void* column)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLSeparableTargetEXT, GLInternalFormat, int, int, GLPixelFormat, GLPixelType, void*, void*, void>)funcTable[33])(target, internalformat, width, height, format, type, row, column);
+			((delegate* unmanaged[Cdecl]<GLSeparableTargetEXT, GLInternalFormat, uint, uint, GLPixelFormat, GLPixelType, void*, void*, void>)funcTable[33])(target, internalformat, width, height, format, type, row, column);
 			#else
-			((delegate* unmanaged[Cdecl]<GLSeparableTargetEXT, GLInternalFormat, int, int, GLPixelFormat, GLPixelType, nint, nint, void>)funcTable[33])(target, internalformat, width, height, format, type, (nint)row, (nint)column);
+			((delegate* unmanaged[Cdecl]<GLSeparableTargetEXT, GLInternalFormat, uint, uint, GLPixelFormat, GLPixelType, nint, nint, void>)funcTable[33])(target, internalformat, width, height, format, type, (nint)row, (nint)column);
 			#endif
 		}
 
@@ -1267,7 +1267,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_imaging</remarks>
-		public void SeparableFilter2D(GLSeparableTargetEXT target, GLInternalFormat internalformat, int width, int height, GLPixelFormat format, GLPixelType type, void* row, void* column)
+		public void SeparableFilter2D(GLSeparableTargetEXT target, GLInternalFormat internalformat, uint width, uint height, GLPixelFormat format, GLPixelType type, void* row, void* column)
 		{
 			SeparableFilter2DNative(target, internalformat, width, height, format, type, row, column);
 		}
@@ -1276,7 +1276,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_imaging</remarks>
-		public void SeparableFilter2D(GLSeparableTargetEXT target, GLInternalFormat internalformat, int width, int height, GLPixelFormat format, GLPixelType type, nint row, void* column)
+		public void SeparableFilter2D(GLSeparableTargetEXT target, GLInternalFormat internalformat, uint width, uint height, GLPixelFormat format, GLPixelType type, nint row, void* column)
 		{
 			SeparableFilter2DNative(target, internalformat, width, height, format, type, (void*)row, column);
 		}
@@ -1285,7 +1285,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_imaging</remarks>
-		public void SeparableFilter2D<TRow>(GLSeparableTargetEXT target, GLInternalFormat internalformat, int width, int height, GLPixelFormat format, GLPixelType type, Span<TRow> row, void* column) where TRow : unmanaged
+		public void SeparableFilter2D<TRow>(GLSeparableTargetEXT target, GLInternalFormat internalformat, uint width, uint height, GLPixelFormat format, GLPixelType type, Span<TRow> row, void* column) where TRow : unmanaged
 		{
 			fixed (TRow* prow0 = row)
 			{
@@ -1297,7 +1297,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_imaging</remarks>
-		public void SeparableFilter2D(GLSeparableTargetEXT target, GLInternalFormat internalformat, int width, int height, GLPixelFormat format, GLPixelType type, void* row, nint column)
+		public void SeparableFilter2D(GLSeparableTargetEXT target, GLInternalFormat internalformat, uint width, uint height, GLPixelFormat format, GLPixelType type, void* row, nint column)
 		{
 			SeparableFilter2DNative(target, internalformat, width, height, format, type, row, (void*)column);
 		}
@@ -1306,7 +1306,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_imaging</remarks>
-		public void SeparableFilter2D<TColumn>(GLSeparableTargetEXT target, GLInternalFormat internalformat, int width, int height, GLPixelFormat format, GLPixelType type, void* row, Span<TColumn> column) where TColumn : unmanaged
+		public void SeparableFilter2D<TColumn>(GLSeparableTargetEXT target, GLInternalFormat internalformat, uint width, uint height, GLPixelFormat format, GLPixelType type, void* row, Span<TColumn> column) where TColumn : unmanaged
 		{
 			fixed (TColumn* pcolumn0 = column)
 			{
@@ -1318,7 +1318,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_imaging</remarks>
-		public void SeparableFilter2D(GLSeparableTargetEXT target, GLInternalFormat internalformat, int width, int height, GLPixelFormat format, GLPixelType type, nint row, nint column)
+		public void SeparableFilter2D(GLSeparableTargetEXT target, GLInternalFormat internalformat, uint width, uint height, GLPixelFormat format, GLPixelType type, nint row, nint column)
 		{
 			SeparableFilter2DNative(target, internalformat, width, height, format, type, (void*)row, (void*)column);
 		}
@@ -1327,7 +1327,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_imaging</remarks>
-		public void SeparableFilter2D<TRow, TColumn>(GLSeparableTargetEXT target, GLInternalFormat internalformat, int width, int height, GLPixelFormat format, GLPixelType type, Span<TRow> row, Span<TColumn> column) where TRow : unmanaged where TColumn : unmanaged
+		public void SeparableFilter2D<TRow, TColumn>(GLSeparableTargetEXT target, GLInternalFormat internalformat, uint width, uint height, GLPixelFormat format, GLPixelType type, Span<TRow> row, Span<TColumn> column) where TRow : unmanaged where TColumn : unmanaged
 		{
 			fixed (TRow* prow0 = row)
 			{

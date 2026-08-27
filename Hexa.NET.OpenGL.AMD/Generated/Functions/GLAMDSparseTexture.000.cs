@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.AMD
 	public unsafe partial class GLAMDSparseTexture
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexStorageSparseAMDNative(GLTextureTarget target, GLSizedInternalFormat internalFormat, int width, int height, int depth, int layers, GLTextureStorageMaskAMD flags)
+		internal void TexStorageSparseAMDNative(GLTextureTarget target, GLSizedInternalFormat internalFormat, uint width, uint height, uint depth, uint layers, GLTextureStorageMaskAMD flags)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, GLSizedInternalFormat, int, int, int, int, GLTextureStorageMaskAMD, void>)funcTable[0])(target, internalFormat, width, height, depth, layers, flags);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, GLSizedInternalFormat, uint, uint, uint, uint, GLTextureStorageMaskAMD, void>)funcTable[0])(target, internalFormat, width, height, depth, layers, flags);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, GLSizedInternalFormat, int, int, int, int, GLTextureStorageMaskAMD, void>)funcTable[0])(target, internalFormat, width, height, depth, layers, flags);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, GLSizedInternalFormat, uint, uint, uint, uint, GLTextureStorageMaskAMD, void>)funcTable[0])(target, internalFormat, width, height, depth, layers, flags);
 			#endif
 		}
 
@@ -30,18 +30,18 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_sparse_texture</remarks>
-		public void TexStorageSparseAMD(GLTextureTarget target, GLSizedInternalFormat internalFormat, int width, int height, int depth, int layers, GLTextureStorageMaskAMD flags)
+		public void TexStorageSparseAMD(GLTextureTarget target, GLSizedInternalFormat internalFormat, uint width, uint height, uint depth, uint layers, GLTextureStorageMaskAMD flags)
 		{
 			TexStorageSparseAMDNative(target, internalFormat, width, height, depth, layers, flags);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureStorageSparseAMDNative(uint texture, GLEnum target, GLSizedInternalFormat internalFormat, int width, int height, int depth, int layers, GLTextureStorageMaskAMD flags)
+		internal void TextureStorageSparseAMDNative(uint texture, GLEnum target, GLSizedInternalFormat internalFormat, uint width, uint height, uint depth, uint layers, GLTextureStorageMaskAMD flags)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLEnum, GLSizedInternalFormat, int, int, int, int, GLTextureStorageMaskAMD, void>)funcTable[1])(texture, target, internalFormat, width, height, depth, layers, flags);
+			((delegate* unmanaged[Cdecl]<uint, GLEnum, GLSizedInternalFormat, uint, uint, uint, uint, GLTextureStorageMaskAMD, void>)funcTable[1])(texture, target, internalFormat, width, height, depth, layers, flags);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLEnum, GLSizedInternalFormat, int, int, int, int, GLTextureStorageMaskAMD, void>)funcTable[1])(texture, target, internalFormat, width, height, depth, layers, flags);
+			((delegate* unmanaged[Cdecl]<uint, GLEnum, GLSizedInternalFormat, uint, uint, uint, uint, GLTextureStorageMaskAMD, void>)funcTable[1])(texture, target, internalFormat, width, height, depth, layers, flags);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_sparse_texture</remarks>
-		public void TextureStorageSparseAMD(uint texture, GLEnum target, GLSizedInternalFormat internalFormat, int width, int height, int depth, int layers, GLTextureStorageMaskAMD flags)
+		public void TextureStorageSparseAMD(uint texture, GLEnum target, GLSizedInternalFormat internalFormat, uint width, uint height, uint depth, uint layers, GLTextureStorageMaskAMD flags)
 		{
 			TextureStorageSparseAMDNative(texture, target, internalFormat, width, height, depth, layers, flags);
 		}

@@ -269,12 +269,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void HistogramEXTNative(GLHistogramTargetEXT target, int width, GLInternalFormat internalformat, bool sink)
+		internal void HistogramEXTNative(GLHistogramTargetEXT target, uint width, GLInternalFormat internalformat, bool sink)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLHistogramTargetEXT, int, GLInternalFormat, byte, void>)funcTable[6])(target, width, internalformat, *((byte*)(&sink)));
+			((delegate* unmanaged[Cdecl]<GLHistogramTargetEXT, uint, GLInternalFormat, byte, void>)funcTable[6])(target, width, internalformat, *((byte*)(&sink)));
 			#else
-			((delegate* unmanaged[Cdecl]<GLHistogramTargetEXT, int, GLInternalFormat, byte, void>)funcTable[6])(target, width, internalformat, *((byte*)(&sink)));
+			((delegate* unmanaged[Cdecl]<GLHistogramTargetEXT, uint, GLInternalFormat, byte, void>)funcTable[6])(target, width, internalformat, *((byte*)(&sink)));
 			#endif
 		}
 
@@ -282,7 +282,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_histogram</remarks>
-		public void HistogramEXT(GLHistogramTargetEXT target, int width, GLInternalFormat internalformat, bool sink)
+		public void HistogramEXT(GLHistogramTargetEXT target, uint width, GLInternalFormat internalformat, bool sink)
 		{
 			HistogramEXTNative(target, width, internalformat, sink);
 		}

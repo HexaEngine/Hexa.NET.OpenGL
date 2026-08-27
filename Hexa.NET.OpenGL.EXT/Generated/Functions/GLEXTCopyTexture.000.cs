@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.EXT
 	public unsafe partial class GLEXTCopyTexture
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CopyTexImage1DEXTNative(GLTextureTarget target, int level, GLInternalFormat internalformat, int x, int y, int width, int border)
+		internal void CopyTexImage1DEXTNative(GLTextureTarget target, int level, GLInternalFormat internalformat, int x, int y, uint width, int border)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLInternalFormat, int, int, int, int, void>)funcTable[0])(target, level, internalformat, x, y, width, border);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLInternalFormat, int, int, uint, int, void>)funcTable[0])(target, level, internalformat, x, y, width, border);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLInternalFormat, int, int, int, int, void>)funcTable[0])(target, level, internalformat, x, y, width, border);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLInternalFormat, int, int, uint, int, void>)funcTable[0])(target, level, internalformat, x, y, width, border);
 			#endif
 		}
 
@@ -30,18 +30,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_copy_texture</remarks>
-		public void CopyTexImage1DEXT(GLTextureTarget target, int level, GLInternalFormat internalformat, int x, int y, int width, int border)
+		public void CopyTexImage1DEXT(GLTextureTarget target, int level, GLInternalFormat internalformat, int x, int y, uint width, int border)
 		{
 			CopyTexImage1DEXTNative(target, level, internalformat, x, y, width, border);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CopyTexImage2DEXTNative(GLTextureTarget target, int level, GLInternalFormat internalformat, int x, int y, int width, int height, int border)
+		internal void CopyTexImage2DEXTNative(GLTextureTarget target, int level, GLInternalFormat internalformat, int x, int y, uint width, uint height, int border)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLInternalFormat, int, int, int, int, int, void>)funcTable[1])(target, level, internalformat, x, y, width, height, border);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLInternalFormat, int, int, uint, uint, int, void>)funcTable[1])(target, level, internalformat, x, y, width, height, border);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLInternalFormat, int, int, int, int, int, void>)funcTable[1])(target, level, internalformat, x, y, width, height, border);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLInternalFormat, int, int, uint, uint, int, void>)funcTable[1])(target, level, internalformat, x, y, width, height, border);
 			#endif
 		}
 
@@ -49,18 +49,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_copy_texture</remarks>
-		public void CopyTexImage2DEXT(GLTextureTarget target, int level, GLInternalFormat internalformat, int x, int y, int width, int height, int border)
+		public void CopyTexImage2DEXT(GLTextureTarget target, int level, GLInternalFormat internalformat, int x, int y, uint width, uint height, int border)
 		{
 			CopyTexImage2DEXTNative(target, level, internalformat, x, y, width, height, border);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CopyTexSubImage1DEXTNative(GLTextureTarget target, int level, int xoffset, int x, int y, int width)
+		internal void CopyTexSubImage1DEXTNative(GLTextureTarget target, int level, int xoffset, int x, int y, uint width)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, int, int, int, int, void>)funcTable[2])(target, level, xoffset, x, y, width);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, int, int, int, uint, void>)funcTable[2])(target, level, xoffset, x, y, width);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, int, int, int, int, void>)funcTable[2])(target, level, xoffset, x, y, width);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, int, int, int, uint, void>)funcTable[2])(target, level, xoffset, x, y, width);
 			#endif
 		}
 
@@ -68,18 +68,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_copy_texture</remarks>
-		public void CopyTexSubImage1DEXT(GLTextureTarget target, int level, int xoffset, int x, int y, int width)
+		public void CopyTexSubImage1DEXT(GLTextureTarget target, int level, int xoffset, int x, int y, uint width)
 		{
 			CopyTexSubImage1DEXTNative(target, level, xoffset, x, y, width);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CopyTexSubImage2DEXTNative(GLTextureTarget target, int level, int xoffset, int yoffset, int x, int y, int width, int height)
+		internal void CopyTexSubImage2DEXTNative(GLTextureTarget target, int level, int xoffset, int yoffset, int x, int y, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, int, int, int, int, int, int, void>)funcTable[3])(target, level, xoffset, yoffset, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, int, int, int, int, uint, uint, void>)funcTable[3])(target, level, xoffset, yoffset, x, y, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, int, int, int, int, int, int, void>)funcTable[3])(target, level, xoffset, yoffset, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, int, int, int, int, uint, uint, void>)funcTable[3])(target, level, xoffset, yoffset, x, y, width, height);
 			#endif
 		}
 
@@ -87,18 +87,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_copy_texture</remarks>
-		public void CopyTexSubImage2DEXT(GLTextureTarget target, int level, int xoffset, int yoffset, int x, int y, int width, int height)
+		public void CopyTexSubImage2DEXT(GLTextureTarget target, int level, int xoffset, int yoffset, int x, int y, uint width, uint height)
 		{
 			CopyTexSubImage2DEXTNative(target, level, xoffset, yoffset, x, y, width, height);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CopyTexSubImage3DEXTNative(GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, int x, int y, int width, int height)
+		internal void CopyTexSubImage3DEXTNative(GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, int x, int y, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, int, int, int, int, int, int, int, void>)funcTable[4])(target, level, xoffset, yoffset, zoffset, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, int, int, int, int, int, uint, uint, void>)funcTable[4])(target, level, xoffset, yoffset, zoffset, x, y, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, int, int, int, int, int, int, int, void>)funcTable[4])(target, level, xoffset, yoffset, zoffset, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, int, int, int, int, int, uint, uint, void>)funcTable[4])(target, level, xoffset, yoffset, zoffset, x, y, width, height);
 			#endif
 		}
 
@@ -106,7 +106,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_copy_texture</remarks>
-		public void CopyTexSubImage3DEXT(GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, int x, int y, int width, int height)
+		public void CopyTexSubImage3DEXT(GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, int x, int y, uint width, uint height)
 		{
 			CopyTexSubImage3DEXTNative(target, level, xoffset, yoffset, zoffset, x, y, width, height);
 		}

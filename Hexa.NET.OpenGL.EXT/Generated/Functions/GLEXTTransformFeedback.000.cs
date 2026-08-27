@@ -74,12 +74,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void BindBufferRangeEXTNative(GLBufferTargetARB target, uint index, uint buffer, nint offset, nint size)
+		internal void BindBufferRangeEXTNative(GLBufferTargetARB target, uint index, uint buffer, nint offset, nuint size)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, uint, uint, nint, nint, void>)funcTable[3])(target, index, buffer, offset, size);
+			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, uint, uint, nint, nuint, void>)funcTable[3])(target, index, buffer, offset, size);
 			#else
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, uint, uint, nint, nint, void>)funcTable[3])(target, index, buffer, offset, size);
+			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, uint, uint, nint, nuint, void>)funcTable[3])(target, index, buffer, offset, size);
 			#endif
 		}
 
@@ -87,7 +87,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
-		public void BindBufferRangeEXT(GLBufferTargetARB target, uint index, uint buffer, nint offset, nint size)
+		public void BindBufferRangeEXT(GLBufferTargetARB target, uint index, uint buffer, nint offset, nuint size)
 		{
 			BindBufferRangeEXTNative(target, index, buffer, offset, size);
 		}
@@ -112,12 +112,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetTransformFeedbackVaryingEXTNative(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType type, byte* name)
+		internal void GetTransformFeedbackVaryingEXTNative(uint program, uint index, uint bufSize, uint* length, uint* size, GLAttributeType* type, byte* name)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, int, int*, int*, GLAttributeType, byte*, void>)funcTable[5])(program, index, bufSize, length, size, type, name);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, uint*, uint*, GLAttributeType*, byte*, void>)funcTable[5])(program, index, bufSize, length, size, type, name);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, int, nint, nint, GLAttributeType, nint, void>)funcTable[5])(program, index, bufSize, (nint)length, (nint)size, type, (nint)name);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, nint, nint, nint, void>)funcTable[5])(program, index, bufSize, (nint)length, (nint)size, (nint)type, (nint)name);
 			#endif
 		}
 
@@ -125,7 +125,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
-		public void GetTransformFeedbackVaryingEXT(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType type, byte* name)
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, uint* length, uint* size, GLAttributeType* type, byte* name)
 		{
 			GetTransformFeedbackVaryingEXTNative(program, index, bufSize, length, size, type, name);
 		}
@@ -134,9 +134,9 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
-		public void GetTransformFeedbackVaryingEXT(uint program, uint index, int bufSize, Span<int> length, int* size, GLAttributeType type, byte* name)
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, Span<uint> length, uint* size, GLAttributeType* type, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetTransformFeedbackVaryingEXTNative(program, index, bufSize, plength0, size, type, name);
 			}
@@ -146,9 +146,9 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
-		public void GetTransformFeedbackVaryingEXT(uint program, uint index, int bufSize, ref int length, int* size, GLAttributeType type, byte* name)
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, ref uint length, uint* size, GLAttributeType* type, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetTransformFeedbackVaryingEXTNative(program, index, bufSize, plength0, size, type, name);
 			}
@@ -158,9 +158,9 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
-		public void GetTransformFeedbackVaryingEXT(uint program, uint index, int bufSize, int* length, Span<int> size, GLAttributeType type, byte* name)
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, uint* length, Span<uint> size, GLAttributeType* type, byte* name)
 		{
-			fixed (int* psize0 = size)
+			fixed (uint* psize0 = size)
 			{
 				GetTransformFeedbackVaryingEXTNative(program, index, bufSize, length, psize0, type, name);
 			}
@@ -170,9 +170,9 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
-		public void GetTransformFeedbackVaryingEXT(uint program, uint index, int bufSize, int* length, ref int size, GLAttributeType type, byte* name)
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, uint* length, ref uint size, GLAttributeType* type, byte* name)
 		{
-			fixed (int* psize0 = &size)
+			fixed (uint* psize0 = &size)
 			{
 				GetTransformFeedbackVaryingEXTNative(program, index, bufSize, length, psize0, type, name);
 			}
@@ -182,11 +182,11 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
-		public void GetTransformFeedbackVaryingEXT(uint program, uint index, int bufSize, Span<int> length, Span<int> size, GLAttributeType type, byte* name)
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, Span<uint> length, Span<uint> size, GLAttributeType* type, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
-				fixed (int* psize1 = size)
+				fixed (uint* psize1 = size)
 				{
 					GetTransformFeedbackVaryingEXTNative(program, index, bufSize, plength0, psize1, type, name);
 				}
@@ -197,11 +197,11 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
-		public void GetTransformFeedbackVaryingEXT(uint program, uint index, int bufSize, ref int length, ref int size, GLAttributeType type, byte* name)
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, ref uint length, ref uint size, GLAttributeType* type, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
-				fixed (int* psize1 = &size)
+				fixed (uint* psize1 = &size)
 				{
 					GetTransformFeedbackVaryingEXTNative(program, index, bufSize, plength0, psize1, type, name);
 				}
@@ -212,7 +212,127 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
-		public void GetTransformFeedbackVaryingEXT(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType type, string name)
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, uint* length, uint* size, Span<GLAttributeType> type, byte* name)
+		{
+			fixed (GLAttributeType* ptype0 = type)
+			{
+				GetTransformFeedbackVaryingEXTNative(program, index, bufSize, length, size, ptype0, name);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, uint* length, uint* size, ref GLAttributeType type, byte* name)
+		{
+			fixed (GLAttributeType* ptype0 = &type)
+			{
+				GetTransformFeedbackVaryingEXTNative(program, index, bufSize, length, size, ptype0, name);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, Span<uint> length, uint* size, Span<GLAttributeType> type, byte* name)
+		{
+			fixed (uint* plength0 = length)
+			{
+				fixed (GLAttributeType* ptype1 = type)
+				{
+					GetTransformFeedbackVaryingEXTNative(program, index, bufSize, plength0, size, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, ref uint length, uint* size, ref GLAttributeType type, byte* name)
+		{
+			fixed (uint* plength0 = &length)
+			{
+				fixed (GLAttributeType* ptype1 = &type)
+				{
+					GetTransformFeedbackVaryingEXTNative(program, index, bufSize, plength0, size, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, uint* length, Span<uint> size, Span<GLAttributeType> type, byte* name)
+		{
+			fixed (uint* psize0 = size)
+			{
+				fixed (GLAttributeType* ptype1 = type)
+				{
+					GetTransformFeedbackVaryingEXTNative(program, index, bufSize, length, psize0, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, uint* length, ref uint size, ref GLAttributeType type, byte* name)
+		{
+			fixed (uint* psize0 = &size)
+			{
+				fixed (GLAttributeType* ptype1 = &type)
+				{
+					GetTransformFeedbackVaryingEXTNative(program, index, bufSize, length, psize0, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, Span<uint> length, Span<uint> size, Span<GLAttributeType> type, byte* name)
+		{
+			fixed (uint* plength0 = length)
+			{
+				fixed (uint* psize1 = size)
+				{
+					fixed (GLAttributeType* ptype2 = type)
+					{
+						GetTransformFeedbackVaryingEXTNative(program, index, bufSize, plength0, psize1, ptype2, name);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, ref uint length, ref uint size, ref GLAttributeType type, byte* name)
+		{
+			fixed (uint* plength0 = &length)
+			{
+				fixed (uint* psize1 = &size)
+				{
+					fixed (GLAttributeType* ptype2 = &type)
+					{
+						GetTransformFeedbackVaryingEXTNative(program, index, bufSize, plength0, psize1, ptype2, name);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, uint* length, uint* size, GLAttributeType* type, string name)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -242,7 +362,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
-		public void GetTransformFeedbackVaryingEXT(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType type, Span<byte> name)
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, uint* length, uint* size, GLAttributeType* type, Span<byte> name)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -254,7 +374,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
-		public void GetTransformFeedbackVaryingEXT(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType type, ref byte name)
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, uint* length, uint* size, GLAttributeType* type, ref byte name)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -266,9 +386,9 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
-		public void GetTransformFeedbackVaryingEXT(uint program, uint index, int bufSize, Span<int> length, int* size, GLAttributeType type, Span<byte> name)
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, Span<uint> length, uint* size, GLAttributeType* type, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* pname1 = name)
 				{
@@ -281,9 +401,9 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
-		public void GetTransformFeedbackVaryingEXT(uint program, uint index, int bufSize, ref int length, int* size, GLAttributeType type, ref byte name)
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, ref uint length, uint* size, GLAttributeType* type, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* pname1 = &name)
 				{
@@ -296,9 +416,9 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
-		public void GetTransformFeedbackVaryingEXT(uint program, uint index, int bufSize, int* length, Span<int> size, GLAttributeType type, Span<byte> name)
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, uint* length, Span<uint> size, GLAttributeType* type, Span<byte> name)
 		{
-			fixed (int* psize0 = size)
+			fixed (uint* psize0 = size)
 			{
 				fixed (byte* pname1 = name)
 				{
@@ -311,9 +431,9 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
-		public void GetTransformFeedbackVaryingEXT(uint program, uint index, int bufSize, int* length, ref int size, GLAttributeType type, ref byte name)
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, uint* length, ref uint size, GLAttributeType* type, ref byte name)
 		{
-			fixed (int* psize0 = &size)
+			fixed (uint* psize0 = &size)
 			{
 				fixed (byte* pname1 = &name)
 				{
@@ -326,11 +446,11 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
-		public void GetTransformFeedbackVaryingEXT(uint program, uint index, int bufSize, Span<int> length, Span<int> size, GLAttributeType type, Span<byte> name)
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, Span<uint> length, Span<uint> size, GLAttributeType* type, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
-				fixed (int* psize1 = size)
+				fixed (uint* psize1 = size)
 				{
 					fixed (byte* pname2 = name)
 					{
@@ -344,11 +464,11 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
-		public void GetTransformFeedbackVaryingEXT(uint program, uint index, int bufSize, ref int length, ref int size, GLAttributeType type, ref byte name)
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, ref uint length, ref uint size, GLAttributeType* type, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
-				fixed (int* psize1 = &size)
+				fixed (uint* psize1 = &size)
 				{
 					fixed (byte* pname2 = &name)
 					{
@@ -358,13 +478,157 @@ namespace Hexa.NET.OpenGL.EXT
 			}
 		}
 
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, uint* length, uint* size, Span<GLAttributeType> type, Span<byte> name)
+		{
+			fixed (GLAttributeType* ptype0 = type)
+			{
+				fixed (byte* pname1 = name)
+				{
+					GetTransformFeedbackVaryingEXTNative(program, index, bufSize, length, size, ptype0, pname1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, uint* length, uint* size, ref GLAttributeType type, ref byte name)
+		{
+			fixed (GLAttributeType* ptype0 = &type)
+			{
+				fixed (byte* pname1 = &name)
+				{
+					GetTransformFeedbackVaryingEXTNative(program, index, bufSize, length, size, ptype0, pname1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, Span<uint> length, uint* size, Span<GLAttributeType> type, Span<byte> name)
+		{
+			fixed (uint* plength0 = length)
+			{
+				fixed (GLAttributeType* ptype1 = type)
+				{
+					fixed (byte* pname2 = name)
+					{
+						GetTransformFeedbackVaryingEXTNative(program, index, bufSize, plength0, size, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, ref uint length, uint* size, ref GLAttributeType type, ref byte name)
+		{
+			fixed (uint* plength0 = &length)
+			{
+				fixed (GLAttributeType* ptype1 = &type)
+				{
+					fixed (byte* pname2 = &name)
+					{
+						GetTransformFeedbackVaryingEXTNative(program, index, bufSize, plength0, size, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, uint* length, Span<uint> size, Span<GLAttributeType> type, Span<byte> name)
+		{
+			fixed (uint* psize0 = size)
+			{
+				fixed (GLAttributeType* ptype1 = type)
+				{
+					fixed (byte* pname2 = name)
+					{
+						GetTransformFeedbackVaryingEXTNative(program, index, bufSize, length, psize0, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, uint* length, ref uint size, ref GLAttributeType type, ref byte name)
+		{
+			fixed (uint* psize0 = &size)
+			{
+				fixed (GLAttributeType* ptype1 = &type)
+				{
+					fixed (byte* pname2 = &name)
+					{
+						GetTransformFeedbackVaryingEXTNative(program, index, bufSize, length, psize0, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, Span<uint> length, Span<uint> size, Span<GLAttributeType> type, Span<byte> name)
+		{
+			fixed (uint* plength0 = length)
+			{
+				fixed (uint* psize1 = size)
+				{
+					fixed (GLAttributeType* ptype2 = type)
+					{
+						fixed (byte* pname3 = name)
+						{
+							GetTransformFeedbackVaryingEXTNative(program, index, bufSize, plength0, psize1, ptype2, pname3);
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
+		public void GetTransformFeedbackVaryingEXT(uint program, uint index, uint bufSize, ref uint length, ref uint size, ref GLAttributeType type, ref byte name)
+		{
+			fixed (uint* plength0 = &length)
+			{
+				fixed (uint* psize1 = &size)
+				{
+					fixed (GLAttributeType* ptype2 = &type)
+					{
+						fixed (byte* pname3 = &name)
+						{
+							GetTransformFeedbackVaryingEXTNative(program, index, bufSize, plength0, psize1, ptype2, pname3);
+						}
+					}
+				}
+			}
+		}
+
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TransformFeedbackVaryingsEXTNative(uint program, int count, byte** varyings, GLTransformFeedbackBufferMode bufferMode)
+		internal void TransformFeedbackVaryingsEXTNative(uint program, uint count, byte** varyings, GLTransformFeedbackBufferMode bufferMode)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, byte**, GLTransformFeedbackBufferMode, void>)funcTable[6])(program, count, varyings, bufferMode);
+			((delegate* unmanaged[Cdecl]<uint, uint, byte**, GLTransformFeedbackBufferMode, void>)funcTable[6])(program, count, varyings, bufferMode);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, GLTransformFeedbackBufferMode, void>)funcTable[6])(program, count, (nint)varyings, bufferMode);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, GLTransformFeedbackBufferMode, void>)funcTable[6])(program, count, (nint)varyings, bufferMode);
 			#endif
 		}
 
@@ -372,7 +636,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_transform_feedback</remarks>
-		public void TransformFeedbackVaryingsEXT(uint program, int count, byte** varyings, GLTransformFeedbackBufferMode bufferMode)
+		public void TransformFeedbackVaryingsEXT(uint program, uint count, byte** varyings, GLTransformFeedbackBufferMode bufferMode)
 		{
 			TransformFeedbackVaryingsEXTNative(program, count, varyings, bufferMode);
 		}

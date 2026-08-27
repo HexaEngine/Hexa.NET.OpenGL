@@ -36,12 +36,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteOcclusionQueriesNVNative(int n, uint* ids)
+		internal void DeleteOcclusionQueriesNVNative(uint n, uint* ids)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[1])(n, ids);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[1])(n, ids);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[1])(n, (nint)ids);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[1])(n, (nint)ids);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_occlusion_query</remarks>
-		public void DeleteOcclusionQueriesNV(int n, uint* ids)
+		public void DeleteOcclusionQueriesNV(uint n, uint* ids)
 		{
 			DeleteOcclusionQueriesNVNative(n, ids);
 		}
@@ -58,16 +58,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_occlusion_query</remarks>
-		public void DeleteOcclusionQueriesN(uint id)
-		{
-			DeleteOcclusionQueriesNVNative(1, &id);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_NV_occlusion_query</remarks>
-		public void DeleteOcclusionQueriesNV(int n, Span<uint> ids)
+		public void DeleteOcclusionQueriesNV(uint n, Span<uint> ids)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -79,7 +70,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_occlusion_query</remarks>
-		public void DeleteOcclusionQueriesNV(int n, ref uint ids)
+		public void DeleteOcclusionQueriesNV(uint n, ref uint ids)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -107,12 +98,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenOcclusionQueriesNVNative(int n, uint* ids)
+		internal void GenOcclusionQueriesNVNative(uint n, uint* ids)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[3])(n, ids);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[3])(n, ids);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[3])(n, (nint)ids);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[3])(n, (nint)ids);
 			#endif
 		}
 
@@ -120,7 +111,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_occlusion_query</remarks>
-		public void GenOcclusionQueriesNV(int n, uint* ids)
+		public void GenOcclusionQueriesNV(uint n, uint* ids)
 		{
 			GenOcclusionQueriesNVNative(n, ids);
 		}
@@ -129,18 +120,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_occlusion_query</remarks>
-		public uint GenOcclusionQueriesN()
-		{
-			uint result;
-			GenOcclusionQueriesNVNative(1, &result);
-			return result;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_NV_occlusion_query</remarks>
-		public void GenOcclusionQueriesNV(int n, Span<uint> ids)
+		public void GenOcclusionQueriesNV(uint n, Span<uint> ids)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -152,7 +132,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_occlusion_query</remarks>
-		public void GenOcclusionQueriesNV(int n, ref uint ids)
+		public void GenOcclusionQueriesNV(uint n, ref uint ids)
 		{
 			fixed (uint* pids0 = &ids)
 			{

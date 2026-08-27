@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.EXT
 	public unsafe partial class GLEXTDrawInstanced
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawArraysInstancedEXTNative(GLPrimitiveType mode, int start, int count, int primcount)
+		internal void DrawArraysInstancedEXTNative(GLPrimitiveType mode, int start, uint count, uint primcount)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, int, int, void>)funcTable[0])(mode, start, count, primcount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, uint, uint, void>)funcTable[0])(mode, start, count, primcount);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, int, int, void>)funcTable[0])(mode, start, count, primcount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, uint, uint, void>)funcTable[0])(mode, start, count, primcount);
 			#endif
 		}
 
@@ -30,18 +30,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_draw_instanced<br/>GL_EXT_instanced_arrays</remarks>
-		public void DrawArraysInstancedEXT(GLPrimitiveType mode, int start, int count, int primcount)
+		public void DrawArraysInstancedEXT(GLPrimitiveType mode, int start, uint count, uint primcount)
 		{
 			DrawArraysInstancedEXTNative(mode, start, count, primcount);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawElementsInstancedEXTNative(GLPrimitiveType mode, int count, GLDrawElementsType type, void* indices, int primcount)
+		internal void DrawElementsInstancedEXTNative(GLPrimitiveType mode, uint count, GLDrawElementsType type, void* indices, uint primcount)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, GLDrawElementsType, void*, int, void>)funcTable[1])(mode, count, type, indices, primcount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, GLDrawElementsType, void*, uint, void>)funcTable[1])(mode, count, type, indices, primcount);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, GLDrawElementsType, nint, int, void>)funcTable[1])(mode, count, type, (nint)indices, primcount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, GLDrawElementsType, nint, uint, void>)funcTable[1])(mode, count, type, (nint)indices, primcount);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_draw_instanced<br/>GL_EXT_instanced_arrays</remarks>
-		public void DrawElementsInstancedEXT(GLPrimitiveType mode, int count, GLDrawElementsType type, void* indices, int primcount)
+		public void DrawElementsInstancedEXT(GLPrimitiveType mode, uint count, GLDrawElementsType type, void* indices, uint primcount)
 		{
 			DrawElementsInstancedEXTNative(mode, count, type, indices, primcount);
 		}
@@ -58,7 +58,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_draw_instanced<br/>GL_EXT_instanced_arrays</remarks>
-		public void DrawElementsInstancedEXT(GLPrimitiveType mode, int count, GLDrawElementsType type, nint indices, int primcount)
+		public void DrawElementsInstancedEXT(GLPrimitiveType mode, uint count, GLDrawElementsType type, nint indices, uint primcount)
 		{
 			DrawElementsInstancedEXTNative(mode, count, type, (void*)indices, primcount);
 		}
@@ -67,7 +67,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_draw_instanced<br/>GL_EXT_instanced_arrays</remarks>
-		public void DrawElementsInstancedEXT<TIndices>(GLPrimitiveType mode, int count, GLDrawElementsType type, Span<TIndices> indices, int primcount) where TIndices : unmanaged
+		public void DrawElementsInstancedEXT<TIndices>(GLPrimitiveType mode, uint count, GLDrawElementsType type, Span<TIndices> indices, uint primcount) where TIndices : unmanaged
 		{
 			fixed (TIndices* pindices0 = indices)
 			{

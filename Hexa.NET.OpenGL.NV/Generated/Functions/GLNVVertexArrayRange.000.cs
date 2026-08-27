@@ -36,12 +36,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexArrayRangeNVNative(int length, void* pointer)
+		internal void VertexArrayRangeNVNative(uint length, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, void*, void>)funcTable[1])(length, pointer);
+			((delegate* unmanaged[Cdecl]<uint, void*, void>)funcTable[1])(length, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[1])(length, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[1])(length, (nint)pointer);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_array_range</remarks>
-		public void VertexArrayRangeNV(int length, void* pointer)
+		public void VertexArrayRangeNV(uint length, void* pointer)
 		{
 			VertexArrayRangeNVNative(length, pointer);
 		}
@@ -58,7 +58,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_array_range</remarks>
-		public void VertexArrayRangeNV(int length, nint pointer)
+		public void VertexArrayRangeNV(uint length, nint pointer)
 		{
 			VertexArrayRangeNVNative(length, (void*)pointer);
 		}
@@ -67,7 +67,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_array_range</remarks>
-		public void VertexArrayRangeNV<TPointer>(int length, Span<TPointer> pointer) where TPointer : unmanaged
+		public void VertexArrayRangeNV<TPointer>(uint length, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{

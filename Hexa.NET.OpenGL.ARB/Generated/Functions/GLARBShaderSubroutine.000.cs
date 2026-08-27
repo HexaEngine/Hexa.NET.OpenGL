@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.ARB
 	public unsafe partial class GLARBShaderSubroutine
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetActiveSubroutineNameNative(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, byte* name)
+		internal void GetActiveSubroutineNameNative(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, byte* name)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLShaderType, uint, int, int*, byte*, void>)funcTable[0])(program, shadertype, index, bufSize, length, name);
+			((delegate* unmanaged[Cdecl]<uint, GLShaderType, uint, uint, uint*, byte*, void>)funcTable[0])(program, shadertype, index, bufSize, length, name);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLShaderType, uint, int, nint, nint, void>)funcTable[0])(program, shadertype, index, bufSize, (nint)length, (nint)name);
+			((delegate* unmanaged[Cdecl]<uint, GLShaderType, uint, uint, nint, nint, void>)funcTable[0])(program, shadertype, index, bufSize, (nint)length, (nint)name);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an active shader subroutine
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, byte* name)
+		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, byte* name)
 		{
 			GetActiveSubroutineNameNative(program, shadertype, index, bufSize, length, name);
 		}
@@ -39,9 +39,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an active shader subroutine
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, int bufSize, Span<int> length, byte* name)
+		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, uint bufSize, Span<uint> length, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetActiveSubroutineNameNative(program, shadertype, index, bufSize, plength0, name);
 			}
@@ -51,9 +51,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an active shader subroutine
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, int bufSize, ref int length, byte* name)
+		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, uint bufSize, ref uint length, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetActiveSubroutineNameNative(program, shadertype, index, bufSize, plength0, name);
 			}
@@ -63,7 +63,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an active shader subroutine
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, string name)
+		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, string name)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -93,7 +93,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an active shader subroutine
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, Span<byte> name)
+		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, Span<byte> name)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -105,7 +105,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an active shader subroutine
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, ref byte name)
+		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, ref byte name)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -117,9 +117,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an active shader subroutine
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, int bufSize, Span<int> length, Span<byte> name)
+		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, uint bufSize, Span<uint> length, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* pname1 = name)
 				{
@@ -132,9 +132,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an active shader subroutine
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, int bufSize, ref int length, ref byte name)
+		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, uint bufSize, ref uint length, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* pname1 = &name)
 				{
@@ -144,12 +144,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetActiveSubroutineUniformNameNative(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, byte* name)
+		internal void GetActiveSubroutineUniformNameNative(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, byte* name)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLShaderType, uint, int, int*, byte*, void>)funcTable[1])(program, shadertype, index, bufSize, length, name);
+			((delegate* unmanaged[Cdecl]<uint, GLShaderType, uint, uint, uint*, byte*, void>)funcTable[1])(program, shadertype, index, bufSize, length, name);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLShaderType, uint, int, nint, nint, void>)funcTable[1])(program, shadertype, index, bufSize, (nint)length, (nint)name);
+			((delegate* unmanaged[Cdecl]<uint, GLShaderType, uint, uint, nint, nint, void>)funcTable[1])(program, shadertype, index, bufSize, (nint)length, (nint)name);
 			#endif
 		}
 
@@ -157,7 +157,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an active shader subroutine uniform
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, byte* name)
+		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, byte* name)
 		{
 			GetActiveSubroutineUniformNameNative(program, shadertype, index, bufSize, length, name);
 		}
@@ -166,9 +166,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an active shader subroutine uniform
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, int bufSize, Span<int> length, byte* name)
+		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, uint bufSize, Span<uint> length, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetActiveSubroutineUniformNameNative(program, shadertype, index, bufSize, plength0, name);
 			}
@@ -178,9 +178,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an active shader subroutine uniform
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, int bufSize, ref int length, byte* name)
+		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, uint bufSize, ref uint length, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetActiveSubroutineUniformNameNative(program, shadertype, index, bufSize, plength0, name);
 			}
@@ -190,7 +190,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an active shader subroutine uniform
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, string name)
+		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, string name)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -220,7 +220,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an active shader subroutine uniform
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, Span<byte> name)
+		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, Span<byte> name)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -232,7 +232,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an active shader subroutine uniform
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, ref byte name)
+		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, ref byte name)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -244,9 +244,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an active shader subroutine uniform
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, int bufSize, Span<int> length, Span<byte> name)
+		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, uint bufSize, Span<uint> length, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* pname1 = name)
 				{
@@ -259,9 +259,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an active shader subroutine uniform
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, int bufSize, ref int length, ref byte name)
+		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, uint bufSize, ref uint length, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* pname1 = &name)
 				{
@@ -551,12 +551,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformSubroutinesuivNative(GLShaderType shadertype, int count, uint* indices)
+		internal void UniformSubroutinesuivNative(GLShaderType shadertype, uint count, uint* indices)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLShaderType, int, uint*, void>)funcTable[7])(shadertype, count, indices);
+			((delegate* unmanaged[Cdecl]<GLShaderType, uint, uint*, void>)funcTable[7])(shadertype, count, indices);
 			#else
-			((delegate* unmanaged[Cdecl]<GLShaderType, int, nint, void>)funcTable[7])(shadertype, count, (nint)indices);
+			((delegate* unmanaged[Cdecl]<GLShaderType, uint, nint, void>)funcTable[7])(shadertype, count, (nint)indices);
 			#endif
 		}
 
@@ -564,7 +564,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void UniformSubroutinesuiv(GLShaderType shadertype, int count, uint* indices)
+		public void UniformSubroutinesuiv(GLShaderType shadertype, uint count, uint* indices)
 		{
 			UniformSubroutinesuivNative(shadertype, count, indices);
 		}
@@ -573,7 +573,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void UniformSubroutinesuiv(GLShaderType shadertype, int count, Span<uint> indices)
+		public void UniformSubroutinesuiv(GLShaderType shadertype, uint count, Span<uint> indices)
 		{
 			fixed (uint* pindices0 = indices)
 			{
@@ -585,7 +585,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void UniformSubroutinesuiv(GLShaderType shadertype, int count, ref uint indices)
+		public void UniformSubroutinesuiv(GLShaderType shadertype, uint count, ref uint indices)
 		{
 			fixed (uint* pindices0 = &indices)
 			{

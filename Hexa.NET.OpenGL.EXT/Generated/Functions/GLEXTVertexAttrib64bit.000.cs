@@ -308,12 +308,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexAttribLPointerEXTNative(uint index, int size, GLVertexAttribLType type, int stride, void* pointer)
+		internal void VertexAttribLPointerEXTNative(uint index, int size, GLVertexAttribLType type, uint stride, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribLType, int, void*, void>)funcTable[9])(index, size, type, stride, pointer);
+			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribLType, uint, void*, void>)funcTable[9])(index, size, type, stride, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribLType, int, nint, void>)funcTable[9])(index, size, type, stride, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribLType, uint, nint, void>)funcTable[9])(index, size, type, stride, (nint)pointer);
 			#endif
 		}
 
@@ -321,7 +321,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_vertex_attrib_64bit</remarks>
-		public void VertexAttribLPointerEXT(uint index, int size, GLVertexAttribLType type, int stride, void* pointer)
+		public void VertexAttribLPointerEXT(uint index, int size, GLVertexAttribLType type, uint stride, void* pointer)
 		{
 			VertexAttribLPointerEXTNative(index, size, type, stride, pointer);
 		}
@@ -330,7 +330,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_vertex_attrib_64bit</remarks>
-		public void VertexAttribLPointerEXT(uint index, int size, GLVertexAttribLType type, int stride, nint pointer)
+		public void VertexAttribLPointerEXT(uint index, int size, GLVertexAttribLType type, uint stride, nint pointer)
 		{
 			VertexAttribLPointerEXTNative(index, size, type, stride, (void*)pointer);
 		}
@@ -339,7 +339,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_vertex_attrib_64bit</remarks>
-		public void VertexAttribLPointerEXT<TPointer>(uint index, int size, GLVertexAttribLType type, int stride, Span<TPointer> pointer) where TPointer : unmanaged
+		public void VertexAttribLPointerEXT<TPointer>(uint index, int size, GLVertexAttribLType type, uint stride, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{

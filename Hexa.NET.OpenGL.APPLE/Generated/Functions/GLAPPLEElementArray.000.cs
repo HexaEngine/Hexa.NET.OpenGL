@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.APPLE
 	public unsafe partial class GLAPPLEElementArray
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawElementArrayAPPLENative(GLPrimitiveType mode, int first, int count)
+		internal void DrawElementArrayAPPLENative(GLPrimitiveType mode, int first, uint count)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, int, void>)funcTable[0])(mode, first, count);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, uint, void>)funcTable[0])(mode, first, count);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, int, void>)funcTable[0])(mode, first, count);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, uint, void>)funcTable[0])(mode, first, count);
 			#endif
 		}
 
@@ -30,18 +30,18 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_element_array</remarks>
-		public void DrawElementArrayAPPLE(GLPrimitiveType mode, int first, int count)
+		public void DrawElementArrayAPPLE(GLPrimitiveType mode, int first, uint count)
 		{
 			DrawElementArrayAPPLENative(mode, first, count);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawRangeElementArrayAPPLENative(GLPrimitiveType mode, uint start, uint end, int first, int count)
+		internal void DrawRangeElementArrayAPPLENative(GLPrimitiveType mode, uint start, uint end, int first, uint count)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, int, int, void>)funcTable[1])(mode, start, end, first, count);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, int, uint, void>)funcTable[1])(mode, start, end, first, count);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, int, int, void>)funcTable[1])(mode, start, end, first, count);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, int, uint, void>)funcTable[1])(mode, start, end, first, count);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_element_array</remarks>
-		public void DrawRangeElementArrayAPPLE(GLPrimitiveType mode, uint start, uint end, int first, int count)
+		public void DrawRangeElementArrayAPPLE(GLPrimitiveType mode, uint start, uint end, int first, uint count)
 		{
 			DrawRangeElementArrayAPPLENative(mode, start, end, first, count);
 		}
@@ -95,12 +95,12 @@ namespace Hexa.NET.OpenGL.APPLE
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiDrawElementArrayAPPLENative(GLPrimitiveType mode, int* first, int* count, int primcount)
+		internal void MultiDrawElementArrayAPPLENative(GLPrimitiveType mode, int* first, uint* count, uint primcount)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int*, int*, int, void>)funcTable[3])(mode, first, count, primcount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int*, uint*, uint, void>)funcTable[3])(mode, first, count, primcount);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, nint, int, void>)funcTable[3])(mode, (nint)first, (nint)count, primcount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, nint, uint, void>)funcTable[3])(mode, (nint)first, (nint)count, primcount);
 			#endif
 		}
 
@@ -108,7 +108,7 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_element_array</remarks>
-		public void MultiDrawElementArrayAPPLE(GLPrimitiveType mode, int* first, int* count, int primcount)
+		public void MultiDrawElementArrayAPPLE(GLPrimitiveType mode, int* first, uint* count, uint primcount)
 		{
 			MultiDrawElementArrayAPPLENative(mode, first, count, primcount);
 		}
@@ -117,7 +117,7 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_element_array</remarks>
-		public void MultiDrawElementArrayAPPLE(GLPrimitiveType mode, Span<int> first, int* count, int primcount)
+		public void MultiDrawElementArrayAPPLE(GLPrimitiveType mode, Span<int> first, uint* count, uint primcount)
 		{
 			fixed (int* pfirst0 = first)
 			{
@@ -129,7 +129,7 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_element_array</remarks>
-		public void MultiDrawElementArrayAPPLE(GLPrimitiveType mode, ref int first, int* count, int primcount)
+		public void MultiDrawElementArrayAPPLE(GLPrimitiveType mode, ref int first, uint* count, uint primcount)
 		{
 			fixed (int* pfirst0 = &first)
 			{
@@ -141,9 +141,9 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_element_array</remarks>
-		public void MultiDrawElementArrayAPPLE(GLPrimitiveType mode, int* first, Span<int> count, int primcount)
+		public void MultiDrawElementArrayAPPLE(GLPrimitiveType mode, int* first, Span<uint> count, uint primcount)
 		{
-			fixed (int* pcount0 = count)
+			fixed (uint* pcount0 = count)
 			{
 				MultiDrawElementArrayAPPLENative(mode, first, pcount0, primcount);
 			}
@@ -153,9 +153,9 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_element_array</remarks>
-		public void MultiDrawElementArrayAPPLE(GLPrimitiveType mode, int* first, ref int count, int primcount)
+		public void MultiDrawElementArrayAPPLE(GLPrimitiveType mode, int* first, ref uint count, uint primcount)
 		{
-			fixed (int* pcount0 = &count)
+			fixed (uint* pcount0 = &count)
 			{
 				MultiDrawElementArrayAPPLENative(mode, first, pcount0, primcount);
 			}
@@ -165,11 +165,11 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_element_array</remarks>
-		public void MultiDrawElementArrayAPPLE(GLPrimitiveType mode, Span<int> first, Span<int> count, int primcount)
+		public void MultiDrawElementArrayAPPLE(GLPrimitiveType mode, Span<int> first, Span<uint> count, uint primcount)
 		{
 			fixed (int* pfirst0 = first)
 			{
-				fixed (int* pcount1 = count)
+				fixed (uint* pcount1 = count)
 				{
 					MultiDrawElementArrayAPPLENative(mode, pfirst0, pcount1, primcount);
 				}
@@ -180,11 +180,11 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_element_array</remarks>
-		public void MultiDrawElementArrayAPPLE(GLPrimitiveType mode, ref int first, ref int count, int primcount)
+		public void MultiDrawElementArrayAPPLE(GLPrimitiveType mode, ref int first, ref uint count, uint primcount)
 		{
 			fixed (int* pfirst0 = &first)
 			{
-				fixed (int* pcount1 = &count)
+				fixed (uint* pcount1 = &count)
 				{
 					MultiDrawElementArrayAPPLENative(mode, pfirst0, pcount1, primcount);
 				}
@@ -192,12 +192,12 @@ namespace Hexa.NET.OpenGL.APPLE
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiDrawRangeElementArrayAPPLENative(GLPrimitiveType mode, uint start, uint end, int* first, int* count, int primcount)
+		internal void MultiDrawRangeElementArrayAPPLENative(GLPrimitiveType mode, uint start, uint end, int* first, uint* count, uint primcount)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, int*, int*, int, void>)funcTable[4])(mode, start, end, first, count, primcount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, int*, uint*, uint, void>)funcTable[4])(mode, start, end, first, count, primcount);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, nint, nint, int, void>)funcTable[4])(mode, start, end, (nint)first, (nint)count, primcount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, nint, nint, uint, void>)funcTable[4])(mode, start, end, (nint)first, (nint)count, primcount);
 			#endif
 		}
 
@@ -205,7 +205,7 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_element_array</remarks>
-		public void MultiDrawRangeElementArrayAPPLE(GLPrimitiveType mode, uint start, uint end, int* first, int* count, int primcount)
+		public void MultiDrawRangeElementArrayAPPLE(GLPrimitiveType mode, uint start, uint end, int* first, uint* count, uint primcount)
 		{
 			MultiDrawRangeElementArrayAPPLENative(mode, start, end, first, count, primcount);
 		}
@@ -214,7 +214,7 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_element_array</remarks>
-		public void MultiDrawRangeElementArrayAPPLE(GLPrimitiveType mode, uint start, uint end, Span<int> first, int* count, int primcount)
+		public void MultiDrawRangeElementArrayAPPLE(GLPrimitiveType mode, uint start, uint end, Span<int> first, uint* count, uint primcount)
 		{
 			fixed (int* pfirst0 = first)
 			{
@@ -226,7 +226,7 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_element_array</remarks>
-		public void MultiDrawRangeElementArrayAPPLE(GLPrimitiveType mode, uint start, uint end, ref int first, int* count, int primcount)
+		public void MultiDrawRangeElementArrayAPPLE(GLPrimitiveType mode, uint start, uint end, ref int first, uint* count, uint primcount)
 		{
 			fixed (int* pfirst0 = &first)
 			{
@@ -238,9 +238,9 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_element_array</remarks>
-		public void MultiDrawRangeElementArrayAPPLE(GLPrimitiveType mode, uint start, uint end, int* first, Span<int> count, int primcount)
+		public void MultiDrawRangeElementArrayAPPLE(GLPrimitiveType mode, uint start, uint end, int* first, Span<uint> count, uint primcount)
 		{
-			fixed (int* pcount0 = count)
+			fixed (uint* pcount0 = count)
 			{
 				MultiDrawRangeElementArrayAPPLENative(mode, start, end, first, pcount0, primcount);
 			}
@@ -250,9 +250,9 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_element_array</remarks>
-		public void MultiDrawRangeElementArrayAPPLE(GLPrimitiveType mode, uint start, uint end, int* first, ref int count, int primcount)
+		public void MultiDrawRangeElementArrayAPPLE(GLPrimitiveType mode, uint start, uint end, int* first, ref uint count, uint primcount)
 		{
-			fixed (int* pcount0 = &count)
+			fixed (uint* pcount0 = &count)
 			{
 				MultiDrawRangeElementArrayAPPLENative(mode, start, end, first, pcount0, primcount);
 			}
@@ -262,11 +262,11 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_element_array</remarks>
-		public void MultiDrawRangeElementArrayAPPLE(GLPrimitiveType mode, uint start, uint end, Span<int> first, Span<int> count, int primcount)
+		public void MultiDrawRangeElementArrayAPPLE(GLPrimitiveType mode, uint start, uint end, Span<int> first, Span<uint> count, uint primcount)
 		{
 			fixed (int* pfirst0 = first)
 			{
-				fixed (int* pcount1 = count)
+				fixed (uint* pcount1 = count)
 				{
 					MultiDrawRangeElementArrayAPPLENative(mode, start, end, pfirst0, pcount1, primcount);
 				}
@@ -277,11 +277,11 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_element_array</remarks>
-		public void MultiDrawRangeElementArrayAPPLE(GLPrimitiveType mode, uint start, uint end, ref int first, ref int count, int primcount)
+		public void MultiDrawRangeElementArrayAPPLE(GLPrimitiveType mode, uint start, uint end, ref int first, ref uint count, uint primcount)
 		{
 			fixed (int* pfirst0 = &first)
 			{
-				fixed (int* pcount1 = &count)
+				fixed (uint* pcount1 = &count)
 				{
 					MultiDrawRangeElementArrayAPPLENative(mode, start, end, pfirst0, pcount1, primcount);
 				}

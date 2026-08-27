@@ -36,12 +36,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteProgramsARBNative(int n, uint* programs)
+		internal void DeleteProgramsARBNative(uint n, uint* programs)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[1])(n, programs);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[1])(n, programs);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[1])(n, (nint)programs);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[1])(n, (nint)programs);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_fragment_program<br/>GL_ARB_vertex_program</remarks>
-		public void DeleteProgramsARB(int n, uint* programs)
+		public void DeleteProgramsARB(uint n, uint* programs)
 		{
 			DeleteProgramsARBNative(n, programs);
 		}
@@ -58,16 +58,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_fragment_program<br/>GL_ARB_vertex_program</remarks>
-		public void DeleteProgramsAR(uint program)
-		{
-			DeleteProgramsARBNative(1, &program);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_ARB_fragment_program<br/>GL_ARB_vertex_program</remarks>
-		public void DeleteProgramsARB(int n, Span<uint> programs)
+		public void DeleteProgramsARB(uint n, Span<uint> programs)
 		{
 			fixed (uint* pprograms0 = programs)
 			{
@@ -79,7 +70,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_fragment_program<br/>GL_ARB_vertex_program</remarks>
-		public void DeleteProgramsARB(int n, ref uint programs)
+		public void DeleteProgramsARB(uint n, ref uint programs)
 		{
 			fixed (uint* pprograms0 = &programs)
 			{
@@ -88,12 +79,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenProgramsARBNative(int n, uint* programs)
+		internal void GenProgramsARBNative(uint n, uint* programs)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[2])(n, programs);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[2])(n, programs);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[2])(n, (nint)programs);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[2])(n, (nint)programs);
 			#endif
 		}
 
@@ -101,7 +92,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_fragment_program<br/>GL_ARB_vertex_program</remarks>
-		public void GenProgramsARB(int n, uint* programs)
+		public void GenProgramsARB(uint n, uint* programs)
 		{
 			GenProgramsARBNative(n, programs);
 		}
@@ -110,18 +101,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_fragment_program<br/>GL_ARB_vertex_program</remarks>
-		public uint GenProgramsAR()
-		{
-			uint result;
-			GenProgramsARBNative(1, &result);
-			return result;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_ARB_fragment_program<br/>GL_ARB_vertex_program</remarks>
-		public void GenProgramsARB(int n, Span<uint> programs)
+		public void GenProgramsARB(uint n, Span<uint> programs)
 		{
 			fixed (uint* pprograms0 = programs)
 			{
@@ -133,7 +113,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_fragment_program<br/>GL_ARB_vertex_program</remarks>
-		public void GenProgramsARB(int n, ref uint programs)
+		public void GenProgramsARB(uint n, ref uint programs)
 		{
 			fixed (uint* pprograms0 = &programs)
 			{
@@ -665,12 +645,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramStringARBNative(GLProgramTarget target, GLProgramFormat format, int len, void* str)
+		internal void ProgramStringARBNative(GLProgramTarget target, GLProgramFormat format, uint len, void* str)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLProgramTarget, GLProgramFormat, int, void*, void>)funcTable[18])(target, format, len, str);
+			((delegate* unmanaged[Cdecl]<GLProgramTarget, GLProgramFormat, uint, void*, void>)funcTable[18])(target, format, len, str);
 			#else
-			((delegate* unmanaged[Cdecl]<GLProgramTarget, GLProgramFormat, int, nint, void>)funcTable[18])(target, format, len, (nint)str);
+			((delegate* unmanaged[Cdecl]<GLProgramTarget, GLProgramFormat, uint, nint, void>)funcTable[18])(target, format, len, (nint)str);
 			#endif
 		}
 
@@ -678,7 +658,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_fragment_program<br/>GL_ARB_vertex_program</remarks>
-		public void ProgramStringARB(GLProgramTarget target, GLProgramFormat format, int len, void* str)
+		public void ProgramStringARB(GLProgramTarget target, GLProgramFormat format, uint len, void* str)
 		{
 			ProgramStringARBNative(target, format, len, str);
 		}
@@ -687,7 +667,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_fragment_program<br/>GL_ARB_vertex_program</remarks>
-		public void ProgramStringARB(GLProgramTarget target, GLProgramFormat format, int len, nint str)
+		public void ProgramStringARB(GLProgramTarget target, GLProgramFormat format, uint len, nint str)
 		{
 			ProgramStringARBNative(target, format, len, (void*)str);
 		}
@@ -696,7 +676,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_fragment_program<br/>GL_ARB_vertex_program</remarks>
-		public void ProgramStringARB<TStr>(GLProgramTarget target, GLProgramFormat format, int len, Span<TStr> str) where TStr : unmanaged
+		public void ProgramStringARB<TStr>(GLProgramTarget target, GLProgramFormat format, uint len, Span<TStr> str) where TStr : unmanaged
 		{
 			fixed (TStr* pstr0 = str)
 			{

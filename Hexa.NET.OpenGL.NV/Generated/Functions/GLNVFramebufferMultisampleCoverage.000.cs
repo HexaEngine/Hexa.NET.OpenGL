@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.NV
 	public unsafe partial class GLNVFramebufferMultisampleCoverage
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void RenderbufferStorageMultisampleCoverageNVNative(GLRenderbufferTarget target, int coverageSamples, int colorSamples, GLInternalFormat internalformat, int width, int height)
+		internal void RenderbufferStorageMultisampleCoverageNVNative(GLRenderbufferTarget target, uint coverageSamples, uint colorSamples, GLInternalFormat internalformat, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLRenderbufferTarget, int, int, GLInternalFormat, int, int, void>)funcTable[0])(target, coverageSamples, colorSamples, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<GLRenderbufferTarget, uint, uint, GLInternalFormat, uint, uint, void>)funcTable[0])(target, coverageSamples, colorSamples, internalformat, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<GLRenderbufferTarget, int, int, GLInternalFormat, int, int, void>)funcTable[0])(target, coverageSamples, colorSamples, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<GLRenderbufferTarget, uint, uint, GLInternalFormat, uint, uint, void>)funcTable[0])(target, coverageSamples, colorSamples, internalformat, width, height);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_framebuffer_multisample_coverage</remarks>
-		public void RenderbufferStorageMultisampleCoverageNV(GLRenderbufferTarget target, int coverageSamples, int colorSamples, GLInternalFormat internalformat, int width, int height)
+		public void RenderbufferStorageMultisampleCoverageNV(GLRenderbufferTarget target, uint coverageSamples, uint colorSamples, GLInternalFormat internalformat, uint width, uint height)
 		{
 			RenderbufferStorageMultisampleCoverageNVNative(target, coverageSamples, colorSamples, internalformat, width, height);
 		}

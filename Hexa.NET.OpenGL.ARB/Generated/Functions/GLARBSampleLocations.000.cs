@@ -36,12 +36,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void FramebufferSampleLocationsfvARBNative(GLFramebufferTarget target, uint start, int count, float* v)
+		internal void FramebufferSampleLocationsfvARBNative(GLFramebufferTarget target, uint start, uint count, float* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, uint, int, float*, void>)funcTable[1])(target, start, count, v);
+			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, uint, uint, float*, void>)funcTable[1])(target, start, count, v);
 			#else
-			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, uint, int, nint, void>)funcTable[1])(target, start, count, (nint)v);
+			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, uint, uint, nint, void>)funcTable[1])(target, start, count, (nint)v);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_sample_locations</remarks>
-		public void FramebufferSampleLocationsfvARB(GLFramebufferTarget target, uint start, int count, float* v)
+		public void FramebufferSampleLocationsfvARB(GLFramebufferTarget target, uint start, uint count, float* v)
 		{
 			FramebufferSampleLocationsfvARBNative(target, start, count, v);
 		}
@@ -58,7 +58,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_sample_locations</remarks>
-		public void FramebufferSampleLocationsfvARB(GLFramebufferTarget target, uint start, int count, Span<float> v)
+		public void FramebufferSampleLocationsfvARB(GLFramebufferTarget target, uint start, uint count, Span<float> v)
 		{
 			fixed (float* pv0 = v)
 			{
@@ -70,7 +70,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_sample_locations</remarks>
-		public void FramebufferSampleLocationsfvARB(GLFramebufferTarget target, uint start, int count, ref float v)
+		public void FramebufferSampleLocationsfvARB(GLFramebufferTarget target, uint start, uint count, ref float v)
 		{
 			fixed (float* pv0 = &v)
 			{
@@ -79,12 +79,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedFramebufferSampleLocationsfvARBNative(uint framebuffer, uint start, int count, float* v)
+		internal void NamedFramebufferSampleLocationsfvARBNative(uint framebuffer, uint start, uint count, float* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, int, float*, void>)funcTable[2])(framebuffer, start, count, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, float*, void>)funcTable[2])(framebuffer, start, count, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, int, nint, void>)funcTable[2])(framebuffer, start, count, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, void>)funcTable[2])(framebuffer, start, count, (nint)v);
 			#endif
 		}
 
@@ -92,7 +92,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_sample_locations</remarks>
-		public void NamedFramebufferSampleLocationsfvARB(uint framebuffer, uint start, int count, float* v)
+		public void NamedFramebufferSampleLocationsfvARB(uint framebuffer, uint start, uint count, float* v)
 		{
 			NamedFramebufferSampleLocationsfvARBNative(framebuffer, start, count, v);
 		}
@@ -101,7 +101,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_sample_locations</remarks>
-		public void NamedFramebufferSampleLocationsfvARB(uint framebuffer, uint start, int count, Span<float> v)
+		public void NamedFramebufferSampleLocationsfvARB(uint framebuffer, uint start, uint count, Span<float> v)
 		{
 			fixed (float* pv0 = v)
 			{
@@ -113,7 +113,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_sample_locations</remarks>
-		public void NamedFramebufferSampleLocationsfvARB(uint framebuffer, uint start, int count, ref float v)
+		public void NamedFramebufferSampleLocationsfvARB(uint framebuffer, uint start, uint count, ref float v)
 		{
 			fixed (float* pv0 = &v)
 			{

@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.APPLE
 	public unsafe partial class GLAPPLEFence
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteFencesAPPLENative(int n, uint* fences)
+		internal void DeleteFencesAPPLENative(uint n, uint* fences)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[0])(n, fences);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[0])(n, fences);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[0])(n, (nint)fences);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[0])(n, (nint)fences);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_fence</remarks>
-		public void DeleteFencesAPPLE(int n, uint* fences)
+		public void DeleteFencesAPPLE(uint n, uint* fences)
 		{
 			DeleteFencesAPPLENative(n, fences);
 		}
@@ -39,16 +39,7 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_fence</remarks>
-		public void DeleteFencesAPPL(uint fence)
-		{
-			DeleteFencesAPPLENative(1, &fence);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_APPLE_fence</remarks>
-		public void DeleteFencesAPPLE(int n, Span<uint> fences)
+		public void DeleteFencesAPPLE(uint n, Span<uint> fences)
 		{
 			fixed (uint* pfences0 = fences)
 			{
@@ -60,7 +51,7 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_fence</remarks>
-		public void DeleteFencesAPPLE(int n, ref uint fences)
+		public void DeleteFencesAPPLE(uint n, ref uint fences)
 		{
 			fixed (uint* pfences0 = &fences)
 			{
@@ -107,12 +98,12 @@ namespace Hexa.NET.OpenGL.APPLE
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenFencesAPPLENative(int n, uint* fences)
+		internal void GenFencesAPPLENative(uint n, uint* fences)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[3])(n, fences);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[3])(n, fences);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[3])(n, (nint)fences);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[3])(n, (nint)fences);
 			#endif
 		}
 
@@ -120,7 +111,7 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_fence</remarks>
-		public void GenFencesAPPLE(int n, uint* fences)
+		public void GenFencesAPPLE(uint n, uint* fences)
 		{
 			GenFencesAPPLENative(n, fences);
 		}
@@ -129,18 +120,7 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_fence</remarks>
-		public uint GenFencesAPPL()
-		{
-			uint result;
-			GenFencesAPPLENative(1, &result);
-			return result;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_APPLE_fence</remarks>
-		public void GenFencesAPPLE(int n, Span<uint> fences)
+		public void GenFencesAPPLE(uint n, Span<uint> fences)
 		{
 			fixed (uint* pfences0 = fences)
 			{
@@ -152,7 +132,7 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_fence</remarks>
-		public void GenFencesAPPLE(int n, ref uint fences)
+		public void GenFencesAPPLE(uint n, ref uint fences)
 		{
 			fixed (uint* pfences0 = &fences)
 			{

@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.ARB
 	public unsafe partial class GLARBMultiBind
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void BindBuffersBaseNative(GLBufferTargetARB target, uint first, int count, uint* buffers)
+		internal void BindBuffersBaseNative(GLBufferTargetARB target, uint first, uint count, uint* buffers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, uint, int, uint*, void>)funcTable[0])(target, first, count, buffers);
+			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, uint, uint, uint*, void>)funcTable[0])(target, first, count, buffers);
 			#else
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, uint, int, nint, void>)funcTable[0])(target, first, count, (nint)buffers);
+			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, uint, uint, nint, void>)funcTable[0])(target, first, count, (nint)buffers);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind one or more buffer objects to a sequence of indexed buffer targets
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindBuffersBase(GLBufferTargetARB target, uint first, int count, uint* buffers)
+		public void BindBuffersBase(GLBufferTargetARB target, uint first, uint count, uint* buffers)
 		{
 			BindBuffersBaseNative(target, first, count, buffers);
 		}
@@ -39,7 +39,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind one or more buffer objects to a sequence of indexed buffer targets
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindBuffersBase(GLBufferTargetARB target, uint first, int count, Span<uint> buffers)
+		public void BindBuffersBase(GLBufferTargetARB target, uint first, uint count, Span<uint> buffers)
 		{
 			fixed (uint* pbuffers0 = buffers)
 			{
@@ -51,7 +51,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind one or more buffer objects to a sequence of indexed buffer targets
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindBuffersBase(GLBufferTargetARB target, uint first, int count, ref uint buffers)
+		public void BindBuffersBase(GLBufferTargetARB target, uint first, uint count, ref uint buffers)
 		{
 			fixed (uint* pbuffers0 = &buffers)
 			{
@@ -60,12 +60,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void BindBuffersRangeNative(GLBufferTargetARB target, uint first, int count, uint* buffers, nint* offsets, nint* sizes)
+		internal void BindBuffersRangeNative(GLBufferTargetARB target, uint first, uint count, uint* buffers, nint* offsets, nuint* sizes)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, uint, int, uint*, nint*, nint*, void>)funcTable[1])(target, first, count, buffers, offsets, sizes);
+			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, uint, uint, uint*, nint*, nuint*, void>)funcTable[1])(target, first, count, buffers, offsets, sizes);
 			#else
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, uint, int, nint, nint, nint, void>)funcTable[1])(target, first, count, (nint)buffers, (nint)offsets, (nint)sizes);
+			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, uint, uint, nint, nint, nint, void>)funcTable[1])(target, first, count, (nint)buffers, (nint)offsets, (nint)sizes);
 			#endif
 		}
 
@@ -73,7 +73,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind ranges of one or more buffer objects to a sequence of indexed buffer targets
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindBuffersRange(GLBufferTargetARB target, uint first, int count, uint* buffers, nint* offsets, nint* sizes)
+		public void BindBuffersRange(GLBufferTargetARB target, uint first, uint count, uint* buffers, nint* offsets, nuint* sizes)
 		{
 			BindBuffersRangeNative(target, first, count, buffers, offsets, sizes);
 		}
@@ -82,7 +82,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind ranges of one or more buffer objects to a sequence of indexed buffer targets
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindBuffersRange(GLBufferTargetARB target, uint first, int count, Span<uint> buffers, nint* offsets, nint* sizes)
+		public void BindBuffersRange(GLBufferTargetARB target, uint first, uint count, Span<uint> buffers, nint* offsets, nuint* sizes)
 		{
 			fixed (uint* pbuffers0 = buffers)
 			{
@@ -94,7 +94,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind ranges of one or more buffer objects to a sequence of indexed buffer targets
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindBuffersRange(GLBufferTargetARB target, uint first, int count, ref uint buffers, nint* offsets, nint* sizes)
+		public void BindBuffersRange(GLBufferTargetARB target, uint first, uint count, ref uint buffers, nint* offsets, nuint* sizes)
 		{
 			fixed (uint* pbuffers0 = &buffers)
 			{
@@ -106,7 +106,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind ranges of one or more buffer objects to a sequence of indexed buffer targets
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindBuffersRange(GLBufferTargetARB target, uint first, int count, uint* buffers, Span<nint> offsets, nint* sizes)
+		public void BindBuffersRange(GLBufferTargetARB target, uint first, uint count, uint* buffers, Span<nint> offsets, nuint* sizes)
 		{
 			fixed (nint* poffsets0 = offsets)
 			{
@@ -118,7 +118,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind ranges of one or more buffer objects to a sequence of indexed buffer targets
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindBuffersRange(GLBufferTargetARB target, uint first, int count, uint* buffers, ref nint offsets, nint* sizes)
+		public void BindBuffersRange(GLBufferTargetARB target, uint first, uint count, uint* buffers, ref nint offsets, nuint* sizes)
 		{
 			fixed (nint* poffsets0 = &offsets)
 			{
@@ -130,7 +130,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind ranges of one or more buffer objects to a sequence of indexed buffer targets
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindBuffersRange(GLBufferTargetARB target, uint first, int count, Span<uint> buffers, Span<nint> offsets, nint* sizes)
+		public void BindBuffersRange(GLBufferTargetARB target, uint first, uint count, Span<uint> buffers, Span<nint> offsets, nuint* sizes)
 		{
 			fixed (uint* pbuffers0 = buffers)
 			{
@@ -145,7 +145,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind ranges of one or more buffer objects to a sequence of indexed buffer targets
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindBuffersRange(GLBufferTargetARB target, uint first, int count, ref uint buffers, ref nint offsets, nint* sizes)
+		public void BindBuffersRange(GLBufferTargetARB target, uint first, uint count, ref uint buffers, ref nint offsets, nuint* sizes)
 		{
 			fixed (uint* pbuffers0 = &buffers)
 			{
@@ -160,9 +160,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind ranges of one or more buffer objects to a sequence of indexed buffer targets
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindBuffersRange(GLBufferTargetARB target, uint first, int count, uint* buffers, nint* offsets, Span<nint> sizes)
+		public void BindBuffersRange(GLBufferTargetARB target, uint first, uint count, uint* buffers, nint* offsets, Span<nuint> sizes)
 		{
-			fixed (nint* psizes0 = sizes)
+			fixed (nuint* psizes0 = sizes)
 			{
 				BindBuffersRangeNative(target, first, count, buffers, offsets, psizes0);
 			}
@@ -172,9 +172,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind ranges of one or more buffer objects to a sequence of indexed buffer targets
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindBuffersRange(GLBufferTargetARB target, uint first, int count, uint* buffers, nint* offsets, ref nint sizes)
+		public void BindBuffersRange(GLBufferTargetARB target, uint first, uint count, uint* buffers, nint* offsets, ref nuint sizes)
 		{
-			fixed (nint* psizes0 = &sizes)
+			fixed (nuint* psizes0 = &sizes)
 			{
 				BindBuffersRangeNative(target, first, count, buffers, offsets, psizes0);
 			}
@@ -184,11 +184,11 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind ranges of one or more buffer objects to a sequence of indexed buffer targets
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindBuffersRange(GLBufferTargetARB target, uint first, int count, Span<uint> buffers, nint* offsets, Span<nint> sizes)
+		public void BindBuffersRange(GLBufferTargetARB target, uint first, uint count, Span<uint> buffers, nint* offsets, Span<nuint> sizes)
 		{
 			fixed (uint* pbuffers0 = buffers)
 			{
-				fixed (nint* psizes1 = sizes)
+				fixed (nuint* psizes1 = sizes)
 				{
 					BindBuffersRangeNative(target, first, count, pbuffers0, offsets, psizes1);
 				}
@@ -199,11 +199,11 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind ranges of one or more buffer objects to a sequence of indexed buffer targets
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindBuffersRange(GLBufferTargetARB target, uint first, int count, ref uint buffers, nint* offsets, ref nint sizes)
+		public void BindBuffersRange(GLBufferTargetARB target, uint first, uint count, ref uint buffers, nint* offsets, ref nuint sizes)
 		{
 			fixed (uint* pbuffers0 = &buffers)
 			{
-				fixed (nint* psizes1 = &sizes)
+				fixed (nuint* psizes1 = &sizes)
 				{
 					BindBuffersRangeNative(target, first, count, pbuffers0, offsets, psizes1);
 				}
@@ -214,11 +214,11 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind ranges of one or more buffer objects to a sequence of indexed buffer targets
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindBuffersRange(GLBufferTargetARB target, uint first, int count, uint* buffers, Span<nint> offsets, Span<nint> sizes)
+		public void BindBuffersRange(GLBufferTargetARB target, uint first, uint count, uint* buffers, Span<nint> offsets, Span<nuint> sizes)
 		{
 			fixed (nint* poffsets0 = offsets)
 			{
-				fixed (nint* psizes1 = sizes)
+				fixed (nuint* psizes1 = sizes)
 				{
 					BindBuffersRangeNative(target, first, count, buffers, poffsets0, psizes1);
 				}
@@ -229,11 +229,11 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind ranges of one or more buffer objects to a sequence of indexed buffer targets
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindBuffersRange(GLBufferTargetARB target, uint first, int count, uint* buffers, ref nint offsets, ref nint sizes)
+		public void BindBuffersRange(GLBufferTargetARB target, uint first, uint count, uint* buffers, ref nint offsets, ref nuint sizes)
 		{
 			fixed (nint* poffsets0 = &offsets)
 			{
-				fixed (nint* psizes1 = &sizes)
+				fixed (nuint* psizes1 = &sizes)
 				{
 					BindBuffersRangeNative(target, first, count, buffers, poffsets0, psizes1);
 				}
@@ -244,13 +244,13 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind ranges of one or more buffer objects to a sequence of indexed buffer targets
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindBuffersRange(GLBufferTargetARB target, uint first, int count, Span<uint> buffers, Span<nint> offsets, Span<nint> sizes)
+		public void BindBuffersRange(GLBufferTargetARB target, uint first, uint count, Span<uint> buffers, Span<nint> offsets, Span<nuint> sizes)
 		{
 			fixed (uint* pbuffers0 = buffers)
 			{
 				fixed (nint* poffsets1 = offsets)
 				{
-					fixed (nint* psizes2 = sizes)
+					fixed (nuint* psizes2 = sizes)
 					{
 						BindBuffersRangeNative(target, first, count, pbuffers0, poffsets1, psizes2);
 					}
@@ -262,13 +262,13 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind ranges of one or more buffer objects to a sequence of indexed buffer targets
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindBuffersRange(GLBufferTargetARB target, uint first, int count, ref uint buffers, ref nint offsets, ref nint sizes)
+		public void BindBuffersRange(GLBufferTargetARB target, uint first, uint count, ref uint buffers, ref nint offsets, ref nuint sizes)
 		{
 			fixed (uint* pbuffers0 = &buffers)
 			{
 				fixed (nint* poffsets1 = &offsets)
 				{
-					fixed (nint* psizes2 = &sizes)
+					fixed (nuint* psizes2 = &sizes)
 					{
 						BindBuffersRangeNative(target, first, count, pbuffers0, poffsets1, psizes2);
 					}
@@ -277,12 +277,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void BindImageTexturesNative(uint first, int count, uint* textures)
+		internal void BindImageTexturesNative(uint first, uint count, uint* textures)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, uint*, void>)funcTable[2])(first, count, textures);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint*, void>)funcTable[2])(first, count, textures);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[2])(first, count, (nint)textures);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[2])(first, count, (nint)textures);
 			#endif
 		}
 
@@ -290,7 +290,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind one or more named texture images to a sequence of consecutive image units
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindImageTextures(uint first, int count, uint* textures)
+		public void BindImageTextures(uint first, uint count, uint* textures)
 		{
 			BindImageTexturesNative(first, count, textures);
 		}
@@ -299,7 +299,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind one or more named texture images to a sequence of consecutive image units
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindImageTextures(uint first, int count, Span<uint> textures)
+		public void BindImageTextures(uint first, uint count, Span<uint> textures)
 		{
 			fixed (uint* ptextures0 = textures)
 			{
@@ -311,7 +311,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind one or more named texture images to a sequence of consecutive image units
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindImageTextures(uint first, int count, ref uint textures)
+		public void BindImageTextures(uint first, uint count, ref uint textures)
 		{
 			fixed (uint* ptextures0 = &textures)
 			{
@@ -320,12 +320,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void BindSamplersNative(uint first, int count, uint* samplers)
+		internal void BindSamplersNative(uint first, uint count, uint* samplers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, uint*, void>)funcTable[3])(first, count, samplers);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint*, void>)funcTable[3])(first, count, samplers);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[3])(first, count, (nint)samplers);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[3])(first, count, (nint)samplers);
 			#endif
 		}
 
@@ -333,7 +333,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind one or more named sampler objects to a sequence of consecutive sampler units
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindSamplers(uint first, int count, uint* samplers)
+		public void BindSamplers(uint first, uint count, uint* samplers)
 		{
 			BindSamplersNative(first, count, samplers);
 		}
@@ -342,7 +342,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind one or more named sampler objects to a sequence of consecutive sampler units
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindSamplers(uint first, int count, Span<uint> samplers)
+		public void BindSamplers(uint first, uint count, Span<uint> samplers)
 		{
 			fixed (uint* psamplers0 = samplers)
 			{
@@ -354,7 +354,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind one or more named sampler objects to a sequence of consecutive sampler units
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindSamplers(uint first, int count, ref uint samplers)
+		public void BindSamplers(uint first, uint count, ref uint samplers)
 		{
 			fixed (uint* psamplers0 = &samplers)
 			{
@@ -363,12 +363,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void BindTexturesNative(uint first, int count, uint* textures)
+		internal void BindTexturesNative(uint first, uint count, uint* textures)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, uint*, void>)funcTable[4])(first, count, textures);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint*, void>)funcTable[4])(first, count, textures);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[4])(first, count, (nint)textures);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[4])(first, count, (nint)textures);
 			#endif
 		}
 
@@ -376,7 +376,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind one or more named textures to a sequence of consecutive texture units
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindTextures(uint first, int count, uint* textures)
+		public void BindTextures(uint first, uint count, uint* textures)
 		{
 			BindTexturesNative(first, count, textures);
 		}
@@ -385,7 +385,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind one or more named textures to a sequence of consecutive texture units
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindTextures(uint first, int count, Span<uint> textures)
+		public void BindTextures(uint first, uint count, Span<uint> textures)
 		{
 			fixed (uint* ptextures0 = textures)
 			{
@@ -397,7 +397,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind one or more named textures to a sequence of consecutive texture units
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindTextures(uint first, int count, ref uint textures)
+		public void BindTextures(uint first, uint count, ref uint textures)
 		{
 			fixed (uint* ptextures0 = &textures)
 			{
@@ -406,12 +406,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void BindVertexBuffersNative(uint first, int count, uint* buffers, nint* offsets, int* strides)
+		internal void BindVertexBuffersNative(uint first, uint count, uint* buffers, nint* offsets, uint* strides)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, uint*, nint*, int*, void>)funcTable[5])(first, count, buffers, offsets, strides);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint*, nint*, uint*, void>)funcTable[5])(first, count, buffers, offsets, strides);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, nint, nint, void>)funcTable[5])(first, count, (nint)buffers, (nint)offsets, (nint)strides);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, nint, void>)funcTable[5])(first, count, (nint)buffers, (nint)offsets, (nint)strides);
 			#endif
 		}
 
@@ -419,7 +419,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Attach multiple buffer objects to a vertex array object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindVertexBuffers(uint first, int count, uint* buffers, nint* offsets, int* strides)
+		public void BindVertexBuffers(uint first, uint count, uint* buffers, nint* offsets, uint* strides)
 		{
 			BindVertexBuffersNative(first, count, buffers, offsets, strides);
 		}
@@ -428,7 +428,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Attach multiple buffer objects to a vertex array object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindVertexBuffers(uint first, int count, Span<uint> buffers, nint* offsets, int* strides)
+		public void BindVertexBuffers(uint first, uint count, Span<uint> buffers, nint* offsets, uint* strides)
 		{
 			fixed (uint* pbuffers0 = buffers)
 			{
@@ -440,7 +440,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Attach multiple buffer objects to a vertex array object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindVertexBuffers(uint first, int count, ref uint buffers, nint* offsets, int* strides)
+		public void BindVertexBuffers(uint first, uint count, ref uint buffers, nint* offsets, uint* strides)
 		{
 			fixed (uint* pbuffers0 = &buffers)
 			{
@@ -452,7 +452,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Attach multiple buffer objects to a vertex array object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindVertexBuffers(uint first, int count, uint* buffers, Span<nint> offsets, int* strides)
+		public void BindVertexBuffers(uint first, uint count, uint* buffers, Span<nint> offsets, uint* strides)
 		{
 			fixed (nint* poffsets0 = offsets)
 			{
@@ -464,7 +464,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Attach multiple buffer objects to a vertex array object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindVertexBuffers(uint first, int count, uint* buffers, ref nint offsets, int* strides)
+		public void BindVertexBuffers(uint first, uint count, uint* buffers, ref nint offsets, uint* strides)
 		{
 			fixed (nint* poffsets0 = &offsets)
 			{
@@ -476,7 +476,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Attach multiple buffer objects to a vertex array object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindVertexBuffers(uint first, int count, Span<uint> buffers, Span<nint> offsets, int* strides)
+		public void BindVertexBuffers(uint first, uint count, Span<uint> buffers, Span<nint> offsets, uint* strides)
 		{
 			fixed (uint* pbuffers0 = buffers)
 			{
@@ -491,7 +491,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Attach multiple buffer objects to a vertex array object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindVertexBuffers(uint first, int count, ref uint buffers, ref nint offsets, int* strides)
+		public void BindVertexBuffers(uint first, uint count, ref uint buffers, ref nint offsets, uint* strides)
 		{
 			fixed (uint* pbuffers0 = &buffers)
 			{
@@ -506,9 +506,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Attach multiple buffer objects to a vertex array object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindVertexBuffers(uint first, int count, uint* buffers, nint* offsets, Span<int> strides)
+		public void BindVertexBuffers(uint first, uint count, uint* buffers, nint* offsets, Span<uint> strides)
 		{
-			fixed (int* pstrides0 = strides)
+			fixed (uint* pstrides0 = strides)
 			{
 				BindVertexBuffersNative(first, count, buffers, offsets, pstrides0);
 			}
@@ -518,9 +518,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Attach multiple buffer objects to a vertex array object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindVertexBuffers(uint first, int count, uint* buffers, nint* offsets, ref int strides)
+		public void BindVertexBuffers(uint first, uint count, uint* buffers, nint* offsets, ref uint strides)
 		{
-			fixed (int* pstrides0 = &strides)
+			fixed (uint* pstrides0 = &strides)
 			{
 				BindVertexBuffersNative(first, count, buffers, offsets, pstrides0);
 			}
@@ -530,11 +530,11 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Attach multiple buffer objects to a vertex array object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindVertexBuffers(uint first, int count, Span<uint> buffers, nint* offsets, Span<int> strides)
+		public void BindVertexBuffers(uint first, uint count, Span<uint> buffers, nint* offsets, Span<uint> strides)
 		{
 			fixed (uint* pbuffers0 = buffers)
 			{
-				fixed (int* pstrides1 = strides)
+				fixed (uint* pstrides1 = strides)
 				{
 					BindVertexBuffersNative(first, count, pbuffers0, offsets, pstrides1);
 				}
@@ -545,11 +545,11 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Attach multiple buffer objects to a vertex array object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindVertexBuffers(uint first, int count, ref uint buffers, nint* offsets, ref int strides)
+		public void BindVertexBuffers(uint first, uint count, ref uint buffers, nint* offsets, ref uint strides)
 		{
 			fixed (uint* pbuffers0 = &buffers)
 			{
-				fixed (int* pstrides1 = &strides)
+				fixed (uint* pstrides1 = &strides)
 				{
 					BindVertexBuffersNative(first, count, pbuffers0, offsets, pstrides1);
 				}
@@ -560,11 +560,11 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Attach multiple buffer objects to a vertex array object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindVertexBuffers(uint first, int count, uint* buffers, Span<nint> offsets, Span<int> strides)
+		public void BindVertexBuffers(uint first, uint count, uint* buffers, Span<nint> offsets, Span<uint> strides)
 		{
 			fixed (nint* poffsets0 = offsets)
 			{
-				fixed (int* pstrides1 = strides)
+				fixed (uint* pstrides1 = strides)
 				{
 					BindVertexBuffersNative(first, count, buffers, poffsets0, pstrides1);
 				}
@@ -575,11 +575,11 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Attach multiple buffer objects to a vertex array object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindVertexBuffers(uint first, int count, uint* buffers, ref nint offsets, ref int strides)
+		public void BindVertexBuffers(uint first, uint count, uint* buffers, ref nint offsets, ref uint strides)
 		{
 			fixed (nint* poffsets0 = &offsets)
 			{
-				fixed (int* pstrides1 = &strides)
+				fixed (uint* pstrides1 = &strides)
 				{
 					BindVertexBuffersNative(first, count, buffers, poffsets0, pstrides1);
 				}
@@ -590,13 +590,13 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Attach multiple buffer objects to a vertex array object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindVertexBuffers(uint first, int count, Span<uint> buffers, Span<nint> offsets, Span<int> strides)
+		public void BindVertexBuffers(uint first, uint count, Span<uint> buffers, Span<nint> offsets, Span<uint> strides)
 		{
 			fixed (uint* pbuffers0 = buffers)
 			{
 				fixed (nint* poffsets1 = offsets)
 				{
-					fixed (int* pstrides2 = strides)
+					fixed (uint* pstrides2 = strides)
 					{
 						BindVertexBuffersNative(first, count, pbuffers0, poffsets1, pstrides2);
 					}
@@ -608,13 +608,13 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Attach multiple buffer objects to a vertex array object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.4 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_multi_bind</remarks>
-		public void BindVertexBuffers(uint first, int count, ref uint buffers, ref nint offsets, ref int strides)
+		public void BindVertexBuffers(uint first, uint count, ref uint buffers, ref nint offsets, ref uint strides)
 		{
 			fixed (uint* pbuffers0 = &buffers)
 			{
 				fixed (nint* poffsets1 = &offsets)
 				{
-					fixed (int* pstrides2 = &strides)
+					fixed (uint* pstrides2 = &strides)
 					{
 						BindVertexBuffersNative(first, count, pbuffers0, poffsets1, pstrides2);
 					}

@@ -122,12 +122,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetMapControlPointsNVNative(GLEvalTargetNV target, uint index, GLMapTypeNV type, int ustride, int vstride, bool packed, void* points)
+		internal void GetMapControlPointsNVNative(GLEvalTargetNV target, uint index, GLMapTypeNV type, uint ustride, uint vstride, bool packed, void* points)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLEvalTargetNV, uint, GLMapTypeNV, int, int, byte, void*, void>)funcTable[3])(target, index, type, ustride, vstride, *((byte*)(&packed)), points);
+			((delegate* unmanaged[Cdecl]<GLEvalTargetNV, uint, GLMapTypeNV, uint, uint, byte, void*, void>)funcTable[3])(target, index, type, ustride, vstride, *((byte*)(&packed)), points);
 			#else
-			((delegate* unmanaged[Cdecl]<GLEvalTargetNV, uint, GLMapTypeNV, int, int, byte, nint, void>)funcTable[3])(target, index, type, ustride, vstride, *((byte*)(&packed)), (nint)points);
+			((delegate* unmanaged[Cdecl]<GLEvalTargetNV, uint, GLMapTypeNV, uint, uint, byte, nint, void>)funcTable[3])(target, index, type, ustride, vstride, *((byte*)(&packed)), (nint)points);
 			#endif
 		}
 
@@ -135,7 +135,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_evaluators</remarks>
-		public void GetMapControlPointsNV(GLEvalTargetNV target, uint index, GLMapTypeNV type, int ustride, int vstride, bool packed, void* points)
+		public void GetMapControlPointsNV(GLEvalTargetNV target, uint index, GLMapTypeNV type, uint ustride, uint vstride, bool packed, void* points)
 		{
 			GetMapControlPointsNVNative(target, index, type, ustride, vstride, packed, points);
 		}
@@ -144,7 +144,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_evaluators</remarks>
-		public void GetMapControlPointsNV(GLEvalTargetNV target, uint index, GLMapTypeNV type, int ustride, int vstride, bool packed, nint points)
+		public void GetMapControlPointsNV(GLEvalTargetNV target, uint index, GLMapTypeNV type, uint ustride, uint vstride, bool packed, nint points)
 		{
 			GetMapControlPointsNVNative(target, index, type, ustride, vstride, packed, (void*)points);
 		}
@@ -153,7 +153,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_evaluators</remarks>
-		public void GetMapControlPointsNV<TPoints>(GLEvalTargetNV target, uint index, GLMapTypeNV type, int ustride, int vstride, bool packed, Span<TPoints> points) where TPoints : unmanaged
+		public void GetMapControlPointsNV<TPoints>(GLEvalTargetNV target, uint index, GLMapTypeNV type, uint ustride, uint vstride, bool packed, Span<TPoints> points) where TPoints : unmanaged
 		{
 			fixed (TPoints* ppoints0 = points)
 			{
@@ -248,12 +248,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MapControlPointsNVNative(GLEvalTargetNV target, uint index, GLMapTypeNV type, int ustride, int vstride, int uorder, int vorder, bool packed, void* points)
+		internal void MapControlPointsNVNative(GLEvalTargetNV target, uint index, GLMapTypeNV type, uint ustride, uint vstride, int uorder, int vorder, bool packed, void* points)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLEvalTargetNV, uint, GLMapTypeNV, int, int, int, int, byte, void*, void>)funcTable[6])(target, index, type, ustride, vstride, uorder, vorder, *((byte*)(&packed)), points);
+			((delegate* unmanaged[Cdecl]<GLEvalTargetNV, uint, GLMapTypeNV, uint, uint, int, int, byte, void*, void>)funcTable[6])(target, index, type, ustride, vstride, uorder, vorder, *((byte*)(&packed)), points);
 			#else
-			((delegate* unmanaged[Cdecl]<GLEvalTargetNV, uint, GLMapTypeNV, int, int, int, int, byte, nint, void>)funcTable[6])(target, index, type, ustride, vstride, uorder, vorder, *((byte*)(&packed)), (nint)points);
+			((delegate* unmanaged[Cdecl]<GLEvalTargetNV, uint, GLMapTypeNV, uint, uint, int, int, byte, nint, void>)funcTable[6])(target, index, type, ustride, vstride, uorder, vorder, *((byte*)(&packed)), (nint)points);
 			#endif
 		}
 
@@ -261,7 +261,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_evaluators</remarks>
-		public void MapControlPointsNV(GLEvalTargetNV target, uint index, GLMapTypeNV type, int ustride, int vstride, int uorder, int vorder, bool packed, void* points)
+		public void MapControlPointsNV(GLEvalTargetNV target, uint index, GLMapTypeNV type, uint ustride, uint vstride, int uorder, int vorder, bool packed, void* points)
 		{
 			MapControlPointsNVNative(target, index, type, ustride, vstride, uorder, vorder, packed, points);
 		}
@@ -270,7 +270,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_evaluators</remarks>
-		public void MapControlPointsNV(GLEvalTargetNV target, uint index, GLMapTypeNV type, int ustride, int vstride, int uorder, int vorder, bool packed, nint points)
+		public void MapControlPointsNV(GLEvalTargetNV target, uint index, GLMapTypeNV type, uint ustride, uint vstride, int uorder, int vorder, bool packed, nint points)
 		{
 			MapControlPointsNVNative(target, index, type, ustride, vstride, uorder, vorder, packed, (void*)points);
 		}
@@ -279,7 +279,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_evaluators</remarks>
-		public void MapControlPointsNV<TPoints>(GLEvalTargetNV target, uint index, GLMapTypeNV type, int ustride, int vstride, int uorder, int vorder, bool packed, Span<TPoints> points) where TPoints : unmanaged
+		public void MapControlPointsNV<TPoints>(GLEvalTargetNV target, uint index, GLMapTypeNV type, uint ustride, uint vstride, int uorder, int vorder, bool packed, Span<TPoints> points) where TPoints : unmanaged
 		{
 			fixed (TPoints* ppoints0 = points)
 			{

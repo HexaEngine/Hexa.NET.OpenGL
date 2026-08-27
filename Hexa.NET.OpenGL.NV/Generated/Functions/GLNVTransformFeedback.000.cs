@@ -147,12 +147,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void BindBufferRangeNVNative(GLBufferTargetARB target, uint index, uint buffer, nint offset, nint size)
+		internal void BindBufferRangeNVNative(GLBufferTargetARB target, uint index, uint buffer, nint offset, nuint size)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, uint, uint, nint, nint, void>)funcTable[4])(target, index, buffer, offset, size);
+			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, uint, uint, nint, nuint, void>)funcTable[4])(target, index, buffer, offset, size);
 			#else
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, uint, uint, nint, nint, void>)funcTable[4])(target, index, buffer, offset, size);
+			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, uint, uint, nint, nuint, void>)funcTable[4])(target, index, buffer, offset, size);
 			#endif
 		}
 
@@ -160,7 +160,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void BindBufferRangeNV(GLBufferTargetARB target, uint index, uint buffer, nint offset, nint size)
+		public void BindBufferRangeNV(GLBufferTargetARB target, uint index, uint buffer, nint offset, nuint size)
 		{
 			BindBufferRangeNVNative(target, index, buffer, offset, size);
 		}
@@ -185,12 +185,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetActiveVaryingNVNative(uint program, uint index, int bufSize, int* length, int* size, GLEnum* type, byte* name)
+		internal void GetActiveVaryingNVNative(uint program, uint index, uint bufSize, uint* length, uint* size, GLEnum* type, byte* name)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, int, int*, int*, GLEnum*, byte*, void>)funcTable[6])(program, index, bufSize, length, size, type, name);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, uint*, uint*, GLEnum*, byte*, void>)funcTable[6])(program, index, bufSize, length, size, type, name);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, int, nint, nint, nint, nint, void>)funcTable[6])(program, index, bufSize, (nint)length, (nint)size, (nint)type, (nint)name);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, nint, nint, nint, void>)funcTable[6])(program, index, bufSize, (nint)length, (nint)size, (nint)type, (nint)name);
 			#endif
 		}
 
@@ -198,7 +198,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, int* length, int* size, GLEnum* type, byte* name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, uint* length, uint* size, GLEnum* type, byte* name)
 		{
 			GetActiveVaryingNVNative(program, index, bufSize, length, size, type, name);
 		}
@@ -207,9 +207,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, Span<int> length, int* size, GLEnum* type, byte* name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, Span<uint> length, uint* size, GLEnum* type, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetActiveVaryingNVNative(program, index, bufSize, plength0, size, type, name);
 			}
@@ -219,9 +219,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, ref int length, int* size, GLEnum* type, byte* name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, ref uint length, uint* size, GLEnum* type, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetActiveVaryingNVNative(program, index, bufSize, plength0, size, type, name);
 			}
@@ -231,9 +231,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, int* length, Span<int> size, GLEnum* type, byte* name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, uint* length, Span<uint> size, GLEnum* type, byte* name)
 		{
-			fixed (int* psize0 = size)
+			fixed (uint* psize0 = size)
 			{
 				GetActiveVaryingNVNative(program, index, bufSize, length, psize0, type, name);
 			}
@@ -243,9 +243,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, int* length, ref int size, GLEnum* type, byte* name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, uint* length, ref uint size, GLEnum* type, byte* name)
 		{
-			fixed (int* psize0 = &size)
+			fixed (uint* psize0 = &size)
 			{
 				GetActiveVaryingNVNative(program, index, bufSize, length, psize0, type, name);
 			}
@@ -255,11 +255,11 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, Span<int> length, Span<int> size, GLEnum* type, byte* name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, Span<uint> length, Span<uint> size, GLEnum* type, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
-				fixed (int* psize1 = size)
+				fixed (uint* psize1 = size)
 				{
 					GetActiveVaryingNVNative(program, index, bufSize, plength0, psize1, type, name);
 				}
@@ -270,11 +270,11 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, ref int length, ref int size, GLEnum* type, byte* name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, ref uint length, ref uint size, GLEnum* type, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
-				fixed (int* psize1 = &size)
+				fixed (uint* psize1 = &size)
 				{
 					GetActiveVaryingNVNative(program, index, bufSize, plength0, psize1, type, name);
 				}
@@ -285,7 +285,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, int* length, int* size, Span<GLEnum> type, byte* name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, uint* length, uint* size, Span<GLEnum> type, byte* name)
 		{
 			fixed (GLEnum* ptype0 = type)
 			{
@@ -297,7 +297,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, int* length, int* size, ref GLEnum type, byte* name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, uint* length, uint* size, ref GLEnum type, byte* name)
 		{
 			fixed (GLEnum* ptype0 = &type)
 			{
@@ -309,9 +309,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, Span<int> length, int* size, Span<GLEnum> type, byte* name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, Span<uint> length, uint* size, Span<GLEnum> type, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (GLEnum* ptype1 = type)
 				{
@@ -324,9 +324,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, ref int length, int* size, ref GLEnum type, byte* name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, ref uint length, uint* size, ref GLEnum type, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (GLEnum* ptype1 = &type)
 				{
@@ -339,9 +339,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, int* length, Span<int> size, Span<GLEnum> type, byte* name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, uint* length, Span<uint> size, Span<GLEnum> type, byte* name)
 		{
-			fixed (int* psize0 = size)
+			fixed (uint* psize0 = size)
 			{
 				fixed (GLEnum* ptype1 = type)
 				{
@@ -354,9 +354,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, int* length, ref int size, ref GLEnum type, byte* name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, uint* length, ref uint size, ref GLEnum type, byte* name)
 		{
-			fixed (int* psize0 = &size)
+			fixed (uint* psize0 = &size)
 			{
 				fixed (GLEnum* ptype1 = &type)
 				{
@@ -369,11 +369,11 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, Span<int> length, Span<int> size, Span<GLEnum> type, byte* name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, Span<uint> length, Span<uint> size, Span<GLEnum> type, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
-				fixed (int* psize1 = size)
+				fixed (uint* psize1 = size)
 				{
 					fixed (GLEnum* ptype2 = type)
 					{
@@ -387,11 +387,11 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, ref int length, ref int size, ref GLEnum type, byte* name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, ref uint length, ref uint size, ref GLEnum type, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
-				fixed (int* psize1 = &size)
+				fixed (uint* psize1 = &size)
 				{
 					fixed (GLEnum* ptype2 = &type)
 					{
@@ -405,7 +405,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, int* length, int* size, GLEnum* type, string name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, uint* length, uint* size, GLEnum* type, string name)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -435,7 +435,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, int* length, int* size, GLEnum* type, Span<byte> name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, uint* length, uint* size, GLEnum* type, Span<byte> name)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -447,7 +447,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, int* length, int* size, GLEnum* type, ref byte name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, uint* length, uint* size, GLEnum* type, ref byte name)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -459,9 +459,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, Span<int> length, int* size, GLEnum* type, Span<byte> name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, Span<uint> length, uint* size, GLEnum* type, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* pname1 = name)
 				{
@@ -474,9 +474,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, ref int length, int* size, GLEnum* type, ref byte name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, ref uint length, uint* size, GLEnum* type, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* pname1 = &name)
 				{
@@ -489,9 +489,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, int* length, Span<int> size, GLEnum* type, Span<byte> name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, uint* length, Span<uint> size, GLEnum* type, Span<byte> name)
 		{
-			fixed (int* psize0 = size)
+			fixed (uint* psize0 = size)
 			{
 				fixed (byte* pname1 = name)
 				{
@@ -504,9 +504,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, int* length, ref int size, GLEnum* type, ref byte name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, uint* length, ref uint size, GLEnum* type, ref byte name)
 		{
-			fixed (int* psize0 = &size)
+			fixed (uint* psize0 = &size)
 			{
 				fixed (byte* pname1 = &name)
 				{
@@ -519,11 +519,11 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, Span<int> length, Span<int> size, GLEnum* type, Span<byte> name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, Span<uint> length, Span<uint> size, GLEnum* type, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
-				fixed (int* psize1 = size)
+				fixed (uint* psize1 = size)
 				{
 					fixed (byte* pname2 = name)
 					{
@@ -537,11 +537,11 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, ref int length, ref int size, GLEnum* type, ref byte name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, ref uint length, ref uint size, GLEnum* type, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
-				fixed (int* psize1 = &size)
+				fixed (uint* psize1 = &size)
 				{
 					fixed (byte* pname2 = &name)
 					{
@@ -555,7 +555,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, int* length, int* size, Span<GLEnum> type, Span<byte> name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, uint* length, uint* size, Span<GLEnum> type, Span<byte> name)
 		{
 			fixed (GLEnum* ptype0 = type)
 			{
@@ -570,7 +570,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, int* length, int* size, ref GLEnum type, ref byte name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, uint* length, uint* size, ref GLEnum type, ref byte name)
 		{
 			fixed (GLEnum* ptype0 = &type)
 			{
@@ -585,9 +585,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, Span<int> length, int* size, Span<GLEnum> type, Span<byte> name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, Span<uint> length, uint* size, Span<GLEnum> type, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (GLEnum* ptype1 = type)
 				{
@@ -603,9 +603,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, ref int length, int* size, ref GLEnum type, ref byte name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, ref uint length, uint* size, ref GLEnum type, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (GLEnum* ptype1 = &type)
 				{
@@ -621,9 +621,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, int* length, Span<int> size, Span<GLEnum> type, Span<byte> name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, uint* length, Span<uint> size, Span<GLEnum> type, Span<byte> name)
 		{
-			fixed (int* psize0 = size)
+			fixed (uint* psize0 = size)
 			{
 				fixed (GLEnum* ptype1 = type)
 				{
@@ -639,9 +639,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, int* length, ref int size, ref GLEnum type, ref byte name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, uint* length, ref uint size, ref GLEnum type, ref byte name)
 		{
-			fixed (int* psize0 = &size)
+			fixed (uint* psize0 = &size)
 			{
 				fixed (GLEnum* ptype1 = &type)
 				{
@@ -657,11 +657,11 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, Span<int> length, Span<int> size, Span<GLEnum> type, Span<byte> name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, Span<uint> length, Span<uint> size, Span<GLEnum> type, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
-				fixed (int* psize1 = size)
+				fixed (uint* psize1 = size)
 				{
 					fixed (GLEnum* ptype2 = type)
 					{
@@ -678,11 +678,11 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void GetActiveVaryingNV(uint program, uint index, int bufSize, ref int length, ref int size, ref GLEnum type, ref byte name)
+		public void GetActiveVaryingNV(uint program, uint index, uint bufSize, ref uint length, ref uint size, ref GLEnum type, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
-				fixed (int* psize1 = &size)
+				fixed (uint* psize1 = &size)
 				{
 					fixed (GLEnum* ptype2 = &type)
 					{
@@ -816,12 +816,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TransformFeedbackAttribsNVNative(int count, int* attribs, GLEnum bufferMode)
+		internal void TransformFeedbackAttribsNVNative(uint count, int* attribs, GLEnum bufferMode)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int*, GLEnum, void>)funcTable[9])(count, attribs, bufferMode);
+			((delegate* unmanaged[Cdecl]<uint, int*, GLEnum, void>)funcTable[9])(count, attribs, bufferMode);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, GLEnum, void>)funcTable[9])(count, (nint)attribs, bufferMode);
+			((delegate* unmanaged[Cdecl]<uint, nint, GLEnum, void>)funcTable[9])(count, (nint)attribs, bufferMode);
 			#endif
 		}
 
@@ -829,7 +829,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void TransformFeedbackAttribsNV(int count, int* attribs, GLEnum bufferMode)
+		public void TransformFeedbackAttribsNV(uint count, int* attribs, GLEnum bufferMode)
 		{
 			TransformFeedbackAttribsNVNative(count, attribs, bufferMode);
 		}
@@ -838,7 +838,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void TransformFeedbackAttribsNV(int count, Span<int> attribs, GLEnum bufferMode)
+		public void TransformFeedbackAttribsNV(uint count, Span<int> attribs, GLEnum bufferMode)
 		{
 			fixed (int* pattribs0 = attribs)
 			{
@@ -850,7 +850,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void TransformFeedbackAttribsNV(int count, ref int attribs, GLEnum bufferMode)
+		public void TransformFeedbackAttribsNV(uint count, ref int attribs, GLEnum bufferMode)
 		{
 			fixed (int* pattribs0 = &attribs)
 			{
@@ -859,12 +859,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TransformFeedbackStreamAttribsNVNative(int count, int* attribs, int nbuffers, int* bufstreams, GLEnum bufferMode)
+		internal void TransformFeedbackStreamAttribsNVNative(uint count, int* attribs, uint nbuffers, int* bufstreams, GLEnum bufferMode)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int*, int, int*, GLEnum, void>)funcTable[10])(count, attribs, nbuffers, bufstreams, bufferMode);
+			((delegate* unmanaged[Cdecl]<uint, int*, uint, int*, GLEnum, void>)funcTable[10])(count, attribs, nbuffers, bufstreams, bufferMode);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, int, nint, GLEnum, void>)funcTable[10])(count, (nint)attribs, nbuffers, (nint)bufstreams, bufferMode);
+			((delegate* unmanaged[Cdecl]<uint, nint, uint, nint, GLEnum, void>)funcTable[10])(count, (nint)attribs, nbuffers, (nint)bufstreams, bufferMode);
 			#endif
 		}
 
@@ -872,7 +872,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void TransformFeedbackStreamAttribsNV(int count, int* attribs, int nbuffers, int* bufstreams, GLEnum bufferMode)
+		public void TransformFeedbackStreamAttribsNV(uint count, int* attribs, uint nbuffers, int* bufstreams, GLEnum bufferMode)
 		{
 			TransformFeedbackStreamAttribsNVNative(count, attribs, nbuffers, bufstreams, bufferMode);
 		}
@@ -881,7 +881,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void TransformFeedbackStreamAttribsNV(int count, Span<int> attribs, int nbuffers, int* bufstreams, GLEnum bufferMode)
+		public void TransformFeedbackStreamAttribsNV(uint count, Span<int> attribs, uint nbuffers, int* bufstreams, GLEnum bufferMode)
 		{
 			fixed (int* pattribs0 = attribs)
 			{
@@ -893,7 +893,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void TransformFeedbackStreamAttribsNV(int count, ref int attribs, int nbuffers, int* bufstreams, GLEnum bufferMode)
+		public void TransformFeedbackStreamAttribsNV(uint count, ref int attribs, uint nbuffers, int* bufstreams, GLEnum bufferMode)
 		{
 			fixed (int* pattribs0 = &attribs)
 			{
@@ -905,7 +905,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void TransformFeedbackStreamAttribsNV(int count, int* attribs, int nbuffers, Span<int> bufstreams, GLEnum bufferMode)
+		public void TransformFeedbackStreamAttribsNV(uint count, int* attribs, uint nbuffers, Span<int> bufstreams, GLEnum bufferMode)
 		{
 			fixed (int* pbufstreams0 = bufstreams)
 			{
@@ -917,7 +917,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void TransformFeedbackStreamAttribsNV(int count, int* attribs, int nbuffers, ref int bufstreams, GLEnum bufferMode)
+		public void TransformFeedbackStreamAttribsNV(uint count, int* attribs, uint nbuffers, ref int bufstreams, GLEnum bufferMode)
 		{
 			fixed (int* pbufstreams0 = &bufstreams)
 			{
@@ -929,7 +929,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void TransformFeedbackStreamAttribsNV(int count, Span<int> attribs, int nbuffers, Span<int> bufstreams, GLEnum bufferMode)
+		public void TransformFeedbackStreamAttribsNV(uint count, Span<int> attribs, uint nbuffers, Span<int> bufstreams, GLEnum bufferMode)
 		{
 			fixed (int* pattribs0 = attribs)
 			{
@@ -944,7 +944,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void TransformFeedbackStreamAttribsNV(int count, ref int attribs, int nbuffers, ref int bufstreams, GLEnum bufferMode)
+		public void TransformFeedbackStreamAttribsNV(uint count, ref int attribs, uint nbuffers, ref int bufstreams, GLEnum bufferMode)
 		{
 			fixed (int* pattribs0 = &attribs)
 			{
@@ -956,12 +956,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TransformFeedbackVaryingsNVNative(uint program, int count, GLTransformFeedbackTokenNV locations, GLTransformFeedbackBufferMode bufferMode)
+		internal void TransformFeedbackVaryingsNVNative(uint program, uint count, GLTransformFeedbackTokenNV* locations, GLTransformFeedbackBufferMode bufferMode)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLTransformFeedbackTokenNV, GLTransformFeedbackBufferMode, void>)funcTable[11])(program, count, locations, bufferMode);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLTransformFeedbackTokenNV*, GLTransformFeedbackBufferMode, void>)funcTable[11])(program, count, locations, bufferMode);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLTransformFeedbackTokenNV, GLTransformFeedbackBufferMode, void>)funcTable[11])(program, count, locations, bufferMode);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, GLTransformFeedbackBufferMode, void>)funcTable[11])(program, count, (nint)locations, bufferMode);
 			#endif
 		}
 
@@ -969,9 +969,33 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void TransformFeedbackVaryingsNV(uint program, int count, GLTransformFeedbackTokenNV locations, GLTransformFeedbackBufferMode bufferMode)
+		public void TransformFeedbackVaryingsNV(uint program, uint count, GLTransformFeedbackTokenNV* locations, GLTransformFeedbackBufferMode bufferMode)
 		{
 			TransformFeedbackVaryingsNVNative(program, count, locations, bufferMode);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
+		public void TransformFeedbackVaryingsNV(uint program, uint count, Span<GLTransformFeedbackTokenNV> locations, GLTransformFeedbackBufferMode bufferMode)
+		{
+			fixed (GLTransformFeedbackTokenNV* plocations0 = locations)
+			{
+				TransformFeedbackVaryingsNVNative(program, count, plocations0, bufferMode);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
+		public void TransformFeedbackVaryingsNV(uint program, uint count, ref GLTransformFeedbackTokenNV locations, GLTransformFeedbackBufferMode bufferMode)
+		{
+			fixed (GLTransformFeedbackTokenNV* plocations0 = &locations)
+			{
+				TransformFeedbackVaryingsNVNative(program, count, plocations0, bufferMode);
+			}
 		}
 
 	}

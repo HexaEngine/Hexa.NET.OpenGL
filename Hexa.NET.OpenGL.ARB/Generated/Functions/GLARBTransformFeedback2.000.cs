@@ -36,12 +36,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteTransformFeedbacksNative(int n, uint* ids)
+		internal void DeleteTransformFeedbacksNative(uint n, uint* ids)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[1])(n, ids);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[1])(n, ids);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[1])(n, (nint)ids);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[1])(n, (nint)ids);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Delete transform feedback objects
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
-		public void DeleteTransformFeedbacks(int n, uint* ids)
+		public void DeleteTransformFeedbacks(uint n, uint* ids)
 		{
 			DeleteTransformFeedbacksNative(n, ids);
 		}
@@ -58,16 +58,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Delete transform feedback objects
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
-		public void DeleteTransformFeedback(uint id)
-		{
-			DeleteTransformFeedbacksNative(1, &id);
-		}
-
-		/// <summary>
-		/// Delete transform feedback objects
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
-		public void DeleteTransformFeedbacks(int n, Span<uint> ids)
+		public void DeleteTransformFeedbacks(uint n, Span<uint> ids)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -79,7 +70,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Delete transform feedback objects
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
-		public void DeleteTransformFeedbacks(int n, ref uint ids)
+		public void DeleteTransformFeedbacks(uint n, ref uint ids)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -107,12 +98,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenTransformFeedbacksNative(int n, uint* ids)
+		internal void GenTransformFeedbacksNative(uint n, uint* ids)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[3])(n, ids);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[3])(n, ids);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[3])(n, (nint)ids);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[3])(n, (nint)ids);
 			#endif
 		}
 
@@ -120,7 +111,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Reserve transform feedback object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
-		public void GenTransformFeedbacks(int n, uint* ids)
+		public void GenTransformFeedbacks(uint n, uint* ids)
 		{
 			GenTransformFeedbacksNative(n, ids);
 		}
@@ -129,18 +120,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Reserve transform feedback object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
-		public uint GenTransformFeedback()
-		{
-			uint result;
-			GenTransformFeedbacksNative(1, &result);
-			return result;
-		}
-
-		/// <summary>
-		/// Reserve transform feedback object names
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
-		public void GenTransformFeedbacks(int n, Span<uint> ids)
+		public void GenTransformFeedbacks(uint n, Span<uint> ids)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -152,7 +132,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Reserve transform feedback object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
-		public void GenTransformFeedbacks(int n, ref uint ids)
+		public void GenTransformFeedbacks(uint n, ref uint ids)
 		{
 			fixed (uint* pids0 = &ids)
 			{

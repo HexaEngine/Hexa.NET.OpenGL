@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.EXT
 	public unsafe partial class GLEXTCompiledVertexArray
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void LockArraysEXTNative(int first, int count)
+		internal void LockArraysEXTNative(int first, uint count)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, void>)funcTable[0])(first, count);
+			((delegate* unmanaged[Cdecl]<int, uint, void>)funcTable[0])(first, count);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, void>)funcTable[0])(first, count);
+			((delegate* unmanaged[Cdecl]<int, uint, void>)funcTable[0])(first, count);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_compiled_vertex_array</remarks>
-		public void LockArraysEXT(int first, int count)
+		public void LockArraysEXT(int first, uint count)
 		{
 			LockArraysEXTNative(first, count);
 		}

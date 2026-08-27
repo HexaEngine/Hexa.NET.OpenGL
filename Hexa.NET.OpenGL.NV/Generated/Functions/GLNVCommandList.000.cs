@@ -74,12 +74,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CreateCommandListsNVNative(int n, uint* lists)
+		internal void CreateCommandListsNVNative(uint n, uint* lists)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[3])(n, lists);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[3])(n, lists);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[3])(n, (nint)lists);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[3])(n, (nint)lists);
 			#endif
 		}
 
@@ -87,7 +87,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void CreateCommandListsNV(int n, uint* lists)
+		public void CreateCommandListsNV(uint n, uint* lists)
 		{
 			CreateCommandListsNVNative(n, lists);
 		}
@@ -96,7 +96,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void CreateCommandListsNV(int n, Span<uint> lists)
+		public void CreateCommandListsNV(uint n, Span<uint> lists)
 		{
 			fixed (uint* plists0 = lists)
 			{
@@ -108,7 +108,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void CreateCommandListsNV(int n, ref uint lists)
+		public void CreateCommandListsNV(uint n, ref uint lists)
 		{
 			fixed (uint* plists0 = &lists)
 			{
@@ -117,12 +117,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CreateStatesNVNative(int n, uint* states)
+		internal void CreateStatesNVNative(uint n, uint* states)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[4])(n, states);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[4])(n, states);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[4])(n, (nint)states);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[4])(n, (nint)states);
 			#endif
 		}
 
@@ -130,7 +130,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void CreateStatesNV(int n, uint* states)
+		public void CreateStatesNV(uint n, uint* states)
 		{
 			CreateStatesNVNative(n, states);
 		}
@@ -139,7 +139,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void CreateStatesNV(int n, Span<uint> states)
+		public void CreateStatesNV(uint n, Span<uint> states)
 		{
 			fixed (uint* pstates0 = states)
 			{
@@ -151,7 +151,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void CreateStatesNV(int n, ref uint states)
+		public void CreateStatesNV(uint n, ref uint states)
 		{
 			fixed (uint* pstates0 = &states)
 			{
@@ -160,12 +160,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteCommandListsNVNative(int n, uint* lists)
+		internal void DeleteCommandListsNVNative(uint n, uint* lists)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[5])(n, lists);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[5])(n, lists);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[5])(n, (nint)lists);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[5])(n, (nint)lists);
 			#endif
 		}
 
@@ -173,7 +173,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DeleteCommandListsNV(int n, uint* lists)
+		public void DeleteCommandListsNV(uint n, uint* lists)
 		{
 			DeleteCommandListsNVNative(n, lists);
 		}
@@ -182,16 +182,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DeleteCommandListsN(uint list)
-		{
-			DeleteCommandListsNVNative(1, &list);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DeleteCommandListsNV(int n, Span<uint> lists)
+		public void DeleteCommandListsNV(uint n, Span<uint> lists)
 		{
 			fixed (uint* plists0 = lists)
 			{
@@ -203,7 +194,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DeleteCommandListsNV(int n, ref uint lists)
+		public void DeleteCommandListsNV(uint n, ref uint lists)
 		{
 			fixed (uint* plists0 = &lists)
 			{
@@ -212,12 +203,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteStatesNVNative(int n, uint* states)
+		internal void DeleteStatesNVNative(uint n, uint* states)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[6])(n, states);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[6])(n, states);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[6])(n, (nint)states);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[6])(n, (nint)states);
 			#endif
 		}
 
@@ -225,7 +216,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DeleteStatesNV(int n, uint* states)
+		public void DeleteStatesNV(uint n, uint* states)
 		{
 			DeleteStatesNVNative(n, states);
 		}
@@ -234,16 +225,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DeleteStatesN(uint state)
-		{
-			DeleteStatesNVNative(1, &state);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DeleteStatesNV(int n, Span<uint> states)
+		public void DeleteStatesNV(uint n, Span<uint> states)
 		{
 			fixed (uint* pstates0 = states)
 			{
@@ -255,7 +237,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DeleteStatesNV(int n, ref uint states)
+		public void DeleteStatesNV(uint n, ref uint states)
 		{
 			fixed (uint* pstates0 = &states)
 			{
@@ -264,10 +246,10 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawCommandsAddressNVNative(GLEnum primitiveMode, ulong* indirects, int* sizes, uint count)
+		internal void DrawCommandsAddressNVNative(GLEnum primitiveMode, ulong* indirects, uint* sizes, uint count)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLEnum, ulong*, int*, uint, void>)funcTable[7])(primitiveMode, indirects, sizes, count);
+			((delegate* unmanaged[Cdecl]<GLEnum, ulong*, uint*, uint, void>)funcTable[7])(primitiveMode, indirects, sizes, count);
 			#else
 			((delegate* unmanaged[Cdecl]<GLEnum, nint, nint, uint, void>)funcTable[7])(primitiveMode, (nint)indirects, (nint)sizes, count);
 			#endif
@@ -277,7 +259,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsAddressNV(GLEnum primitiveMode, ulong* indirects, int* sizes, uint count)
+		public void DrawCommandsAddressNV(GLEnum primitiveMode, ulong* indirects, uint* sizes, uint count)
 		{
 			DrawCommandsAddressNVNative(primitiveMode, indirects, sizes, count);
 		}
@@ -286,7 +268,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsAddressNV(GLEnum primitiveMode, Span<ulong> indirects, int* sizes, uint count)
+		public void DrawCommandsAddressNV(GLEnum primitiveMode, Span<ulong> indirects, uint* sizes, uint count)
 		{
 			fixed (ulong* pindirects0 = indirects)
 			{
@@ -298,7 +280,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsAddressNV(GLEnum primitiveMode, ref ulong indirects, int* sizes, uint count)
+		public void DrawCommandsAddressNV(GLEnum primitiveMode, ref ulong indirects, uint* sizes, uint count)
 		{
 			fixed (ulong* pindirects0 = &indirects)
 			{
@@ -310,9 +292,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsAddressNV(GLEnum primitiveMode, ulong* indirects, Span<int> sizes, uint count)
+		public void DrawCommandsAddressNV(GLEnum primitiveMode, ulong* indirects, Span<uint> sizes, uint count)
 		{
-			fixed (int* psizes0 = sizes)
+			fixed (uint* psizes0 = sizes)
 			{
 				DrawCommandsAddressNVNative(primitiveMode, indirects, psizes0, count);
 			}
@@ -322,9 +304,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsAddressNV(GLEnum primitiveMode, ulong* indirects, ref int sizes, uint count)
+		public void DrawCommandsAddressNV(GLEnum primitiveMode, ulong* indirects, ref uint sizes, uint count)
 		{
-			fixed (int* psizes0 = &sizes)
+			fixed (uint* psizes0 = &sizes)
 			{
 				DrawCommandsAddressNVNative(primitiveMode, indirects, psizes0, count);
 			}
@@ -334,11 +316,11 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsAddressNV(GLEnum primitiveMode, Span<ulong> indirects, Span<int> sizes, uint count)
+		public void DrawCommandsAddressNV(GLEnum primitiveMode, Span<ulong> indirects, Span<uint> sizes, uint count)
 		{
 			fixed (ulong* pindirects0 = indirects)
 			{
-				fixed (int* psizes1 = sizes)
+				fixed (uint* psizes1 = sizes)
 				{
 					DrawCommandsAddressNVNative(primitiveMode, pindirects0, psizes1, count);
 				}
@@ -349,11 +331,11 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsAddressNV(GLEnum primitiveMode, ref ulong indirects, ref int sizes, uint count)
+		public void DrawCommandsAddressNV(GLEnum primitiveMode, ref ulong indirects, ref uint sizes, uint count)
 		{
 			fixed (ulong* pindirects0 = &indirects)
 			{
-				fixed (int* psizes1 = &sizes)
+				fixed (uint* psizes1 = &sizes)
 				{
 					DrawCommandsAddressNVNative(primitiveMode, pindirects0, psizes1, count);
 				}
@@ -361,10 +343,10 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawCommandsNVNative(GLEnum primitiveMode, uint buffer, nint* indirects, int* sizes, uint count)
+		internal void DrawCommandsNVNative(GLEnum primitiveMode, uint buffer, nint* indirects, uint* sizes, uint count)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLEnum, uint, nint*, int*, uint, void>)funcTable[8])(primitiveMode, buffer, indirects, sizes, count);
+			((delegate* unmanaged[Cdecl]<GLEnum, uint, nint*, uint*, uint, void>)funcTable[8])(primitiveMode, buffer, indirects, sizes, count);
 			#else
 			((delegate* unmanaged[Cdecl]<GLEnum, uint, nint, nint, uint, void>)funcTable[8])(primitiveMode, buffer, (nint)indirects, (nint)sizes, count);
 			#endif
@@ -374,7 +356,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsNV(GLEnum primitiveMode, uint buffer, nint* indirects, int* sizes, uint count)
+		public void DrawCommandsNV(GLEnum primitiveMode, uint buffer, nint* indirects, uint* sizes, uint count)
 		{
 			DrawCommandsNVNative(primitiveMode, buffer, indirects, sizes, count);
 		}
@@ -383,7 +365,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsNV(GLEnum primitiveMode, uint buffer, Span<nint> indirects, int* sizes, uint count)
+		public void DrawCommandsNV(GLEnum primitiveMode, uint buffer, Span<nint> indirects, uint* sizes, uint count)
 		{
 			fixed (nint* pindirects0 = indirects)
 			{
@@ -395,7 +377,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsNV(GLEnum primitiveMode, uint buffer, ref nint indirects, int* sizes, uint count)
+		public void DrawCommandsNV(GLEnum primitiveMode, uint buffer, ref nint indirects, uint* sizes, uint count)
 		{
 			fixed (nint* pindirects0 = &indirects)
 			{
@@ -407,9 +389,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsNV(GLEnum primitiveMode, uint buffer, nint* indirects, Span<int> sizes, uint count)
+		public void DrawCommandsNV(GLEnum primitiveMode, uint buffer, nint* indirects, Span<uint> sizes, uint count)
 		{
-			fixed (int* psizes0 = sizes)
+			fixed (uint* psizes0 = sizes)
 			{
 				DrawCommandsNVNative(primitiveMode, buffer, indirects, psizes0, count);
 			}
@@ -419,9 +401,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsNV(GLEnum primitiveMode, uint buffer, nint* indirects, ref int sizes, uint count)
+		public void DrawCommandsNV(GLEnum primitiveMode, uint buffer, nint* indirects, ref uint sizes, uint count)
 		{
-			fixed (int* psizes0 = &sizes)
+			fixed (uint* psizes0 = &sizes)
 			{
 				DrawCommandsNVNative(primitiveMode, buffer, indirects, psizes0, count);
 			}
@@ -431,11 +413,11 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsNV(GLEnum primitiveMode, uint buffer, Span<nint> indirects, Span<int> sizes, uint count)
+		public void DrawCommandsNV(GLEnum primitiveMode, uint buffer, Span<nint> indirects, Span<uint> sizes, uint count)
 		{
 			fixed (nint* pindirects0 = indirects)
 			{
-				fixed (int* psizes1 = sizes)
+				fixed (uint* psizes1 = sizes)
 				{
 					DrawCommandsNVNative(primitiveMode, buffer, pindirects0, psizes1, count);
 				}
@@ -446,11 +428,11 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsNV(GLEnum primitiveMode, uint buffer, ref nint indirects, ref int sizes, uint count)
+		public void DrawCommandsNV(GLEnum primitiveMode, uint buffer, ref nint indirects, ref uint sizes, uint count)
 		{
 			fixed (nint* pindirects0 = &indirects)
 			{
-				fixed (int* psizes1 = &sizes)
+				fixed (uint* psizes1 = &sizes)
 				{
 					DrawCommandsNVNative(primitiveMode, buffer, pindirects0, psizes1, count);
 				}
@@ -458,10 +440,10 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawCommandsStatesAddressNVNative(ulong* indirects, int* sizes, uint* states, uint* fbos, uint count)
+		internal void DrawCommandsStatesAddressNVNative(ulong* indirects, uint* sizes, uint* states, uint* fbos, uint count)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<ulong*, int*, uint*, uint*, uint, void>)funcTable[9])(indirects, sizes, states, fbos, count);
+			((delegate* unmanaged[Cdecl]<ulong*, uint*, uint*, uint*, uint, void>)funcTable[9])(indirects, sizes, states, fbos, count);
 			#else
 			((delegate* unmanaged[Cdecl]<nint, nint, nint, nint, uint, void>)funcTable[9])((nint)indirects, (nint)sizes, (nint)states, (nint)fbos, count);
 			#endif
@@ -471,7 +453,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(ulong* indirects, int* sizes, uint* states, uint* fbos, uint count)
+		public void DrawCommandsStatesAddressNV(ulong* indirects, uint* sizes, uint* states, uint* fbos, uint count)
 		{
 			DrawCommandsStatesAddressNVNative(indirects, sizes, states, fbos, count);
 		}
@@ -480,7 +462,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(Span<ulong> indirects, int* sizes, uint* states, uint* fbos, uint count)
+		public void DrawCommandsStatesAddressNV(Span<ulong> indirects, uint* sizes, uint* states, uint* fbos, uint count)
 		{
 			fixed (ulong* pindirects0 = indirects)
 			{
@@ -492,7 +474,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(ref ulong indirects, int* sizes, uint* states, uint* fbos, uint count)
+		public void DrawCommandsStatesAddressNV(ref ulong indirects, uint* sizes, uint* states, uint* fbos, uint count)
 		{
 			fixed (ulong* pindirects0 = &indirects)
 			{
@@ -504,9 +486,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(ulong* indirects, Span<int> sizes, uint* states, uint* fbos, uint count)
+		public void DrawCommandsStatesAddressNV(ulong* indirects, Span<uint> sizes, uint* states, uint* fbos, uint count)
 		{
-			fixed (int* psizes0 = sizes)
+			fixed (uint* psizes0 = sizes)
 			{
 				DrawCommandsStatesAddressNVNative(indirects, psizes0, states, fbos, count);
 			}
@@ -516,9 +498,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(ulong* indirects, ref int sizes, uint* states, uint* fbos, uint count)
+		public void DrawCommandsStatesAddressNV(ulong* indirects, ref uint sizes, uint* states, uint* fbos, uint count)
 		{
-			fixed (int* psizes0 = &sizes)
+			fixed (uint* psizes0 = &sizes)
 			{
 				DrawCommandsStatesAddressNVNative(indirects, psizes0, states, fbos, count);
 			}
@@ -528,11 +510,11 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(Span<ulong> indirects, Span<int> sizes, uint* states, uint* fbos, uint count)
+		public void DrawCommandsStatesAddressNV(Span<ulong> indirects, Span<uint> sizes, uint* states, uint* fbos, uint count)
 		{
 			fixed (ulong* pindirects0 = indirects)
 			{
-				fixed (int* psizes1 = sizes)
+				fixed (uint* psizes1 = sizes)
 				{
 					DrawCommandsStatesAddressNVNative(pindirects0, psizes1, states, fbos, count);
 				}
@@ -543,11 +525,11 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(ref ulong indirects, ref int sizes, uint* states, uint* fbos, uint count)
+		public void DrawCommandsStatesAddressNV(ref ulong indirects, ref uint sizes, uint* states, uint* fbos, uint count)
 		{
 			fixed (ulong* pindirects0 = &indirects)
 			{
-				fixed (int* psizes1 = &sizes)
+				fixed (uint* psizes1 = &sizes)
 				{
 					DrawCommandsStatesAddressNVNative(pindirects0, psizes1, states, fbos, count);
 				}
@@ -558,7 +540,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(ulong* indirects, int* sizes, Span<uint> states, uint* fbos, uint count)
+		public void DrawCommandsStatesAddressNV(ulong* indirects, uint* sizes, Span<uint> states, uint* fbos, uint count)
 		{
 			fixed (uint* pstates0 = states)
 			{
@@ -570,7 +552,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(ulong* indirects, int* sizes, ref uint states, uint* fbos, uint count)
+		public void DrawCommandsStatesAddressNV(ulong* indirects, uint* sizes, ref uint states, uint* fbos, uint count)
 		{
 			fixed (uint* pstates0 = &states)
 			{
@@ -582,7 +564,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(Span<ulong> indirects, int* sizes, Span<uint> states, uint* fbos, uint count)
+		public void DrawCommandsStatesAddressNV(Span<ulong> indirects, uint* sizes, Span<uint> states, uint* fbos, uint count)
 		{
 			fixed (ulong* pindirects0 = indirects)
 			{
@@ -597,7 +579,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(ref ulong indirects, int* sizes, ref uint states, uint* fbos, uint count)
+		public void DrawCommandsStatesAddressNV(ref ulong indirects, uint* sizes, ref uint states, uint* fbos, uint count)
 		{
 			fixed (ulong* pindirects0 = &indirects)
 			{
@@ -612,9 +594,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(ulong* indirects, Span<int> sizes, Span<uint> states, uint* fbos, uint count)
+		public void DrawCommandsStatesAddressNV(ulong* indirects, Span<uint> sizes, Span<uint> states, uint* fbos, uint count)
 		{
-			fixed (int* psizes0 = sizes)
+			fixed (uint* psizes0 = sizes)
 			{
 				fixed (uint* pstates1 = states)
 				{
@@ -627,9 +609,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(ulong* indirects, ref int sizes, ref uint states, uint* fbos, uint count)
+		public void DrawCommandsStatesAddressNV(ulong* indirects, ref uint sizes, ref uint states, uint* fbos, uint count)
 		{
-			fixed (int* psizes0 = &sizes)
+			fixed (uint* psizes0 = &sizes)
 			{
 				fixed (uint* pstates1 = &states)
 				{
@@ -642,11 +624,11 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(Span<ulong> indirects, Span<int> sizes, Span<uint> states, uint* fbos, uint count)
+		public void DrawCommandsStatesAddressNV(Span<ulong> indirects, Span<uint> sizes, Span<uint> states, uint* fbos, uint count)
 		{
 			fixed (ulong* pindirects0 = indirects)
 			{
-				fixed (int* psizes1 = sizes)
+				fixed (uint* psizes1 = sizes)
 				{
 					fixed (uint* pstates2 = states)
 					{
@@ -660,11 +642,11 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(ref ulong indirects, ref int sizes, ref uint states, uint* fbos, uint count)
+		public void DrawCommandsStatesAddressNV(ref ulong indirects, ref uint sizes, ref uint states, uint* fbos, uint count)
 		{
 			fixed (ulong* pindirects0 = &indirects)
 			{
-				fixed (int* psizes1 = &sizes)
+				fixed (uint* psizes1 = &sizes)
 				{
 					fixed (uint* pstates2 = &states)
 					{
@@ -678,7 +660,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(ulong* indirects, int* sizes, uint* states, Span<uint> fbos, uint count)
+		public void DrawCommandsStatesAddressNV(ulong* indirects, uint* sizes, uint* states, Span<uint> fbos, uint count)
 		{
 			fixed (uint* pfbos0 = fbos)
 			{
@@ -690,7 +672,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(ulong* indirects, int* sizes, uint* states, ref uint fbos, uint count)
+		public void DrawCommandsStatesAddressNV(ulong* indirects, uint* sizes, uint* states, ref uint fbos, uint count)
 		{
 			fixed (uint* pfbos0 = &fbos)
 			{
@@ -702,7 +684,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(Span<ulong> indirects, int* sizes, uint* states, Span<uint> fbos, uint count)
+		public void DrawCommandsStatesAddressNV(Span<ulong> indirects, uint* sizes, uint* states, Span<uint> fbos, uint count)
 		{
 			fixed (ulong* pindirects0 = indirects)
 			{
@@ -717,7 +699,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(ref ulong indirects, int* sizes, uint* states, ref uint fbos, uint count)
+		public void DrawCommandsStatesAddressNV(ref ulong indirects, uint* sizes, uint* states, ref uint fbos, uint count)
 		{
 			fixed (ulong* pindirects0 = &indirects)
 			{
@@ -732,9 +714,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(ulong* indirects, Span<int> sizes, uint* states, Span<uint> fbos, uint count)
+		public void DrawCommandsStatesAddressNV(ulong* indirects, Span<uint> sizes, uint* states, Span<uint> fbos, uint count)
 		{
-			fixed (int* psizes0 = sizes)
+			fixed (uint* psizes0 = sizes)
 			{
 				fixed (uint* pfbos1 = fbos)
 				{
@@ -747,9 +729,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(ulong* indirects, ref int sizes, uint* states, ref uint fbos, uint count)
+		public void DrawCommandsStatesAddressNV(ulong* indirects, ref uint sizes, uint* states, ref uint fbos, uint count)
 		{
-			fixed (int* psizes0 = &sizes)
+			fixed (uint* psizes0 = &sizes)
 			{
 				fixed (uint* pfbos1 = &fbos)
 				{
@@ -762,11 +744,11 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(Span<ulong> indirects, Span<int> sizes, uint* states, Span<uint> fbos, uint count)
+		public void DrawCommandsStatesAddressNV(Span<ulong> indirects, Span<uint> sizes, uint* states, Span<uint> fbos, uint count)
 		{
 			fixed (ulong* pindirects0 = indirects)
 			{
-				fixed (int* psizes1 = sizes)
+				fixed (uint* psizes1 = sizes)
 				{
 					fixed (uint* pfbos2 = fbos)
 					{
@@ -780,11 +762,11 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(ref ulong indirects, ref int sizes, uint* states, ref uint fbos, uint count)
+		public void DrawCommandsStatesAddressNV(ref ulong indirects, ref uint sizes, uint* states, ref uint fbos, uint count)
 		{
 			fixed (ulong* pindirects0 = &indirects)
 			{
-				fixed (int* psizes1 = &sizes)
+				fixed (uint* psizes1 = &sizes)
 				{
 					fixed (uint* pfbos2 = &fbos)
 					{
@@ -798,7 +780,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(ulong* indirects, int* sizes, Span<uint> states, Span<uint> fbos, uint count)
+		public void DrawCommandsStatesAddressNV(ulong* indirects, uint* sizes, Span<uint> states, Span<uint> fbos, uint count)
 		{
 			fixed (uint* pstates0 = states)
 			{
@@ -813,7 +795,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(ulong* indirects, int* sizes, ref uint states, ref uint fbos, uint count)
+		public void DrawCommandsStatesAddressNV(ulong* indirects, uint* sizes, ref uint states, ref uint fbos, uint count)
 		{
 			fixed (uint* pstates0 = &states)
 			{
@@ -828,7 +810,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(Span<ulong> indirects, int* sizes, Span<uint> states, Span<uint> fbos, uint count)
+		public void DrawCommandsStatesAddressNV(Span<ulong> indirects, uint* sizes, Span<uint> states, Span<uint> fbos, uint count)
 		{
 			fixed (ulong* pindirects0 = indirects)
 			{
@@ -846,7 +828,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(ref ulong indirects, int* sizes, ref uint states, ref uint fbos, uint count)
+		public void DrawCommandsStatesAddressNV(ref ulong indirects, uint* sizes, ref uint states, ref uint fbos, uint count)
 		{
 			fixed (ulong* pindirects0 = &indirects)
 			{
@@ -864,9 +846,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(ulong* indirects, Span<int> sizes, Span<uint> states, Span<uint> fbos, uint count)
+		public void DrawCommandsStatesAddressNV(ulong* indirects, Span<uint> sizes, Span<uint> states, Span<uint> fbos, uint count)
 		{
-			fixed (int* psizes0 = sizes)
+			fixed (uint* psizes0 = sizes)
 			{
 				fixed (uint* pstates1 = states)
 				{
@@ -882,9 +864,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(ulong* indirects, ref int sizes, ref uint states, ref uint fbos, uint count)
+		public void DrawCommandsStatesAddressNV(ulong* indirects, ref uint sizes, ref uint states, ref uint fbos, uint count)
 		{
-			fixed (int* psizes0 = &sizes)
+			fixed (uint* psizes0 = &sizes)
 			{
 				fixed (uint* pstates1 = &states)
 				{
@@ -900,11 +882,11 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(Span<ulong> indirects, Span<int> sizes, Span<uint> states, Span<uint> fbos, uint count)
+		public void DrawCommandsStatesAddressNV(Span<ulong> indirects, Span<uint> sizes, Span<uint> states, Span<uint> fbos, uint count)
 		{
 			fixed (ulong* pindirects0 = indirects)
 			{
-				fixed (int* psizes1 = sizes)
+				fixed (uint* psizes1 = sizes)
 				{
 					fixed (uint* pstates2 = states)
 					{
@@ -921,11 +903,11 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesAddressNV(ref ulong indirects, ref int sizes, ref uint states, ref uint fbos, uint count)
+		public void DrawCommandsStatesAddressNV(ref ulong indirects, ref uint sizes, ref uint states, ref uint fbos, uint count)
 		{
 			fixed (ulong* pindirects0 = &indirects)
 			{
-				fixed (int* psizes1 = &sizes)
+				fixed (uint* psizes1 = &sizes)
 				{
 					fixed (uint* pstates2 = &states)
 					{
@@ -939,10 +921,10 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawCommandsStatesNVNative(uint buffer, nint* indirects, int* sizes, uint* states, uint* fbos, uint count)
+		internal void DrawCommandsStatesNVNative(uint buffer, nint* indirects, uint* sizes, uint* states, uint* fbos, uint count)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, nint*, int*, uint*, uint*, uint, void>)funcTable[10])(buffer, indirects, sizes, states, fbos, count);
+			((delegate* unmanaged[Cdecl]<uint, nint*, uint*, uint*, uint*, uint, void>)funcTable[10])(buffer, indirects, sizes, states, fbos, count);
 			#else
 			((delegate* unmanaged[Cdecl]<uint, nint, nint, nint, nint, uint, void>)funcTable[10])(buffer, (nint)indirects, (nint)sizes, (nint)states, (nint)fbos, count);
 			#endif
@@ -952,7 +934,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, nint* indirects, int* sizes, uint* states, uint* fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, nint* indirects, uint* sizes, uint* states, uint* fbos, uint count)
 		{
 			DrawCommandsStatesNVNative(buffer, indirects, sizes, states, fbos, count);
 		}
@@ -961,7 +943,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, Span<nint> indirects, int* sizes, uint* states, uint* fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, Span<nint> indirects, uint* sizes, uint* states, uint* fbos, uint count)
 		{
 			fixed (nint* pindirects0 = indirects)
 			{
@@ -973,7 +955,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, ref nint indirects, int* sizes, uint* states, uint* fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, ref nint indirects, uint* sizes, uint* states, uint* fbos, uint count)
 		{
 			fixed (nint* pindirects0 = &indirects)
 			{
@@ -985,9 +967,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, nint* indirects, Span<int> sizes, uint* states, uint* fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, nint* indirects, Span<uint> sizes, uint* states, uint* fbos, uint count)
 		{
-			fixed (int* psizes0 = sizes)
+			fixed (uint* psizes0 = sizes)
 			{
 				DrawCommandsStatesNVNative(buffer, indirects, psizes0, states, fbos, count);
 			}
@@ -997,9 +979,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, nint* indirects, ref int sizes, uint* states, uint* fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, nint* indirects, ref uint sizes, uint* states, uint* fbos, uint count)
 		{
-			fixed (int* psizes0 = &sizes)
+			fixed (uint* psizes0 = &sizes)
 			{
 				DrawCommandsStatesNVNative(buffer, indirects, psizes0, states, fbos, count);
 			}
@@ -1009,11 +991,11 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, Span<nint> indirects, Span<int> sizes, uint* states, uint* fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, Span<nint> indirects, Span<uint> sizes, uint* states, uint* fbos, uint count)
 		{
 			fixed (nint* pindirects0 = indirects)
 			{
-				fixed (int* psizes1 = sizes)
+				fixed (uint* psizes1 = sizes)
 				{
 					DrawCommandsStatesNVNative(buffer, pindirects0, psizes1, states, fbos, count);
 				}
@@ -1024,11 +1006,11 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, ref nint indirects, ref int sizes, uint* states, uint* fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, ref nint indirects, ref uint sizes, uint* states, uint* fbos, uint count)
 		{
 			fixed (nint* pindirects0 = &indirects)
 			{
-				fixed (int* psizes1 = &sizes)
+				fixed (uint* psizes1 = &sizes)
 				{
 					DrawCommandsStatesNVNative(buffer, pindirects0, psizes1, states, fbos, count);
 				}
@@ -1039,7 +1021,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, nint* indirects, int* sizes, Span<uint> states, uint* fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, nint* indirects, uint* sizes, Span<uint> states, uint* fbos, uint count)
 		{
 			fixed (uint* pstates0 = states)
 			{
@@ -1051,7 +1033,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, nint* indirects, int* sizes, ref uint states, uint* fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, nint* indirects, uint* sizes, ref uint states, uint* fbos, uint count)
 		{
 			fixed (uint* pstates0 = &states)
 			{
@@ -1063,7 +1045,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, Span<nint> indirects, int* sizes, Span<uint> states, uint* fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, Span<nint> indirects, uint* sizes, Span<uint> states, uint* fbos, uint count)
 		{
 			fixed (nint* pindirects0 = indirects)
 			{
@@ -1078,7 +1060,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, ref nint indirects, int* sizes, ref uint states, uint* fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, ref nint indirects, uint* sizes, ref uint states, uint* fbos, uint count)
 		{
 			fixed (nint* pindirects0 = &indirects)
 			{
@@ -1093,9 +1075,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, nint* indirects, Span<int> sizes, Span<uint> states, uint* fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, nint* indirects, Span<uint> sizes, Span<uint> states, uint* fbos, uint count)
 		{
-			fixed (int* psizes0 = sizes)
+			fixed (uint* psizes0 = sizes)
 			{
 				fixed (uint* pstates1 = states)
 				{
@@ -1108,9 +1090,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, nint* indirects, ref int sizes, ref uint states, uint* fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, nint* indirects, ref uint sizes, ref uint states, uint* fbos, uint count)
 		{
-			fixed (int* psizes0 = &sizes)
+			fixed (uint* psizes0 = &sizes)
 			{
 				fixed (uint* pstates1 = &states)
 				{
@@ -1123,11 +1105,11 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, Span<nint> indirects, Span<int> sizes, Span<uint> states, uint* fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, Span<nint> indirects, Span<uint> sizes, Span<uint> states, uint* fbos, uint count)
 		{
 			fixed (nint* pindirects0 = indirects)
 			{
-				fixed (int* psizes1 = sizes)
+				fixed (uint* psizes1 = sizes)
 				{
 					fixed (uint* pstates2 = states)
 					{
@@ -1141,11 +1123,11 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, ref nint indirects, ref int sizes, ref uint states, uint* fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, ref nint indirects, ref uint sizes, ref uint states, uint* fbos, uint count)
 		{
 			fixed (nint* pindirects0 = &indirects)
 			{
-				fixed (int* psizes1 = &sizes)
+				fixed (uint* psizes1 = &sizes)
 				{
 					fixed (uint* pstates2 = &states)
 					{
@@ -1159,7 +1141,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, nint* indirects, int* sizes, uint* states, Span<uint> fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, nint* indirects, uint* sizes, uint* states, Span<uint> fbos, uint count)
 		{
 			fixed (uint* pfbos0 = fbos)
 			{
@@ -1171,7 +1153,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, nint* indirects, int* sizes, uint* states, ref uint fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, nint* indirects, uint* sizes, uint* states, ref uint fbos, uint count)
 		{
 			fixed (uint* pfbos0 = &fbos)
 			{
@@ -1183,7 +1165,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, Span<nint> indirects, int* sizes, uint* states, Span<uint> fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, Span<nint> indirects, uint* sizes, uint* states, Span<uint> fbos, uint count)
 		{
 			fixed (nint* pindirects0 = indirects)
 			{
@@ -1198,7 +1180,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, ref nint indirects, int* sizes, uint* states, ref uint fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, ref nint indirects, uint* sizes, uint* states, ref uint fbos, uint count)
 		{
 			fixed (nint* pindirects0 = &indirects)
 			{
@@ -1213,9 +1195,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, nint* indirects, Span<int> sizes, uint* states, Span<uint> fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, nint* indirects, Span<uint> sizes, uint* states, Span<uint> fbos, uint count)
 		{
-			fixed (int* psizes0 = sizes)
+			fixed (uint* psizes0 = sizes)
 			{
 				fixed (uint* pfbos1 = fbos)
 				{
@@ -1228,9 +1210,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, nint* indirects, ref int sizes, uint* states, ref uint fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, nint* indirects, ref uint sizes, uint* states, ref uint fbos, uint count)
 		{
-			fixed (int* psizes0 = &sizes)
+			fixed (uint* psizes0 = &sizes)
 			{
 				fixed (uint* pfbos1 = &fbos)
 				{
@@ -1243,11 +1225,11 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, Span<nint> indirects, Span<int> sizes, uint* states, Span<uint> fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, Span<nint> indirects, Span<uint> sizes, uint* states, Span<uint> fbos, uint count)
 		{
 			fixed (nint* pindirects0 = indirects)
 			{
-				fixed (int* psizes1 = sizes)
+				fixed (uint* psizes1 = sizes)
 				{
 					fixed (uint* pfbos2 = fbos)
 					{
@@ -1261,11 +1243,11 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, ref nint indirects, ref int sizes, uint* states, ref uint fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, ref nint indirects, ref uint sizes, uint* states, ref uint fbos, uint count)
 		{
 			fixed (nint* pindirects0 = &indirects)
 			{
-				fixed (int* psizes1 = &sizes)
+				fixed (uint* psizes1 = &sizes)
 				{
 					fixed (uint* pfbos2 = &fbos)
 					{
@@ -1279,7 +1261,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, nint* indirects, int* sizes, Span<uint> states, Span<uint> fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, nint* indirects, uint* sizes, Span<uint> states, Span<uint> fbos, uint count)
 		{
 			fixed (uint* pstates0 = states)
 			{
@@ -1294,7 +1276,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, nint* indirects, int* sizes, ref uint states, ref uint fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, nint* indirects, uint* sizes, ref uint states, ref uint fbos, uint count)
 		{
 			fixed (uint* pstates0 = &states)
 			{
@@ -1309,7 +1291,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, Span<nint> indirects, int* sizes, Span<uint> states, Span<uint> fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, Span<nint> indirects, uint* sizes, Span<uint> states, Span<uint> fbos, uint count)
 		{
 			fixed (nint* pindirects0 = indirects)
 			{
@@ -1327,7 +1309,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, ref nint indirects, int* sizes, ref uint states, ref uint fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, ref nint indirects, uint* sizes, ref uint states, ref uint fbos, uint count)
 		{
 			fixed (nint* pindirects0 = &indirects)
 			{
@@ -1345,9 +1327,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, nint* indirects, Span<int> sizes, Span<uint> states, Span<uint> fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, nint* indirects, Span<uint> sizes, Span<uint> states, Span<uint> fbos, uint count)
 		{
-			fixed (int* psizes0 = sizes)
+			fixed (uint* psizes0 = sizes)
 			{
 				fixed (uint* pstates1 = states)
 				{
@@ -1363,9 +1345,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, nint* indirects, ref int sizes, ref uint states, ref uint fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, nint* indirects, ref uint sizes, ref uint states, ref uint fbos, uint count)
 		{
-			fixed (int* psizes0 = &sizes)
+			fixed (uint* psizes0 = &sizes)
 			{
 				fixed (uint* pstates1 = &states)
 				{
@@ -1381,11 +1363,11 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, Span<nint> indirects, Span<int> sizes, Span<uint> states, Span<uint> fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, Span<nint> indirects, Span<uint> sizes, Span<uint> states, Span<uint> fbos, uint count)
 		{
 			fixed (nint* pindirects0 = indirects)
 			{
-				fixed (int* psizes1 = sizes)
+				fixed (uint* psizes1 = sizes)
 				{
 					fixed (uint* pstates2 = states)
 					{
@@ -1402,11 +1384,11 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void DrawCommandsStatesNV(uint buffer, ref nint indirects, ref int sizes, ref uint states, ref uint fbos, uint count)
+		public void DrawCommandsStatesNV(uint buffer, ref nint indirects, ref uint sizes, ref uint states, ref uint fbos, uint count)
 		{
 			fixed (nint* pindirects0 = &indirects)
 			{
-				fixed (int* psizes1 = &sizes)
+				fixed (uint* psizes1 = &sizes)
 				{
 					fixed (uint* pstates2 = &states)
 					{
@@ -1500,10 +1482,10 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ListDrawCommandsStatesClientNVNative(uint list, uint segment, void** indirects, int* sizes, uint* states, uint* fbos, uint count)
+		internal void ListDrawCommandsStatesClientNVNative(uint list, uint segment, void** indirects, uint* sizes, uint* states, uint* fbos, uint count)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, void**, int*, uint*, uint*, uint, void>)funcTable[15])(list, segment, indirects, sizes, states, fbos, count);
+			((delegate* unmanaged[Cdecl]<uint, uint, void**, uint*, uint*, uint*, uint, void>)funcTable[15])(list, segment, indirects, sizes, states, fbos, count);
 			#else
 			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, nint, nint, uint, void>)funcTable[15])(list, segment, (nint)indirects, (nint)sizes, (nint)states, (nint)fbos, count);
 			#endif
@@ -1513,7 +1495,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, int* sizes, uint* states, uint* fbos, uint count)
+		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, uint* sizes, uint* states, uint* fbos, uint count)
 		{
 			ListDrawCommandsStatesClientNVNative(list, segment, indirects, sizes, states, fbos, count);
 		}
@@ -1522,9 +1504,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, Span<int> sizes, uint* states, uint* fbos, uint count)
+		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, Span<uint> sizes, uint* states, uint* fbos, uint count)
 		{
-			fixed (int* psizes0 = sizes)
+			fixed (uint* psizes0 = sizes)
 			{
 				ListDrawCommandsStatesClientNVNative(list, segment, indirects, psizes0, states, fbos, count);
 			}
@@ -1534,9 +1516,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, ref int sizes, uint* states, uint* fbos, uint count)
+		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, ref uint sizes, uint* states, uint* fbos, uint count)
 		{
-			fixed (int* psizes0 = &sizes)
+			fixed (uint* psizes0 = &sizes)
 			{
 				ListDrawCommandsStatesClientNVNative(list, segment, indirects, psizes0, states, fbos, count);
 			}
@@ -1546,7 +1528,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, int* sizes, Span<uint> states, uint* fbos, uint count)
+		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, uint* sizes, Span<uint> states, uint* fbos, uint count)
 		{
 			fixed (uint* pstates0 = states)
 			{
@@ -1558,7 +1540,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, int* sizes, ref uint states, uint* fbos, uint count)
+		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, uint* sizes, ref uint states, uint* fbos, uint count)
 		{
 			fixed (uint* pstates0 = &states)
 			{
@@ -1570,9 +1552,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, Span<int> sizes, Span<uint> states, uint* fbos, uint count)
+		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, Span<uint> sizes, Span<uint> states, uint* fbos, uint count)
 		{
-			fixed (int* psizes0 = sizes)
+			fixed (uint* psizes0 = sizes)
 			{
 				fixed (uint* pstates1 = states)
 				{
@@ -1585,9 +1567,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, ref int sizes, ref uint states, uint* fbos, uint count)
+		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, ref uint sizes, ref uint states, uint* fbos, uint count)
 		{
-			fixed (int* psizes0 = &sizes)
+			fixed (uint* psizes0 = &sizes)
 			{
 				fixed (uint* pstates1 = &states)
 				{
@@ -1600,7 +1582,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, int* sizes, uint* states, Span<uint> fbos, uint count)
+		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, uint* sizes, uint* states, Span<uint> fbos, uint count)
 		{
 			fixed (uint* pfbos0 = fbos)
 			{
@@ -1612,7 +1594,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, int* sizes, uint* states, ref uint fbos, uint count)
+		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, uint* sizes, uint* states, ref uint fbos, uint count)
 		{
 			fixed (uint* pfbos0 = &fbos)
 			{
@@ -1624,9 +1606,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, Span<int> sizes, uint* states, Span<uint> fbos, uint count)
+		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, Span<uint> sizes, uint* states, Span<uint> fbos, uint count)
 		{
-			fixed (int* psizes0 = sizes)
+			fixed (uint* psizes0 = sizes)
 			{
 				fixed (uint* pfbos1 = fbos)
 				{
@@ -1639,9 +1621,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, ref int sizes, uint* states, ref uint fbos, uint count)
+		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, ref uint sizes, uint* states, ref uint fbos, uint count)
 		{
-			fixed (int* psizes0 = &sizes)
+			fixed (uint* psizes0 = &sizes)
 			{
 				fixed (uint* pfbos1 = &fbos)
 				{
@@ -1654,7 +1636,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, int* sizes, Span<uint> states, Span<uint> fbos, uint count)
+		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, uint* sizes, Span<uint> states, Span<uint> fbos, uint count)
 		{
 			fixed (uint* pstates0 = states)
 			{
@@ -1669,7 +1651,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, int* sizes, ref uint states, ref uint fbos, uint count)
+		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, uint* sizes, ref uint states, ref uint fbos, uint count)
 		{
 			fixed (uint* pstates0 = &states)
 			{
@@ -1684,9 +1666,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, Span<int> sizes, Span<uint> states, Span<uint> fbos, uint count)
+		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, Span<uint> sizes, Span<uint> states, Span<uint> fbos, uint count)
 		{
-			fixed (int* psizes0 = sizes)
+			fixed (uint* psizes0 = sizes)
 			{
 				fixed (uint* pstates1 = states)
 				{
@@ -1702,9 +1684,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
-		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, ref int sizes, ref uint states, ref uint fbos, uint count)
+		public void ListDrawCommandsStatesClientNV(uint list, uint segment, void** indirects, ref uint sizes, ref uint states, ref uint fbos, uint count)
 		{
-			fixed (int* psizes0 = &sizes)
+			fixed (uint* psizes0 = &sizes)
 			{
 				fixed (uint* pstates1 = &states)
 				{

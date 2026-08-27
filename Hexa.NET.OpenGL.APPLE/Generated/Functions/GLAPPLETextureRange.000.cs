@@ -36,12 +36,12 @@ namespace Hexa.NET.OpenGL.APPLE
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureRangeAPPLENative(GLEnum target, int length, void* pointer)
+		internal void TextureRangeAPPLENative(GLEnum target, uint length, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLEnum, int, void*, void>)funcTable[1])(target, length, pointer);
+			((delegate* unmanaged[Cdecl]<GLEnum, uint, void*, void>)funcTable[1])(target, length, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<GLEnum, int, nint, void>)funcTable[1])(target, length, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<GLEnum, uint, nint, void>)funcTable[1])(target, length, (nint)pointer);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_texture_range</remarks>
-		public void TextureRangeAPPLE(GLEnum target, int length, void* pointer)
+		public void TextureRangeAPPLE(GLEnum target, uint length, void* pointer)
 		{
 			TextureRangeAPPLENative(target, length, pointer);
 		}
@@ -58,7 +58,7 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_texture_range</remarks>
-		public void TextureRangeAPPLE(GLEnum target, int length, nint pointer)
+		public void TextureRangeAPPLE(GLEnum target, uint length, nint pointer)
 		{
 			TextureRangeAPPLENative(target, length, (void*)pointer);
 		}
@@ -67,7 +67,7 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_texture_range</remarks>
-		public void TextureRangeAPPLE<TPointer>(GLEnum target, int length, Span<TPointer> pointer) where TPointer : unmanaged
+		public void TextureRangeAPPLE<TPointer>(GLEnum target, uint length, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{

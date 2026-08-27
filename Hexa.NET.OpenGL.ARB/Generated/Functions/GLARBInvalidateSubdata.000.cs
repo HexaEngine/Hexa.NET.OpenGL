@@ -36,12 +36,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void InvalidateBufferSubDataNative(uint buffer, nint offset, nint length)
+		internal void InvalidateBufferSubDataNative(uint buffer, nint offset, nuint length)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, void>)funcTable[1])(buffer, offset, length);
+			((delegate* unmanaged[Cdecl]<uint, nint, nuint, void>)funcTable[1])(buffer, offset, length);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, void>)funcTable[1])(buffer, offset, length);
+			((delegate* unmanaged[Cdecl]<uint, nint, nuint, void>)funcTable[1])(buffer, offset, length);
 			#endif
 		}
 
@@ -49,18 +49,18 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Invalidate a region of a buffer object's data store
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_invalidate_subdata</remarks>
-		public void InvalidateBufferSubData(uint buffer, nint offset, nint length)
+		public void InvalidateBufferSubData(uint buffer, nint offset, nuint length)
 		{
 			InvalidateBufferSubDataNative(buffer, offset, length);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void InvalidateFramebufferNative(GLFramebufferTarget target, int numAttachments, GLInvalidateFramebufferAttachment attachments)
+		internal void InvalidateFramebufferNative(GLFramebufferTarget target, uint numAttachments, GLInvalidateFramebufferAttachment* attachments)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, int, GLInvalidateFramebufferAttachment, void>)funcTable[2])(target, numAttachments, attachments);
+			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, uint, GLInvalidateFramebufferAttachment*, void>)funcTable[2])(target, numAttachments, attachments);
 			#else
-			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, int, GLInvalidateFramebufferAttachment, void>)funcTable[2])(target, numAttachments, attachments);
+			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, uint, nint, void>)funcTable[2])(target, numAttachments, (nint)attachments);
 			#endif
 		}
 
@@ -68,18 +68,42 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Invalidate the content of some or all of a framebuffer's attachments
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_invalidate_subdata</remarks>
-		public void InvalidateFramebuffer(GLFramebufferTarget target, int numAttachments, GLInvalidateFramebufferAttachment attachments)
+		public void InvalidateFramebuffer(GLFramebufferTarget target, uint numAttachments, GLInvalidateFramebufferAttachment* attachments)
 		{
 			InvalidateFramebufferNative(target, numAttachments, attachments);
 		}
 
+		/// <summary>
+		/// Invalidate the content of some or all of a framebuffer's attachments
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_invalidate_subdata</remarks>
+		public void InvalidateFramebuffer(GLFramebufferTarget target, uint numAttachments, Span<GLInvalidateFramebufferAttachment> attachments)
+		{
+			fixed (GLInvalidateFramebufferAttachment* pattachments0 = attachments)
+			{
+				InvalidateFramebufferNative(target, numAttachments, pattachments0);
+			}
+		}
+
+		/// <summary>
+		/// Invalidate the content of some or all of a framebuffer's attachments
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_invalidate_subdata</remarks>
+		public void InvalidateFramebuffer(GLFramebufferTarget target, uint numAttachments, ref GLInvalidateFramebufferAttachment attachments)
+		{
+			fixed (GLInvalidateFramebufferAttachment* pattachments0 = &attachments)
+			{
+				InvalidateFramebufferNative(target, numAttachments, pattachments0);
+			}
+		}
+
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void InvalidateSubFramebufferNative(GLFramebufferTarget target, int numAttachments, GLInvalidateFramebufferAttachment attachments, int x, int y, int width, int height)
+		internal void InvalidateSubFramebufferNative(GLFramebufferTarget target, uint numAttachments, GLInvalidateFramebufferAttachment* attachments, int x, int y, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, int, GLInvalidateFramebufferAttachment, int, int, int, int, void>)funcTable[3])(target, numAttachments, attachments, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, uint, GLInvalidateFramebufferAttachment*, int, int, uint, uint, void>)funcTable[3])(target, numAttachments, attachments, x, y, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, int, GLInvalidateFramebufferAttachment, int, int, int, int, void>)funcTable[3])(target, numAttachments, attachments, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, uint, nint, int, int, uint, uint, void>)funcTable[3])(target, numAttachments, (nint)attachments, x, y, width, height);
 			#endif
 		}
 
@@ -87,9 +111,33 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Invalidate the content of a region of some or all of a framebuffer's attachments
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_invalidate_subdata</remarks>
-		public void InvalidateSubFramebuffer(GLFramebufferTarget target, int numAttachments, GLInvalidateFramebufferAttachment attachments, int x, int y, int width, int height)
+		public void InvalidateSubFramebuffer(GLFramebufferTarget target, uint numAttachments, GLInvalidateFramebufferAttachment* attachments, int x, int y, uint width, uint height)
 		{
 			InvalidateSubFramebufferNative(target, numAttachments, attachments, x, y, width, height);
+		}
+
+		/// <summary>
+		/// Invalidate the content of a region of some or all of a framebuffer's attachments
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_invalidate_subdata</remarks>
+		public void InvalidateSubFramebuffer(GLFramebufferTarget target, uint numAttachments, Span<GLInvalidateFramebufferAttachment> attachments, int x, int y, uint width, uint height)
+		{
+			fixed (GLInvalidateFramebufferAttachment* pattachments0 = attachments)
+			{
+				InvalidateSubFramebufferNative(target, numAttachments, pattachments0, x, y, width, height);
+			}
+		}
+
+		/// <summary>
+		/// Invalidate the content of a region of some or all of a framebuffer's attachments
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_invalidate_subdata</remarks>
+		public void InvalidateSubFramebuffer(GLFramebufferTarget target, uint numAttachments, ref GLInvalidateFramebufferAttachment attachments, int x, int y, uint width, uint height)
+		{
+			fixed (GLInvalidateFramebufferAttachment* pattachments0 = &attachments)
+			{
+				InvalidateSubFramebufferNative(target, numAttachments, pattachments0, x, y, width, height);
+			}
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -112,12 +160,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void InvalidateTexSubImageNative(uint texture, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth)
+		internal void InvalidateTexSubImageNative(uint texture, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, int, int, int, void>)funcTable[5])(texture, level, xoffset, yoffset, zoffset, width, height, depth);
+			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, uint, uint, uint, void>)funcTable[5])(texture, level, xoffset, yoffset, zoffset, width, height, depth);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, int, int, int, void>)funcTable[5])(texture, level, xoffset, yoffset, zoffset, width, height, depth);
+			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, uint, uint, uint, void>)funcTable[5])(texture, level, xoffset, yoffset, zoffset, width, height, depth);
 			#endif
 		}
 
@@ -125,7 +173,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Invalidate a region of a texture image
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_invalidate_subdata</remarks>
-		public void InvalidateTexSubImage(uint texture, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth)
+		public void InvalidateTexSubImage(uint texture, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth)
 		{
 			InvalidateTexSubImageNative(texture, level, xoffset, yoffset, zoffset, width, height, depth);
 		}

@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.ARB
 	public unsafe partial class GLARBSparseBuffer
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void BufferPageCommitmentARBNative(GLEnum target, nint offset, nint size, bool commit)
+		internal void BufferPageCommitmentARBNative(GLEnum target, nint offset, nuint size, bool commit)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLEnum, nint, nint, byte, void>)funcTable[0])(target, offset, size, *((byte*)(&commit)));
+			((delegate* unmanaged[Cdecl]<GLEnum, nint, nuint, byte, void>)funcTable[0])(target, offset, size, *((byte*)(&commit)));
 			#else
-			((delegate* unmanaged[Cdecl]<GLEnum, nint, nint, byte, void>)funcTable[0])(target, offset, size, *((byte*)(&commit)));
+			((delegate* unmanaged[Cdecl]<GLEnum, nint, nuint, byte, void>)funcTable[0])(target, offset, size, *((byte*)(&commit)));
 			#endif
 		}
 
@@ -30,18 +30,18 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_sparse_buffer</remarks>
-		public void BufferPageCommitmentARB(GLEnum target, nint offset, nint size, bool commit)
+		public void BufferPageCommitmentARB(GLEnum target, nint offset, nuint size, bool commit)
 		{
 			BufferPageCommitmentARBNative(target, offset, size, commit);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedBufferPageCommitmentARBNative(uint buffer, nint offset, nint size, bool commit)
+		internal void NamedBufferPageCommitmentARBNative(uint buffer, nint offset, nuint size, bool commit)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, byte, void>)funcTable[1])(buffer, offset, size, *((byte*)(&commit)));
+			((delegate* unmanaged[Cdecl]<uint, nint, nuint, byte, void>)funcTable[1])(buffer, offset, size, *((byte*)(&commit)));
 			#else
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, byte, void>)funcTable[1])(buffer, offset, size, *((byte*)(&commit)));
+			((delegate* unmanaged[Cdecl]<uint, nint, nuint, byte, void>)funcTable[1])(buffer, offset, size, *((byte*)(&commit)));
 			#endif
 		}
 
@@ -49,18 +49,18 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_sparse_buffer</remarks>
-		public void NamedBufferPageCommitmentARB(uint buffer, nint offset, nint size, bool commit)
+		public void NamedBufferPageCommitmentARB(uint buffer, nint offset, nuint size, bool commit)
 		{
 			NamedBufferPageCommitmentARBNative(buffer, offset, size, commit);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedBufferPageCommitmentEXTNative(uint buffer, nint offset, nint size, bool commit)
+		internal void NamedBufferPageCommitmentEXTNative(uint buffer, nint offset, nuint size, bool commit)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, byte, void>)funcTable[2])(buffer, offset, size, *((byte*)(&commit)));
+			((delegate* unmanaged[Cdecl]<uint, nint, nuint, byte, void>)funcTable[2])(buffer, offset, size, *((byte*)(&commit)));
 			#else
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, byte, void>)funcTable[2])(buffer, offset, size, *((byte*)(&commit)));
+			((delegate* unmanaged[Cdecl]<uint, nint, nuint, byte, void>)funcTable[2])(buffer, offset, size, *((byte*)(&commit)));
 			#endif
 		}
 
@@ -68,7 +68,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_sparse_buffer</remarks>
-		public void NamedBufferPageCommitmentEXT(uint buffer, nint offset, nint size, bool commit)
+		public void NamedBufferPageCommitmentEXT(uint buffer, nint offset, nuint size, bool commit)
 		{
 			NamedBufferPageCommitmentEXTNative(buffer, offset, size, commit);
 		}

@@ -313,12 +313,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramEnvParametersI4ivNVNative(GLProgramTarget target, uint index, int count, int* @params)
+		internal void ProgramEnvParametersI4ivNVNative(GLProgramTarget target, uint index, uint count, int* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLProgramTarget, uint, int, int*, void>)funcTable[8])(target, index, count, @params);
+			((delegate* unmanaged[Cdecl]<GLProgramTarget, uint, uint, int*, void>)funcTable[8])(target, index, count, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<GLProgramTarget, uint, int, nint, void>)funcTable[8])(target, index, count, (nint)@params);
+			((delegate* unmanaged[Cdecl]<GLProgramTarget, uint, uint, nint, void>)funcTable[8])(target, index, count, (nint)@params);
 			#endif
 		}
 
@@ -326,7 +326,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_program4</remarks>
-		public void ProgramEnvParametersI4ivNV(GLProgramTarget target, uint index, int count, int* @params)
+		public void ProgramEnvParametersI4ivNV(GLProgramTarget target, uint index, uint count, int* @params)
 		{
 			ProgramEnvParametersI4ivNVNative(target, index, count, @params);
 		}
@@ -335,7 +335,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_program4</remarks>
-		public void ProgramEnvParametersI4ivNV(GLProgramTarget target, uint index, int count, Span<int> @params)
+		public void ProgramEnvParametersI4ivNV(GLProgramTarget target, uint index, uint count, Span<int> @params)
 		{
 			fixed (int* pparams0 = @params)
 			{
@@ -347,7 +347,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_program4</remarks>
-		public void ProgramEnvParametersI4ivNV(GLProgramTarget target, uint index, int count, ref int @params)
+		public void ProgramEnvParametersI4ivNV(GLProgramTarget target, uint index, uint count, ref int @params)
 		{
 			fixed (int* pparams0 = &@params)
 			{
@@ -356,12 +356,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramEnvParametersI4uivNVNative(GLProgramTarget target, uint index, int count, uint* @params)
+		internal void ProgramEnvParametersI4uivNVNative(GLProgramTarget target, uint index, uint count, uint* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLProgramTarget, uint, int, uint*, void>)funcTable[9])(target, index, count, @params);
+			((delegate* unmanaged[Cdecl]<GLProgramTarget, uint, uint, uint*, void>)funcTable[9])(target, index, count, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<GLProgramTarget, uint, int, nint, void>)funcTable[9])(target, index, count, (nint)@params);
+			((delegate* unmanaged[Cdecl]<GLProgramTarget, uint, uint, nint, void>)funcTable[9])(target, index, count, (nint)@params);
 			#endif
 		}
 
@@ -369,7 +369,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_program4</remarks>
-		public void ProgramEnvParametersI4uivNV(GLProgramTarget target, uint index, int count, uint* @params)
+		public void ProgramEnvParametersI4uivNV(GLProgramTarget target, uint index, uint count, uint* @params)
 		{
 			ProgramEnvParametersI4uivNVNative(target, index, count, @params);
 		}
@@ -378,7 +378,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_program4</remarks>
-		public void ProgramEnvParametersI4uivNV(GLProgramTarget target, uint index, int count, Span<uint> @params)
+		public void ProgramEnvParametersI4uivNV(GLProgramTarget target, uint index, uint count, Span<uint> @params)
 		{
 			fixed (uint* pparams0 = @params)
 			{
@@ -390,7 +390,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_program4</remarks>
-		public void ProgramEnvParametersI4uivNV(GLProgramTarget target, uint index, int count, ref uint @params)
+		public void ProgramEnvParametersI4uivNV(GLProgramTarget target, uint index, uint count, ref uint @params)
 		{
 			fixed (uint* pparams0 = &@params)
 			{
@@ -523,12 +523,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramLocalParametersI4ivNVNative(GLProgramTarget target, uint index, int count, int* @params)
+		internal void ProgramLocalParametersI4ivNVNative(GLProgramTarget target, uint index, uint count, int* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLProgramTarget, uint, int, int*, void>)funcTable[14])(target, index, count, @params);
+			((delegate* unmanaged[Cdecl]<GLProgramTarget, uint, uint, int*, void>)funcTable[14])(target, index, count, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<GLProgramTarget, uint, int, nint, void>)funcTable[14])(target, index, count, (nint)@params);
+			((delegate* unmanaged[Cdecl]<GLProgramTarget, uint, uint, nint, void>)funcTable[14])(target, index, count, (nint)@params);
 			#endif
 		}
 
@@ -536,7 +536,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_program4</remarks>
-		public void ProgramLocalParametersI4ivNV(GLProgramTarget target, uint index, int count, int* @params)
+		public void ProgramLocalParametersI4ivNV(GLProgramTarget target, uint index, uint count, int* @params)
 		{
 			ProgramLocalParametersI4ivNVNative(target, index, count, @params);
 		}
@@ -545,7 +545,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_program4</remarks>
-		public void ProgramLocalParametersI4ivNV(GLProgramTarget target, uint index, int count, Span<int> @params)
+		public void ProgramLocalParametersI4ivNV(GLProgramTarget target, uint index, uint count, Span<int> @params)
 		{
 			fixed (int* pparams0 = @params)
 			{
@@ -557,7 +557,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_program4</remarks>
-		public void ProgramLocalParametersI4ivNV(GLProgramTarget target, uint index, int count, ref int @params)
+		public void ProgramLocalParametersI4ivNV(GLProgramTarget target, uint index, uint count, ref int @params)
 		{
 			fixed (int* pparams0 = &@params)
 			{
@@ -566,12 +566,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramLocalParametersI4uivNVNative(GLProgramTarget target, uint index, int count, uint* @params)
+		internal void ProgramLocalParametersI4uivNVNative(GLProgramTarget target, uint index, uint count, uint* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLProgramTarget, uint, int, uint*, void>)funcTable[15])(target, index, count, @params);
+			((delegate* unmanaged[Cdecl]<GLProgramTarget, uint, uint, uint*, void>)funcTable[15])(target, index, count, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<GLProgramTarget, uint, int, nint, void>)funcTable[15])(target, index, count, (nint)@params);
+			((delegate* unmanaged[Cdecl]<GLProgramTarget, uint, uint, nint, void>)funcTable[15])(target, index, count, (nint)@params);
 			#endif
 		}
 
@@ -579,7 +579,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_program4</remarks>
-		public void ProgramLocalParametersI4uivNV(GLProgramTarget target, uint index, int count, uint* @params)
+		public void ProgramLocalParametersI4uivNV(GLProgramTarget target, uint index, uint count, uint* @params)
 		{
 			ProgramLocalParametersI4uivNVNative(target, index, count, @params);
 		}
@@ -588,7 +588,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_program4</remarks>
-		public void ProgramLocalParametersI4uivNV(GLProgramTarget target, uint index, int count, Span<uint> @params)
+		public void ProgramLocalParametersI4uivNV(GLProgramTarget target, uint index, uint count, Span<uint> @params)
 		{
 			fixed (uint* pparams0 = @params)
 			{
@@ -600,7 +600,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_program4</remarks>
-		public void ProgramLocalParametersI4uivNV(GLProgramTarget target, uint index, int count, ref uint @params)
+		public void ProgramLocalParametersI4uivNV(GLProgramTarget target, uint index, uint count, ref uint @params)
 		{
 			fixed (uint* pparams0 = &@params)
 			{

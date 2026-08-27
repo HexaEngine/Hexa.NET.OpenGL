@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.ARB
 	public unsafe partial class GLARBDrawBuffers
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawBuffersARBNative(int n, GLDrawBufferMode bufs)
+		internal void DrawBuffersARBNative(uint n, GLDrawBufferMode* bufs)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLDrawBufferMode, void>)funcTable[0])(n, bufs);
+			((delegate* unmanaged[Cdecl]<uint, GLDrawBufferMode*, void>)funcTable[0])(n, bufs);
 			#else
-			((delegate* unmanaged[Cdecl]<int, GLDrawBufferMode, void>)funcTable[0])(n, bufs);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[0])(n, (nint)bufs);
 			#endif
 		}
 
@@ -30,9 +30,33 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_draw_buffers</remarks>
-		public void DrawBuffersARB(int n, GLDrawBufferMode bufs)
+		public void DrawBuffersARB(uint n, GLDrawBufferMode* bufs)
 		{
 			DrawBuffersARBNative(n, bufs);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_draw_buffers</remarks>
+		public void DrawBuffersARB(uint n, Span<GLDrawBufferMode> bufs)
+		{
+			fixed (GLDrawBufferMode* pbufs0 = bufs)
+			{
+				DrawBuffersARBNative(n, pbufs0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_draw_buffers</remarks>
+		public void DrawBuffersARB(uint n, ref GLDrawBufferMode bufs)
+		{
+			fixed (GLDrawBufferMode* pbufs0 = &bufs)
+			{
+				DrawBuffersARBNative(n, pbufs0);
+			}
 		}
 
 	}

@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.NV
 	public unsafe partial class GLNVBindlessMultiDrawIndirect
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiDrawArraysIndirectBindlessNVNative(GLPrimitiveType mode, void* indirect, int drawCount, int stride, int vertexBufferCount)
+		internal void MultiDrawArraysIndirectBindlessNVNative(GLPrimitiveType mode, void* indirect, uint drawCount, uint stride, int vertexBufferCount)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, void*, int, int, int, void>)funcTable[0])(mode, indirect, drawCount, stride, vertexBufferCount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, void*, uint, uint, int, void>)funcTable[0])(mode, indirect, drawCount, stride, vertexBufferCount);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, int, int, int, void>)funcTable[0])(mode, (nint)indirect, drawCount, stride, vertexBufferCount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, uint, uint, int, void>)funcTable[0])(mode, (nint)indirect, drawCount, stride, vertexBufferCount);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_bindless_multi_draw_indirect</remarks>
-		public void MultiDrawArraysIndirectBindlessNV(GLPrimitiveType mode, void* indirect, int drawCount, int stride, int vertexBufferCount)
+		public void MultiDrawArraysIndirectBindlessNV(GLPrimitiveType mode, void* indirect, uint drawCount, uint stride, int vertexBufferCount)
 		{
 			MultiDrawArraysIndirectBindlessNVNative(mode, indirect, drawCount, stride, vertexBufferCount);
 		}
@@ -39,7 +39,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_bindless_multi_draw_indirect</remarks>
-		public void MultiDrawArraysIndirectBindlessNV(GLPrimitiveType mode, nint indirect, int drawCount, int stride, int vertexBufferCount)
+		public void MultiDrawArraysIndirectBindlessNV(GLPrimitiveType mode, nint indirect, uint drawCount, uint stride, int vertexBufferCount)
 		{
 			MultiDrawArraysIndirectBindlessNVNative(mode, (void*)indirect, drawCount, stride, vertexBufferCount);
 		}
@@ -48,7 +48,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_bindless_multi_draw_indirect</remarks>
-		public void MultiDrawArraysIndirectBindlessNV<TIndirect>(GLPrimitiveType mode, Span<TIndirect> indirect, int drawCount, int stride, int vertexBufferCount) where TIndirect : unmanaged
+		public void MultiDrawArraysIndirectBindlessNV<TIndirect>(GLPrimitiveType mode, Span<TIndirect> indirect, uint drawCount, uint stride, int vertexBufferCount) where TIndirect : unmanaged
 		{
 			fixed (TIndirect* pindirect0 = indirect)
 			{
@@ -57,12 +57,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiDrawElementsIndirectBindlessNVNative(GLPrimitiveType mode, GLDrawElementsType type, void* indirect, int drawCount, int stride, int vertexBufferCount)
+		internal void MultiDrawElementsIndirectBindlessNVNative(GLPrimitiveType mode, GLDrawElementsType type, void* indirect, uint drawCount, uint stride, int vertexBufferCount)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, GLDrawElementsType, void*, int, int, int, void>)funcTable[1])(mode, type, indirect, drawCount, stride, vertexBufferCount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, GLDrawElementsType, void*, uint, uint, int, void>)funcTable[1])(mode, type, indirect, drawCount, stride, vertexBufferCount);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, GLDrawElementsType, nint, int, int, int, void>)funcTable[1])(mode, type, (nint)indirect, drawCount, stride, vertexBufferCount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, GLDrawElementsType, nint, uint, uint, int, void>)funcTable[1])(mode, type, (nint)indirect, drawCount, stride, vertexBufferCount);
 			#endif
 		}
 
@@ -70,7 +70,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_bindless_multi_draw_indirect</remarks>
-		public void MultiDrawElementsIndirectBindlessNV(GLPrimitiveType mode, GLDrawElementsType type, void* indirect, int drawCount, int stride, int vertexBufferCount)
+		public void MultiDrawElementsIndirectBindlessNV(GLPrimitiveType mode, GLDrawElementsType type, void* indirect, uint drawCount, uint stride, int vertexBufferCount)
 		{
 			MultiDrawElementsIndirectBindlessNVNative(mode, type, indirect, drawCount, stride, vertexBufferCount);
 		}
@@ -79,7 +79,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_bindless_multi_draw_indirect</remarks>
-		public void MultiDrawElementsIndirectBindlessNV(GLPrimitiveType mode, GLDrawElementsType type, nint indirect, int drawCount, int stride, int vertexBufferCount)
+		public void MultiDrawElementsIndirectBindlessNV(GLPrimitiveType mode, GLDrawElementsType type, nint indirect, uint drawCount, uint stride, int vertexBufferCount)
 		{
 			MultiDrawElementsIndirectBindlessNVNative(mode, type, (void*)indirect, drawCount, stride, vertexBufferCount);
 		}
@@ -88,7 +88,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_bindless_multi_draw_indirect</remarks>
-		public void MultiDrawElementsIndirectBindlessNV<TIndirect>(GLPrimitiveType mode, GLDrawElementsType type, Span<TIndirect> indirect, int drawCount, int stride, int vertexBufferCount) where TIndirect : unmanaged
+		public void MultiDrawElementsIndirectBindlessNV<TIndirect>(GLPrimitiveType mode, GLDrawElementsType type, Span<TIndirect> indirect, uint drawCount, uint stride, int vertexBufferCount) where TIndirect : unmanaged
 		{
 			fixed (TIndirect* pindirect0 = indirect)
 			{

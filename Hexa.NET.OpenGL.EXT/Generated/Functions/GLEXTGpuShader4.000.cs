@@ -315,12 +315,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform1uivEXTNative(int location, int count, uint* value)
+		internal void Uniform1uivEXTNative(int location, uint count, uint* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, uint*, void>)funcTable[6])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, uint*, void>)funcTable[6])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[6])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[6])(location, count, (nint)value);
 			#endif
 		}
 
@@ -328,7 +328,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_gpu_shader4</remarks>
-		public void Uniform1uivEXT(int location, int count, uint* value)
+		public void Uniform1uivEXT(int location, uint count, uint* value)
 		{
 			Uniform1uivEXTNative(location, count, value);
 		}
@@ -337,7 +337,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_gpu_shader4</remarks>
-		public void Uniform1uivEXT(int location, int count, Span<uint> value)
+		public void Uniform1uivEXT(int location, uint count, Span<uint> value)
 		{
 			fixed (uint* pvalue0 = value)
 			{
@@ -349,7 +349,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_gpu_shader4</remarks>
-		public void Uniform1uivEXT(int location, int count, ref uint value)
+		public void Uniform1uivEXT(int location, uint count, ref uint value)
 		{
 			fixed (uint* pvalue0 = &value)
 			{
@@ -377,12 +377,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform2uivEXTNative(int location, int count, uint* value)
+		internal void Uniform2uivEXTNative(int location, uint count, uint* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, uint*, void>)funcTable[8])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, uint*, void>)funcTable[8])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[8])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[8])(location, count, (nint)value);
 			#endif
 		}
 
@@ -390,7 +390,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_gpu_shader4</remarks>
-		public void Uniform2uivEXT(int location, int count, uint* value)
+		public void Uniform2uivEXT(int location, uint count, uint* value)
 		{
 			Uniform2uivEXTNative(location, count, value);
 		}
@@ -399,7 +399,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_gpu_shader4</remarks>
-		public void Uniform2uivEXT(int location, int count, Span<uint> value)
+		public void Uniform2uivEXT(int location, uint count, Span<uint> value)
 		{
 			fixed (uint* pvalue0 = value)
 			{
@@ -411,7 +411,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_gpu_shader4</remarks>
-		public void Uniform2uivEXT(int location, int count, ref uint value)
+		public void Uniform2uivEXT(int location, uint count, ref uint value)
 		{
 			fixed (uint* pvalue0 = &value)
 			{
@@ -439,12 +439,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform3uivEXTNative(int location, int count, uint* value)
+		internal void Uniform3uivEXTNative(int location, uint count, uint* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, uint*, void>)funcTable[10])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, uint*, void>)funcTable[10])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[10])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[10])(location, count, (nint)value);
 			#endif
 		}
 
@@ -452,7 +452,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_gpu_shader4</remarks>
-		public void Uniform3uivEXT(int location, int count, uint* value)
+		public void Uniform3uivEXT(int location, uint count, uint* value)
 		{
 			Uniform3uivEXTNative(location, count, value);
 		}
@@ -461,7 +461,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_gpu_shader4</remarks>
-		public void Uniform3uivEXT(int location, int count, Span<uint> value)
+		public void Uniform3uivEXT(int location, uint count, Span<uint> value)
 		{
 			fixed (uint* pvalue0 = value)
 			{
@@ -473,7 +473,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_gpu_shader4</remarks>
-		public void Uniform3uivEXT(int location, int count, ref uint value)
+		public void Uniform3uivEXT(int location, uint count, ref uint value)
 		{
 			fixed (uint* pvalue0 = &value)
 			{
@@ -501,12 +501,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform4uivEXTNative(int location, int count, uint* value)
+		internal void Uniform4uivEXTNative(int location, uint count, uint* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, uint*, void>)funcTable[12])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, uint*, void>)funcTable[12])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[12])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[12])(location, count, (nint)value);
 			#endif
 		}
 
@@ -514,7 +514,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_gpu_shader4</remarks>
-		public void Uniform4uivEXT(int location, int count, uint* value)
+		public void Uniform4uivEXT(int location, uint count, uint* value)
 		{
 			Uniform4uivEXTNative(location, count, value);
 		}
@@ -523,7 +523,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_gpu_shader4</remarks>
-		public void Uniform4uivEXT(int location, int count, Span<uint> value)
+		public void Uniform4uivEXT(int location, uint count, Span<uint> value)
 		{
 			fixed (uint* pvalue0 = value)
 			{
@@ -535,7 +535,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_gpu_shader4</remarks>
-		public void Uniform4uivEXT(int location, int count, ref uint value)
+		public void Uniform4uivEXT(int location, uint count, ref uint value)
 		{
 			fixed (uint* pvalue0 = &value)
 			{
@@ -1242,12 +1242,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexAttribIPointerEXTNative(uint index, int size, GLVertexAttribIType type, int stride, void* pointer)
+		internal void VertexAttribIPointerEXTNative(uint index, int size, GLVertexAttribIType type, uint stride, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribIType, int, void*, void>)funcTable[33])(index, size, type, stride, pointer);
+			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribIType, uint, void*, void>)funcTable[33])(index, size, type, stride, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribIType, int, nint, void>)funcTable[33])(index, size, type, stride, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribIType, uint, nint, void>)funcTable[33])(index, size, type, stride, (nint)pointer);
 			#endif
 		}
 
@@ -1255,7 +1255,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_gpu_shader4<br/>GL_NV_vertex_program4</remarks>
-		public void VertexAttribIPointerEXT(uint index, int size, GLVertexAttribIType type, int stride, void* pointer)
+		public void VertexAttribIPointerEXT(uint index, int size, GLVertexAttribIType type, uint stride, void* pointer)
 		{
 			VertexAttribIPointerEXTNative(index, size, type, stride, pointer);
 		}
@@ -1264,7 +1264,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_gpu_shader4<br/>GL_NV_vertex_program4</remarks>
-		public void VertexAttribIPointerEXT(uint index, int size, GLVertexAttribIType type, int stride, nint pointer)
+		public void VertexAttribIPointerEXT(uint index, int size, GLVertexAttribIType type, uint stride, nint pointer)
 		{
 			VertexAttribIPointerEXTNative(index, size, type, stride, (void*)pointer);
 		}
@@ -1273,7 +1273,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_gpu_shader4<br/>GL_NV_vertex_program4</remarks>
-		public void VertexAttribIPointerEXT<TPointer>(uint index, int size, GLVertexAttribIType type, int stride, Span<TPointer> pointer) where TPointer : unmanaged
+		public void VertexAttribIPointerEXT<TPointer>(uint index, int size, GLVertexAttribIType type, uint stride, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{

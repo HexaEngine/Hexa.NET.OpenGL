@@ -36,12 +36,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void WeightPointerARBNative(int size, GLWeightPointerTypeARB type, int stride, void* pointer)
+		internal void WeightPointerARBNative(int size, GLWeightPointerTypeARB type, uint stride, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLWeightPointerTypeARB, int, void*, void>)funcTable[1])(size, type, stride, pointer);
+			((delegate* unmanaged[Cdecl]<int, GLWeightPointerTypeARB, uint, void*, void>)funcTable[1])(size, type, stride, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<int, GLWeightPointerTypeARB, int, nint, void>)funcTable[1])(size, type, stride, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<int, GLWeightPointerTypeARB, uint, nint, void>)funcTable[1])(size, type, stride, (nint)pointer);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_blend</remarks>
-		public void WeightPointerARB(int size, GLWeightPointerTypeARB type, int stride, void* pointer)
+		public void WeightPointerARB(int size, GLWeightPointerTypeARB type, uint stride, void* pointer)
 		{
 			WeightPointerARBNative(size, type, stride, pointer);
 		}
@@ -58,7 +58,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_blend</remarks>
-		public void WeightPointerARB(int size, GLWeightPointerTypeARB type, int stride, nint pointer)
+		public void WeightPointerARB(int size, GLWeightPointerTypeARB type, uint stride, nint pointer)
 		{
 			WeightPointerARBNative(size, type, stride, (void*)pointer);
 		}
@@ -67,7 +67,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_blend</remarks>
-		public void WeightPointerARB<TPointer>(int size, GLWeightPointerTypeARB type, int stride, Span<TPointer> pointer) where TPointer : unmanaged
+		public void WeightPointerARB<TPointer>(int size, GLWeightPointerTypeARB type, uint stride, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{

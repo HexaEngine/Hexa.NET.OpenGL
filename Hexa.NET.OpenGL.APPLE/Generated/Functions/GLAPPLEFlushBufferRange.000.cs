@@ -36,12 +36,12 @@ namespace Hexa.NET.OpenGL.APPLE
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void FlushMappedBufferRangeAPPLENative(GLBufferTargetARB target, nint offset, nint size)
+		internal void FlushMappedBufferRangeAPPLENative(GLBufferTargetARB target, nint offset, nuint size)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nint, void>)funcTable[1])(target, offset, size);
+			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nuint, void>)funcTable[1])(target, offset, size);
 			#else
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nint, void>)funcTable[1])(target, offset, size);
+			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nuint, void>)funcTable[1])(target, offset, size);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_flush_buffer_range</remarks>
-		public void FlushMappedBufferRangeAPPLE(GLBufferTargetARB target, nint offset, nint size)
+		public void FlushMappedBufferRangeAPPLE(GLBufferTargetARB target, nint offset, nuint size)
 		{
 			FlushMappedBufferRangeAPPLENative(target, offset, size);
 		}

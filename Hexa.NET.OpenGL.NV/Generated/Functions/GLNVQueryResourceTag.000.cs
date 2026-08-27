@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.NV
 	public unsafe partial class GLNVQueryResourceTag
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteQueryResourceTagNVNative(int n, int* tagIds)
+		internal void DeleteQueryResourceTagNVNative(uint n, int* tagIds)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int*, void>)funcTable[0])(n, tagIds);
+			((delegate* unmanaged[Cdecl]<uint, int*, void>)funcTable[0])(n, tagIds);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[0])(n, (nint)tagIds);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[0])(n, (nint)tagIds);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_query_resource_tag</remarks>
-		public void DeleteQueryResourceTagNV(int n, int* tagIds)
+		public void DeleteQueryResourceTagNV(uint n, int* tagIds)
 		{
 			DeleteQueryResourceTagNVNative(n, tagIds);
 		}
@@ -39,7 +39,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_query_resource_tag</remarks>
-		public void DeleteQueryResourceTagNV(int n, Span<int> tagIds)
+		public void DeleteQueryResourceTagNV(uint n, Span<int> tagIds)
 		{
 			fixed (int* ptagIds0 = tagIds)
 			{
@@ -51,7 +51,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_query_resource_tag</remarks>
-		public void DeleteQueryResourceTagNV(int n, ref int tagIds)
+		public void DeleteQueryResourceTagNV(uint n, ref int tagIds)
 		{
 			fixed (int* ptagIds0 = &tagIds)
 			{
@@ -60,12 +60,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenQueryResourceTagNVNative(int n, int* tagIds)
+		internal void GenQueryResourceTagNVNative(uint n, int* tagIds)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int*, void>)funcTable[1])(n, tagIds);
+			((delegate* unmanaged[Cdecl]<uint, int*, void>)funcTable[1])(n, tagIds);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[1])(n, (nint)tagIds);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[1])(n, (nint)tagIds);
 			#endif
 		}
 
@@ -73,7 +73,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_query_resource_tag</remarks>
-		public void GenQueryResourceTagNV(int n, int* tagIds)
+		public void GenQueryResourceTagNV(uint n, int* tagIds)
 		{
 			GenQueryResourceTagNVNative(n, tagIds);
 		}
@@ -82,7 +82,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_query_resource_tag</remarks>
-		public void GenQueryResourceTagNV(int n, Span<int> tagIds)
+		public void GenQueryResourceTagNV(uint n, Span<int> tagIds)
 		{
 			fixed (int* ptagIds0 = tagIds)
 			{
@@ -94,7 +94,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_query_resource_tag</remarks>
-		public void GenQueryResourceTagNV(int n, ref int tagIds)
+		public void GenQueryResourceTagNV(uint n, ref int tagIds)
 		{
 			fixed (int* ptagIds0 = &tagIds)
 			{

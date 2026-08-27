@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.ARB
 	public unsafe partial class GLARBShadingLanguageInclude
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CompileShaderIncludeARBNative(uint shader, int count, byte** path, int* length)
+		internal void CompileShaderIncludeARBNative(uint shader, uint count, byte** path, int* length)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, byte**, int*, void>)funcTable[0])(shader, count, path, length);
+			((delegate* unmanaged[Cdecl]<uint, uint, byte**, int*, void>)funcTable[0])(shader, count, path, length);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, nint, void>)funcTable[0])(shader, count, (nint)path, (nint)length);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, void>)funcTable[0])(shader, count, (nint)path, (nint)length);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shading_language_include</remarks>
-		public void CompileShaderIncludeARB(uint shader, int count, byte** path, int* length)
+		public void CompileShaderIncludeARB(uint shader, uint count, byte** path, int* length)
 		{
 			CompileShaderIncludeARBNative(shader, count, path, length);
 		}
@@ -39,7 +39,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shading_language_include</remarks>
-		public void CompileShaderIncludeARB(uint shader, int count, byte** path, Span<int> length)
+		public void CompileShaderIncludeARB(uint shader, uint count, byte** path, Span<int> length)
 		{
 			fixed (int* plength0 = length)
 			{
@@ -51,7 +51,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shading_language_include</remarks>
-		public void CompileShaderIncludeARB(uint shader, int count, byte** path, ref int length)
+		public void CompileShaderIncludeARB(uint shader, uint count, byte** path, ref int length)
 		{
 			fixed (int* plength0 = &length)
 			{
@@ -133,12 +133,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetNamedStringARBNative(int namelen, byte* name, int bufSize, int* stringlen, byte* str)
+		internal void GetNamedStringARBNative(int namelen, byte* name, uint bufSize, int* stringlen, byte* str)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, byte*, int, int*, byte*, void>)funcTable[2])(namelen, name, bufSize, stringlen, str);
+			((delegate* unmanaged[Cdecl]<int, byte*, uint, int*, byte*, void>)funcTable[2])(namelen, name, bufSize, stringlen, str);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, int, nint, nint, void>)funcTable[2])(namelen, (nint)name, bufSize, (nint)stringlen, (nint)str);
+			((delegate* unmanaged[Cdecl]<int, nint, uint, nint, nint, void>)funcTable[2])(namelen, (nint)name, bufSize, (nint)stringlen, (nint)str);
 			#endif
 		}
 
@@ -146,7 +146,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shading_language_include</remarks>
-		public void GetNamedStringARB(int namelen, byte* name, int bufSize, int* stringlen, byte* str)
+		public void GetNamedStringARB(int namelen, byte* name, uint bufSize, int* stringlen, byte* str)
 		{
 			GetNamedStringARBNative(namelen, name, bufSize, stringlen, str);
 		}
@@ -155,7 +155,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shading_language_include</remarks>
-		public void GetNamedStringARB(int namelen, string name, int bufSize, int* stringlen, byte* str)
+		public void GetNamedStringARB(int namelen, string name, uint bufSize, int* stringlen, byte* str)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -185,7 +185,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shading_language_include</remarks>
-		public void GetNamedStringARB(int namelen, Span<byte> name, int bufSize, int* stringlen, byte* str)
+		public void GetNamedStringARB(int namelen, Span<byte> name, uint bufSize, int* stringlen, byte* str)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -197,7 +197,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shading_language_include</remarks>
-		public void GetNamedStringARB(int namelen, ref byte name, int bufSize, int* stringlen, byte* str)
+		public void GetNamedStringARB(int namelen, ref byte name, uint bufSize, int* stringlen, byte* str)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -209,7 +209,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shading_language_include</remarks>
-		public void GetNamedStringARB(int namelen, byte* name, int bufSize, Span<int> stringlen, byte* str)
+		public void GetNamedStringARB(int namelen, byte* name, uint bufSize, Span<int> stringlen, byte* str)
 		{
 			fixed (int* pstringlen0 = stringlen)
 			{
@@ -221,7 +221,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shading_language_include</remarks>
-		public void GetNamedStringARB(int namelen, byte* name, int bufSize, ref int stringlen, byte* str)
+		public void GetNamedStringARB(int namelen, byte* name, uint bufSize, ref int stringlen, byte* str)
 		{
 			fixed (int* pstringlen0 = &stringlen)
 			{
@@ -233,7 +233,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shading_language_include</remarks>
-		public void GetNamedStringARB(int namelen, Span<byte> name, int bufSize, Span<int> stringlen, byte* str)
+		public void GetNamedStringARB(int namelen, Span<byte> name, uint bufSize, Span<int> stringlen, byte* str)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -248,7 +248,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shading_language_include</remarks>
-		public void GetNamedStringARB(int namelen, ref byte name, int bufSize, ref int stringlen, byte* str)
+		public void GetNamedStringARB(int namelen, ref byte name, uint bufSize, ref int stringlen, byte* str)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -263,7 +263,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shading_language_include</remarks>
-		public void GetNamedStringARB(int namelen, byte* name, int bufSize, int* stringlen, string str)
+		public void GetNamedStringARB(int namelen, byte* name, uint bufSize, int* stringlen, string str)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -293,7 +293,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shading_language_include</remarks>
-		public void GetNamedStringARB(int namelen, byte* name, int bufSize, int* stringlen, Span<byte> str)
+		public void GetNamedStringARB(int namelen, byte* name, uint bufSize, int* stringlen, Span<byte> str)
 		{
 			fixed (byte* pstr0 = str)
 			{
@@ -305,7 +305,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shading_language_include</remarks>
-		public void GetNamedStringARB(int namelen, byte* name, int bufSize, int* stringlen, ref byte str)
+		public void GetNamedStringARB(int namelen, byte* name, uint bufSize, int* stringlen, ref byte str)
 		{
 			fixed (byte* pstr0 = &str)
 			{
@@ -317,7 +317,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shading_language_include</remarks>
-		public void GetNamedStringARB(int namelen, string name, int bufSize, int* stringlen, string str)
+		public void GetNamedStringARB(int namelen, string name, uint bufSize, int* stringlen, string str)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -368,7 +368,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shading_language_include</remarks>
-		public void GetNamedStringARB(int namelen, Span<byte> name, int bufSize, int* stringlen, Span<byte> str)
+		public void GetNamedStringARB(int namelen, Span<byte> name, uint bufSize, int* stringlen, Span<byte> str)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -383,7 +383,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shading_language_include</remarks>
-		public void GetNamedStringARB(int namelen, ref byte name, int bufSize, int* stringlen, ref byte str)
+		public void GetNamedStringARB(int namelen, ref byte name, uint bufSize, int* stringlen, ref byte str)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -398,7 +398,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shading_language_include</remarks>
-		public void GetNamedStringARB(int namelen, byte* name, int bufSize, Span<int> stringlen, Span<byte> str)
+		public void GetNamedStringARB(int namelen, byte* name, uint bufSize, Span<int> stringlen, Span<byte> str)
 		{
 			fixed (int* pstringlen0 = stringlen)
 			{
@@ -413,7 +413,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shading_language_include</remarks>
-		public void GetNamedStringARB(int namelen, byte* name, int bufSize, ref int stringlen, ref byte str)
+		public void GetNamedStringARB(int namelen, byte* name, uint bufSize, ref int stringlen, ref byte str)
 		{
 			fixed (int* pstringlen0 = &stringlen)
 			{
@@ -428,7 +428,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shading_language_include</remarks>
-		public void GetNamedStringARB(int namelen, Span<byte> name, int bufSize, Span<int> stringlen, Span<byte> str)
+		public void GetNamedStringARB(int namelen, Span<byte> name, uint bufSize, Span<int> stringlen, Span<byte> str)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -446,7 +446,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shading_language_include</remarks>
-		public void GetNamedStringARB(int namelen, ref byte name, int bufSize, ref int stringlen, ref byte str)
+		public void GetNamedStringARB(int namelen, ref byte name, uint bufSize, ref int stringlen, ref byte str)
 		{
 			fixed (byte* pname0 = &name)
 			{

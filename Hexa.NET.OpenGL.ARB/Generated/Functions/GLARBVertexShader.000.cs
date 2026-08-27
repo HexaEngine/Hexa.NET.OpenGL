@@ -128,12 +128,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetActiveAttribARBNative(uint programObj, uint index, int maxLength, int* length, int* size, GLAttributeType type, byte* name)
+		internal void GetActiveAttribARBNative(uint programObj, uint index, uint maxLength, uint* length, int* size, GLAttributeType* type, byte* name)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, int, int*, int*, GLAttributeType, byte*, void>)funcTable[3])(programObj, index, maxLength, length, size, type, name);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, uint*, int*, GLAttributeType*, byte*, void>)funcTable[3])(programObj, index, maxLength, length, size, type, name);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, int, nint, nint, GLAttributeType, nint, void>)funcTable[3])(programObj, index, maxLength, (nint)length, (nint)size, type, (nint)name);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, nint, nint, nint, void>)funcTable[3])(programObj, index, maxLength, (nint)length, (nint)size, (nint)type, (nint)name);
 			#endif
 		}
 
@@ -141,7 +141,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
-		public void GetActiveAttribARB(uint programObj, uint index, int maxLength, int* length, int* size, GLAttributeType type, byte* name)
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, uint* length, int* size, GLAttributeType* type, byte* name)
 		{
 			GetActiveAttribARBNative(programObj, index, maxLength, length, size, type, name);
 		}
@@ -150,9 +150,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
-		public void GetActiveAttribARB(uint programObj, uint index, int maxLength, Span<int> length, int* size, GLAttributeType type, byte* name)
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, Span<uint> length, int* size, GLAttributeType* type, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetActiveAttribARBNative(programObj, index, maxLength, plength0, size, type, name);
 			}
@@ -162,9 +162,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
-		public void GetActiveAttribARB(uint programObj, uint index, int maxLength, ref int length, int* size, GLAttributeType type, byte* name)
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, ref uint length, int* size, GLAttributeType* type, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetActiveAttribARBNative(programObj, index, maxLength, plength0, size, type, name);
 			}
@@ -174,7 +174,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
-		public void GetActiveAttribARB(uint programObj, uint index, int maxLength, int* length, Span<int> size, GLAttributeType type, byte* name)
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, uint* length, Span<int> size, GLAttributeType* type, byte* name)
 		{
 			fixed (int* psize0 = size)
 			{
@@ -186,7 +186,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
-		public void GetActiveAttribARB(uint programObj, uint index, int maxLength, int* length, ref int size, GLAttributeType type, byte* name)
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, uint* length, ref int size, GLAttributeType* type, byte* name)
 		{
 			fixed (int* psize0 = &size)
 			{
@@ -198,9 +198,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
-		public void GetActiveAttribARB(uint programObj, uint index, int maxLength, Span<int> length, Span<int> size, GLAttributeType type, byte* name)
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, Span<uint> length, Span<int> size, GLAttributeType* type, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (int* psize1 = size)
 				{
@@ -213,9 +213,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
-		public void GetActiveAttribARB(uint programObj, uint index, int maxLength, ref int length, ref int size, GLAttributeType type, byte* name)
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, ref uint length, ref int size, GLAttributeType* type, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (int* psize1 = &size)
 				{
@@ -228,7 +228,127 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
-		public void GetActiveAttribARB(uint programObj, uint index, int maxLength, int* length, int* size, GLAttributeType type, string name)
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, uint* length, int* size, Span<GLAttributeType> type, byte* name)
+		{
+			fixed (GLAttributeType* ptype0 = type)
+			{
+				GetActiveAttribARBNative(programObj, index, maxLength, length, size, ptype0, name);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, uint* length, int* size, ref GLAttributeType type, byte* name)
+		{
+			fixed (GLAttributeType* ptype0 = &type)
+			{
+				GetActiveAttribARBNative(programObj, index, maxLength, length, size, ptype0, name);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, Span<uint> length, int* size, Span<GLAttributeType> type, byte* name)
+		{
+			fixed (uint* plength0 = length)
+			{
+				fixed (GLAttributeType* ptype1 = type)
+				{
+					GetActiveAttribARBNative(programObj, index, maxLength, plength0, size, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, ref uint length, int* size, ref GLAttributeType type, byte* name)
+		{
+			fixed (uint* plength0 = &length)
+			{
+				fixed (GLAttributeType* ptype1 = &type)
+				{
+					GetActiveAttribARBNative(programObj, index, maxLength, plength0, size, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, uint* length, Span<int> size, Span<GLAttributeType> type, byte* name)
+		{
+			fixed (int* psize0 = size)
+			{
+				fixed (GLAttributeType* ptype1 = type)
+				{
+					GetActiveAttribARBNative(programObj, index, maxLength, length, psize0, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, uint* length, ref int size, ref GLAttributeType type, byte* name)
+		{
+			fixed (int* psize0 = &size)
+			{
+				fixed (GLAttributeType* ptype1 = &type)
+				{
+					GetActiveAttribARBNative(programObj, index, maxLength, length, psize0, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, Span<uint> length, Span<int> size, Span<GLAttributeType> type, byte* name)
+		{
+			fixed (uint* plength0 = length)
+			{
+				fixed (int* psize1 = size)
+				{
+					fixed (GLAttributeType* ptype2 = type)
+					{
+						GetActiveAttribARBNative(programObj, index, maxLength, plength0, psize1, ptype2, name);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, ref uint length, ref int size, ref GLAttributeType type, byte* name)
+		{
+			fixed (uint* plength0 = &length)
+			{
+				fixed (int* psize1 = &size)
+				{
+					fixed (GLAttributeType* ptype2 = &type)
+					{
+						GetActiveAttribARBNative(programObj, index, maxLength, plength0, psize1, ptype2, name);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, uint* length, int* size, GLAttributeType* type, string name)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -258,7 +378,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
-		public void GetActiveAttribARB(uint programObj, uint index, int maxLength, int* length, int* size, GLAttributeType type, Span<byte> name)
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, uint* length, int* size, GLAttributeType* type, Span<byte> name)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -270,7 +390,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
-		public void GetActiveAttribARB(uint programObj, uint index, int maxLength, int* length, int* size, GLAttributeType type, ref byte name)
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, uint* length, int* size, GLAttributeType* type, ref byte name)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -282,9 +402,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
-		public void GetActiveAttribARB(uint programObj, uint index, int maxLength, Span<int> length, int* size, GLAttributeType type, Span<byte> name)
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, Span<uint> length, int* size, GLAttributeType* type, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* pname1 = name)
 				{
@@ -297,9 +417,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
-		public void GetActiveAttribARB(uint programObj, uint index, int maxLength, ref int length, int* size, GLAttributeType type, ref byte name)
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, ref uint length, int* size, GLAttributeType* type, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* pname1 = &name)
 				{
@@ -312,7 +432,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
-		public void GetActiveAttribARB(uint programObj, uint index, int maxLength, int* length, Span<int> size, GLAttributeType type, Span<byte> name)
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, uint* length, Span<int> size, GLAttributeType* type, Span<byte> name)
 		{
 			fixed (int* psize0 = size)
 			{
@@ -327,7 +447,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
-		public void GetActiveAttribARB(uint programObj, uint index, int maxLength, int* length, ref int size, GLAttributeType type, ref byte name)
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, uint* length, ref int size, GLAttributeType* type, ref byte name)
 		{
 			fixed (int* psize0 = &size)
 			{
@@ -342,9 +462,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
-		public void GetActiveAttribARB(uint programObj, uint index, int maxLength, Span<int> length, Span<int> size, GLAttributeType type, Span<byte> name)
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, Span<uint> length, Span<int> size, GLAttributeType* type, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (int* psize1 = size)
 				{
@@ -360,15 +480,159 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
-		public void GetActiveAttribARB(uint programObj, uint index, int maxLength, ref int length, ref int size, GLAttributeType type, ref byte name)
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, ref uint length, ref int size, GLAttributeType* type, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (int* psize1 = &size)
 				{
 					fixed (byte* pname2 = &name)
 					{
 						GetActiveAttribARBNative(programObj, index, maxLength, plength0, psize1, type, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, uint* length, int* size, Span<GLAttributeType> type, Span<byte> name)
+		{
+			fixed (GLAttributeType* ptype0 = type)
+			{
+				fixed (byte* pname1 = name)
+				{
+					GetActiveAttribARBNative(programObj, index, maxLength, length, size, ptype0, pname1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, uint* length, int* size, ref GLAttributeType type, ref byte name)
+		{
+			fixed (GLAttributeType* ptype0 = &type)
+			{
+				fixed (byte* pname1 = &name)
+				{
+					GetActiveAttribARBNative(programObj, index, maxLength, length, size, ptype0, pname1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, Span<uint> length, int* size, Span<GLAttributeType> type, Span<byte> name)
+		{
+			fixed (uint* plength0 = length)
+			{
+				fixed (GLAttributeType* ptype1 = type)
+				{
+					fixed (byte* pname2 = name)
+					{
+						GetActiveAttribARBNative(programObj, index, maxLength, plength0, size, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, ref uint length, int* size, ref GLAttributeType type, ref byte name)
+		{
+			fixed (uint* plength0 = &length)
+			{
+				fixed (GLAttributeType* ptype1 = &type)
+				{
+					fixed (byte* pname2 = &name)
+					{
+						GetActiveAttribARBNative(programObj, index, maxLength, plength0, size, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, uint* length, Span<int> size, Span<GLAttributeType> type, Span<byte> name)
+		{
+			fixed (int* psize0 = size)
+			{
+				fixed (GLAttributeType* ptype1 = type)
+				{
+					fixed (byte* pname2 = name)
+					{
+						GetActiveAttribARBNative(programObj, index, maxLength, length, psize0, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, uint* length, ref int size, ref GLAttributeType type, ref byte name)
+		{
+			fixed (int* psize0 = &size)
+			{
+				fixed (GLAttributeType* ptype1 = &type)
+				{
+					fixed (byte* pname2 = &name)
+					{
+						GetActiveAttribARBNative(programObj, index, maxLength, length, psize0, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, Span<uint> length, Span<int> size, Span<GLAttributeType> type, Span<byte> name)
+		{
+			fixed (uint* plength0 = length)
+			{
+				fixed (int* psize1 = size)
+				{
+					fixed (GLAttributeType* ptype2 = type)
+					{
+						fixed (byte* pname3 = name)
+						{
+							GetActiveAttribARBNative(programObj, index, maxLength, plength0, psize1, ptype2, pname3);
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_shader</remarks>
+		public void GetActiveAttribARB(uint programObj, uint index, uint maxLength, ref uint length, ref int size, ref GLAttributeType type, ref byte name)
+		{
+			fixed (uint* plength0 = &length)
+			{
+				fixed (int* psize1 = &size)
+				{
+					fixed (GLAttributeType* ptype2 = &type)
+					{
+						fixed (byte* pname3 = &name)
+						{
+							GetActiveAttribARBNative(programObj, index, maxLength, plength0, psize1, ptype2, pname3);
+						}
 					}
 				}
 			}
@@ -1896,12 +2160,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexAttribPointerARBNative(uint index, int size, GLVertexAttribPointerType type, bool normalized, int stride, void* pointer)
+		internal void VertexAttribPointerARBNative(uint index, int size, GLVertexAttribPointerType type, bool normalized, uint stride, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribPointerType, byte, int, void*, void>)funcTable[45])(index, size, type, *((byte*)(&normalized)), stride, pointer);
+			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribPointerType, byte, uint, void*, void>)funcTable[45])(index, size, type, *((byte*)(&normalized)), stride, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribPointerType, byte, int, nint, void>)funcTable[45])(index, size, type, *((byte*)(&normalized)), stride, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribPointerType, byte, uint, nint, void>)funcTable[45])(index, size, type, *((byte*)(&normalized)), stride, (nint)pointer);
 			#endif
 		}
 
@@ -1909,7 +2173,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_program<br/>GL_ARB_vertex_shader</remarks>
-		public void VertexAttribPointerARB(uint index, int size, GLVertexAttribPointerType type, bool normalized, int stride, void* pointer)
+		public void VertexAttribPointerARB(uint index, int size, GLVertexAttribPointerType type, bool normalized, uint stride, void* pointer)
 		{
 			VertexAttribPointerARBNative(index, size, type, normalized, stride, pointer);
 		}
@@ -1918,7 +2182,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_program<br/>GL_ARB_vertex_shader</remarks>
-		public void VertexAttribPointerARB(uint index, int size, GLVertexAttribPointerType type, bool normalized, int stride, nint pointer)
+		public void VertexAttribPointerARB(uint index, int size, GLVertexAttribPointerType type, bool normalized, uint stride, nint pointer)
 		{
 			VertexAttribPointerARBNative(index, size, type, normalized, stride, (void*)pointer);
 		}
@@ -1927,7 +2191,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_program<br/>GL_ARB_vertex_shader</remarks>
-		public void VertexAttribPointerARB<TPointer>(uint index, int size, GLVertexAttribPointerType type, bool normalized, int stride, Span<TPointer> pointer) where TPointer : unmanaged
+		public void VertexAttribPointerARB<TPointer>(uint index, int size, GLVertexAttribPointerType type, bool normalized, uint stride, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{

@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.APPLE
 	public unsafe partial class GLAPPLEVertexArrayRange
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void FlushVertexArrayRangeAPPLENative(int length, void* pointer)
+		internal void FlushVertexArrayRangeAPPLENative(uint length, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, void*, void>)funcTable[0])(length, pointer);
+			((delegate* unmanaged[Cdecl]<uint, void*, void>)funcTable[0])(length, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[0])(length, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[0])(length, (nint)pointer);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_vertex_array_range</remarks>
-		public void FlushVertexArrayRangeAPPLE(int length, void* pointer)
+		public void FlushVertexArrayRangeAPPLE(uint length, void* pointer)
 		{
 			FlushVertexArrayRangeAPPLENative(length, pointer);
 		}
@@ -39,7 +39,7 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_vertex_array_range</remarks>
-		public void FlushVertexArrayRangeAPPLE(int length, nint pointer)
+		public void FlushVertexArrayRangeAPPLE(uint length, nint pointer)
 		{
 			FlushVertexArrayRangeAPPLENative(length, (void*)pointer);
 		}
@@ -48,7 +48,7 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_vertex_array_range</remarks>
-		public void FlushVertexArrayRangeAPPLE<TPointer>(int length, Span<TPointer> pointer) where TPointer : unmanaged
+		public void FlushVertexArrayRangeAPPLE<TPointer>(uint length, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{
@@ -76,12 +76,12 @@ namespace Hexa.NET.OpenGL.APPLE
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexArrayRangeAPPLENative(int length, void* pointer)
+		internal void VertexArrayRangeAPPLENative(uint length, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, void*, void>)funcTable[2])(length, pointer);
+			((delegate* unmanaged[Cdecl]<uint, void*, void>)funcTable[2])(length, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[2])(length, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[2])(length, (nint)pointer);
 			#endif
 		}
 
@@ -89,7 +89,7 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_vertex_array_range</remarks>
-		public void VertexArrayRangeAPPLE(int length, void* pointer)
+		public void VertexArrayRangeAPPLE(uint length, void* pointer)
 		{
 			VertexArrayRangeAPPLENative(length, pointer);
 		}
@@ -98,7 +98,7 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_vertex_array_range</remarks>
-		public void VertexArrayRangeAPPLE(int length, nint pointer)
+		public void VertexArrayRangeAPPLE(uint length, nint pointer)
 		{
 			VertexArrayRangeAPPLENative(length, (void*)pointer);
 		}
@@ -107,7 +107,7 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_vertex_array_range</remarks>
-		public void VertexArrayRangeAPPLE<TPointer>(int length, Span<TPointer> pointer) where TPointer : unmanaged
+		public void VertexArrayRangeAPPLE<TPointer>(uint length, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{

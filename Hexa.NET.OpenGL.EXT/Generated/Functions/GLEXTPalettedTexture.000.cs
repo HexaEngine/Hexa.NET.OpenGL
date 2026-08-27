@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.EXT
 	public unsafe partial class GLEXTPalettedTexture
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ColorTableEXTNative(GLColorTableTarget target, GLInternalFormat internalFormat, int width, GLPixelFormat format, GLPixelType type, void* table)
+		internal void ColorTableEXTNative(GLColorTableTarget target, GLInternalFormat internalFormat, uint width, GLPixelFormat format, GLPixelType type, void* table)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLColorTableTarget, GLInternalFormat, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[0])(target, internalFormat, width, format, type, table);
+			((delegate* unmanaged[Cdecl]<GLColorTableTarget, GLInternalFormat, uint, GLPixelFormat, GLPixelType, void*, void>)funcTable[0])(target, internalFormat, width, format, type, table);
 			#else
-			((delegate* unmanaged[Cdecl]<GLColorTableTarget, GLInternalFormat, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[0])(target, internalFormat, width, format, type, (nint)table);
+			((delegate* unmanaged[Cdecl]<GLColorTableTarget, GLInternalFormat, uint, GLPixelFormat, GLPixelType, nint, void>)funcTable[0])(target, internalFormat, width, format, type, (nint)table);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_paletted_texture</remarks>
-		public void ColorTableEXT(GLColorTableTarget target, GLInternalFormat internalFormat, int width, GLPixelFormat format, GLPixelType type, void* table)
+		public void ColorTableEXT(GLColorTableTarget target, GLInternalFormat internalFormat, uint width, GLPixelFormat format, GLPixelType type, void* table)
 		{
 			ColorTableEXTNative(target, internalFormat, width, format, type, table);
 		}
@@ -39,7 +39,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_paletted_texture</remarks>
-		public void ColorTableEXT(GLColorTableTarget target, GLInternalFormat internalFormat, int width, GLPixelFormat format, GLPixelType type, nint table)
+		public void ColorTableEXT(GLColorTableTarget target, GLInternalFormat internalFormat, uint width, GLPixelFormat format, GLPixelType type, nint table)
 		{
 			ColorTableEXTNative(target, internalFormat, width, format, type, (void*)table);
 		}
@@ -48,7 +48,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_paletted_texture</remarks>
-		public void ColorTableEXT<TTable>(GLColorTableTarget target, GLInternalFormat internalFormat, int width, GLPixelFormat format, GLPixelType type, Span<TTable> table) where TTable : unmanaged
+		public void ColorTableEXT<TTable>(GLColorTableTarget target, GLInternalFormat internalFormat, uint width, GLPixelFormat format, GLPixelType type, Span<TTable> table) where TTable : unmanaged
 		{
 			fixed (TTable* ptable0 = table)
 			{

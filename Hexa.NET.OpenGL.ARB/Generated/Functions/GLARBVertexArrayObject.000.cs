@@ -36,12 +36,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteVertexArraysNative(int n, uint* arrays)
+		internal void DeleteVertexArraysNative(uint n, uint* arrays)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[1])(n, arrays);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[1])(n, arrays);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[1])(n, (nint)arrays);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[1])(n, (nint)arrays);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Delete vertex array objects
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_array_object</remarks>
-		public void DeleteVertexArrays(int n, uint* arrays)
+		public void DeleteVertexArrays(uint n, uint* arrays)
 		{
 			DeleteVertexArraysNative(n, arrays);
 		}
@@ -58,16 +58,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Delete vertex array objects
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_array_object</remarks>
-		public void DeleteVertexArray(uint array)
-		{
-			DeleteVertexArraysNative(1, &array);
-		}
-
-		/// <summary>
-		/// Delete vertex array objects
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_array_object</remarks>
-		public void DeleteVertexArrays(int n, Span<uint> arrays)
+		public void DeleteVertexArrays(uint n, Span<uint> arrays)
 		{
 			fixed (uint* parrays0 = arrays)
 			{
@@ -79,7 +70,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Delete vertex array objects
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_array_object</remarks>
-		public void DeleteVertexArrays(int n, ref uint arrays)
+		public void DeleteVertexArrays(uint n, ref uint arrays)
 		{
 			fixed (uint* parrays0 = &arrays)
 			{
@@ -88,12 +79,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenVertexArraysNative(int n, uint* arrays)
+		internal void GenVertexArraysNative(uint n, uint* arrays)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[2])(n, arrays);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[2])(n, arrays);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[2])(n, (nint)arrays);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[2])(n, (nint)arrays);
 			#endif
 		}
 
@@ -101,7 +92,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Generate vertex array object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_array_object</remarks>
-		public void GenVertexArrays(int n, uint* arrays)
+		public void GenVertexArrays(uint n, uint* arrays)
 		{
 			GenVertexArraysNative(n, arrays);
 		}
@@ -110,18 +101,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Generate vertex array object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_array_object</remarks>
-		public uint GenVertexArray()
-		{
-			uint result;
-			GenVertexArraysNative(1, &result);
-			return result;
-		}
-
-		/// <summary>
-		/// Generate vertex array object names
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_array_object</remarks>
-		public void GenVertexArrays(int n, Span<uint> arrays)
+		public void GenVertexArrays(uint n, Span<uint> arrays)
 		{
 			fixed (uint* parrays0 = arrays)
 			{
@@ -133,7 +113,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Generate vertex array object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_array_object</remarks>
-		public void GenVertexArrays(int n, ref uint arrays)
+		public void GenVertexArrays(uint n, ref uint arrays)
 		{
 			fixed (uint* parrays0 = &arrays)
 			{

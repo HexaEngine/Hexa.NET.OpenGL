@@ -599,12 +599,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexAttribLFormatNVNative(uint index, int size, GLVertexAttribLType type, int stride)
+		internal void VertexAttribLFormatNVNative(uint index, int size, GLVertexAttribLType type, uint stride)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribLType, int, void>)funcTable[18])(index, size, type, stride);
+			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribLType, uint, void>)funcTable[18])(index, size, type, stride);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribLType, int, void>)funcTable[18])(index, size, type, stride);
+			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribLType, uint, void>)funcTable[18])(index, size, type, stride);
 			#endif
 		}
 
@@ -612,7 +612,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_attrib_integer_64bit</remarks>
-		public void VertexAttribLFormatNV(uint index, int size, GLVertexAttribLType type, int stride)
+		public void VertexAttribLFormatNV(uint index, int size, GLVertexAttribLType type, uint stride)
 		{
 			VertexAttribLFormatNVNative(index, size, type, stride);
 		}

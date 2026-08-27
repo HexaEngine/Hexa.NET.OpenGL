@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.NV
 	public unsafe partial class GLNVXProgressFence
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ClientWaitSemaphoreui64NVXNative(int fenceObjectCount, uint* semaphoreArray, ulong* fenceValueArray)
+		internal void ClientWaitSemaphoreui64NVXNative(uint fenceObjectCount, uint* semaphoreArray, ulong* fenceValueArray)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, ulong*, void>)funcTable[0])(fenceObjectCount, semaphoreArray, fenceValueArray);
+			((delegate* unmanaged[Cdecl]<uint, uint*, ulong*, void>)funcTable[0])(fenceObjectCount, semaphoreArray, fenceValueArray);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, nint, void>)funcTable[0])(fenceObjectCount, (nint)semaphoreArray, (nint)fenceValueArray);
+			((delegate* unmanaged[Cdecl]<uint, nint, nint, void>)funcTable[0])(fenceObjectCount, (nint)semaphoreArray, (nint)fenceValueArray);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NVX_progress_fence</remarks>
-		public void ClientWaitSemaphoreui64NVX(int fenceObjectCount, uint* semaphoreArray, ulong* fenceValueArray)
+		public void ClientWaitSemaphoreui64NVX(uint fenceObjectCount, uint* semaphoreArray, ulong* fenceValueArray)
 		{
 			ClientWaitSemaphoreui64NVXNative(fenceObjectCount, semaphoreArray, fenceValueArray);
 		}
@@ -39,7 +39,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NVX_progress_fence</remarks>
-		public void ClientWaitSemaphoreui64NVX(int fenceObjectCount, Span<uint> semaphoreArray, ulong* fenceValueArray)
+		public void ClientWaitSemaphoreui64NVX(uint fenceObjectCount, Span<uint> semaphoreArray, ulong* fenceValueArray)
 		{
 			fixed (uint* psemaphoreArray0 = semaphoreArray)
 			{
@@ -51,7 +51,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NVX_progress_fence</remarks>
-		public void ClientWaitSemaphoreui64NVX(int fenceObjectCount, ref uint semaphoreArray, ulong* fenceValueArray)
+		public void ClientWaitSemaphoreui64NVX(uint fenceObjectCount, ref uint semaphoreArray, ulong* fenceValueArray)
 		{
 			fixed (uint* psemaphoreArray0 = &semaphoreArray)
 			{
@@ -63,7 +63,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NVX_progress_fence</remarks>
-		public void ClientWaitSemaphoreui64NVX(int fenceObjectCount, uint* semaphoreArray, Span<ulong> fenceValueArray)
+		public void ClientWaitSemaphoreui64NVX(uint fenceObjectCount, uint* semaphoreArray, Span<ulong> fenceValueArray)
 		{
 			fixed (ulong* pfenceValueArray0 = fenceValueArray)
 			{
@@ -75,7 +75,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NVX_progress_fence</remarks>
-		public void ClientWaitSemaphoreui64NVX(int fenceObjectCount, uint* semaphoreArray, ref ulong fenceValueArray)
+		public void ClientWaitSemaphoreui64NVX(uint fenceObjectCount, uint* semaphoreArray, ref ulong fenceValueArray)
 		{
 			fixed (ulong* pfenceValueArray0 = &fenceValueArray)
 			{
@@ -87,7 +87,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NVX_progress_fence</remarks>
-		public void ClientWaitSemaphoreui64NVX(int fenceObjectCount, Span<uint> semaphoreArray, Span<ulong> fenceValueArray)
+		public void ClientWaitSemaphoreui64NVX(uint fenceObjectCount, Span<uint> semaphoreArray, Span<ulong> fenceValueArray)
 		{
 			fixed (uint* psemaphoreArray0 = semaphoreArray)
 			{
@@ -102,7 +102,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NVX_progress_fence</remarks>
-		public void ClientWaitSemaphoreui64NVX(int fenceObjectCount, ref uint semaphoreArray, ref ulong fenceValueArray)
+		public void ClientWaitSemaphoreui64NVX(uint fenceObjectCount, ref uint semaphoreArray, ref ulong fenceValueArray)
 		{
 			fixed (uint* psemaphoreArray0 = &semaphoreArray)
 			{
@@ -134,12 +134,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void SignalSemaphoreui64NVXNative(uint signalGpu, int fenceObjectCount, uint* semaphoreArray, ulong* fenceValueArray)
+		internal void SignalSemaphoreui64NVXNative(uint signalGpu, uint fenceObjectCount, uint* semaphoreArray, ulong* fenceValueArray)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, uint*, ulong*, void>)funcTable[2])(signalGpu, fenceObjectCount, semaphoreArray, fenceValueArray);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint*, ulong*, void>)funcTable[2])(signalGpu, fenceObjectCount, semaphoreArray, fenceValueArray);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, nint, void>)funcTable[2])(signalGpu, fenceObjectCount, (nint)semaphoreArray, (nint)fenceValueArray);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, void>)funcTable[2])(signalGpu, fenceObjectCount, (nint)semaphoreArray, (nint)fenceValueArray);
 			#endif
 		}
 
@@ -147,7 +147,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NVX_progress_fence</remarks>
-		public void SignalSemaphoreui64NVX(uint signalGpu, int fenceObjectCount, uint* semaphoreArray, ulong* fenceValueArray)
+		public void SignalSemaphoreui64NVX(uint signalGpu, uint fenceObjectCount, uint* semaphoreArray, ulong* fenceValueArray)
 		{
 			SignalSemaphoreui64NVXNative(signalGpu, fenceObjectCount, semaphoreArray, fenceValueArray);
 		}
@@ -156,7 +156,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NVX_progress_fence</remarks>
-		public void SignalSemaphoreui64NVX(uint signalGpu, int fenceObjectCount, Span<uint> semaphoreArray, ulong* fenceValueArray)
+		public void SignalSemaphoreui64NVX(uint signalGpu, uint fenceObjectCount, Span<uint> semaphoreArray, ulong* fenceValueArray)
 		{
 			fixed (uint* psemaphoreArray0 = semaphoreArray)
 			{
@@ -168,7 +168,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NVX_progress_fence</remarks>
-		public void SignalSemaphoreui64NVX(uint signalGpu, int fenceObjectCount, ref uint semaphoreArray, ulong* fenceValueArray)
+		public void SignalSemaphoreui64NVX(uint signalGpu, uint fenceObjectCount, ref uint semaphoreArray, ulong* fenceValueArray)
 		{
 			fixed (uint* psemaphoreArray0 = &semaphoreArray)
 			{
@@ -180,7 +180,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NVX_progress_fence</remarks>
-		public void SignalSemaphoreui64NVX(uint signalGpu, int fenceObjectCount, uint* semaphoreArray, Span<ulong> fenceValueArray)
+		public void SignalSemaphoreui64NVX(uint signalGpu, uint fenceObjectCount, uint* semaphoreArray, Span<ulong> fenceValueArray)
 		{
 			fixed (ulong* pfenceValueArray0 = fenceValueArray)
 			{
@@ -192,7 +192,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NVX_progress_fence</remarks>
-		public void SignalSemaphoreui64NVX(uint signalGpu, int fenceObjectCount, uint* semaphoreArray, ref ulong fenceValueArray)
+		public void SignalSemaphoreui64NVX(uint signalGpu, uint fenceObjectCount, uint* semaphoreArray, ref ulong fenceValueArray)
 		{
 			fixed (ulong* pfenceValueArray0 = &fenceValueArray)
 			{
@@ -204,7 +204,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NVX_progress_fence</remarks>
-		public void SignalSemaphoreui64NVX(uint signalGpu, int fenceObjectCount, Span<uint> semaphoreArray, Span<ulong> fenceValueArray)
+		public void SignalSemaphoreui64NVX(uint signalGpu, uint fenceObjectCount, Span<uint> semaphoreArray, Span<ulong> fenceValueArray)
 		{
 			fixed (uint* psemaphoreArray0 = semaphoreArray)
 			{
@@ -219,7 +219,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NVX_progress_fence</remarks>
-		public void SignalSemaphoreui64NVX(uint signalGpu, int fenceObjectCount, ref uint semaphoreArray, ref ulong fenceValueArray)
+		public void SignalSemaphoreui64NVX(uint signalGpu, uint fenceObjectCount, ref uint semaphoreArray, ref ulong fenceValueArray)
 		{
 			fixed (uint* psemaphoreArray0 = &semaphoreArray)
 			{
@@ -231,12 +231,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void WaitSemaphoreui64NVXNative(uint waitGpu, int fenceObjectCount, uint* semaphoreArray, ulong* fenceValueArray)
+		internal void WaitSemaphoreui64NVXNative(uint waitGpu, uint fenceObjectCount, uint* semaphoreArray, ulong* fenceValueArray)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, uint*, ulong*, void>)funcTable[3])(waitGpu, fenceObjectCount, semaphoreArray, fenceValueArray);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint*, ulong*, void>)funcTable[3])(waitGpu, fenceObjectCount, semaphoreArray, fenceValueArray);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, nint, void>)funcTable[3])(waitGpu, fenceObjectCount, (nint)semaphoreArray, (nint)fenceValueArray);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, void>)funcTable[3])(waitGpu, fenceObjectCount, (nint)semaphoreArray, (nint)fenceValueArray);
 			#endif
 		}
 
@@ -244,7 +244,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NVX_progress_fence</remarks>
-		public void WaitSemaphoreui64NVX(uint waitGpu, int fenceObjectCount, uint* semaphoreArray, ulong* fenceValueArray)
+		public void WaitSemaphoreui64NVX(uint waitGpu, uint fenceObjectCount, uint* semaphoreArray, ulong* fenceValueArray)
 		{
 			WaitSemaphoreui64NVXNative(waitGpu, fenceObjectCount, semaphoreArray, fenceValueArray);
 		}
@@ -253,7 +253,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NVX_progress_fence</remarks>
-		public void WaitSemaphoreui64NVX(uint waitGpu, int fenceObjectCount, Span<uint> semaphoreArray, ulong* fenceValueArray)
+		public void WaitSemaphoreui64NVX(uint waitGpu, uint fenceObjectCount, Span<uint> semaphoreArray, ulong* fenceValueArray)
 		{
 			fixed (uint* psemaphoreArray0 = semaphoreArray)
 			{
@@ -265,7 +265,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NVX_progress_fence</remarks>
-		public void WaitSemaphoreui64NVX(uint waitGpu, int fenceObjectCount, ref uint semaphoreArray, ulong* fenceValueArray)
+		public void WaitSemaphoreui64NVX(uint waitGpu, uint fenceObjectCount, ref uint semaphoreArray, ulong* fenceValueArray)
 		{
 			fixed (uint* psemaphoreArray0 = &semaphoreArray)
 			{
@@ -277,7 +277,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NVX_progress_fence</remarks>
-		public void WaitSemaphoreui64NVX(uint waitGpu, int fenceObjectCount, uint* semaphoreArray, Span<ulong> fenceValueArray)
+		public void WaitSemaphoreui64NVX(uint waitGpu, uint fenceObjectCount, uint* semaphoreArray, Span<ulong> fenceValueArray)
 		{
 			fixed (ulong* pfenceValueArray0 = fenceValueArray)
 			{
@@ -289,7 +289,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NVX_progress_fence</remarks>
-		public void WaitSemaphoreui64NVX(uint waitGpu, int fenceObjectCount, uint* semaphoreArray, ref ulong fenceValueArray)
+		public void WaitSemaphoreui64NVX(uint waitGpu, uint fenceObjectCount, uint* semaphoreArray, ref ulong fenceValueArray)
 		{
 			fixed (ulong* pfenceValueArray0 = &fenceValueArray)
 			{
@@ -301,7 +301,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NVX_progress_fence</remarks>
-		public void WaitSemaphoreui64NVX(uint waitGpu, int fenceObjectCount, Span<uint> semaphoreArray, Span<ulong> fenceValueArray)
+		public void WaitSemaphoreui64NVX(uint waitGpu, uint fenceObjectCount, Span<uint> semaphoreArray, Span<ulong> fenceValueArray)
 		{
 			fixed (uint* psemaphoreArray0 = semaphoreArray)
 			{
@@ -316,7 +316,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NVX_progress_fence</remarks>
-		public void WaitSemaphoreui64NVX(uint waitGpu, int fenceObjectCount, ref uint semaphoreArray, ref ulong fenceValueArray)
+		public void WaitSemaphoreui64NVX(uint waitGpu, uint fenceObjectCount, ref uint semaphoreArray, ref ulong fenceValueArray)
 		{
 			fixed (uint* psemaphoreArray0 = &semaphoreArray)
 			{

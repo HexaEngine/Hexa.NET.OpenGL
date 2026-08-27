@@ -96,12 +96,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ClearNamedBufferSubDataEXTNative(uint buffer, GLSizedInternalFormat internalformat, nint offset, nint size, GLPixelFormat format, GLPixelType type, void* data)
+		internal void ClearNamedBufferSubDataEXTNative(uint buffer, GLSizedInternalFormat internalformat, nuint offset, nuint size, GLPixelFormat format, GLPixelType type, void* data)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLSizedInternalFormat, nint, nint, GLPixelFormat, GLPixelType, void*, void>)funcTable[3])(buffer, internalformat, offset, size, format, type, data);
+			((delegate* unmanaged[Cdecl]<uint, GLSizedInternalFormat, nuint, nuint, GLPixelFormat, GLPixelType, void*, void>)funcTable[3])(buffer, internalformat, offset, size, format, type, data);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLSizedInternalFormat, nint, nint, GLPixelFormat, GLPixelType, nint, void>)funcTable[3])(buffer, internalformat, offset, size, format, type, (nint)data);
+			((delegate* unmanaged[Cdecl]<uint, GLSizedInternalFormat, nuint, nuint, GLPixelFormat, GLPixelType, nint, void>)funcTable[3])(buffer, internalformat, offset, size, format, type, (nint)data);
 			#endif
 		}
 
@@ -109,7 +109,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ClearNamedBufferSubDataEXT(uint buffer, GLSizedInternalFormat internalformat, nint offset, nint size, GLPixelFormat format, GLPixelType type, void* data)
+		public void ClearNamedBufferSubDataEXT(uint buffer, GLSizedInternalFormat internalformat, nuint offset, nuint size, GLPixelFormat format, GLPixelType type, void* data)
 		{
 			ClearNamedBufferSubDataEXTNative(buffer, internalformat, offset, size, format, type, data);
 		}
@@ -118,7 +118,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ClearNamedBufferSubDataEXT(uint buffer, GLSizedInternalFormat internalformat, nint offset, nint size, GLPixelFormat format, GLPixelType type, nint data)
+		public void ClearNamedBufferSubDataEXT(uint buffer, GLSizedInternalFormat internalformat, nuint offset, nuint size, GLPixelFormat format, GLPixelType type, nint data)
 		{
 			ClearNamedBufferSubDataEXTNative(buffer, internalformat, offset, size, format, type, (void*)data);
 		}
@@ -127,7 +127,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void ClearNamedBufferSubDataEXT<TData>(uint buffer, GLSizedInternalFormat internalformat, nint offset, nint size, GLPixelFormat format, GLPixelType type, Span<TData> data) where TData : unmanaged
+		public void ClearNamedBufferSubDataEXT<TData>(uint buffer, GLSizedInternalFormat internalformat, nuint offset, nuint size, GLPixelFormat format, GLPixelType type, Span<TData> data) where TData : unmanaged
 		{
 			fixed (TData* pdata0 = data)
 			{
@@ -155,12 +155,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CompressedMultiTexImage1DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int border, int imageSize, void* bits)
+		internal void CompressedMultiTexImage1DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, int border, uint imageSize, void* bits)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, int, int, int, void*, void>)funcTable[5])(texunit, target, level, internalformat, width, border, imageSize, bits);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, uint, int, uint, void*, void>)funcTable[5])(texunit, target, level, internalformat, width, border, imageSize, bits);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, int, int, int, nint, void>)funcTable[5])(texunit, target, level, internalformat, width, border, imageSize, (nint)bits);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, uint, int, uint, nint, void>)funcTable[5])(texunit, target, level, internalformat, width, border, imageSize, (nint)bits);
 			#endif
 		}
 
@@ -168,7 +168,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedMultiTexImage1DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int border, int imageSize, void* bits)
+		public void CompressedMultiTexImage1DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, int border, uint imageSize, void* bits)
 		{
 			CompressedMultiTexImage1DEXTNative(texunit, target, level, internalformat, width, border, imageSize, bits);
 		}
@@ -177,7 +177,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedMultiTexImage1DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int border, int imageSize, nint bits)
+		public void CompressedMultiTexImage1DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, int border, uint imageSize, nint bits)
 		{
 			CompressedMultiTexImage1DEXTNative(texunit, target, level, internalformat, width, border, imageSize, (void*)bits);
 		}
@@ -186,7 +186,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedMultiTexImage1DEXT<TBits>(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int border, int imageSize, Span<TBits> bits) where TBits : unmanaged
+		public void CompressedMultiTexImage1DEXT<TBits>(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, int border, uint imageSize, Span<TBits> bits) where TBits : unmanaged
 		{
 			fixed (TBits* pbits0 = bits)
 			{
@@ -195,12 +195,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CompressedMultiTexImage2DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int border, int imageSize, void* bits)
+		internal void CompressedMultiTexImage2DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, int border, uint imageSize, void* bits)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, int, int, int, int, void*, void>)funcTable[6])(texunit, target, level, internalformat, width, height, border, imageSize, bits);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, uint, uint, int, uint, void*, void>)funcTable[6])(texunit, target, level, internalformat, width, height, border, imageSize, bits);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, int, int, int, int, nint, void>)funcTable[6])(texunit, target, level, internalformat, width, height, border, imageSize, (nint)bits);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, uint, uint, int, uint, nint, void>)funcTable[6])(texunit, target, level, internalformat, width, height, border, imageSize, (nint)bits);
 			#endif
 		}
 
@@ -208,7 +208,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedMultiTexImage2DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int border, int imageSize, void* bits)
+		public void CompressedMultiTexImage2DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, int border, uint imageSize, void* bits)
 		{
 			CompressedMultiTexImage2DEXTNative(texunit, target, level, internalformat, width, height, border, imageSize, bits);
 		}
@@ -217,7 +217,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedMultiTexImage2DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int border, int imageSize, nint bits)
+		public void CompressedMultiTexImage2DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, int border, uint imageSize, nint bits)
 		{
 			CompressedMultiTexImage2DEXTNative(texunit, target, level, internalformat, width, height, border, imageSize, (void*)bits);
 		}
@@ -226,7 +226,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedMultiTexImage2DEXT<TBits>(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int border, int imageSize, Span<TBits> bits) where TBits : unmanaged
+		public void CompressedMultiTexImage2DEXT<TBits>(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, int border, uint imageSize, Span<TBits> bits) where TBits : unmanaged
 		{
 			fixed (TBits* pbits0 = bits)
 			{
@@ -235,12 +235,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CompressedMultiTexImage3DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int depth, int border, int imageSize, void* bits)
+		internal void CompressedMultiTexImage3DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, uint depth, int border, uint imageSize, void* bits)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, int, int, int, int, int, void*, void>)funcTable[7])(texunit, target, level, internalformat, width, height, depth, border, imageSize, bits);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, uint, uint, uint, int, uint, void*, void>)funcTable[7])(texunit, target, level, internalformat, width, height, depth, border, imageSize, bits);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, int, int, int, int, int, nint, void>)funcTable[7])(texunit, target, level, internalformat, width, height, depth, border, imageSize, (nint)bits);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, uint, uint, uint, int, uint, nint, void>)funcTable[7])(texunit, target, level, internalformat, width, height, depth, border, imageSize, (nint)bits);
 			#endif
 		}
 
@@ -248,7 +248,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedMultiTexImage3DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int depth, int border, int imageSize, void* bits)
+		public void CompressedMultiTexImage3DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, uint depth, int border, uint imageSize, void* bits)
 		{
 			CompressedMultiTexImage3DEXTNative(texunit, target, level, internalformat, width, height, depth, border, imageSize, bits);
 		}
@@ -257,7 +257,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedMultiTexImage3DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int depth, int border, int imageSize, nint bits)
+		public void CompressedMultiTexImage3DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, uint depth, int border, uint imageSize, nint bits)
 		{
 			CompressedMultiTexImage3DEXTNative(texunit, target, level, internalformat, width, height, depth, border, imageSize, (void*)bits);
 		}
@@ -266,7 +266,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedMultiTexImage3DEXT<TBits>(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int depth, int border, int imageSize, Span<TBits> bits) where TBits : unmanaged
+		public void CompressedMultiTexImage3DEXT<TBits>(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, uint depth, int border, uint imageSize, Span<TBits> bits) where TBits : unmanaged
 		{
 			fixed (TBits* pbits0 = bits)
 			{
@@ -275,12 +275,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CompressedMultiTexSubImage1DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int width, GLInternalFormat format, int imageSize, void* bits)
+		internal void CompressedMultiTexSubImage1DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, uint width, GLInternalFormat format, uint imageSize, void* bits)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, GLInternalFormat, int, void*, void>)funcTable[8])(texunit, target, level, xoffset, width, format, imageSize, bits);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, uint, GLInternalFormat, uint, void*, void>)funcTable[8])(texunit, target, level, xoffset, width, format, imageSize, bits);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, GLInternalFormat, int, nint, void>)funcTable[8])(texunit, target, level, xoffset, width, format, imageSize, (nint)bits);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, uint, GLInternalFormat, uint, nint, void>)funcTable[8])(texunit, target, level, xoffset, width, format, imageSize, (nint)bits);
 			#endif
 		}
 
@@ -288,7 +288,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedMultiTexSubImage1DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int width, GLInternalFormat format, int imageSize, void* bits)
+		public void CompressedMultiTexSubImage1DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, uint width, GLInternalFormat format, uint imageSize, void* bits)
 		{
 			CompressedMultiTexSubImage1DEXTNative(texunit, target, level, xoffset, width, format, imageSize, bits);
 		}
@@ -297,7 +297,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedMultiTexSubImage1DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int width, GLInternalFormat format, int imageSize, nint bits)
+		public void CompressedMultiTexSubImage1DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, uint width, GLInternalFormat format, uint imageSize, nint bits)
 		{
 			CompressedMultiTexSubImage1DEXTNative(texunit, target, level, xoffset, width, format, imageSize, (void*)bits);
 		}
@@ -306,7 +306,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedMultiTexSubImage1DEXT<TBits>(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int width, GLInternalFormat format, int imageSize, Span<TBits> bits) where TBits : unmanaged
+		public void CompressedMultiTexSubImage1DEXT<TBits>(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, uint width, GLInternalFormat format, uint imageSize, Span<TBits> bits) where TBits : unmanaged
 		{
 			fixed (TBits* pbits0 = bits)
 			{
@@ -315,12 +315,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CompressedMultiTexSubImage2DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int width, int height, GLInternalFormat format, int imageSize, void* bits)
+		internal void CompressedMultiTexSubImage2DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, uint width, uint height, GLInternalFormat format, uint imageSize, void* bits)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, int, int, GLInternalFormat, int, void*, void>)funcTable[9])(texunit, target, level, xoffset, yoffset, width, height, format, imageSize, bits);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, uint, uint, GLInternalFormat, uint, void*, void>)funcTable[9])(texunit, target, level, xoffset, yoffset, width, height, format, imageSize, bits);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, int, int, GLInternalFormat, int, nint, void>)funcTable[9])(texunit, target, level, xoffset, yoffset, width, height, format, imageSize, (nint)bits);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, uint, uint, GLInternalFormat, uint, nint, void>)funcTable[9])(texunit, target, level, xoffset, yoffset, width, height, format, imageSize, (nint)bits);
 			#endif
 		}
 
@@ -328,7 +328,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedMultiTexSubImage2DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int width, int height, GLInternalFormat format, int imageSize, void* bits)
+		public void CompressedMultiTexSubImage2DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, uint width, uint height, GLInternalFormat format, uint imageSize, void* bits)
 		{
 			CompressedMultiTexSubImage2DEXTNative(texunit, target, level, xoffset, yoffset, width, height, format, imageSize, bits);
 		}
@@ -337,7 +337,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedMultiTexSubImage2DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int width, int height, GLInternalFormat format, int imageSize, nint bits)
+		public void CompressedMultiTexSubImage2DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, uint width, uint height, GLInternalFormat format, uint imageSize, nint bits)
 		{
 			CompressedMultiTexSubImage2DEXTNative(texunit, target, level, xoffset, yoffset, width, height, format, imageSize, (void*)bits);
 		}
@@ -346,7 +346,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedMultiTexSubImage2DEXT<TBits>(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int width, int height, GLInternalFormat format, int imageSize, Span<TBits> bits) where TBits : unmanaged
+		public void CompressedMultiTexSubImage2DEXT<TBits>(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, uint width, uint height, GLInternalFormat format, uint imageSize, Span<TBits> bits) where TBits : unmanaged
 		{
 			fixed (TBits* pbits0 = bits)
 			{
@@ -355,12 +355,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CompressedMultiTexSubImage3DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, GLInternalFormat format, int imageSize, void* bits)
+		internal void CompressedMultiTexSubImage3DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, GLInternalFormat format, uint imageSize, void* bits)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, int, int, int, int, GLInternalFormat, int, void*, void>)funcTable[10])(texunit, target, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, bits);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, int, uint, uint, uint, GLInternalFormat, uint, void*, void>)funcTable[10])(texunit, target, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, bits);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, int, int, int, int, GLInternalFormat, int, nint, void>)funcTable[10])(texunit, target, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, (nint)bits);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, int, uint, uint, uint, GLInternalFormat, uint, nint, void>)funcTable[10])(texunit, target, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, (nint)bits);
 			#endif
 		}
 
@@ -368,7 +368,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedMultiTexSubImage3DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, GLInternalFormat format, int imageSize, void* bits)
+		public void CompressedMultiTexSubImage3DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, GLInternalFormat format, uint imageSize, void* bits)
 		{
 			CompressedMultiTexSubImage3DEXTNative(texunit, target, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, bits);
 		}
@@ -377,7 +377,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedMultiTexSubImage3DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, GLInternalFormat format, int imageSize, nint bits)
+		public void CompressedMultiTexSubImage3DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, GLInternalFormat format, uint imageSize, nint bits)
 		{
 			CompressedMultiTexSubImage3DEXTNative(texunit, target, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, (void*)bits);
 		}
@@ -386,7 +386,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedMultiTexSubImage3DEXT<TBits>(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, GLInternalFormat format, int imageSize, Span<TBits> bits) where TBits : unmanaged
+		public void CompressedMultiTexSubImage3DEXT<TBits>(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, GLInternalFormat format, uint imageSize, Span<TBits> bits) where TBits : unmanaged
 		{
 			fixed (TBits* pbits0 = bits)
 			{
@@ -395,12 +395,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CompressedTextureImage1DEXTNative(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int border, int imageSize, void* bits)
+		internal void CompressedTextureImage1DEXTNative(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, int border, uint imageSize, void* bits)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, int, int, int, void*, void>)funcTable[11])(texture, target, level, internalformat, width, border, imageSize, bits);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, uint, int, uint, void*, void>)funcTable[11])(texture, target, level, internalformat, width, border, imageSize, bits);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, int, int, int, nint, void>)funcTable[11])(texture, target, level, internalformat, width, border, imageSize, (nint)bits);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, uint, int, uint, nint, void>)funcTable[11])(texture, target, level, internalformat, width, border, imageSize, (nint)bits);
 			#endif
 		}
 
@@ -408,7 +408,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedTextureImage1DEXT(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int border, int imageSize, void* bits)
+		public void CompressedTextureImage1DEXT(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, int border, uint imageSize, void* bits)
 		{
 			CompressedTextureImage1DEXTNative(texture, target, level, internalformat, width, border, imageSize, bits);
 		}
@@ -417,7 +417,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedTextureImage1DEXT(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int border, int imageSize, nint bits)
+		public void CompressedTextureImage1DEXT(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, int border, uint imageSize, nint bits)
 		{
 			CompressedTextureImage1DEXTNative(texture, target, level, internalformat, width, border, imageSize, (void*)bits);
 		}
@@ -426,7 +426,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedTextureImage1DEXT<TBits>(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int border, int imageSize, Span<TBits> bits) where TBits : unmanaged
+		public void CompressedTextureImage1DEXT<TBits>(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, int border, uint imageSize, Span<TBits> bits) where TBits : unmanaged
 		{
 			fixed (TBits* pbits0 = bits)
 			{
@@ -435,12 +435,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CompressedTextureImage2DEXTNative(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int border, int imageSize, void* bits)
+		internal void CompressedTextureImage2DEXTNative(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, int border, uint imageSize, void* bits)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, int, int, int, int, void*, void>)funcTable[12])(texture, target, level, internalformat, width, height, border, imageSize, bits);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, uint, uint, int, uint, void*, void>)funcTable[12])(texture, target, level, internalformat, width, height, border, imageSize, bits);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, int, int, int, int, nint, void>)funcTable[12])(texture, target, level, internalformat, width, height, border, imageSize, (nint)bits);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, uint, uint, int, uint, nint, void>)funcTable[12])(texture, target, level, internalformat, width, height, border, imageSize, (nint)bits);
 			#endif
 		}
 
@@ -448,7 +448,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedTextureImage2DEXT(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int border, int imageSize, void* bits)
+		public void CompressedTextureImage2DEXT(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, int border, uint imageSize, void* bits)
 		{
 			CompressedTextureImage2DEXTNative(texture, target, level, internalformat, width, height, border, imageSize, bits);
 		}
@@ -457,7 +457,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedTextureImage2DEXT(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int border, int imageSize, nint bits)
+		public void CompressedTextureImage2DEXT(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, int border, uint imageSize, nint bits)
 		{
 			CompressedTextureImage2DEXTNative(texture, target, level, internalformat, width, height, border, imageSize, (void*)bits);
 		}
@@ -466,7 +466,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedTextureImage2DEXT<TBits>(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int border, int imageSize, Span<TBits> bits) where TBits : unmanaged
+		public void CompressedTextureImage2DEXT<TBits>(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, int border, uint imageSize, Span<TBits> bits) where TBits : unmanaged
 		{
 			fixed (TBits* pbits0 = bits)
 			{
@@ -475,12 +475,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CompressedTextureImage3DEXTNative(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int depth, int border, int imageSize, void* bits)
+		internal void CompressedTextureImage3DEXTNative(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, uint depth, int border, uint imageSize, void* bits)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, int, int, int, int, int, void*, void>)funcTable[13])(texture, target, level, internalformat, width, height, depth, border, imageSize, bits);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, uint, uint, uint, int, uint, void*, void>)funcTable[13])(texture, target, level, internalformat, width, height, depth, border, imageSize, bits);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, int, int, int, int, int, nint, void>)funcTable[13])(texture, target, level, internalformat, width, height, depth, border, imageSize, (nint)bits);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, uint, uint, uint, int, uint, nint, void>)funcTable[13])(texture, target, level, internalformat, width, height, depth, border, imageSize, (nint)bits);
 			#endif
 		}
 
@@ -488,7 +488,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedTextureImage3DEXT(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int depth, int border, int imageSize, void* bits)
+		public void CompressedTextureImage3DEXT(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, uint depth, int border, uint imageSize, void* bits)
 		{
 			CompressedTextureImage3DEXTNative(texture, target, level, internalformat, width, height, depth, border, imageSize, bits);
 		}
@@ -497,7 +497,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedTextureImage3DEXT(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int depth, int border, int imageSize, nint bits)
+		public void CompressedTextureImage3DEXT(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, uint depth, int border, uint imageSize, nint bits)
 		{
 			CompressedTextureImage3DEXTNative(texture, target, level, internalformat, width, height, depth, border, imageSize, (void*)bits);
 		}
@@ -506,7 +506,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedTextureImage3DEXT<TBits>(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int depth, int border, int imageSize, Span<TBits> bits) where TBits : unmanaged
+		public void CompressedTextureImage3DEXT<TBits>(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, uint depth, int border, uint imageSize, Span<TBits> bits) where TBits : unmanaged
 		{
 			fixed (TBits* pbits0 = bits)
 			{
@@ -515,12 +515,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CompressedTextureSubImage1DEXTNative(uint texture, GLTextureTarget target, int level, int xoffset, int width, GLInternalFormat format, int imageSize, void* bits)
+		internal void CompressedTextureSubImage1DEXTNative(uint texture, GLTextureTarget target, int level, int xoffset, uint width, GLInternalFormat format, uint imageSize, void* bits)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, GLInternalFormat, int, void*, void>)funcTable[14])(texture, target, level, xoffset, width, format, imageSize, bits);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, uint, GLInternalFormat, uint, void*, void>)funcTable[14])(texture, target, level, xoffset, width, format, imageSize, bits);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, GLInternalFormat, int, nint, void>)funcTable[14])(texture, target, level, xoffset, width, format, imageSize, (nint)bits);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, uint, GLInternalFormat, uint, nint, void>)funcTable[14])(texture, target, level, xoffset, width, format, imageSize, (nint)bits);
 			#endif
 		}
 
@@ -528,7 +528,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedTextureSubImage1DEXT(uint texture, GLTextureTarget target, int level, int xoffset, int width, GLInternalFormat format, int imageSize, void* bits)
+		public void CompressedTextureSubImage1DEXT(uint texture, GLTextureTarget target, int level, int xoffset, uint width, GLInternalFormat format, uint imageSize, void* bits)
 		{
 			CompressedTextureSubImage1DEXTNative(texture, target, level, xoffset, width, format, imageSize, bits);
 		}
@@ -537,7 +537,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedTextureSubImage1DEXT(uint texture, GLTextureTarget target, int level, int xoffset, int width, GLInternalFormat format, int imageSize, nint bits)
+		public void CompressedTextureSubImage1DEXT(uint texture, GLTextureTarget target, int level, int xoffset, uint width, GLInternalFormat format, uint imageSize, nint bits)
 		{
 			CompressedTextureSubImage1DEXTNative(texture, target, level, xoffset, width, format, imageSize, (void*)bits);
 		}
@@ -546,7 +546,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedTextureSubImage1DEXT<TBits>(uint texture, GLTextureTarget target, int level, int xoffset, int width, GLInternalFormat format, int imageSize, Span<TBits> bits) where TBits : unmanaged
+		public void CompressedTextureSubImage1DEXT<TBits>(uint texture, GLTextureTarget target, int level, int xoffset, uint width, GLInternalFormat format, uint imageSize, Span<TBits> bits) where TBits : unmanaged
 		{
 			fixed (TBits* pbits0 = bits)
 			{
@@ -555,12 +555,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CompressedTextureSubImage2DEXTNative(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int width, int height, GLInternalFormat format, int imageSize, void* bits)
+		internal void CompressedTextureSubImage2DEXTNative(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, uint width, uint height, GLInternalFormat format, uint imageSize, void* bits)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, int, int, GLInternalFormat, int, void*, void>)funcTable[15])(texture, target, level, xoffset, yoffset, width, height, format, imageSize, bits);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, uint, uint, GLInternalFormat, uint, void*, void>)funcTable[15])(texture, target, level, xoffset, yoffset, width, height, format, imageSize, bits);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, int, int, GLInternalFormat, int, nint, void>)funcTable[15])(texture, target, level, xoffset, yoffset, width, height, format, imageSize, (nint)bits);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, uint, uint, GLInternalFormat, uint, nint, void>)funcTable[15])(texture, target, level, xoffset, yoffset, width, height, format, imageSize, (nint)bits);
 			#endif
 		}
 
@@ -568,7 +568,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedTextureSubImage2DEXT(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int width, int height, GLInternalFormat format, int imageSize, void* bits)
+		public void CompressedTextureSubImage2DEXT(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, uint width, uint height, GLInternalFormat format, uint imageSize, void* bits)
 		{
 			CompressedTextureSubImage2DEXTNative(texture, target, level, xoffset, yoffset, width, height, format, imageSize, bits);
 		}
@@ -577,7 +577,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedTextureSubImage2DEXT(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int width, int height, GLInternalFormat format, int imageSize, nint bits)
+		public void CompressedTextureSubImage2DEXT(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, uint width, uint height, GLInternalFormat format, uint imageSize, nint bits)
 		{
 			CompressedTextureSubImage2DEXTNative(texture, target, level, xoffset, yoffset, width, height, format, imageSize, (void*)bits);
 		}
@@ -586,7 +586,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedTextureSubImage2DEXT<TBits>(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int width, int height, GLInternalFormat format, int imageSize, Span<TBits> bits) where TBits : unmanaged
+		public void CompressedTextureSubImage2DEXT<TBits>(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, uint width, uint height, GLInternalFormat format, uint imageSize, Span<TBits> bits) where TBits : unmanaged
 		{
 			fixed (TBits* pbits0 = bits)
 			{
@@ -595,12 +595,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CompressedTextureSubImage3DEXTNative(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, GLInternalFormat format, int imageSize, void* bits)
+		internal void CompressedTextureSubImage3DEXTNative(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, GLInternalFormat format, uint imageSize, void* bits)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, int, int, int, int, GLInternalFormat, int, void*, void>)funcTable[16])(texture, target, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, bits);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, int, uint, uint, uint, GLInternalFormat, uint, void*, void>)funcTable[16])(texture, target, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, bits);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, int, int, int, int, GLInternalFormat, int, nint, void>)funcTable[16])(texture, target, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, (nint)bits);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, int, uint, uint, uint, GLInternalFormat, uint, nint, void>)funcTable[16])(texture, target, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, (nint)bits);
 			#endif
 		}
 
@@ -608,7 +608,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedTextureSubImage3DEXT(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, GLInternalFormat format, int imageSize, void* bits)
+		public void CompressedTextureSubImage3DEXT(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, GLInternalFormat format, uint imageSize, void* bits)
 		{
 			CompressedTextureSubImage3DEXTNative(texture, target, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, bits);
 		}
@@ -617,7 +617,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedTextureSubImage3DEXT(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, GLInternalFormat format, int imageSize, nint bits)
+		public void CompressedTextureSubImage3DEXT(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, GLInternalFormat format, uint imageSize, nint bits)
 		{
 			CompressedTextureSubImage3DEXTNative(texture, target, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, (void*)bits);
 		}
@@ -626,7 +626,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CompressedTextureSubImage3DEXT<TBits>(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, GLInternalFormat format, int imageSize, Span<TBits> bits) where TBits : unmanaged
+		public void CompressedTextureSubImage3DEXT<TBits>(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, GLInternalFormat format, uint imageSize, Span<TBits> bits) where TBits : unmanaged
 		{
 			fixed (TBits* pbits0 = bits)
 			{
@@ -635,12 +635,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CopyMultiTexImage1DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int x, int y, int width, int border)
+		internal void CopyMultiTexImage1DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int x, int y, uint width, int border)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, int, int, int, int, void>)funcTable[17])(texunit, target, level, internalformat, x, y, width, border);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, int, int, uint, int, void>)funcTable[17])(texunit, target, level, internalformat, x, y, width, border);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, int, int, int, int, void>)funcTable[17])(texunit, target, level, internalformat, x, y, width, border);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, int, int, uint, int, void>)funcTable[17])(texunit, target, level, internalformat, x, y, width, border);
 			#endif
 		}
 
@@ -648,18 +648,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CopyMultiTexImage1DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int x, int y, int width, int border)
+		public void CopyMultiTexImage1DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int x, int y, uint width, int border)
 		{
 			CopyMultiTexImage1DEXTNative(texunit, target, level, internalformat, x, y, width, border);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CopyMultiTexImage2DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int x, int y, int width, int height, int border)
+		internal void CopyMultiTexImage2DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int x, int y, uint width, uint height, int border)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, int, int, int, int, int, void>)funcTable[18])(texunit, target, level, internalformat, x, y, width, height, border);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, int, int, uint, uint, int, void>)funcTable[18])(texunit, target, level, internalformat, x, y, width, height, border);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, int, int, int, int, int, void>)funcTable[18])(texunit, target, level, internalformat, x, y, width, height, border);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, int, int, uint, uint, int, void>)funcTable[18])(texunit, target, level, internalformat, x, y, width, height, border);
 			#endif
 		}
 
@@ -667,18 +667,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CopyMultiTexImage2DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int x, int y, int width, int height, int border)
+		public void CopyMultiTexImage2DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int x, int y, uint width, uint height, int border)
 		{
 			CopyMultiTexImage2DEXTNative(texunit, target, level, internalformat, x, y, width, height, border);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CopyMultiTexSubImage1DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int x, int y, int width)
+		internal void CopyMultiTexSubImage1DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int x, int y, uint width)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, int, int, void>)funcTable[19])(texunit, target, level, xoffset, x, y, width);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, int, uint, void>)funcTable[19])(texunit, target, level, xoffset, x, y, width);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, int, int, void>)funcTable[19])(texunit, target, level, xoffset, x, y, width);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, int, uint, void>)funcTable[19])(texunit, target, level, xoffset, x, y, width);
 			#endif
 		}
 
@@ -686,18 +686,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CopyMultiTexSubImage1DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int x, int y, int width)
+		public void CopyMultiTexSubImage1DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int x, int y, uint width)
 		{
 			CopyMultiTexSubImage1DEXTNative(texunit, target, level, xoffset, x, y, width);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CopyMultiTexSubImage2DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int x, int y, int width, int height)
+		internal void CopyMultiTexSubImage2DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int x, int y, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, int, int, int, int, void>)funcTable[20])(texunit, target, level, xoffset, yoffset, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, int, int, uint, uint, void>)funcTable[20])(texunit, target, level, xoffset, yoffset, x, y, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, int, int, int, int, void>)funcTable[20])(texunit, target, level, xoffset, yoffset, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, int, int, uint, uint, void>)funcTable[20])(texunit, target, level, xoffset, yoffset, x, y, width, height);
 			#endif
 		}
 
@@ -705,18 +705,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CopyMultiTexSubImage2DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int x, int y, int width, int height)
+		public void CopyMultiTexSubImage2DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int x, int y, uint width, uint height)
 		{
 			CopyMultiTexSubImage2DEXTNative(texunit, target, level, xoffset, yoffset, x, y, width, height);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CopyMultiTexSubImage3DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, int x, int y, int width, int height)
+		internal void CopyMultiTexSubImage3DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, int x, int y, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, int, int, int, int, int, void>)funcTable[21])(texunit, target, level, xoffset, yoffset, zoffset, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, int, int, int, uint, uint, void>)funcTable[21])(texunit, target, level, xoffset, yoffset, zoffset, x, y, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, int, int, int, int, int, void>)funcTable[21])(texunit, target, level, xoffset, yoffset, zoffset, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, int, int, int, uint, uint, void>)funcTable[21])(texunit, target, level, xoffset, yoffset, zoffset, x, y, width, height);
 			#endif
 		}
 
@@ -724,18 +724,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CopyMultiTexSubImage3DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, int x, int y, int width, int height)
+		public void CopyMultiTexSubImage3DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, int x, int y, uint width, uint height)
 		{
 			CopyMultiTexSubImage3DEXTNative(texunit, target, level, xoffset, yoffset, zoffset, x, y, width, height);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CopyTextureImage1DEXTNative(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int x, int y, int width, int border)
+		internal void CopyTextureImage1DEXTNative(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int x, int y, uint width, int border)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, int, int, int, int, void>)funcTable[22])(texture, target, level, internalformat, x, y, width, border);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, int, int, uint, int, void>)funcTable[22])(texture, target, level, internalformat, x, y, width, border);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, int, int, int, int, void>)funcTable[22])(texture, target, level, internalformat, x, y, width, border);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, int, int, uint, int, void>)funcTable[22])(texture, target, level, internalformat, x, y, width, border);
 			#endif
 		}
 
@@ -743,18 +743,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CopyTextureImage1DEXT(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int x, int y, int width, int border)
+		public void CopyTextureImage1DEXT(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int x, int y, uint width, int border)
 		{
 			CopyTextureImage1DEXTNative(texture, target, level, internalformat, x, y, width, border);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CopyTextureImage2DEXTNative(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int x, int y, int width, int height, int border)
+		internal void CopyTextureImage2DEXTNative(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int x, int y, uint width, uint height, int border)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, int, int, int, int, int, void>)funcTable[23])(texture, target, level, internalformat, x, y, width, height, border);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, int, int, uint, uint, int, void>)funcTable[23])(texture, target, level, internalformat, x, y, width, height, border);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, int, int, int, int, int, void>)funcTable[23])(texture, target, level, internalformat, x, y, width, height, border);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, GLInternalFormat, int, int, uint, uint, int, void>)funcTable[23])(texture, target, level, internalformat, x, y, width, height, border);
 			#endif
 		}
 
@@ -762,18 +762,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CopyTextureImage2DEXT(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int x, int y, int width, int height, int border)
+		public void CopyTextureImage2DEXT(uint texture, GLTextureTarget target, int level, GLInternalFormat internalformat, int x, int y, uint width, uint height, int border)
 		{
 			CopyTextureImage2DEXTNative(texture, target, level, internalformat, x, y, width, height, border);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CopyTextureSubImage1DEXTNative(uint texture, GLTextureTarget target, int level, int xoffset, int x, int y, int width)
+		internal void CopyTextureSubImage1DEXTNative(uint texture, GLTextureTarget target, int level, int xoffset, int x, int y, uint width)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, int, int, void>)funcTable[24])(texture, target, level, xoffset, x, y, width);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, int, uint, void>)funcTable[24])(texture, target, level, xoffset, x, y, width);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, int, int, void>)funcTable[24])(texture, target, level, xoffset, x, y, width);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, int, uint, void>)funcTable[24])(texture, target, level, xoffset, x, y, width);
 			#endif
 		}
 
@@ -781,18 +781,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CopyTextureSubImage1DEXT(uint texture, GLTextureTarget target, int level, int xoffset, int x, int y, int width)
+		public void CopyTextureSubImage1DEXT(uint texture, GLTextureTarget target, int level, int xoffset, int x, int y, uint width)
 		{
 			CopyTextureSubImage1DEXTNative(texture, target, level, xoffset, x, y, width);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CopyTextureSubImage2DEXTNative(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int x, int y, int width, int height)
+		internal void CopyTextureSubImage2DEXTNative(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int x, int y, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, int, int, int, int, void>)funcTable[25])(texture, target, level, xoffset, yoffset, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, int, int, uint, uint, void>)funcTable[25])(texture, target, level, xoffset, yoffset, x, y, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, int, int, int, int, void>)funcTable[25])(texture, target, level, xoffset, yoffset, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, int, int, uint, uint, void>)funcTable[25])(texture, target, level, xoffset, yoffset, x, y, width, height);
 			#endif
 		}
 
@@ -800,18 +800,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CopyTextureSubImage2DEXT(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int x, int y, int width, int height)
+		public void CopyTextureSubImage2DEXT(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int x, int y, uint width, uint height)
 		{
 			CopyTextureSubImage2DEXTNative(texture, target, level, xoffset, yoffset, x, y, width, height);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CopyTextureSubImage3DEXTNative(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, int x, int y, int width, int height)
+		internal void CopyTextureSubImage3DEXTNative(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, int x, int y, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, int, int, int, int, int, void>)funcTable[26])(texture, target, level, xoffset, yoffset, zoffset, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, int, int, int, uint, uint, void>)funcTable[26])(texture, target, level, xoffset, yoffset, zoffset, x, y, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, int, int, int, int, int, void>)funcTable[26])(texture, target, level, xoffset, yoffset, zoffset, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<uint, GLTextureTarget, int, int, int, int, int, int, uint, uint, void>)funcTable[26])(texture, target, level, xoffset, yoffset, zoffset, x, y, width, height);
 			#endif
 		}
 
@@ -819,7 +819,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void CopyTextureSubImage3DEXT(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, int x, int y, int width, int height)
+		public void CopyTextureSubImage3DEXT(uint texture, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, int x, int y, uint width, uint height)
 		{
 			CopyTextureSubImage3DEXTNative(texture, target, level, xoffset, yoffset, zoffset, x, y, width, height);
 		}
@@ -1015,12 +1015,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void FlushMappedNamedBufferRangeEXTNative(uint buffer, nint offset, nint length)
+		internal void FlushMappedNamedBufferRangeEXTNative(uint buffer, nint offset, nuint length)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, void>)funcTable[37])(buffer, offset, length);
+			((delegate* unmanaged[Cdecl]<uint, nint, nuint, void>)funcTable[37])(buffer, offset, length);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, void>)funcTable[37])(buffer, offset, length);
+			((delegate* unmanaged[Cdecl]<uint, nint, nuint, void>)funcTable[37])(buffer, offset, length);
 			#endif
 		}
 
@@ -1028,7 +1028,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void FlushMappedNamedBufferRangeEXT(uint buffer, nint offset, nint length)
+		public void FlushMappedNamedBufferRangeEXT(uint buffer, nint offset, nuint length)
 		{
 			FlushMappedNamedBufferRangeEXTNative(buffer, offset, length);
 		}
@@ -1053,12 +1053,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void FramebufferDrawBuffersEXTNative(uint framebuffer, int n, GLDrawBufferMode bufs)
+		internal void FramebufferDrawBuffersEXTNative(uint framebuffer, uint n, GLDrawBufferMode* bufs)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLDrawBufferMode, void>)funcTable[39])(framebuffer, n, bufs);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLDrawBufferMode*, void>)funcTable[39])(framebuffer, n, bufs);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLDrawBufferMode, void>)funcTable[39])(framebuffer, n, bufs);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[39])(framebuffer, n, (nint)bufs);
 			#endif
 		}
 
@@ -1066,9 +1066,33 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void FramebufferDrawBuffersEXT(uint framebuffer, int n, GLDrawBufferMode bufs)
+		public void FramebufferDrawBuffersEXT(uint framebuffer, uint n, GLDrawBufferMode* bufs)
 		{
 			FramebufferDrawBuffersEXTNative(framebuffer, n, bufs);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
+		public void FramebufferDrawBuffersEXT(uint framebuffer, uint n, Span<GLDrawBufferMode> bufs)
+		{
+			fixed (GLDrawBufferMode* pbufs0 = bufs)
+			{
+				FramebufferDrawBuffersEXTNative(framebuffer, n, pbufs0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
+		public void FramebufferDrawBuffersEXT(uint framebuffer, uint n, ref GLDrawBufferMode bufs)
+		{
+			fixed (GLDrawBufferMode* pbufs0 = &bufs)
+			{
+				FramebufferDrawBuffersEXTNative(framebuffer, n, pbufs0);
+			}
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -2115,12 +2139,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetNamedBufferSubDataEXTNative(uint buffer, nint offset, nint size, void* data)
+		internal void GetNamedBufferSubDataEXTNative(uint buffer, nint offset, nuint size, void* data)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, void*, void>)funcTable[66])(buffer, offset, size, data);
+			((delegate* unmanaged[Cdecl]<uint, nint, nuint, void*, void>)funcTable[66])(buffer, offset, size, data);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, nint, void>)funcTable[66])(buffer, offset, size, (nint)data);
+			((delegate* unmanaged[Cdecl]<uint, nint, nuint, nint, void>)funcTable[66])(buffer, offset, size, (nint)data);
 			#endif
 		}
 
@@ -2128,7 +2152,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void GetNamedBufferSubDataEXT(uint buffer, nint offset, nint size, void* data)
+		public void GetNamedBufferSubDataEXT(uint buffer, nint offset, nuint size, void* data)
 		{
 			GetNamedBufferSubDataEXTNative(buffer, offset, size, data);
 		}
@@ -2137,7 +2161,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void GetNamedBufferSubDataEXT(uint buffer, nint offset, nint size, nint data)
+		public void GetNamedBufferSubDataEXT(uint buffer, nint offset, nuint size, nint data)
 		{
 			GetNamedBufferSubDataEXTNative(buffer, offset, size, (void*)data);
 		}
@@ -2146,7 +2170,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void GetNamedBufferSubDataEXT<TData>(uint buffer, nint offset, nint size, Span<TData> data) where TData : unmanaged
+		public void GetNamedBufferSubDataEXT<TData>(uint buffer, nint offset, nuint size, Span<TData> data) where TData : unmanaged
 		{
 			fixed (TData* pdata0 = data)
 			{
@@ -3039,12 +3063,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void* MapNamedBufferRangeEXTNative(uint buffer, nint offset, nint length, GLMapBufferAccessMask access)
+		internal void* MapNamedBufferRangeEXTNative(uint buffer, nint offset, nuint length, GLMapBufferAccessMask access)
 		{
 			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<uint, nint, nint, GLMapBufferAccessMask, void*>)funcTable[91])(buffer, offset, length, access);
+			return ((delegate* unmanaged[Cdecl]<uint, nint, nuint, GLMapBufferAccessMask, void*>)funcTable[91])(buffer, offset, length, access);
 			#else
-			return (void*)((delegate* unmanaged[Cdecl]<uint, nint, nint, GLMapBufferAccessMask, nint>)funcTable[91])(buffer, offset, length, access);
+			return (void*)((delegate* unmanaged[Cdecl]<uint, nint, nuint, GLMapBufferAccessMask, nint>)funcTable[91])(buffer, offset, length, access);
 			#endif
 		}
 
@@ -3052,7 +3076,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void* MapNamedBufferRangeEXT(uint buffer, nint offset, nint length, GLMapBufferAccessMask access)
+		public void* MapNamedBufferRangeEXT(uint buffer, nint offset, nuint length, GLMapBufferAccessMask access)
 		{
 			void* ret = MapNamedBufferRangeEXTNative(buffer, offset, length, access);
 			return ret;
@@ -3631,12 +3655,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiTexCoordPointerEXTNative(GLTextureUnit texunit, int size, GLTexCoordPointerType type, int stride, void* pointer)
+		internal void MultiTexCoordPointerEXTNative(GLTextureUnit texunit, int size, GLTexCoordPointerType type, uint stride, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, int, GLTexCoordPointerType, int, void*, void>)funcTable[112])(texunit, size, type, stride, pointer);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, int, GLTexCoordPointerType, uint, void*, void>)funcTable[112])(texunit, size, type, stride, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, int, GLTexCoordPointerType, int, nint, void>)funcTable[112])(texunit, size, type, stride, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, int, GLTexCoordPointerType, uint, nint, void>)funcTable[112])(texunit, size, type, stride, (nint)pointer);
 			#endif
 		}
 
@@ -3644,7 +3668,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void MultiTexCoordPointerEXT(GLTextureUnit texunit, int size, GLTexCoordPointerType type, int stride, void* pointer)
+		public void MultiTexCoordPointerEXT(GLTextureUnit texunit, int size, GLTexCoordPointerType type, uint stride, void* pointer)
 		{
 			MultiTexCoordPointerEXTNative(texunit, size, type, stride, pointer);
 		}
@@ -3653,7 +3677,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void MultiTexCoordPointerEXT(GLTextureUnit texunit, int size, GLTexCoordPointerType type, int stride, nint pointer)
+		public void MultiTexCoordPointerEXT(GLTextureUnit texunit, int size, GLTexCoordPointerType type, uint stride, nint pointer)
 		{
 			MultiTexCoordPointerEXTNative(texunit, size, type, stride, (void*)pointer);
 		}
@@ -3662,7 +3686,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void MultiTexCoordPointerEXT<TPointer>(GLTextureUnit texunit, int size, GLTexCoordPointerType type, int stride, Span<TPointer> pointer) where TPointer : unmanaged
+		public void MultiTexCoordPointerEXT<TPointer>(GLTextureUnit texunit, int size, GLTexCoordPointerType type, uint stride, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{
@@ -3981,12 +4005,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiTexImage1DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int border, GLPixelFormat format, GLPixelType type, void* pixels)
+		internal void MultiTexImage1DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, int border, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, int, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[123])(texunit, target, level, internalformat, width, border, format, type, pixels);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, uint, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[123])(texunit, target, level, internalformat, width, border, format, type, pixels);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, int, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[123])(texunit, target, level, internalformat, width, border, format, type, (nint)pixels);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, uint, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[123])(texunit, target, level, internalformat, width, border, format, type, (nint)pixels);
 			#endif
 		}
 
@@ -3994,7 +4018,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void MultiTexImage1DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int border, GLPixelFormat format, GLPixelType type, void* pixels)
+		public void MultiTexImage1DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, int border, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			MultiTexImage1DEXTNative(texunit, target, level, internalformat, width, border, format, type, pixels);
 		}
@@ -4003,7 +4027,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void MultiTexImage1DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int border, GLPixelFormat format, GLPixelType type, nint pixels)
+		public void MultiTexImage1DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, int border, GLPixelFormat format, GLPixelType type, nint pixels)
 		{
 			MultiTexImage1DEXTNative(texunit, target, level, internalformat, width, border, format, type, (void*)pixels);
 		}
@@ -4012,7 +4036,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void MultiTexImage1DEXT<TPixels>(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int border, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
+		public void MultiTexImage1DEXT<TPixels>(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, int border, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
 		{
 			fixed (TPixels* ppixels0 = pixels)
 			{
@@ -4021,12 +4045,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiTexImage2DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int border, GLPixelFormat format, GLPixelType type, void* pixels)
+		internal void MultiTexImage2DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, int border, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, int, int, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[124])(texunit, target, level, internalformat, width, height, border, format, type, pixels);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, uint, uint, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[124])(texunit, target, level, internalformat, width, height, border, format, type, pixels);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, int, int, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[124])(texunit, target, level, internalformat, width, height, border, format, type, (nint)pixels);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, uint, uint, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[124])(texunit, target, level, internalformat, width, height, border, format, type, (nint)pixels);
 			#endif
 		}
 
@@ -4034,7 +4058,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void MultiTexImage2DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int border, GLPixelFormat format, GLPixelType type, void* pixels)
+		public void MultiTexImage2DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, int border, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			MultiTexImage2DEXTNative(texunit, target, level, internalformat, width, height, border, format, type, pixels);
 		}
@@ -4043,7 +4067,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void MultiTexImage2DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int border, GLPixelFormat format, GLPixelType type, nint pixels)
+		public void MultiTexImage2DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, int border, GLPixelFormat format, GLPixelType type, nint pixels)
 		{
 			MultiTexImage2DEXTNative(texunit, target, level, internalformat, width, height, border, format, type, (void*)pixels);
 		}
@@ -4052,7 +4076,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void MultiTexImage2DEXT<TPixels>(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int border, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
+		public void MultiTexImage2DEXT<TPixels>(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, int border, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
 		{
 			fixed (TPixels* ppixels0 = pixels)
 			{
@@ -4061,12 +4085,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiTexImage3DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int depth, int border, GLPixelFormat format, GLPixelType type, void* pixels)
+		internal void MultiTexImage3DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, uint depth, int border, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, int, int, int, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[125])(texunit, target, level, internalformat, width, height, depth, border, format, type, pixels);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, uint, uint, uint, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[125])(texunit, target, level, internalformat, width, height, depth, border, format, type, pixels);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, int, int, int, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[125])(texunit, target, level, internalformat, width, height, depth, border, format, type, (nint)pixels);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, GLInternalFormat, uint, uint, uint, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[125])(texunit, target, level, internalformat, width, height, depth, border, format, type, (nint)pixels);
 			#endif
 		}
 
@@ -4074,7 +4098,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void MultiTexImage3DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int depth, int border, GLPixelFormat format, GLPixelType type, void* pixels)
+		public void MultiTexImage3DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, uint depth, int border, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			MultiTexImage3DEXTNative(texunit, target, level, internalformat, width, height, depth, border, format, type, pixels);
 		}
@@ -4083,7 +4107,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void MultiTexImage3DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int depth, int border, GLPixelFormat format, GLPixelType type, nint pixels)
+		public void MultiTexImage3DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, uint depth, int border, GLPixelFormat format, GLPixelType type, nint pixels)
 		{
 			MultiTexImage3DEXTNative(texunit, target, level, internalformat, width, height, depth, border, format, type, (void*)pixels);
 		}
@@ -4092,7 +4116,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void MultiTexImage3DEXT<TPixels>(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, int width, int height, int depth, int border, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
+		public void MultiTexImage3DEXT<TPixels>(GLTextureUnit texunit, GLTextureTarget target, int level, GLInternalFormat internalformat, uint width, uint height, uint depth, int border, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
 		{
 			fixed (TPixels* ppixels0 = pixels)
 			{
@@ -4330,12 +4354,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiTexSubImage1DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int width, GLPixelFormat format, GLPixelType type, void* pixels)
+		internal void MultiTexSubImage1DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, uint width, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[133])(texunit, target, level, xoffset, width, format, type, pixels);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, uint, GLPixelFormat, GLPixelType, void*, void>)funcTable[133])(texunit, target, level, xoffset, width, format, type, pixels);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[133])(texunit, target, level, xoffset, width, format, type, (nint)pixels);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, uint, GLPixelFormat, GLPixelType, nint, void>)funcTable[133])(texunit, target, level, xoffset, width, format, type, (nint)pixels);
 			#endif
 		}
 
@@ -4343,7 +4367,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void MultiTexSubImage1DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int width, GLPixelFormat format, GLPixelType type, void* pixels)
+		public void MultiTexSubImage1DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, uint width, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			MultiTexSubImage1DEXTNative(texunit, target, level, xoffset, width, format, type, pixels);
 		}
@@ -4352,7 +4376,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void MultiTexSubImage1DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int width, GLPixelFormat format, GLPixelType type, nint pixels)
+		public void MultiTexSubImage1DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, uint width, GLPixelFormat format, GLPixelType type, nint pixels)
 		{
 			MultiTexSubImage1DEXTNative(texunit, target, level, xoffset, width, format, type, (void*)pixels);
 		}
@@ -4361,7 +4385,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void MultiTexSubImage1DEXT<TPixels>(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int width, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
+		public void MultiTexSubImage1DEXT<TPixels>(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, uint width, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
 		{
 			fixed (TPixels* ppixels0 = pixels)
 			{
@@ -4370,12 +4394,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiTexSubImage2DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int width, int height, GLPixelFormat format, GLPixelType type, void* pixels)
+		internal void MultiTexSubImage2DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, uint width, uint height, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, int, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[134])(texunit, target, level, xoffset, yoffset, width, height, format, type, pixels);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, uint, uint, GLPixelFormat, GLPixelType, void*, void>)funcTable[134])(texunit, target, level, xoffset, yoffset, width, height, format, type, pixels);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, int, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[134])(texunit, target, level, xoffset, yoffset, width, height, format, type, (nint)pixels);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, uint, uint, GLPixelFormat, GLPixelType, nint, void>)funcTable[134])(texunit, target, level, xoffset, yoffset, width, height, format, type, (nint)pixels);
 			#endif
 		}
 
@@ -4383,7 +4407,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void MultiTexSubImage2DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int width, int height, GLPixelFormat format, GLPixelType type, void* pixels)
+		public void MultiTexSubImage2DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, uint width, uint height, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			MultiTexSubImage2DEXTNative(texunit, target, level, xoffset, yoffset, width, height, format, type, pixels);
 		}
@@ -4392,7 +4416,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void MultiTexSubImage2DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int width, int height, GLPixelFormat format, GLPixelType type, nint pixels)
+		public void MultiTexSubImage2DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, uint width, uint height, GLPixelFormat format, GLPixelType type, nint pixels)
 		{
 			MultiTexSubImage2DEXTNative(texunit, target, level, xoffset, yoffset, width, height, format, type, (void*)pixels);
 		}
@@ -4401,7 +4425,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void MultiTexSubImage2DEXT<TPixels>(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int width, int height, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
+		public void MultiTexSubImage2DEXT<TPixels>(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, uint width, uint height, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
 		{
 			fixed (TPixels* ppixels0 = pixels)
 			{
@@ -4410,12 +4434,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiTexSubImage3DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, GLPixelFormat format, GLPixelType type, void* pixels)
+		internal void MultiTexSubImage3DEXTNative(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, int, int, int, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[135])(texunit, target, level, xoffset, yoffset, zoffset, width, height, depth, format, type, pixels);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, int, uint, uint, uint, GLPixelFormat, GLPixelType, void*, void>)funcTable[135])(texunit, target, level, xoffset, yoffset, zoffset, width, height, depth, format, type, pixels);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, int, int, int, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[135])(texunit, target, level, xoffset, yoffset, zoffset, width, height, depth, format, type, (nint)pixels);
+			((delegate* unmanaged[Cdecl]<GLTextureUnit, GLTextureTarget, int, int, int, int, uint, uint, uint, GLPixelFormat, GLPixelType, nint, void>)funcTable[135])(texunit, target, level, xoffset, yoffset, zoffset, width, height, depth, format, type, (nint)pixels);
 			#endif
 		}
 
@@ -4423,7 +4447,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void MultiTexSubImage3DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, GLPixelFormat format, GLPixelType type, void* pixels)
+		public void MultiTexSubImage3DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			MultiTexSubImage3DEXTNative(texunit, target, level, xoffset, yoffset, zoffset, width, height, depth, format, type, pixels);
 		}
@@ -4432,7 +4456,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void MultiTexSubImage3DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, GLPixelFormat format, GLPixelType type, nint pixels)
+		public void MultiTexSubImage3DEXT(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, GLPixelFormat format, GLPixelType type, nint pixels)
 		{
 			MultiTexSubImage3DEXTNative(texunit, target, level, xoffset, yoffset, zoffset, width, height, depth, format, type, (void*)pixels);
 		}
@@ -4441,7 +4465,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void MultiTexSubImage3DEXT<TPixels>(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
+		public void MultiTexSubImage3DEXT<TPixels>(GLTextureUnit texunit, GLTextureTarget target, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
 		{
 			fixed (TPixels* ppixels0 = pixels)
 			{
@@ -4450,12 +4474,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedBufferDataEXTNative(uint buffer, nint size, void* data, GLVertexBufferObjectUsage usage)
+		internal void NamedBufferDataEXTNative(uint buffer, nuint size, void* data, GLVertexBufferObjectUsage usage)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, nint, void*, GLVertexBufferObjectUsage, void>)funcTable[136])(buffer, size, data, usage);
+			((delegate* unmanaged[Cdecl]<uint, nuint, void*, GLVertexBufferObjectUsage, void>)funcTable[136])(buffer, size, data, usage);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, GLVertexBufferObjectUsage, void>)funcTable[136])(buffer, size, (nint)data, usage);
+			((delegate* unmanaged[Cdecl]<uint, nuint, nint, GLVertexBufferObjectUsage, void>)funcTable[136])(buffer, size, (nint)data, usage);
 			#endif
 		}
 
@@ -4463,7 +4487,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void NamedBufferDataEXT(uint buffer, nint size, void* data, GLVertexBufferObjectUsage usage)
+		public void NamedBufferDataEXT(uint buffer, nuint size, void* data, GLVertexBufferObjectUsage usage)
 		{
 			NamedBufferDataEXTNative(buffer, size, data, usage);
 		}
@@ -4472,7 +4496,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void NamedBufferDataEXT(uint buffer, nint size, nint data, GLVertexBufferObjectUsage usage)
+		public void NamedBufferDataEXT(uint buffer, nuint size, nint data, GLVertexBufferObjectUsage usage)
 		{
 			NamedBufferDataEXTNative(buffer, size, (void*)data, usage);
 		}
@@ -4481,7 +4505,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void NamedBufferDataEXT<TData>(uint buffer, nint size, Span<TData> data, GLVertexBufferObjectUsage usage) where TData : unmanaged
+		public void NamedBufferDataEXT<TData>(uint buffer, nuint size, Span<TData> data, GLVertexBufferObjectUsage usage) where TData : unmanaged
 		{
 			fixed (TData* pdata0 = data)
 			{
@@ -4490,12 +4514,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedBufferStorageEXTNative(uint buffer, nint size, void* data, GLBufferStorageMask flags)
+		internal void NamedBufferStorageEXTNative(uint buffer, nuint size, void* data, GLBufferStorageMask flags)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, nint, void*, GLBufferStorageMask, void>)funcTable[137])(buffer, size, data, flags);
+			((delegate* unmanaged[Cdecl]<uint, nuint, void*, GLBufferStorageMask, void>)funcTable[137])(buffer, size, data, flags);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, GLBufferStorageMask, void>)funcTable[137])(buffer, size, (nint)data, flags);
+			((delegate* unmanaged[Cdecl]<uint, nuint, nint, GLBufferStorageMask, void>)funcTable[137])(buffer, size, (nint)data, flags);
 			#endif
 		}
 
@@ -4503,7 +4527,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void NamedBufferStorageEXT(uint buffer, nint size, void* data, GLBufferStorageMask flags)
+		public void NamedBufferStorageEXT(uint buffer, nuint size, void* data, GLBufferStorageMask flags)
 		{
 			NamedBufferStorageEXTNative(buffer, size, data, flags);
 		}
@@ -4512,7 +4536,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void NamedBufferStorageEXT(uint buffer, nint size, nint data, GLBufferStorageMask flags)
+		public void NamedBufferStorageEXT(uint buffer, nuint size, nint data, GLBufferStorageMask flags)
 		{
 			NamedBufferStorageEXTNative(buffer, size, (void*)data, flags);
 		}
@@ -4521,7 +4545,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void NamedBufferStorageEXT<TData>(uint buffer, nint size, Span<TData> data, GLBufferStorageMask flags) where TData : unmanaged
+		public void NamedBufferStorageEXT<TData>(uint buffer, nuint size, Span<TData> data, GLBufferStorageMask flags) where TData : unmanaged
 		{
 			fixed (TData* pdata0 = data)
 			{
@@ -4530,12 +4554,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedBufferSubDataEXTNative(uint buffer, nint offset, nint size, void* data)
+		internal void NamedBufferSubDataEXTNative(uint buffer, nint offset, nuint size, void* data)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, void*, void>)funcTable[138])(buffer, offset, size, data);
+			((delegate* unmanaged[Cdecl]<uint, nint, nuint, void*, void>)funcTable[138])(buffer, offset, size, data);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, nint, void>)funcTable[138])(buffer, offset, size, (nint)data);
+			((delegate* unmanaged[Cdecl]<uint, nint, nuint, nint, void>)funcTable[138])(buffer, offset, size, (nint)data);
 			#endif
 		}
 
@@ -4543,7 +4567,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void NamedBufferSubDataEXT(uint buffer, nint offset, nint size, void* data)
+		public void NamedBufferSubDataEXT(uint buffer, nint offset, nuint size, void* data)
 		{
 			NamedBufferSubDataEXTNative(buffer, offset, size, data);
 		}
@@ -4552,7 +4576,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void NamedBufferSubDataEXT(uint buffer, nint offset, nint size, nint data)
+		public void NamedBufferSubDataEXT(uint buffer, nint offset, nuint size, nint data)
 		{
 			NamedBufferSubDataEXTNative(buffer, offset, size, (void*)data);
 		}
@@ -4561,7 +4585,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void NamedBufferSubDataEXT<TData>(uint buffer, nint offset, nint size, Span<TData> data) where TData : unmanaged
+		public void NamedBufferSubDataEXT<TData>(uint buffer, nint offset, nuint size, Span<TData> data) where TData : unmanaged
 		{
 			fixed (TData* pdata0 = data)
 			{
@@ -4570,12 +4594,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedCopyBufferSubDataEXTNative(uint readBuffer, uint writeBuffer, nint readOffset, nint writeOffset, nint size)
+		internal void NamedCopyBufferSubDataEXTNative(uint readBuffer, uint writeBuffer, nint readOffset, nint writeOffset, nuint size)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, nint, void>)funcTable[139])(readBuffer, writeBuffer, readOffset, writeOffset, size);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, nuint, void>)funcTable[139])(readBuffer, writeBuffer, readOffset, writeOffset, size);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, nint, void>)funcTable[139])(readBuffer, writeBuffer, readOffset, writeOffset, size);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, nuint, void>)funcTable[139])(readBuffer, writeBuffer, readOffset, writeOffset, size);
 			#endif
 		}
 
@@ -4583,7 +4607,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void NamedCopyBufferSubDataEXT(uint readBuffer, uint writeBuffer, nint readOffset, nint writeOffset, nint size)
+		public void NamedCopyBufferSubDataEXT(uint readBuffer, uint writeBuffer, nint readOffset, nint writeOffset, nuint size)
 		{
 			NamedCopyBufferSubDataEXTNative(readBuffer, writeBuffer, readOffset, writeOffset, size);
 		}
@@ -4989,34 +5013,13 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedProgramLocalParameters4fvEXTNative(uint program, GLProgramTarget target, uint index, int count, float* @params)
+		internal void NamedProgramLocalParameters4fvEXTNative(uint program, GLProgramTarget target, uint index, uint count, float* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLProgramTarget, uint, int, float*, void>)funcTable[156])(program, target, index, count, @params);
+			((delegate* unmanaged[Cdecl]<uint, GLProgramTarget, uint, uint, float*, void>)funcTable[156])(program, target, index, count, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLProgramTarget, uint, int, nint, void>)funcTable[156])(program, target, index, count, (nint)@params);
+			((delegate* unmanaged[Cdecl]<uint, GLProgramTarget, uint, uint, nint, void>)funcTable[156])(program, target, index, count, (nint)@params);
 			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void NamedProgramLocalParameters4fvEXT(uint program, GLProgramTarget target, uint index, int count, float* @params)
-		{
-			NamedProgramLocalParameters4fvEXTNative(program, target, index, count, @params);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void NamedProgramLocalParameters4fvEXT(uint program, GLProgramTarget target, uint index, int count, Span<float> @params)
-		{
-			fixed (float* pparams0 = @params)
-			{
-				NamedProgramLocalParameters4fvEXTNative(program, target, index, count, pparams0);
-			}
 		}
 	}
 }

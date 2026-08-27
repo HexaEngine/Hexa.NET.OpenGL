@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.AMD
 	public unsafe partial class GLAMDMultiDrawIndirect
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiDrawArraysIndirectAMDNative(GLPrimitiveType mode, void* indirect, int primcount, int stride)
+		internal void MultiDrawArraysIndirectAMDNative(GLPrimitiveType mode, void* indirect, uint primcount, uint stride)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, void*, int, int, void>)funcTable[0])(mode, indirect, primcount, stride);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, void*, uint, uint, void>)funcTable[0])(mode, indirect, primcount, stride);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, int, int, void>)funcTable[0])(mode, (nint)indirect, primcount, stride);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, uint, uint, void>)funcTable[0])(mode, (nint)indirect, primcount, stride);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_multi_draw_indirect</remarks>
-		public void MultiDrawArraysIndirectAMD(GLPrimitiveType mode, void* indirect, int primcount, int stride)
+		public void MultiDrawArraysIndirectAMD(GLPrimitiveType mode, void* indirect, uint primcount, uint stride)
 		{
 			MultiDrawArraysIndirectAMDNative(mode, indirect, primcount, stride);
 		}
@@ -39,7 +39,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_multi_draw_indirect</remarks>
-		public void MultiDrawArraysIndirectAMD(GLPrimitiveType mode, nint indirect, int primcount, int stride)
+		public void MultiDrawArraysIndirectAMD(GLPrimitiveType mode, nint indirect, uint primcount, uint stride)
 		{
 			MultiDrawArraysIndirectAMDNative(mode, (void*)indirect, primcount, stride);
 		}
@@ -48,7 +48,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_multi_draw_indirect</remarks>
-		public void MultiDrawArraysIndirectAMD<TIndirect>(GLPrimitiveType mode, Span<TIndirect> indirect, int primcount, int stride) where TIndirect : unmanaged
+		public void MultiDrawArraysIndirectAMD<TIndirect>(GLPrimitiveType mode, Span<TIndirect> indirect, uint primcount, uint stride) where TIndirect : unmanaged
 		{
 			fixed (TIndirect* pindirect0 = indirect)
 			{
@@ -57,12 +57,12 @@ namespace Hexa.NET.OpenGL.AMD
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiDrawElementsIndirectAMDNative(GLPrimitiveType mode, GLDrawElementsType type, void* indirect, int primcount, int stride)
+		internal void MultiDrawElementsIndirectAMDNative(GLPrimitiveType mode, GLDrawElementsType type, void* indirect, uint primcount, uint stride)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, GLDrawElementsType, void*, int, int, void>)funcTable[1])(mode, type, indirect, primcount, stride);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, GLDrawElementsType, void*, uint, uint, void>)funcTable[1])(mode, type, indirect, primcount, stride);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, GLDrawElementsType, nint, int, int, void>)funcTable[1])(mode, type, (nint)indirect, primcount, stride);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, GLDrawElementsType, nint, uint, uint, void>)funcTable[1])(mode, type, (nint)indirect, primcount, stride);
 			#endif
 		}
 
@@ -70,7 +70,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_multi_draw_indirect</remarks>
-		public void MultiDrawElementsIndirectAMD(GLPrimitiveType mode, GLDrawElementsType type, void* indirect, int primcount, int stride)
+		public void MultiDrawElementsIndirectAMD(GLPrimitiveType mode, GLDrawElementsType type, void* indirect, uint primcount, uint stride)
 		{
 			MultiDrawElementsIndirectAMDNative(mode, type, indirect, primcount, stride);
 		}
@@ -79,7 +79,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_multi_draw_indirect</remarks>
-		public void MultiDrawElementsIndirectAMD(GLPrimitiveType mode, GLDrawElementsType type, nint indirect, int primcount, int stride)
+		public void MultiDrawElementsIndirectAMD(GLPrimitiveType mode, GLDrawElementsType type, nint indirect, uint primcount, uint stride)
 		{
 			MultiDrawElementsIndirectAMDNative(mode, type, (void*)indirect, primcount, stride);
 		}
@@ -88,7 +88,7 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_multi_draw_indirect</remarks>
-		public void MultiDrawElementsIndirectAMD<TIndirect>(GLPrimitiveType mode, GLDrawElementsType type, Span<TIndirect> indirect, int primcount, int stride) where TIndirect : unmanaged
+		public void MultiDrawElementsIndirectAMD<TIndirect>(GLPrimitiveType mode, GLDrawElementsType type, Span<TIndirect> indirect, uint primcount, uint stride) where TIndirect : unmanaged
 		{
 			fixed (TIndirect* pindirect0 = indirect)
 			{

@@ -171,12 +171,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ShaderBinaryNative(int count, uint* shaders, GLShaderBinaryFormat binaryFormat, void* binary, int length)
+		internal void ShaderBinaryNative(uint count, uint* shaders, GLShaderBinaryFormat binaryFormat, void* binary, uint length)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, GLShaderBinaryFormat, void*, int, void>)funcTable[4])(count, shaders, binaryFormat, binary, length);
+			((delegate* unmanaged[Cdecl]<uint, uint*, GLShaderBinaryFormat, void*, uint, void>)funcTable[4])(count, shaders, binaryFormat, binary, length);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, GLShaderBinaryFormat, nint, int, void>)funcTable[4])(count, (nint)shaders, binaryFormat, (nint)binary, length);
+			((delegate* unmanaged[Cdecl]<uint, nint, GLShaderBinaryFormat, nint, uint, void>)funcTable[4])(count, (nint)shaders, binaryFormat, (nint)binary, length);
 			#endif
 		}
 
@@ -184,7 +184,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Load pre-compiled shader binaries
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_ES2_compatibility</remarks>
-		public void ShaderBinary(int count, uint* shaders, GLShaderBinaryFormat binaryFormat, void* binary, int length)
+		public void ShaderBinary(uint count, uint* shaders, GLShaderBinaryFormat binaryFormat, void* binary, uint length)
 		{
 			ShaderBinaryNative(count, shaders, binaryFormat, binary, length);
 		}
@@ -193,7 +193,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Load pre-compiled shader binaries
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_ES2_compatibility</remarks>
-		public void ShaderBinary(int count, Span<uint> shaders, GLShaderBinaryFormat binaryFormat, void* binary, int length)
+		public void ShaderBinary(uint count, Span<uint> shaders, GLShaderBinaryFormat binaryFormat, void* binary, uint length)
 		{
 			fixed (uint* pshaders0 = shaders)
 			{
@@ -205,7 +205,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Load pre-compiled shader binaries
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_ES2_compatibility</remarks>
-		public void ShaderBinary(int count, ref uint shaders, GLShaderBinaryFormat binaryFormat, void* binary, int length)
+		public void ShaderBinary(uint count, ref uint shaders, GLShaderBinaryFormat binaryFormat, void* binary, uint length)
 		{
 			fixed (uint* pshaders0 = &shaders)
 			{
@@ -217,7 +217,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Load pre-compiled shader binaries
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_ES2_compatibility</remarks>
-		public void ShaderBinary(int count, uint* shaders, GLShaderBinaryFormat binaryFormat, nint binary, int length)
+		public void ShaderBinary(uint count, uint* shaders, GLShaderBinaryFormat binaryFormat, nint binary, uint length)
 		{
 			ShaderBinaryNative(count, shaders, binaryFormat, (void*)binary, length);
 		}
@@ -226,7 +226,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Load pre-compiled shader binaries
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_ES2_compatibility</remarks>
-		public void ShaderBinary<TBinary>(int count, uint* shaders, GLShaderBinaryFormat binaryFormat, Span<TBinary> binary, int length) where TBinary : unmanaged
+		public void ShaderBinary<TBinary>(uint count, uint* shaders, GLShaderBinaryFormat binaryFormat, Span<TBinary> binary, uint length) where TBinary : unmanaged
 		{
 			fixed (TBinary* pbinary0 = binary)
 			{

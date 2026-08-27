@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.EXT
 	public unsafe partial class GLEXTColorSubtable
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ColorSubTableEXTNative(GLColorTableTarget target, int start, int count, GLPixelFormat format, GLPixelType type, void* data)
+		internal void ColorSubTableEXTNative(GLColorTableTarget target, uint start, uint count, GLPixelFormat format, GLPixelType type, void* data)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLColorTableTarget, int, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[0])(target, start, count, format, type, data);
+			((delegate* unmanaged[Cdecl]<GLColorTableTarget, uint, uint, GLPixelFormat, GLPixelType, void*, void>)funcTable[0])(target, start, count, format, type, data);
 			#else
-			((delegate* unmanaged[Cdecl]<GLColorTableTarget, int, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[0])(target, start, count, format, type, (nint)data);
+			((delegate* unmanaged[Cdecl]<GLColorTableTarget, uint, uint, GLPixelFormat, GLPixelType, nint, void>)funcTable[0])(target, start, count, format, type, (nint)data);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_color_subtable</remarks>
-		public void ColorSubTableEXT(GLColorTableTarget target, int start, int count, GLPixelFormat format, GLPixelType type, void* data)
+		public void ColorSubTableEXT(GLColorTableTarget target, uint start, uint count, GLPixelFormat format, GLPixelType type, void* data)
 		{
 			ColorSubTableEXTNative(target, start, count, format, type, data);
 		}
@@ -39,7 +39,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_color_subtable</remarks>
-		public void ColorSubTableEXT(GLColorTableTarget target, int start, int count, GLPixelFormat format, GLPixelType type, nint data)
+		public void ColorSubTableEXT(GLColorTableTarget target, uint start, uint count, GLPixelFormat format, GLPixelType type, nint data)
 		{
 			ColorSubTableEXTNative(target, start, count, format, type, (void*)data);
 		}
@@ -48,7 +48,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_color_subtable</remarks>
-		public void ColorSubTableEXT<TData>(GLColorTableTarget target, int start, int count, GLPixelFormat format, GLPixelType type, Span<TData> data) where TData : unmanaged
+		public void ColorSubTableEXT<TData>(GLColorTableTarget target, uint start, uint count, GLPixelFormat format, GLPixelType type, Span<TData> data) where TData : unmanaged
 		{
 			fixed (TData* pdata0 = data)
 			{
@@ -57,12 +57,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CopyColorSubTableEXTNative(GLColorTableTarget target, int start, int x, int y, int width)
+		internal void CopyColorSubTableEXTNative(GLColorTableTarget target, uint start, int x, int y, uint width)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLColorTableTarget, int, int, int, int, void>)funcTable[1])(target, start, x, y, width);
+			((delegate* unmanaged[Cdecl]<GLColorTableTarget, uint, int, int, uint, void>)funcTable[1])(target, start, x, y, width);
 			#else
-			((delegate* unmanaged[Cdecl]<GLColorTableTarget, int, int, int, int, void>)funcTable[1])(target, start, x, y, width);
+			((delegate* unmanaged[Cdecl]<GLColorTableTarget, uint, int, int, uint, void>)funcTable[1])(target, start, x, y, width);
 			#endif
 		}
 
@@ -70,7 +70,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_color_subtable</remarks>
-		public void CopyColorSubTableEXT(GLColorTableTarget target, int start, int x, int y, int width)
+		public void CopyColorSubTableEXT(GLColorTableTarget target, uint start, int x, int y, uint width)
 		{
 			CopyColorSubTableEXTNative(target, start, x, y, width);
 		}

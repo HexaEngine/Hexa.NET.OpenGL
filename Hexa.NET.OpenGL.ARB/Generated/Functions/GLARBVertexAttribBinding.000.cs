@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.ARB
 	public unsafe partial class GLARBVertexAttribBinding
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void BindVertexBufferNative(uint bindingindex, uint buffer, nint offset, int stride)
+		internal void BindVertexBufferNative(uint bindingindex, uint buffer, nint offset, uint stride)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, nint, int, void>)funcTable[0])(bindingindex, buffer, offset, stride);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, uint, void>)funcTable[0])(bindingindex, buffer, offset, stride);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, nint, int, void>)funcTable[0])(bindingindex, buffer, offset, stride);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, uint, void>)funcTable[0])(bindingindex, buffer, offset, stride);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind a buffer to a vertex buffer bind point
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_attrib_binding</remarks>
-		public void BindVertexBuffer(uint bindingindex, uint buffer, nint offset, int stride)
+		public void BindVertexBuffer(uint bindingindex, uint buffer, nint offset, uint stride)
 		{
 			BindVertexBufferNative(bindingindex, buffer, offset, stride);
 		}

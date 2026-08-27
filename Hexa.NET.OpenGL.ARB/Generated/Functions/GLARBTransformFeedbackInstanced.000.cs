@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.ARB
 	public unsafe partial class GLARBTransformFeedbackInstanced
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawTransformFeedbackInstancedNative(GLPrimitiveType mode, uint id, int instancecount)
+		internal void DrawTransformFeedbackInstancedNative(GLPrimitiveType mode, uint id, uint instancecount)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, int, void>)funcTable[0])(mode, id, instancecount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, void>)funcTable[0])(mode, id, instancecount);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, int, void>)funcTable[0])(mode, id, instancecount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, void>)funcTable[0])(mode, id, instancecount);
 			#endif
 		}
 
@@ -30,18 +30,18 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Render multiple instances of primitives using a count derived from a transform feedback object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.2 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback_instanced</remarks>
-		public void DrawTransformFeedbackInstanced(GLPrimitiveType mode, uint id, int instancecount)
+		public void DrawTransformFeedbackInstanced(GLPrimitiveType mode, uint id, uint instancecount)
 		{
 			DrawTransformFeedbackInstancedNative(mode, id, instancecount);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawTransformFeedbackStreamInstancedNative(GLPrimitiveType mode, uint id, uint stream, int instancecount)
+		internal void DrawTransformFeedbackStreamInstancedNative(GLPrimitiveType mode, uint id, uint stream, uint instancecount)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, int, void>)funcTable[1])(mode, id, stream, instancecount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, uint, void>)funcTable[1])(mode, id, stream, instancecount);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, int, void>)funcTable[1])(mode, id, stream, instancecount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, uint, void>)funcTable[1])(mode, id, stream, instancecount);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Render multiple instances of primitives using a count derived from a specifed stream of a transform feedback object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.2 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback_instanced</remarks>
-		public void DrawTransformFeedbackStreamInstanced(GLPrimitiveType mode, uint id, uint stream, int instancecount)
+		public void DrawTransformFeedbackStreamInstanced(GLPrimitiveType mode, uint id, uint stream, uint instancecount)
 		{
 			DrawTransformFeedbackStreamInstancedNative(mode, id, stream, instancecount);
 		}

@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.EXT
 	public unsafe partial class GLEXTMemoryObject
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void BufferStorageMemEXTNative(GLBufferTargetARB target, nint size, uint memory, ulong offset)
+		internal void BufferStorageMemEXTNative(GLBufferTargetARB target, nuint size, uint memory, ulong offset)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, uint, ulong, void>)funcTable[0])(target, size, memory, offset);
+			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nuint, uint, ulong, void>)funcTable[0])(target, size, memory, offset);
 			#else
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, uint, ulong, void>)funcTable[0])(target, size, memory, offset);
+			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nuint, uint, ulong, void>)funcTable[0])(target, size, memory, offset);
 			#endif
 		}
 
@@ -30,18 +30,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_memory_object</remarks>
-		public void BufferStorageMemEXT(GLBufferTargetARB target, nint size, uint memory, ulong offset)
+		public void BufferStorageMemEXT(GLBufferTargetARB target, nuint size, uint memory, ulong offset)
 		{
 			BufferStorageMemEXTNative(target, size, memory, offset);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CreateMemoryObjectsEXTNative(int n, uint* memoryObjects)
+		internal void CreateMemoryObjectsEXTNative(uint n, uint* memoryObjects)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[1])(n, memoryObjects);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[1])(n, memoryObjects);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[1])(n, (nint)memoryObjects);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[1])(n, (nint)memoryObjects);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_memory_object</remarks>
-		public void CreateMemoryObjectsEXT(int n, uint* memoryObjects)
+		public void CreateMemoryObjectsEXT(uint n, uint* memoryObjects)
 		{
 			CreateMemoryObjectsEXTNative(n, memoryObjects);
 		}
@@ -58,7 +58,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_memory_object</remarks>
-		public void CreateMemoryObjectsEXT(int n, Span<uint> memoryObjects)
+		public void CreateMemoryObjectsEXT(uint n, Span<uint> memoryObjects)
 		{
 			fixed (uint* pmemoryObjects0 = memoryObjects)
 			{
@@ -70,7 +70,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_memory_object</remarks>
-		public void CreateMemoryObjectsEXT(int n, ref uint memoryObjects)
+		public void CreateMemoryObjectsEXT(uint n, ref uint memoryObjects)
 		{
 			fixed (uint* pmemoryObjects0 = &memoryObjects)
 			{
@@ -79,12 +79,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteMemoryObjectsEXTNative(int n, uint* memoryObjects)
+		internal void DeleteMemoryObjectsEXTNative(uint n, uint* memoryObjects)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[2])(n, memoryObjects);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[2])(n, memoryObjects);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[2])(n, (nint)memoryObjects);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[2])(n, (nint)memoryObjects);
 			#endif
 		}
 
@@ -92,7 +92,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_memory_object</remarks>
-		public void DeleteMemoryObjectsEXT(int n, uint* memoryObjects)
+		public void DeleteMemoryObjectsEXT(uint n, uint* memoryObjects)
 		{
 			DeleteMemoryObjectsEXTNative(n, memoryObjects);
 		}
@@ -101,16 +101,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_memory_object</remarks>
-		public void DeleteMemoryObjectsEX(uint memoryObject)
-		{
-			DeleteMemoryObjectsEXTNative(1, &memoryObject);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_EXT_memory_object</remarks>
-		public void DeleteMemoryObjectsEXT(int n, Span<uint> memoryObjects)
+		public void DeleteMemoryObjectsEXT(uint n, Span<uint> memoryObjects)
 		{
 			fixed (uint* pmemoryObjects0 = memoryObjects)
 			{
@@ -122,7 +113,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_memory_object</remarks>
-		public void DeleteMemoryObjectsEXT(int n, ref uint memoryObjects)
+		public void DeleteMemoryObjectsEXT(uint n, ref uint memoryObjects)
 		{
 			fixed (uint* pmemoryObjects0 = &memoryObjects)
 			{
@@ -383,12 +374,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedBufferStorageMemEXTNative(uint buffer, nint size, uint memory, ulong offset)
+		internal void NamedBufferStorageMemEXTNative(uint buffer, nuint size, uint memory, ulong offset)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, nint, uint, ulong, void>)funcTable[8])(buffer, size, memory, offset);
+			((delegate* unmanaged[Cdecl]<uint, nuint, uint, ulong, void>)funcTable[8])(buffer, size, memory, offset);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, nint, uint, ulong, void>)funcTable[8])(buffer, size, memory, offset);
+			((delegate* unmanaged[Cdecl]<uint, nuint, uint, ulong, void>)funcTable[8])(buffer, size, memory, offset);
 			#endif
 		}
 
@@ -396,18 +387,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_memory_object</remarks>
-		public void NamedBufferStorageMemEXT(uint buffer, nint size, uint memory, ulong offset)
+		public void NamedBufferStorageMemEXT(uint buffer, nuint size, uint memory, ulong offset)
 		{
 			NamedBufferStorageMemEXTNative(buffer, size, memory, offset);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexStorageMem1DEXTNative(GLTextureTarget target, int levels, GLSizedInternalFormat internalFormat, int width, uint memory, ulong offset)
+		internal void TexStorageMem1DEXTNative(GLTextureTarget target, uint levels, GLSizedInternalFormat internalFormat, uint width, uint memory, ulong offset)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLSizedInternalFormat, int, uint, ulong, void>)funcTable[9])(target, levels, internalFormat, width, memory, offset);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, uint, GLSizedInternalFormat, uint, uint, ulong, void>)funcTable[9])(target, levels, internalFormat, width, memory, offset);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLSizedInternalFormat, int, uint, ulong, void>)funcTable[9])(target, levels, internalFormat, width, memory, offset);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, uint, GLSizedInternalFormat, uint, uint, ulong, void>)funcTable[9])(target, levels, internalFormat, width, memory, offset);
 			#endif
 		}
 
@@ -415,18 +406,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_memory_object</remarks>
-		public void TexStorageMem1DEXT(GLTextureTarget target, int levels, GLSizedInternalFormat internalFormat, int width, uint memory, ulong offset)
+		public void TexStorageMem1DEXT(GLTextureTarget target, uint levels, GLSizedInternalFormat internalFormat, uint width, uint memory, ulong offset)
 		{
 			TexStorageMem1DEXTNative(target, levels, internalFormat, width, memory, offset);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexStorageMem2DEXTNative(GLTextureTarget target, int levels, GLSizedInternalFormat internalFormat, int width, int height, uint memory, ulong offset)
+		internal void TexStorageMem2DEXTNative(GLTextureTarget target, uint levels, GLSizedInternalFormat internalFormat, uint width, uint height, uint memory, ulong offset)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLSizedInternalFormat, int, int, uint, ulong, void>)funcTable[10])(target, levels, internalFormat, width, height, memory, offset);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, uint, GLSizedInternalFormat, uint, uint, uint, ulong, void>)funcTable[10])(target, levels, internalFormat, width, height, memory, offset);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLSizedInternalFormat, int, int, uint, ulong, void>)funcTable[10])(target, levels, internalFormat, width, height, memory, offset);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, uint, GLSizedInternalFormat, uint, uint, uint, ulong, void>)funcTable[10])(target, levels, internalFormat, width, height, memory, offset);
 			#endif
 		}
 
@@ -434,18 +425,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_memory_object</remarks>
-		public void TexStorageMem2DEXT(GLTextureTarget target, int levels, GLSizedInternalFormat internalFormat, int width, int height, uint memory, ulong offset)
+		public void TexStorageMem2DEXT(GLTextureTarget target, uint levels, GLSizedInternalFormat internalFormat, uint width, uint height, uint memory, ulong offset)
 		{
 			TexStorageMem2DEXTNative(target, levels, internalFormat, width, height, memory, offset);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexStorageMem2DMultisampleEXTNative(GLTextureTarget target, int samples, GLSizedInternalFormat internalFormat, int width, int height, bool fixedSampleLocations, uint memory, ulong offset)
+		internal void TexStorageMem2DMultisampleEXTNative(GLTextureTarget target, uint samples, GLSizedInternalFormat internalFormat, uint width, uint height, bool fixedSampleLocations, uint memory, ulong offset)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLSizedInternalFormat, int, int, byte, uint, ulong, void>)funcTable[11])(target, samples, internalFormat, width, height, *((byte*)(&fixedSampleLocations)), memory, offset);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, uint, GLSizedInternalFormat, uint, uint, byte, uint, ulong, void>)funcTable[11])(target, samples, internalFormat, width, height, *((byte*)(&fixedSampleLocations)), memory, offset);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLSizedInternalFormat, int, int, byte, uint, ulong, void>)funcTable[11])(target, samples, internalFormat, width, height, *((byte*)(&fixedSampleLocations)), memory, offset);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, uint, GLSizedInternalFormat, uint, uint, byte, uint, ulong, void>)funcTable[11])(target, samples, internalFormat, width, height, *((byte*)(&fixedSampleLocations)), memory, offset);
 			#endif
 		}
 
@@ -453,18 +444,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_memory_object</remarks>
-		public void TexStorageMem2DMultisampleEXT(GLTextureTarget target, int samples, GLSizedInternalFormat internalFormat, int width, int height, bool fixedSampleLocations, uint memory, ulong offset)
+		public void TexStorageMem2DMultisampleEXT(GLTextureTarget target, uint samples, GLSizedInternalFormat internalFormat, uint width, uint height, bool fixedSampleLocations, uint memory, ulong offset)
 		{
 			TexStorageMem2DMultisampleEXTNative(target, samples, internalFormat, width, height, fixedSampleLocations, memory, offset);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexStorageMem3DEXTNative(GLTextureTarget target, int levels, GLSizedInternalFormat internalFormat, int width, int height, int depth, uint memory, ulong offset)
+		internal void TexStorageMem3DEXTNative(GLTextureTarget target, uint levels, GLSizedInternalFormat internalFormat, uint width, uint height, uint depth, uint memory, ulong offset)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLSizedInternalFormat, int, int, int, uint, ulong, void>)funcTable[12])(target, levels, internalFormat, width, height, depth, memory, offset);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, uint, GLSizedInternalFormat, uint, uint, uint, uint, ulong, void>)funcTable[12])(target, levels, internalFormat, width, height, depth, memory, offset);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLSizedInternalFormat, int, int, int, uint, ulong, void>)funcTable[12])(target, levels, internalFormat, width, height, depth, memory, offset);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, uint, GLSizedInternalFormat, uint, uint, uint, uint, ulong, void>)funcTable[12])(target, levels, internalFormat, width, height, depth, memory, offset);
 			#endif
 		}
 
@@ -472,18 +463,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_memory_object</remarks>
-		public void TexStorageMem3DEXT(GLTextureTarget target, int levels, GLSizedInternalFormat internalFormat, int width, int height, int depth, uint memory, ulong offset)
+		public void TexStorageMem3DEXT(GLTextureTarget target, uint levels, GLSizedInternalFormat internalFormat, uint width, uint height, uint depth, uint memory, ulong offset)
 		{
 			TexStorageMem3DEXTNative(target, levels, internalFormat, width, height, depth, memory, offset);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexStorageMem3DMultisampleEXTNative(GLTextureTarget target, int samples, GLSizedInternalFormat internalFormat, int width, int height, int depth, bool fixedSampleLocations, uint memory, ulong offset)
+		internal void TexStorageMem3DMultisampleEXTNative(GLTextureTarget target, uint samples, GLSizedInternalFormat internalFormat, uint width, uint height, uint depth, bool fixedSampleLocations, uint memory, ulong offset)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLSizedInternalFormat, int, int, int, byte, uint, ulong, void>)funcTable[13])(target, samples, internalFormat, width, height, depth, *((byte*)(&fixedSampleLocations)), memory, offset);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, uint, GLSizedInternalFormat, uint, uint, uint, byte, uint, ulong, void>)funcTable[13])(target, samples, internalFormat, width, height, depth, *((byte*)(&fixedSampleLocations)), memory, offset);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLSizedInternalFormat, int, int, int, byte, uint, ulong, void>)funcTable[13])(target, samples, internalFormat, width, height, depth, *((byte*)(&fixedSampleLocations)), memory, offset);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, uint, GLSizedInternalFormat, uint, uint, uint, byte, uint, ulong, void>)funcTable[13])(target, samples, internalFormat, width, height, depth, *((byte*)(&fixedSampleLocations)), memory, offset);
 			#endif
 		}
 
@@ -491,18 +482,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_memory_object</remarks>
-		public void TexStorageMem3DMultisampleEXT(GLTextureTarget target, int samples, GLSizedInternalFormat internalFormat, int width, int height, int depth, bool fixedSampleLocations, uint memory, ulong offset)
+		public void TexStorageMem3DMultisampleEXT(GLTextureTarget target, uint samples, GLSizedInternalFormat internalFormat, uint width, uint height, uint depth, bool fixedSampleLocations, uint memory, ulong offset)
 		{
 			TexStorageMem3DMultisampleEXTNative(target, samples, internalFormat, width, height, depth, fixedSampleLocations, memory, offset);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureStorageMem1DEXTNative(uint texture, int levels, GLSizedInternalFormat internalFormat, int width, uint memory, ulong offset)
+		internal void TextureStorageMem1DEXTNative(uint texture, uint levels, GLSizedInternalFormat internalFormat, uint width, uint memory, ulong offset)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLSizedInternalFormat, int, uint, ulong, void>)funcTable[14])(texture, levels, internalFormat, width, memory, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLSizedInternalFormat, uint, uint, ulong, void>)funcTable[14])(texture, levels, internalFormat, width, memory, offset);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLSizedInternalFormat, int, uint, ulong, void>)funcTable[14])(texture, levels, internalFormat, width, memory, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLSizedInternalFormat, uint, uint, ulong, void>)funcTable[14])(texture, levels, internalFormat, width, memory, offset);
 			#endif
 		}
 
@@ -510,18 +501,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_memory_object</remarks>
-		public void TextureStorageMem1DEXT(uint texture, int levels, GLSizedInternalFormat internalFormat, int width, uint memory, ulong offset)
+		public void TextureStorageMem1DEXT(uint texture, uint levels, GLSizedInternalFormat internalFormat, uint width, uint memory, ulong offset)
 		{
 			TextureStorageMem1DEXTNative(texture, levels, internalFormat, width, memory, offset);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureStorageMem2DEXTNative(uint texture, int levels, GLSizedInternalFormat internalFormat, int width, int height, uint memory, ulong offset)
+		internal void TextureStorageMem2DEXTNative(uint texture, uint levels, GLSizedInternalFormat internalFormat, uint width, uint height, uint memory, ulong offset)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLSizedInternalFormat, int, int, uint, ulong, void>)funcTable[15])(texture, levels, internalFormat, width, height, memory, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLSizedInternalFormat, uint, uint, uint, ulong, void>)funcTable[15])(texture, levels, internalFormat, width, height, memory, offset);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLSizedInternalFormat, int, int, uint, ulong, void>)funcTable[15])(texture, levels, internalFormat, width, height, memory, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLSizedInternalFormat, uint, uint, uint, ulong, void>)funcTable[15])(texture, levels, internalFormat, width, height, memory, offset);
 			#endif
 		}
 
@@ -529,18 +520,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_memory_object</remarks>
-		public void TextureStorageMem2DEXT(uint texture, int levels, GLSizedInternalFormat internalFormat, int width, int height, uint memory, ulong offset)
+		public void TextureStorageMem2DEXT(uint texture, uint levels, GLSizedInternalFormat internalFormat, uint width, uint height, uint memory, ulong offset)
 		{
 			TextureStorageMem2DEXTNative(texture, levels, internalFormat, width, height, memory, offset);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureStorageMem2DMultisampleEXTNative(uint texture, int samples, GLSizedInternalFormat internalFormat, int width, int height, bool fixedSampleLocations, uint memory, ulong offset)
+		internal void TextureStorageMem2DMultisampleEXTNative(uint texture, uint samples, GLSizedInternalFormat internalFormat, uint width, uint height, bool fixedSampleLocations, uint memory, ulong offset)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLSizedInternalFormat, int, int, byte, uint, ulong, void>)funcTable[16])(texture, samples, internalFormat, width, height, *((byte*)(&fixedSampleLocations)), memory, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLSizedInternalFormat, uint, uint, byte, uint, ulong, void>)funcTable[16])(texture, samples, internalFormat, width, height, *((byte*)(&fixedSampleLocations)), memory, offset);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLSizedInternalFormat, int, int, byte, uint, ulong, void>)funcTable[16])(texture, samples, internalFormat, width, height, *((byte*)(&fixedSampleLocations)), memory, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLSizedInternalFormat, uint, uint, byte, uint, ulong, void>)funcTable[16])(texture, samples, internalFormat, width, height, *((byte*)(&fixedSampleLocations)), memory, offset);
 			#endif
 		}
 
@@ -548,18 +539,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_memory_object</remarks>
-		public void TextureStorageMem2DMultisampleEXT(uint texture, int samples, GLSizedInternalFormat internalFormat, int width, int height, bool fixedSampleLocations, uint memory, ulong offset)
+		public void TextureStorageMem2DMultisampleEXT(uint texture, uint samples, GLSizedInternalFormat internalFormat, uint width, uint height, bool fixedSampleLocations, uint memory, ulong offset)
 		{
 			TextureStorageMem2DMultisampleEXTNative(texture, samples, internalFormat, width, height, fixedSampleLocations, memory, offset);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureStorageMem3DEXTNative(uint texture, int levels, GLSizedInternalFormat internalFormat, int width, int height, int depth, uint memory, ulong offset)
+		internal void TextureStorageMem3DEXTNative(uint texture, uint levels, GLSizedInternalFormat internalFormat, uint width, uint height, uint depth, uint memory, ulong offset)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLSizedInternalFormat, int, int, int, uint, ulong, void>)funcTable[17])(texture, levels, internalFormat, width, height, depth, memory, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLSizedInternalFormat, uint, uint, uint, uint, ulong, void>)funcTable[17])(texture, levels, internalFormat, width, height, depth, memory, offset);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLSizedInternalFormat, int, int, int, uint, ulong, void>)funcTable[17])(texture, levels, internalFormat, width, height, depth, memory, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLSizedInternalFormat, uint, uint, uint, uint, ulong, void>)funcTable[17])(texture, levels, internalFormat, width, height, depth, memory, offset);
 			#endif
 		}
 
@@ -567,18 +558,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_memory_object</remarks>
-		public void TextureStorageMem3DEXT(uint texture, int levels, GLSizedInternalFormat internalFormat, int width, int height, int depth, uint memory, ulong offset)
+		public void TextureStorageMem3DEXT(uint texture, uint levels, GLSizedInternalFormat internalFormat, uint width, uint height, uint depth, uint memory, ulong offset)
 		{
 			TextureStorageMem3DEXTNative(texture, levels, internalFormat, width, height, depth, memory, offset);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureStorageMem3DMultisampleEXTNative(uint texture, int samples, GLSizedInternalFormat internalFormat, int width, int height, int depth, bool fixedSampleLocations, uint memory, ulong offset)
+		internal void TextureStorageMem3DMultisampleEXTNative(uint texture, uint samples, GLSizedInternalFormat internalFormat, uint width, uint height, uint depth, bool fixedSampleLocations, uint memory, ulong offset)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLSizedInternalFormat, int, int, int, byte, uint, ulong, void>)funcTable[18])(texture, samples, internalFormat, width, height, depth, *((byte*)(&fixedSampleLocations)), memory, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLSizedInternalFormat, uint, uint, uint, byte, uint, ulong, void>)funcTable[18])(texture, samples, internalFormat, width, height, depth, *((byte*)(&fixedSampleLocations)), memory, offset);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLSizedInternalFormat, int, int, int, byte, uint, ulong, void>)funcTable[18])(texture, samples, internalFormat, width, height, depth, *((byte*)(&fixedSampleLocations)), memory, offset);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLSizedInternalFormat, uint, uint, uint, byte, uint, ulong, void>)funcTable[18])(texture, samples, internalFormat, width, height, depth, *((byte*)(&fixedSampleLocations)), memory, offset);
 			#endif
 		}
 
@@ -586,7 +577,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_memory_object</remarks>
-		public void TextureStorageMem3DMultisampleEXT(uint texture, int samples, GLSizedInternalFormat internalFormat, int width, int height, int depth, bool fixedSampleLocations, uint memory, ulong offset)
+		public void TextureStorageMem3DMultisampleEXT(uint texture, uint samples, GLSizedInternalFormat internalFormat, uint width, uint height, uint depth, bool fixedSampleLocations, uint memory, ulong offset)
 		{
 			TextureStorageMem3DMultisampleEXTNative(texture, samples, internalFormat, width, height, depth, fixedSampleLocations, memory, offset);
 		}

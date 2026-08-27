@@ -290,12 +290,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetProgramResourceNameNative(uint program, GLProgramInterface programInterface, uint index, int bufSize, int* length, byte* name)
+		internal void GetProgramResourceNameNative(uint program, GLProgramInterface programInterface, uint index, uint bufSize, uint* length, byte* name)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLProgramInterface, uint, int, int*, byte*, void>)funcTable[4])(program, programInterface, index, bufSize, length, name);
+			((delegate* unmanaged[Cdecl]<uint, GLProgramInterface, uint, uint, uint*, byte*, void>)funcTable[4])(program, programInterface, index, bufSize, length, name);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLProgramInterface, uint, int, nint, nint, void>)funcTable[4])(program, programInterface, index, bufSize, (nint)length, (nint)name);
+			((delegate* unmanaged[Cdecl]<uint, GLProgramInterface, uint, uint, nint, nint, void>)funcTable[4])(program, programInterface, index, bufSize, (nint)length, (nint)name);
 			#endif
 		}
 
@@ -303,7 +303,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an indexed resource within a program
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_program_interface_query</remarks>
-		public void GetProgramResourceName(uint program, GLProgramInterface programInterface, uint index, int bufSize, int* length, byte* name)
+		public void GetProgramResourceName(uint program, GLProgramInterface programInterface, uint index, uint bufSize, uint* length, byte* name)
 		{
 			GetProgramResourceNameNative(program, programInterface, index, bufSize, length, name);
 		}
@@ -312,9 +312,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an indexed resource within a program
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_program_interface_query</remarks>
-		public void GetProgramResourceName(uint program, GLProgramInterface programInterface, uint index, int bufSize, Span<int> length, byte* name)
+		public void GetProgramResourceName(uint program, GLProgramInterface programInterface, uint index, uint bufSize, Span<uint> length, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetProgramResourceNameNative(program, programInterface, index, bufSize, plength0, name);
 			}
@@ -324,9 +324,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an indexed resource within a program
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_program_interface_query</remarks>
-		public void GetProgramResourceName(uint program, GLProgramInterface programInterface, uint index, int bufSize, ref int length, byte* name)
+		public void GetProgramResourceName(uint program, GLProgramInterface programInterface, uint index, uint bufSize, ref uint length, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetProgramResourceNameNative(program, programInterface, index, bufSize, plength0, name);
 			}
@@ -336,7 +336,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an indexed resource within a program
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_program_interface_query</remarks>
-		public void GetProgramResourceName(uint program, GLProgramInterface programInterface, uint index, int bufSize, int* length, string name)
+		public void GetProgramResourceName(uint program, GLProgramInterface programInterface, uint index, uint bufSize, uint* length, string name)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -366,7 +366,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an indexed resource within a program
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_program_interface_query</remarks>
-		public void GetProgramResourceName(uint program, GLProgramInterface programInterface, uint index, int bufSize, int* length, Span<byte> name)
+		public void GetProgramResourceName(uint program, GLProgramInterface programInterface, uint index, uint bufSize, uint* length, Span<byte> name)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -378,7 +378,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an indexed resource within a program
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_program_interface_query</remarks>
-		public void GetProgramResourceName(uint program, GLProgramInterface programInterface, uint index, int bufSize, int* length, ref byte name)
+		public void GetProgramResourceName(uint program, GLProgramInterface programInterface, uint index, uint bufSize, uint* length, ref byte name)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -390,9 +390,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an indexed resource within a program
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_program_interface_query</remarks>
-		public void GetProgramResourceName(uint program, GLProgramInterface programInterface, uint index, int bufSize, Span<int> length, Span<byte> name)
+		public void GetProgramResourceName(uint program, GLProgramInterface programInterface, uint index, uint bufSize, Span<uint> length, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* pname1 = name)
 				{
@@ -405,9 +405,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the name of an indexed resource within a program
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_program_interface_query</remarks>
-		public void GetProgramResourceName(uint program, GLProgramInterface programInterface, uint index, int bufSize, ref int length, ref byte name)
+		public void GetProgramResourceName(uint program, GLProgramInterface programInterface, uint index, uint bufSize, ref uint length, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* pname1 = &name)
 				{
@@ -417,12 +417,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetProgramResourceivNative(uint program, GLProgramInterface programInterface, uint index, int propCount, GLProgramResourceProperty props, int count, int* length, int* @params)
+		internal void GetProgramResourceivNative(uint program, GLProgramInterface programInterface, uint index, uint propCount, GLProgramResourceProperty* props, uint count, uint* length, int* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLProgramInterface, uint, int, GLProgramResourceProperty, int, int*, int*, void>)funcTable[5])(program, programInterface, index, propCount, props, count, length, @params);
+			((delegate* unmanaged[Cdecl]<uint, GLProgramInterface, uint, uint, GLProgramResourceProperty*, uint, uint*, int*, void>)funcTable[5])(program, programInterface, index, propCount, props, count, length, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLProgramInterface, uint, int, GLProgramResourceProperty, int, nint, nint, void>)funcTable[5])(program, programInterface, index, propCount, props, count, (nint)length, (nint)@params);
+			((delegate* unmanaged[Cdecl]<uint, GLProgramInterface, uint, uint, nint, uint, nint, nint, void>)funcTable[5])(program, programInterface, index, propCount, (nint)props, count, (nint)length, (nint)@params);
 			#endif
 		}
 
@@ -430,7 +430,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_program_interface_query</remarks>
-		public void GetProgramResourceiv(uint program, GLProgramInterface programInterface, uint index, int propCount, GLProgramResourceProperty props, int count, int* length, int* @params)
+		public void GetProgramResourceiv(uint program, GLProgramInterface programInterface, uint index, uint propCount, GLProgramResourceProperty* props, uint count, uint* length, int* @params)
 		{
 			GetProgramResourceivNative(program, programInterface, index, propCount, props, count, length, @params);
 		}
@@ -439,7 +439,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_program_interface_query</remarks>
-		public void GetProgramResourceiv(uint program, GLProgramInterface programInterface, uint index, int propCount, GLProgramResourceProperty props, int count, int* length, out int @params)
+		public void GetProgramResourceiv(uint program, GLProgramInterface programInterface, uint index, uint propCount, GLProgramResourceProperty* props, uint count, uint* length, out int @params)
 		{
 			int pparam;
 			GetProgramResourceivNative(program, programInterface, index, propCount, props, count, length, &pparam);
@@ -450,7 +450,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_program_interface_query</remarks>
-		public void GetProgramResourceiv(uint program, GLProgramInterface programInterface, uint index, int propCount, GLProgramResourceProperty props, int count, int* length, Span<int> @params)
+		public void GetProgramResourceiv(uint program, GLProgramInterface programInterface, uint index, uint propCount, GLProgramResourceProperty* props, uint count, uint* length, Span<int> @params)
 		{
 			fixed (int* pparams = @params)
 			{
@@ -462,9 +462,33 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_program_interface_query</remarks>
-		public void GetProgramResourceiv(uint program, GLProgramInterface programInterface, uint index, int propCount, GLProgramResourceProperty props, int count, Span<int> length, int* @params)
+		public void GetProgramResourceiv(uint program, GLProgramInterface programInterface, uint index, uint propCount, Span<GLProgramResourceProperty> props, uint count, uint* length, int* @params)
 		{
-			fixed (int* plength0 = length)
+			fixed (GLProgramResourceProperty* pprops0 = props)
+			{
+				GetProgramResourceivNative(program, programInterface, index, propCount, pprops0, count, length, @params);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_program_interface_query</remarks>
+		public void GetProgramResourceiv(uint program, GLProgramInterface programInterface, uint index, uint propCount, ref GLProgramResourceProperty props, uint count, uint* length, int* @params)
+		{
+			fixed (GLProgramResourceProperty* pprops0 = &props)
+			{
+				GetProgramResourceivNative(program, programInterface, index, propCount, pprops0, count, length, @params);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_program_interface_query</remarks>
+		public void GetProgramResourceiv(uint program, GLProgramInterface programInterface, uint index, uint propCount, GLProgramResourceProperty* props, uint count, Span<uint> length, int* @params)
+		{
+			fixed (uint* plength0 = length)
 			{
 				GetProgramResourceivNative(program, programInterface, index, propCount, props, count, plength0, @params);
 			}
@@ -474,11 +498,41 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_program_interface_query</remarks>
-		public void GetProgramResourceiv(uint program, GLProgramInterface programInterface, uint index, int propCount, GLProgramResourceProperty props, int count, ref int length, int* @params)
+		public void GetProgramResourceiv(uint program, GLProgramInterface programInterface, uint index, uint propCount, GLProgramResourceProperty* props, uint count, ref uint length, int* @params)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetProgramResourceivNative(program, programInterface, index, propCount, props, count, plength0, @params);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_program_interface_query</remarks>
+		public void GetProgramResourceiv(uint program, GLProgramInterface programInterface, uint index, uint propCount, Span<GLProgramResourceProperty> props, uint count, Span<uint> length, int* @params)
+		{
+			fixed (GLProgramResourceProperty* pprops0 = props)
+			{
+				fixed (uint* plength1 = length)
+				{
+					GetProgramResourceivNative(program, programInterface, index, propCount, pprops0, count, plength1, @params);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_program_interface_query</remarks>
+		public void GetProgramResourceiv(uint program, GLProgramInterface programInterface, uint index, uint propCount, ref GLProgramResourceProperty props, uint count, ref uint length, int* @params)
+		{
+			fixed (GLProgramResourceProperty* pprops0 = &props)
+			{
+				fixed (uint* plength1 = &length)
+				{
+					GetProgramResourceivNative(program, programInterface, index, propCount, pprops0, count, plength1, @params);
+				}
 			}
 		}
 

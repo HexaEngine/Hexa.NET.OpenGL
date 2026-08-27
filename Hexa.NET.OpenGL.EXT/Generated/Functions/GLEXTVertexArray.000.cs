@@ -36,12 +36,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ColorPointerEXTNative(int size, GLColorPointerType type, int stride, int count, void* pointer)
+		internal void ColorPointerEXTNative(int size, GLColorPointerType type, uint stride, uint count, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLColorPointerType, int, int, void*, void>)funcTable[1])(size, type, stride, count, pointer);
+			((delegate* unmanaged[Cdecl]<int, GLColorPointerType, uint, uint, void*, void>)funcTable[1])(size, type, stride, count, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<int, GLColorPointerType, int, int, nint, void>)funcTable[1])(size, type, stride, count, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<int, GLColorPointerType, uint, uint, nint, void>)funcTable[1])(size, type, stride, count, (nint)pointer);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_vertex_array</remarks>
-		public void ColorPointerEXT(int size, GLColorPointerType type, int stride, int count, void* pointer)
+		public void ColorPointerEXT(int size, GLColorPointerType type, uint stride, uint count, void* pointer)
 		{
 			ColorPointerEXTNative(size, type, stride, count, pointer);
 		}
@@ -58,7 +58,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_vertex_array</remarks>
-		public void ColorPointerEXT(int size, GLColorPointerType type, int stride, int count, nint pointer)
+		public void ColorPointerEXT(int size, GLColorPointerType type, uint stride, uint count, nint pointer)
 		{
 			ColorPointerEXTNative(size, type, stride, count, (void*)pointer);
 		}
@@ -67,7 +67,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_vertex_array</remarks>
-		public void ColorPointerEXT<TPointer>(int size, GLColorPointerType type, int stride, int count, Span<TPointer> pointer) where TPointer : unmanaged
+		public void ColorPointerEXT<TPointer>(int size, GLColorPointerType type, uint stride, uint count, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{
@@ -76,12 +76,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawArraysEXTNative(GLPrimitiveType mode, int first, int count)
+		internal void DrawArraysEXTNative(GLPrimitiveType mode, int first, uint count)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, int, void>)funcTable[2])(mode, first, count);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, uint, void>)funcTable[2])(mode, first, count);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, int, void>)funcTable[2])(mode, first, count);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, uint, void>)funcTable[2])(mode, first, count);
 			#endif
 		}
 
@@ -89,18 +89,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_vertex_array</remarks>
-		public void DrawArraysEXT(GLPrimitiveType mode, int first, int count)
+		public void DrawArraysEXT(GLPrimitiveType mode, int first, uint count)
 		{
 			DrawArraysEXTNative(mode, first, count);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void EdgeFlagPointerEXTNative(int stride, int count, byte* pointer)
+		internal void EdgeFlagPointerEXTNative(uint stride, uint count, byte* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte*, void>)funcTable[3])(stride, count, pointer);
+			((delegate* unmanaged[Cdecl]<uint, uint, byte*, void>)funcTable[3])(stride, count, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[3])(stride, count, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[3])(stride, count, (nint)pointer);
 			#endif
 		}
 
@@ -108,7 +108,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_vertex_array</remarks>
-		public void EdgeFlagPointerEXT(int stride, int count, byte* pointer)
+		public void EdgeFlagPointerEXT(uint stride, uint count, byte* pointer)
 		{
 			EdgeFlagPointerEXTNative(stride, count, pointer);
 		}
@@ -117,7 +117,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_vertex_array</remarks>
-		public void EdgeFlagPointerEXT(int stride, int count, string pointer)
+		public void EdgeFlagPointerEXT(uint stride, uint count, string pointer)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -147,7 +147,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_vertex_array</remarks>
-		public void EdgeFlagPointerEXT(int stride, int count, Span<byte> pointer)
+		public void EdgeFlagPointerEXT(uint stride, uint count, Span<byte> pointer)
 		{
 			fixed (byte* ppointer0 = pointer)
 			{
@@ -159,7 +159,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_vertex_array</remarks>
-		public void EdgeFlagPointerEXT(int stride, int count, ref byte pointer)
+		public void EdgeFlagPointerEXT(uint stride, uint count, ref byte pointer)
 		{
 			fixed (byte* ppointer0 = &pointer)
 			{
@@ -187,12 +187,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void IndexPointerEXTNative(GLIndexPointerType type, int stride, int count, void* pointer)
+		internal void IndexPointerEXTNative(GLIndexPointerType type, uint stride, uint count, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLIndexPointerType, int, int, void*, void>)funcTable[5])(type, stride, count, pointer);
+			((delegate* unmanaged[Cdecl]<GLIndexPointerType, uint, uint, void*, void>)funcTable[5])(type, stride, count, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<GLIndexPointerType, int, int, nint, void>)funcTable[5])(type, stride, count, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<GLIndexPointerType, uint, uint, nint, void>)funcTable[5])(type, stride, count, (nint)pointer);
 			#endif
 		}
 
@@ -200,7 +200,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_vertex_array</remarks>
-		public void IndexPointerEXT(GLIndexPointerType type, int stride, int count, void* pointer)
+		public void IndexPointerEXT(GLIndexPointerType type, uint stride, uint count, void* pointer)
 		{
 			IndexPointerEXTNative(type, stride, count, pointer);
 		}
@@ -209,7 +209,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_vertex_array</remarks>
-		public void IndexPointerEXT(GLIndexPointerType type, int stride, int count, nint pointer)
+		public void IndexPointerEXT(GLIndexPointerType type, uint stride, uint count, nint pointer)
 		{
 			IndexPointerEXTNative(type, stride, count, (void*)pointer);
 		}
@@ -218,7 +218,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_vertex_array</remarks>
-		public void IndexPointerEXT<TPointer>(GLIndexPointerType type, int stride, int count, Span<TPointer> pointer) where TPointer : unmanaged
+		public void IndexPointerEXT<TPointer>(GLIndexPointerType type, uint stride, uint count, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{
@@ -227,12 +227,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NormalPointerEXTNative(GLNormalPointerType type, int stride, int count, void* pointer)
+		internal void NormalPointerEXTNative(GLNormalPointerType type, uint stride, uint count, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLNormalPointerType, int, int, void*, void>)funcTable[6])(type, stride, count, pointer);
+			((delegate* unmanaged[Cdecl]<GLNormalPointerType, uint, uint, void*, void>)funcTable[6])(type, stride, count, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<GLNormalPointerType, int, int, nint, void>)funcTable[6])(type, stride, count, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<GLNormalPointerType, uint, uint, nint, void>)funcTable[6])(type, stride, count, (nint)pointer);
 			#endif
 		}
 
@@ -240,7 +240,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_vertex_array</remarks>
-		public void NormalPointerEXT(GLNormalPointerType type, int stride, int count, void* pointer)
+		public void NormalPointerEXT(GLNormalPointerType type, uint stride, uint count, void* pointer)
 		{
 			NormalPointerEXTNative(type, stride, count, pointer);
 		}
@@ -249,7 +249,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_vertex_array</remarks>
-		public void NormalPointerEXT(GLNormalPointerType type, int stride, int count, nint pointer)
+		public void NormalPointerEXT(GLNormalPointerType type, uint stride, uint count, nint pointer)
 		{
 			NormalPointerEXTNative(type, stride, count, (void*)pointer);
 		}
@@ -258,7 +258,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_vertex_array</remarks>
-		public void NormalPointerEXT<TPointer>(GLNormalPointerType type, int stride, int count, Span<TPointer> pointer) where TPointer : unmanaged
+		public void NormalPointerEXT<TPointer>(GLNormalPointerType type, uint stride, uint count, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{
@@ -267,12 +267,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexCoordPointerEXTNative(int size, GLTexCoordPointerType type, int stride, int count, void* pointer)
+		internal void TexCoordPointerEXTNative(int size, GLTexCoordPointerType type, uint stride, uint count, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLTexCoordPointerType, int, int, void*, void>)funcTable[7])(size, type, stride, count, pointer);
+			((delegate* unmanaged[Cdecl]<int, GLTexCoordPointerType, uint, uint, void*, void>)funcTable[7])(size, type, stride, count, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<int, GLTexCoordPointerType, int, int, nint, void>)funcTable[7])(size, type, stride, count, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<int, GLTexCoordPointerType, uint, uint, nint, void>)funcTable[7])(size, type, stride, count, (nint)pointer);
 			#endif
 		}
 
@@ -280,7 +280,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_vertex_array</remarks>
-		public void TexCoordPointerEXT(int size, GLTexCoordPointerType type, int stride, int count, void* pointer)
+		public void TexCoordPointerEXT(int size, GLTexCoordPointerType type, uint stride, uint count, void* pointer)
 		{
 			TexCoordPointerEXTNative(size, type, stride, count, pointer);
 		}
@@ -289,7 +289,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_vertex_array</remarks>
-		public void TexCoordPointerEXT(int size, GLTexCoordPointerType type, int stride, int count, nint pointer)
+		public void TexCoordPointerEXT(int size, GLTexCoordPointerType type, uint stride, uint count, nint pointer)
 		{
 			TexCoordPointerEXTNative(size, type, stride, count, (void*)pointer);
 		}
@@ -298,7 +298,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_vertex_array</remarks>
-		public void TexCoordPointerEXT<TPointer>(int size, GLTexCoordPointerType type, int stride, int count, Span<TPointer> pointer) where TPointer : unmanaged
+		public void TexCoordPointerEXT<TPointer>(int size, GLTexCoordPointerType type, uint stride, uint count, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{
@@ -307,12 +307,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexPointerEXTNative(int size, GLVertexPointerType type, int stride, int count, void* pointer)
+		internal void VertexPointerEXTNative(int size, GLVertexPointerType type, uint stride, uint count, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLVertexPointerType, int, int, void*, void>)funcTable[8])(size, type, stride, count, pointer);
+			((delegate* unmanaged[Cdecl]<int, GLVertexPointerType, uint, uint, void*, void>)funcTable[8])(size, type, stride, count, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<int, GLVertexPointerType, int, int, nint, void>)funcTable[8])(size, type, stride, count, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<int, GLVertexPointerType, uint, uint, nint, void>)funcTable[8])(size, type, stride, count, (nint)pointer);
 			#endif
 		}
 
@@ -320,7 +320,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_vertex_array</remarks>
-		public void VertexPointerEXT(int size, GLVertexPointerType type, int stride, int count, void* pointer)
+		public void VertexPointerEXT(int size, GLVertexPointerType type, uint stride, uint count, void* pointer)
 		{
 			VertexPointerEXTNative(size, type, stride, count, pointer);
 		}
@@ -329,7 +329,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_vertex_array</remarks>
-		public void VertexPointerEXT(int size, GLVertexPointerType type, int stride, int count, nint pointer)
+		public void VertexPointerEXT(int size, GLVertexPointerType type, uint stride, uint count, nint pointer)
 		{
 			VertexPointerEXTNative(size, type, stride, count, (void*)pointer);
 		}
@@ -338,7 +338,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_vertex_array</remarks>
-		public void VertexPointerEXT<TPointer>(int size, GLVertexPointerType type, int stride, int count, Span<TPointer> pointer) where TPointer : unmanaged
+		public void VertexPointerEXT<TPointer>(int size, GLVertexPointerType type, uint stride, uint count, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{

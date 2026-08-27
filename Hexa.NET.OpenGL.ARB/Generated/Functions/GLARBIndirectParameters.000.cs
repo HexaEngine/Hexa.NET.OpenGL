@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.ARB
 	public unsafe partial class GLARBIndirectParameters
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiDrawArraysIndirectCountARBNative(GLPrimitiveType mode, void* indirect, nint drawcount, int maxdrawcount, int stride)
+		internal void MultiDrawArraysIndirectCountARBNative(GLPrimitiveType mode, void* indirect, nint drawcount, uint maxdrawcount, uint stride)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, void*, nint, int, int, void>)funcTable[0])(mode, indirect, drawcount, maxdrawcount, stride);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, void*, nint, uint, uint, void>)funcTable[0])(mode, indirect, drawcount, maxdrawcount, stride);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, nint, int, int, void>)funcTable[0])(mode, (nint)indirect, drawcount, maxdrawcount, stride);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, nint, uint, uint, void>)funcTable[0])(mode, (nint)indirect, drawcount, maxdrawcount, stride);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_indirect_parameters</remarks>
-		public void MultiDrawArraysIndirectCountARB(GLPrimitiveType mode, void* indirect, nint drawcount, int maxdrawcount, int stride)
+		public void MultiDrawArraysIndirectCountARB(GLPrimitiveType mode, void* indirect, nint drawcount, uint maxdrawcount, uint stride)
 		{
 			MultiDrawArraysIndirectCountARBNative(mode, indirect, drawcount, maxdrawcount, stride);
 		}
@@ -39,7 +39,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_indirect_parameters</remarks>
-		public void MultiDrawArraysIndirectCountARB(GLPrimitiveType mode, nint indirect, nint drawcount, int maxdrawcount, int stride)
+		public void MultiDrawArraysIndirectCountARB(GLPrimitiveType mode, nint indirect, nint drawcount, uint maxdrawcount, uint stride)
 		{
 			MultiDrawArraysIndirectCountARBNative(mode, (void*)indirect, drawcount, maxdrawcount, stride);
 		}
@@ -48,7 +48,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_indirect_parameters</remarks>
-		public void MultiDrawArraysIndirectCountARB<TIndirect>(GLPrimitiveType mode, Span<TIndirect> indirect, nint drawcount, int maxdrawcount, int stride) where TIndirect : unmanaged
+		public void MultiDrawArraysIndirectCountARB<TIndirect>(GLPrimitiveType mode, Span<TIndirect> indirect, nint drawcount, uint maxdrawcount, uint stride) where TIndirect : unmanaged
 		{
 			fixed (TIndirect* pindirect0 = indirect)
 			{
@@ -57,12 +57,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiDrawElementsIndirectCountARBNative(GLPrimitiveType mode, GLDrawElementsType type, void* indirect, nint drawcount, int maxdrawcount, int stride)
+		internal void MultiDrawElementsIndirectCountARBNative(GLPrimitiveType mode, GLDrawElementsType type, void* indirect, nint drawcount, uint maxdrawcount, uint stride)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, GLDrawElementsType, void*, nint, int, int, void>)funcTable[1])(mode, type, indirect, drawcount, maxdrawcount, stride);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, GLDrawElementsType, void*, nint, uint, uint, void>)funcTable[1])(mode, type, indirect, drawcount, maxdrawcount, stride);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, GLDrawElementsType, nint, nint, int, int, void>)funcTable[1])(mode, type, (nint)indirect, drawcount, maxdrawcount, stride);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, GLDrawElementsType, nint, nint, uint, uint, void>)funcTable[1])(mode, type, (nint)indirect, drawcount, maxdrawcount, stride);
 			#endif
 		}
 
@@ -70,7 +70,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_indirect_parameters</remarks>
-		public void MultiDrawElementsIndirectCountARB(GLPrimitiveType mode, GLDrawElementsType type, void* indirect, nint drawcount, int maxdrawcount, int stride)
+		public void MultiDrawElementsIndirectCountARB(GLPrimitiveType mode, GLDrawElementsType type, void* indirect, nint drawcount, uint maxdrawcount, uint stride)
 		{
 			MultiDrawElementsIndirectCountARBNative(mode, type, indirect, drawcount, maxdrawcount, stride);
 		}
@@ -79,7 +79,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_indirect_parameters</remarks>
-		public void MultiDrawElementsIndirectCountARB(GLPrimitiveType mode, GLDrawElementsType type, nint indirect, nint drawcount, int maxdrawcount, int stride)
+		public void MultiDrawElementsIndirectCountARB(GLPrimitiveType mode, GLDrawElementsType type, nint indirect, nint drawcount, uint maxdrawcount, uint stride)
 		{
 			MultiDrawElementsIndirectCountARBNative(mode, type, (void*)indirect, drawcount, maxdrawcount, stride);
 		}
@@ -88,7 +88,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_indirect_parameters</remarks>
-		public void MultiDrawElementsIndirectCountARB<TIndirect>(GLPrimitiveType mode, GLDrawElementsType type, Span<TIndirect> indirect, nint drawcount, int maxdrawcount, int stride) where TIndirect : unmanaged
+		public void MultiDrawElementsIndirectCountARB<TIndirect>(GLPrimitiveType mode, GLDrawElementsType type, Span<TIndirect> indirect, nint drawcount, uint maxdrawcount, uint stride) where TIndirect : unmanaged
 		{
 			fixed (TIndirect* pindirect0 = indirect)
 			{

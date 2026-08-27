@@ -78,12 +78,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform1dvNative(int location, int count, double* value)
+		internal void Uniform1dvNative(int location, uint count, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, double*, void>)funcTable[2])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, double*, void>)funcTable[2])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[2])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[2])(location, count, (nint)value);
 			#endif
 		}
 
@@ -91,7 +91,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void Uniform1dv(int location, int count, double* value)
+		public void Uniform1dv(int location, uint count, double* value)
 		{
 			Uniform1dvNative(location, count, value);
 		}
@@ -100,7 +100,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void Uniform1dv(int location, int count, Span<double> value)
+		public void Uniform1dv(int location, uint count, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -112,7 +112,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void Uniform1dv(int location, int count, ref double value)
+		public void Uniform1dv(int location, uint count, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -140,12 +140,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform2dvNative(int location, int count, double* value)
+		internal void Uniform2dvNative(int location, uint count, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, double*, void>)funcTable[4])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, double*, void>)funcTable[4])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[4])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[4])(location, count, (nint)value);
 			#endif
 		}
 
@@ -153,7 +153,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void Uniform2dv(int location, int count, double* value)
+		public void Uniform2dv(int location, uint count, double* value)
 		{
 			Uniform2dvNative(location, count, value);
 		}
@@ -162,7 +162,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void Uniform2dv(int location, int count, Span<double> value)
+		public void Uniform2dv(int location, uint count, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -174,7 +174,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void Uniform2dv(int location, int count, ref double value)
+		public void Uniform2dv(int location, uint count, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -202,12 +202,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform3dvNative(int location, int count, double* value)
+		internal void Uniform3dvNative(int location, uint count, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, double*, void>)funcTable[6])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, double*, void>)funcTable[6])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[6])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[6])(location, count, (nint)value);
 			#endif
 		}
 
@@ -215,7 +215,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void Uniform3dv(int location, int count, double* value)
+		public void Uniform3dv(int location, uint count, double* value)
 		{
 			Uniform3dvNative(location, count, value);
 		}
@@ -224,7 +224,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void Uniform3dv(int location, int count, Span<double> value)
+		public void Uniform3dv(int location, uint count, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -236,7 +236,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void Uniform3dv(int location, int count, ref double value)
+		public void Uniform3dv(int location, uint count, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -264,12 +264,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform4dvNative(int location, int count, double* value)
+		internal void Uniform4dvNative(int location, uint count, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, double*, void>)funcTable[8])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, double*, void>)funcTable[8])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[8])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[8])(location, count, (nint)value);
 			#endif
 		}
 
@@ -277,7 +277,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void Uniform4dv(int location, int count, double* value)
+		public void Uniform4dv(int location, uint count, double* value)
 		{
 			Uniform4dvNative(location, count, value);
 		}
@@ -286,7 +286,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void Uniform4dv(int location, int count, Span<double> value)
+		public void Uniform4dv(int location, uint count, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -298,7 +298,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void Uniform4dv(int location, int count, ref double value)
+		public void Uniform4dv(int location, uint count, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -307,12 +307,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix2dvNative(int location, int count, bool transpose, double* value)
+		internal void UniformMatrix2dvNative(int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, double*, void>)funcTable[9])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, double*, void>)funcTable[9])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[9])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[9])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -320,7 +320,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix2dv(int location, int count, bool transpose, double* value)
+		public void UniformMatrix2dv(int location, uint count, bool transpose, double* value)
 		{
 			UniformMatrix2dvNative(location, count, transpose, value);
 		}
@@ -329,7 +329,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix2dv(int location, int count, bool transpose, Span<double> value)
+		public void UniformMatrix2dv(int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -341,7 +341,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix2dv(int location, int count, bool transpose, ref double value)
+		public void UniformMatrix2dv(int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -350,12 +350,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix2x3dvNative(int location, int count, bool transpose, double* value)
+		internal void UniformMatrix2x3dvNative(int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, double*, void>)funcTable[10])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, double*, void>)funcTable[10])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[10])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[10])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -363,7 +363,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix2x3dv(int location, int count, bool transpose, double* value)
+		public void UniformMatrix2x3dv(int location, uint count, bool transpose, double* value)
 		{
 			UniformMatrix2x3dvNative(location, count, transpose, value);
 		}
@@ -372,7 +372,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix2x3dv(int location, int count, bool transpose, Span<double> value)
+		public void UniformMatrix2x3dv(int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -384,7 +384,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix2x3dv(int location, int count, bool transpose, ref double value)
+		public void UniformMatrix2x3dv(int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -393,12 +393,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix2x4dvNative(int location, int count, bool transpose, double* value)
+		internal void UniformMatrix2x4dvNative(int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, double*, void>)funcTable[11])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, double*, void>)funcTable[11])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[11])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[11])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -406,7 +406,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix2x4dv(int location, int count, bool transpose, double* value)
+		public void UniformMatrix2x4dv(int location, uint count, bool transpose, double* value)
 		{
 			UniformMatrix2x4dvNative(location, count, transpose, value);
 		}
@@ -415,7 +415,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix2x4dv(int location, int count, bool transpose, Span<double> value)
+		public void UniformMatrix2x4dv(int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -427,7 +427,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix2x4dv(int location, int count, bool transpose, ref double value)
+		public void UniformMatrix2x4dv(int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -436,12 +436,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix3dvNative(int location, int count, bool transpose, double* value)
+		internal void UniformMatrix3dvNative(int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, double*, void>)funcTable[12])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, double*, void>)funcTable[12])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[12])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[12])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -449,7 +449,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix3dv(int location, int count, bool transpose, double* value)
+		public void UniformMatrix3dv(int location, uint count, bool transpose, double* value)
 		{
 			UniformMatrix3dvNative(location, count, transpose, value);
 		}
@@ -458,7 +458,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix3dv(int location, int count, bool transpose, Span<double> value)
+		public void UniformMatrix3dv(int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -470,7 +470,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix3dv(int location, int count, bool transpose, ref double value)
+		public void UniformMatrix3dv(int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -479,12 +479,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix3x2dvNative(int location, int count, bool transpose, double* value)
+		internal void UniformMatrix3x2dvNative(int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, double*, void>)funcTable[13])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, double*, void>)funcTable[13])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[13])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[13])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -492,7 +492,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix3x2dv(int location, int count, bool transpose, double* value)
+		public void UniformMatrix3x2dv(int location, uint count, bool transpose, double* value)
 		{
 			UniformMatrix3x2dvNative(location, count, transpose, value);
 		}
@@ -501,7 +501,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix3x2dv(int location, int count, bool transpose, Span<double> value)
+		public void UniformMatrix3x2dv(int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -513,7 +513,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix3x2dv(int location, int count, bool transpose, ref double value)
+		public void UniformMatrix3x2dv(int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -522,12 +522,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix3x4dvNative(int location, int count, bool transpose, double* value)
+		internal void UniformMatrix3x4dvNative(int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, double*, void>)funcTable[14])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, double*, void>)funcTable[14])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[14])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[14])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -535,7 +535,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix3x4dv(int location, int count, bool transpose, double* value)
+		public void UniformMatrix3x4dv(int location, uint count, bool transpose, double* value)
 		{
 			UniformMatrix3x4dvNative(location, count, transpose, value);
 		}
@@ -544,7 +544,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix3x4dv(int location, int count, bool transpose, Span<double> value)
+		public void UniformMatrix3x4dv(int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -556,7 +556,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix3x4dv(int location, int count, bool transpose, ref double value)
+		public void UniformMatrix3x4dv(int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -565,12 +565,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix4dvNative(int location, int count, bool transpose, double* value)
+		internal void UniformMatrix4dvNative(int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, double*, void>)funcTable[15])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, double*, void>)funcTable[15])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[15])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[15])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -578,7 +578,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix4dv(int location, int count, bool transpose, double* value)
+		public void UniformMatrix4dv(int location, uint count, bool transpose, double* value)
 		{
 			UniformMatrix4dvNative(location, count, transpose, value);
 		}
@@ -587,7 +587,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix4dv(int location, int count, bool transpose, Span<double> value)
+		public void UniformMatrix4dv(int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -599,7 +599,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix4dv(int location, int count, bool transpose, ref double value)
+		public void UniformMatrix4dv(int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -608,12 +608,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix4x2dvNative(int location, int count, bool transpose, double* value)
+		internal void UniformMatrix4x2dvNative(int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, double*, void>)funcTable[16])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, double*, void>)funcTable[16])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[16])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[16])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -621,7 +621,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix4x2dv(int location, int count, bool transpose, double* value)
+		public void UniformMatrix4x2dv(int location, uint count, bool transpose, double* value)
 		{
 			UniformMatrix4x2dvNative(location, count, transpose, value);
 		}
@@ -630,7 +630,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix4x2dv(int location, int count, bool transpose, Span<double> value)
+		public void UniformMatrix4x2dv(int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -642,7 +642,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix4x2dv(int location, int count, bool transpose, ref double value)
+		public void UniformMatrix4x2dv(int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -651,12 +651,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix4x3dvNative(int location, int count, bool transpose, double* value)
+		internal void UniformMatrix4x3dvNative(int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, double*, void>)funcTable[17])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, double*, void>)funcTable[17])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[17])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[17])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -664,7 +664,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix4x3dv(int location, int count, bool transpose, double* value)
+		public void UniformMatrix4x3dv(int location, uint count, bool transpose, double* value)
 		{
 			UniformMatrix4x3dvNative(location, count, transpose, value);
 		}
@@ -673,7 +673,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix4x3dv(int location, int count, bool transpose, Span<double> value)
+		public void UniformMatrix4x3dv(int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -685,7 +685,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix4x3dv(int location, int count, bool transpose, ref double value)
+		public void UniformMatrix4x3dv(int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{

@@ -255,12 +255,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformHandleui64vARBNative(uint program, int location, int count, ulong* values)
+		internal void ProgramUniformHandleui64vARBNative(uint program, int location, uint count, ulong* values)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, ulong*, void>)funcTable[11])(program, location, count, values);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, ulong*, void>)funcTable[11])(program, location, count, values);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[11])(program, location, count, (nint)values);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[11])(program, location, count, (nint)values);
 			#endif
 		}
 
@@ -268,7 +268,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_bindless_texture</remarks>
-		public void ProgramUniformHandleui64vARB(uint program, int location, int count, ulong* values)
+		public void ProgramUniformHandleui64vARB(uint program, int location, uint count, ulong* values)
 		{
 			ProgramUniformHandleui64vARBNative(program, location, count, values);
 		}
@@ -277,7 +277,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_bindless_texture</remarks>
-		public void ProgramUniformHandleui64vARB(uint program, int location, int count, Span<ulong> values)
+		public void ProgramUniformHandleui64vARB(uint program, int location, uint count, Span<ulong> values)
 		{
 			fixed (ulong* pvalues0 = values)
 			{
@@ -289,7 +289,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_bindless_texture</remarks>
-		public void ProgramUniformHandleui64vARB(uint program, int location, int count, ref ulong values)
+		public void ProgramUniformHandleui64vARB(uint program, int location, uint count, ref ulong values)
 		{
 			fixed (ulong* pvalues0 = &values)
 			{
@@ -317,12 +317,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformHandleui64vARBNative(int location, int count, ulong* value)
+		internal void UniformHandleui64vARBNative(int location, uint count, ulong* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, ulong*, void>)funcTable[13])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, ulong*, void>)funcTable[13])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[13])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[13])(location, count, (nint)value);
 			#endif
 		}
 
@@ -330,7 +330,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_bindless_texture</remarks>
-		public void UniformHandleui64vARB(int location, int count, ulong* value)
+		public void UniformHandleui64vARB(int location, uint count, ulong* value)
 		{
 			UniformHandleui64vARBNative(location, count, value);
 		}
@@ -339,7 +339,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_bindless_texture</remarks>
-		public void UniformHandleui64vARB(int location, int count, Span<ulong> value)
+		public void UniformHandleui64vARB(int location, uint count, Span<ulong> value)
 		{
 			fixed (ulong* pvalue0 = value)
 			{
@@ -351,7 +351,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_bindless_texture</remarks>
-		public void UniformHandleui64vARB(int location, int count, ref ulong value)
+		public void UniformHandleui64vARB(int location, uint count, ref ulong value)
 		{
 			fixed (ulong* pvalue0 = &value)
 			{

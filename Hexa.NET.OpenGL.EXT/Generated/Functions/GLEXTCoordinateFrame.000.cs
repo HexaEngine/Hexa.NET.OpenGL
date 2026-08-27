@@ -327,12 +327,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void BinormalPointerEXTNative(GLBinormalPointerTypeEXT type, int stride, void* pointer)
+		internal void BinormalPointerEXTNative(GLBinormalPointerTypeEXT type, uint stride, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLBinormalPointerTypeEXT, int, void*, void>)funcTable[10])(type, stride, pointer);
+			((delegate* unmanaged[Cdecl]<GLBinormalPointerTypeEXT, uint, void*, void>)funcTable[10])(type, stride, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<GLBinormalPointerTypeEXT, int, nint, void>)funcTable[10])(type, stride, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<GLBinormalPointerTypeEXT, uint, nint, void>)funcTable[10])(type, stride, (nint)pointer);
 			#endif
 		}
 
@@ -340,7 +340,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_coordinate_frame</remarks>
-		public void BinormalPointerEXT(GLBinormalPointerTypeEXT type, int stride, void* pointer)
+		public void BinormalPointerEXT(GLBinormalPointerTypeEXT type, uint stride, void* pointer)
 		{
 			BinormalPointerEXTNative(type, stride, pointer);
 		}
@@ -349,7 +349,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_coordinate_frame</remarks>
-		public void BinormalPointerEXT(GLBinormalPointerTypeEXT type, int stride, nint pointer)
+		public void BinormalPointerEXT(GLBinormalPointerTypeEXT type, uint stride, nint pointer)
 		{
 			BinormalPointerEXTNative(type, stride, (void*)pointer);
 		}
@@ -358,7 +358,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_coordinate_frame</remarks>
-		public void BinormalPointerEXT<TPointer>(GLBinormalPointerTypeEXT type, int stride, Span<TPointer> pointer) where TPointer : unmanaged
+		public void BinormalPointerEXT<TPointer>(GLBinormalPointerTypeEXT type, uint stride, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{
@@ -677,12 +677,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TangentPointerEXTNative(GLTangentPointerTypeEXT type, int stride, void* pointer)
+		internal void TangentPointerEXTNative(GLTangentPointerTypeEXT type, uint stride, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTangentPointerTypeEXT, int, void*, void>)funcTable[21])(type, stride, pointer);
+			((delegate* unmanaged[Cdecl]<GLTangentPointerTypeEXT, uint, void*, void>)funcTable[21])(type, stride, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTangentPointerTypeEXT, int, nint, void>)funcTable[21])(type, stride, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<GLTangentPointerTypeEXT, uint, nint, void>)funcTable[21])(type, stride, (nint)pointer);
 			#endif
 		}
 
@@ -690,7 +690,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_coordinate_frame</remarks>
-		public void TangentPointerEXT(GLTangentPointerTypeEXT type, int stride, void* pointer)
+		public void TangentPointerEXT(GLTangentPointerTypeEXT type, uint stride, void* pointer)
 		{
 			TangentPointerEXTNative(type, stride, pointer);
 		}
@@ -699,7 +699,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_coordinate_frame</remarks>
-		public void TangentPointerEXT(GLTangentPointerTypeEXT type, int stride, nint pointer)
+		public void TangentPointerEXT(GLTangentPointerTypeEXT type, uint stride, nint pointer)
 		{
 			TangentPointerEXTNative(type, stride, (void*)pointer);
 		}
@@ -708,7 +708,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_coordinate_frame</remarks>
-		public void TangentPointerEXT<TPointer>(GLTangentPointerTypeEXT type, int stride, Span<TPointer> pointer) where TPointer : unmanaged
+		public void TangentPointerEXT<TPointer>(GLTangentPointerTypeEXT type, uint stride, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{

@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.NV
 	public unsafe partial class GLNVFence
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteFencesNVNative(int n, uint* fences)
+		internal void DeleteFencesNVNative(uint n, uint* fences)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[0])(n, fences);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[0])(n, fences);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[0])(n, (nint)fences);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[0])(n, (nint)fences);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fence</remarks>
-		public void DeleteFencesNV(int n, uint* fences)
+		public void DeleteFencesNV(uint n, uint* fences)
 		{
 			DeleteFencesNVNative(n, fences);
 		}
@@ -39,16 +39,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fence</remarks>
-		public void DeleteFencesN(uint fence)
-		{
-			DeleteFencesNVNative(1, &fence);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_NV_fence</remarks>
-		public void DeleteFencesNV(int n, Span<uint> fences)
+		public void DeleteFencesNV(uint n, Span<uint> fences)
 		{
 			fixed (uint* pfences0 = fences)
 			{
@@ -60,7 +51,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fence</remarks>
-		public void DeleteFencesNV(int n, ref uint fences)
+		public void DeleteFencesNV(uint n, ref uint fences)
 		{
 			fixed (uint* pfences0 = &fences)
 			{
@@ -88,12 +79,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenFencesNVNative(int n, uint* fences)
+		internal void GenFencesNVNative(uint n, uint* fences)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[2])(n, fences);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[2])(n, fences);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[2])(n, (nint)fences);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[2])(n, (nint)fences);
 			#endif
 		}
 
@@ -101,7 +92,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fence</remarks>
-		public void GenFencesNV(int n, uint* fences)
+		public void GenFencesNV(uint n, uint* fences)
 		{
 			GenFencesNVNative(n, fences);
 		}
@@ -110,18 +101,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fence</remarks>
-		public uint GenFencesN()
-		{
-			uint result;
-			GenFencesNVNative(1, &result);
-			return result;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_NV_fence</remarks>
-		public void GenFencesNV(int n, Span<uint> fences)
+		public void GenFencesNV(uint n, Span<uint> fences)
 		{
 			fixed (uint* pfences0 = fences)
 			{
@@ -133,7 +113,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fence</remarks>
-		public void GenFencesNV(int n, ref uint fences)
+		public void GenFencesNV(uint n, ref uint fences)
 		{
 			fixed (uint* pfences0 = &fences)
 			{

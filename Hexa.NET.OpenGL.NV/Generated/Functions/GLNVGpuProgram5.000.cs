@@ -60,12 +60,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramSubroutineParametersuivNVNative(GLEnum target, int count, uint* @params)
+		internal void ProgramSubroutineParametersuivNVNative(GLEnum target, uint count, uint* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLEnum, int, uint*, void>)funcTable[1])(target, count, @params);
+			((delegate* unmanaged[Cdecl]<GLEnum, uint, uint*, void>)funcTable[1])(target, count, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<GLEnum, int, nint, void>)funcTable[1])(target, count, (nint)@params);
+			((delegate* unmanaged[Cdecl]<GLEnum, uint, nint, void>)funcTable[1])(target, count, (nint)@params);
 			#endif
 		}
 
@@ -73,7 +73,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_program5</remarks>
-		public void ProgramSubroutineParametersuivNV(GLEnum target, int count, uint* @params)
+		public void ProgramSubroutineParametersuivNV(GLEnum target, uint count, uint* @params)
 		{
 			ProgramSubroutineParametersuivNVNative(target, count, @params);
 		}
@@ -82,7 +82,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_program5</remarks>
-		public void ProgramSubroutineParametersuivNV(GLEnum target, int count, Span<uint> @params)
+		public void ProgramSubroutineParametersuivNV(GLEnum target, uint count, Span<uint> @params)
 		{
 			fixed (uint* pparams0 = @params)
 			{
@@ -94,7 +94,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_program5</remarks>
-		public void ProgramSubroutineParametersuivNV(GLEnum target, int count, ref uint @params)
+		public void ProgramSubroutineParametersuivNV(GLEnum target, uint count, ref uint @params)
 		{
 			fixed (uint* pparams0 = &@params)
 			{

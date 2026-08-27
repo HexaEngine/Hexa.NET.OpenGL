@@ -75,12 +75,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteFramebuffersEXTNative(int n, uint* framebuffers)
+		internal void DeleteFramebuffersEXTNative(uint n, uint* framebuffers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[3])(n, framebuffers);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[3])(n, framebuffers);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[3])(n, (nint)framebuffers);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[3])(n, (nint)framebuffers);
 			#endif
 		}
 
@@ -88,7 +88,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_framebuffer_object</remarks>
-		public void DeleteFramebuffersEXT(int n, uint* framebuffers)
+		public void DeleteFramebuffersEXT(uint n, uint* framebuffers)
 		{
 			DeleteFramebuffersEXTNative(n, framebuffers);
 		}
@@ -97,16 +97,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_framebuffer_object</remarks>
-		public void DeleteFramebuffersEX(uint framebuffer)
-		{
-			DeleteFramebuffersEXTNative(1, &framebuffer);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_EXT_framebuffer_object</remarks>
-		public void DeleteFramebuffersEXT(int n, Span<uint> framebuffers)
+		public void DeleteFramebuffersEXT(uint n, Span<uint> framebuffers)
 		{
 			fixed (uint* pframebuffers0 = framebuffers)
 			{
@@ -118,7 +109,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_framebuffer_object</remarks>
-		public void DeleteFramebuffersEXT(int n, ref uint framebuffers)
+		public void DeleteFramebuffersEXT(uint n, ref uint framebuffers)
 		{
 			fixed (uint* pframebuffers0 = &framebuffers)
 			{
@@ -127,12 +118,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteRenderbuffersEXTNative(int n, uint* renderbuffers)
+		internal void DeleteRenderbuffersEXTNative(uint n, uint* renderbuffers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[4])(n, renderbuffers);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[4])(n, renderbuffers);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[4])(n, (nint)renderbuffers);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[4])(n, (nint)renderbuffers);
 			#endif
 		}
 
@@ -140,7 +131,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_framebuffer_object</remarks>
-		public void DeleteRenderbuffersEXT(int n, uint* renderbuffers)
+		public void DeleteRenderbuffersEXT(uint n, uint* renderbuffers)
 		{
 			DeleteRenderbuffersEXTNative(n, renderbuffers);
 		}
@@ -149,16 +140,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_framebuffer_object</remarks>
-		public void DeleteRenderbuffersEX(uint renderbuffer)
-		{
-			DeleteRenderbuffersEXTNative(1, &renderbuffer);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_EXT_framebuffer_object</remarks>
-		public void DeleteRenderbuffersEXT(int n, Span<uint> renderbuffers)
+		public void DeleteRenderbuffersEXT(uint n, Span<uint> renderbuffers)
 		{
 			fixed (uint* prenderbuffers0 = renderbuffers)
 			{
@@ -170,7 +152,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_framebuffer_object</remarks>
-		public void DeleteRenderbuffersEXT(int n, ref uint renderbuffers)
+		public void DeleteRenderbuffersEXT(uint n, ref uint renderbuffers)
 		{
 			fixed (uint* prenderbuffers0 = &renderbuffers)
 			{
@@ -255,12 +237,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenFramebuffersEXTNative(int n, uint* framebuffers)
+		internal void GenFramebuffersEXTNative(uint n, uint* framebuffers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[9])(n, framebuffers);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[9])(n, framebuffers);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[9])(n, (nint)framebuffers);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[9])(n, (nint)framebuffers);
 			#endif
 		}
 
@@ -268,7 +250,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_framebuffer_object</remarks>
-		public void GenFramebuffersEXT(int n, uint* framebuffers)
+		public void GenFramebuffersEXT(uint n, uint* framebuffers)
 		{
 			GenFramebuffersEXTNative(n, framebuffers);
 		}
@@ -277,18 +259,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_framebuffer_object</remarks>
-		public uint GenFramebuffersEX()
-		{
-			uint result;
-			GenFramebuffersEXTNative(1, &result);
-			return result;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_EXT_framebuffer_object</remarks>
-		public void GenFramebuffersEXT(int n, Span<uint> framebuffers)
+		public void GenFramebuffersEXT(uint n, Span<uint> framebuffers)
 		{
 			fixed (uint* pframebuffers0 = framebuffers)
 			{
@@ -300,7 +271,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_framebuffer_object</remarks>
-		public void GenFramebuffersEXT(int n, ref uint framebuffers)
+		public void GenFramebuffersEXT(uint n, ref uint framebuffers)
 		{
 			fixed (uint* pframebuffers0 = &framebuffers)
 			{
@@ -309,12 +280,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenRenderbuffersEXTNative(int n, uint* renderbuffers)
+		internal void GenRenderbuffersEXTNative(uint n, uint* renderbuffers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[10])(n, renderbuffers);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[10])(n, renderbuffers);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[10])(n, (nint)renderbuffers);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[10])(n, (nint)renderbuffers);
 			#endif
 		}
 
@@ -322,7 +293,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_framebuffer_object</remarks>
-		public void GenRenderbuffersEXT(int n, uint* renderbuffers)
+		public void GenRenderbuffersEXT(uint n, uint* renderbuffers)
 		{
 			GenRenderbuffersEXTNative(n, renderbuffers);
 		}
@@ -331,18 +302,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_framebuffer_object</remarks>
-		public uint GenRenderbuffersEX()
-		{
-			uint result;
-			GenRenderbuffersEXTNative(1, &result);
-			return result;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_EXT_framebuffer_object</remarks>
-		public void GenRenderbuffersEXT(int n, Span<uint> renderbuffers)
+		public void GenRenderbuffersEXT(uint n, Span<uint> renderbuffers)
 		{
 			fixed (uint* prenderbuffers0 = renderbuffers)
 			{
@@ -354,7 +314,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_framebuffer_object</remarks>
-		public void GenRenderbuffersEXT(int n, ref uint renderbuffers)
+		public void GenRenderbuffersEXT(uint n, ref uint renderbuffers)
 		{
 			fixed (uint* prenderbuffers0 = &renderbuffers)
 			{
@@ -508,12 +468,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void RenderbufferStorageEXTNative(GLRenderbufferTarget target, GLInternalFormat internalformat, int width, int height)
+		internal void RenderbufferStorageEXTNative(GLRenderbufferTarget target, GLInternalFormat internalformat, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLRenderbufferTarget, GLInternalFormat, int, int, void>)funcTable[16])(target, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<GLRenderbufferTarget, GLInternalFormat, uint, uint, void>)funcTable[16])(target, internalformat, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<GLRenderbufferTarget, GLInternalFormat, int, int, void>)funcTable[16])(target, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<GLRenderbufferTarget, GLInternalFormat, uint, uint, void>)funcTable[16])(target, internalformat, width, height);
 			#endif
 		}
 
@@ -521,7 +481,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_framebuffer_object</remarks>
-		public void RenderbufferStorageEXT(GLRenderbufferTarget target, GLInternalFormat internalformat, int width, int height)
+		public void RenderbufferStorageEXT(GLRenderbufferTarget target, GLInternalFormat internalformat, uint width, uint height)
 		{
 			RenderbufferStorageEXTNative(target, internalformat, width, height);
 		}

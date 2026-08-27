@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.EXT
 	public unsafe partial class GLEXTVertexWeighting
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexWeightPointerEXTNative(int size, GLVertexWeightPointerTypeEXT type, int stride, void* pointer)
+		internal void VertexWeightPointerEXTNative(int size, GLVertexWeightPointerTypeEXT type, uint stride, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLVertexWeightPointerTypeEXT, int, void*, void>)funcTable[0])(size, type, stride, pointer);
+			((delegate* unmanaged[Cdecl]<int, GLVertexWeightPointerTypeEXT, uint, void*, void>)funcTable[0])(size, type, stride, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<int, GLVertexWeightPointerTypeEXT, int, nint, void>)funcTable[0])(size, type, stride, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<int, GLVertexWeightPointerTypeEXT, uint, nint, void>)funcTable[0])(size, type, stride, (nint)pointer);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_vertex_weighting</remarks>
-		public void VertexWeightPointerEXT(int size, GLVertexWeightPointerTypeEXT type, int stride, void* pointer)
+		public void VertexWeightPointerEXT(int size, GLVertexWeightPointerTypeEXT type, uint stride, void* pointer)
 		{
 			VertexWeightPointerEXTNative(size, type, stride, pointer);
 		}
@@ -39,7 +39,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_vertex_weighting</remarks>
-		public void VertexWeightPointerEXT(int size, GLVertexWeightPointerTypeEXT type, int stride, nint pointer)
+		public void VertexWeightPointerEXT(int size, GLVertexWeightPointerTypeEXT type, uint stride, nint pointer)
 		{
 			VertexWeightPointerEXTNative(size, type, stride, (void*)pointer);
 		}
@@ -48,7 +48,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_vertex_weighting</remarks>
-		public void VertexWeightPointerEXT<TPointer>(int size, GLVertexWeightPointerTypeEXT type, int stride, Span<TPointer> pointer) where TPointer : unmanaged
+		public void VertexWeightPointerEXT<TPointer>(int size, GLVertexWeightPointerTypeEXT type, uint stride, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{

@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.EXT
 	public unsafe partial class GLEXTStencilClearTag
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void StencilClearTagEXTNative(int stencilTagBits, uint stencilClearTag)
+		internal void StencilClearTagEXTNative(uint stencilTagBits, uint stencilClearTag)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint, void>)funcTable[0])(stencilTagBits, stencilClearTag);
+			((delegate* unmanaged[Cdecl]<uint, uint, void>)funcTable[0])(stencilTagBits, stencilClearTag);
 			#else
-			((delegate* unmanaged[Cdecl]<int, uint, void>)funcTable[0])(stencilTagBits, stencilClearTag);
+			((delegate* unmanaged[Cdecl]<uint, uint, void>)funcTable[0])(stencilTagBits, stencilClearTag);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_stencil_clear_tag</remarks>
-		public void StencilClearTagEXT(int stencilTagBits, uint stencilClearTag)
+		public void StencilClearTagEXT(uint stencilTagBits, uint stencilClearTag)
 		{
 			StencilClearTagEXTNative(stencilTagBits, stencilClearTag);
 		}

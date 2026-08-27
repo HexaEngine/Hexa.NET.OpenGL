@@ -543,12 +543,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void SecondaryColorPointerEXTNative(int size, GLColorPointerType type, int stride, void* pointer)
+		internal void SecondaryColorPointerEXTNative(int size, GLColorPointerType type, uint stride, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLColorPointerType, int, void*, void>)funcTable[16])(size, type, stride, pointer);
+			((delegate* unmanaged[Cdecl]<int, GLColorPointerType, uint, void*, void>)funcTable[16])(size, type, stride, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<int, GLColorPointerType, int, nint, void>)funcTable[16])(size, type, stride, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<int, GLColorPointerType, uint, nint, void>)funcTable[16])(size, type, stride, (nint)pointer);
 			#endif
 		}
 
@@ -556,7 +556,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_secondary_color</remarks>
-		public void SecondaryColorPointerEXT(int size, GLColorPointerType type, int stride, void* pointer)
+		public void SecondaryColorPointerEXT(int size, GLColorPointerType type, uint stride, void* pointer)
 		{
 			SecondaryColorPointerEXTNative(size, type, stride, pointer);
 		}
@@ -565,7 +565,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_secondary_color</remarks>
-		public void SecondaryColorPointerEXT(int size, GLColorPointerType type, int stride, nint pointer)
+		public void SecondaryColorPointerEXT(int size, GLColorPointerType type, uint stride, nint pointer)
 		{
 			SecondaryColorPointerEXTNative(size, type, stride, (void*)pointer);
 		}
@@ -574,7 +574,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_secondary_color</remarks>
-		public void SecondaryColorPointerEXT<TPointer>(int size, GLColorPointerType type, int stride, Span<TPointer> pointer) where TPointer : unmanaged
+		public void SecondaryColorPointerEXT<TPointer>(int size, GLColorPointerType type, uint stride, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{

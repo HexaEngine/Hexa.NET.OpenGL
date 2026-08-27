@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.EXT
 	public unsafe partial class GLEXTDebugMarker
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void InsertEventMarkerEXTNative(int length, byte* marker)
+		internal void InsertEventMarkerEXTNative(uint length, byte* marker)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, byte*, void>)funcTable[0])(length, marker);
+			((delegate* unmanaged[Cdecl]<uint, byte*, void>)funcTable[0])(length, marker);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[0])(length, (nint)marker);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[0])(length, (nint)marker);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_debug_marker</remarks>
-		public void InsertEventMarkerEXT(int length, byte* marker)
+		public void InsertEventMarkerEXT(uint length, byte* marker)
 		{
 			InsertEventMarkerEXTNative(length, marker);
 		}
@@ -39,7 +39,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_debug_marker</remarks>
-		public void InsertEventMarkerEXT(int length, string marker)
+		public void InsertEventMarkerEXT(uint length, string marker)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -69,7 +69,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_debug_marker</remarks>
-		public void InsertEventMarkerEXT(int length, Span<byte> marker)
+		public void InsertEventMarkerEXT(uint length, Span<byte> marker)
 		{
 			fixed (byte* pmarker0 = marker)
 			{
@@ -81,7 +81,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_debug_marker</remarks>
-		public void InsertEventMarkerEXT(int length, ref byte marker)
+		public void InsertEventMarkerEXT(uint length, ref byte marker)
 		{
 			fixed (byte* pmarker0 = &marker)
 			{
@@ -109,12 +109,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PushGroupMarkerEXTNative(int length, byte* marker)
+		internal void PushGroupMarkerEXTNative(uint length, byte* marker)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, byte*, void>)funcTable[2])(length, marker);
+			((delegate* unmanaged[Cdecl]<uint, byte*, void>)funcTable[2])(length, marker);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[2])(length, (nint)marker);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[2])(length, (nint)marker);
 			#endif
 		}
 
@@ -122,7 +122,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_debug_marker</remarks>
-		public void PushGroupMarkerEXT(int length, byte* marker)
+		public void PushGroupMarkerEXT(uint length, byte* marker)
 		{
 			PushGroupMarkerEXTNative(length, marker);
 		}
@@ -131,7 +131,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_debug_marker</remarks>
-		public void PushGroupMarkerEXT(int length, string marker)
+		public void PushGroupMarkerEXT(uint length, string marker)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -161,7 +161,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_debug_marker</remarks>
-		public void PushGroupMarkerEXT(int length, Span<byte> marker)
+		public void PushGroupMarkerEXT(uint length, Span<byte> marker)
 		{
 			fixed (byte* pmarker0 = marker)
 			{
@@ -173,7 +173,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_debug_marker</remarks>
-		public void PushGroupMarkerEXT(int length, ref byte marker)
+		public void PushGroupMarkerEXT(uint length, ref byte marker)
 		{
 			fixed (byte* pmarker0 = &marker)
 			{

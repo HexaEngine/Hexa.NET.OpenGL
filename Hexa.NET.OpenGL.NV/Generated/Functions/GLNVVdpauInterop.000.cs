@@ -36,12 +36,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VDPAUGetSurfaceivNVNative(GLvdpauSurfaceNV surface, GLEnum pname, int count, int* length, int* values)
+		internal void VDPAUGetSurfaceivNVNative(GLvdpauSurfaceNV surface, GLEnum pname, uint count, uint* length, int* values)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLvdpauSurfaceNV, GLEnum, int, int*, int*, void>)funcTable[1])(surface, pname, count, length, values);
+			((delegate* unmanaged[Cdecl]<GLvdpauSurfaceNV, GLEnum, uint, uint*, int*, void>)funcTable[1])(surface, pname, count, length, values);
 			#else
-			((delegate* unmanaged[Cdecl]<GLvdpauSurfaceNV, GLEnum, int, nint, nint, void>)funcTable[1])(surface, pname, count, (nint)length, (nint)values);
+			((delegate* unmanaged[Cdecl]<GLvdpauSurfaceNV, GLEnum, uint, nint, nint, void>)funcTable[1])(surface, pname, count, (nint)length, (nint)values);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vdpau_interop</remarks>
-		public void VDPAUGetSurfaceivNV(GLvdpauSurfaceNV surface, GLEnum pname, int count, int* length, int* values)
+		public void VDPAUGetSurfaceivNV(GLvdpauSurfaceNV surface, GLEnum pname, uint count, uint* length, int* values)
 		{
 			VDPAUGetSurfaceivNVNative(surface, pname, count, length, values);
 		}
@@ -58,9 +58,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vdpau_interop</remarks>
-		public void VDPAUGetSurfaceivNV(GLvdpauSurfaceNV surface, GLEnum pname, int count, Span<int> length, int* values)
+		public void VDPAUGetSurfaceivNV(GLvdpauSurfaceNV surface, GLEnum pname, uint count, Span<uint> length, int* values)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				VDPAUGetSurfaceivNVNative(surface, pname, count, plength0, values);
 			}
@@ -70,9 +70,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vdpau_interop</remarks>
-		public void VDPAUGetSurfaceivNV(GLvdpauSurfaceNV surface, GLEnum pname, int count, ref int length, int* values)
+		public void VDPAUGetSurfaceivNV(GLvdpauSurfaceNV surface, GLEnum pname, uint count, ref uint length, int* values)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				VDPAUGetSurfaceivNVNative(surface, pname, count, plength0, values);
 			}
@@ -82,7 +82,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vdpau_interop</remarks>
-		public void VDPAUGetSurfaceivNV(GLvdpauSurfaceNV surface, GLEnum pname, int count, int* length, Span<int> values)
+		public void VDPAUGetSurfaceivNV(GLvdpauSurfaceNV surface, GLEnum pname, uint count, uint* length, Span<int> values)
 		{
 			fixed (int* pvalues0 = values)
 			{
@@ -94,7 +94,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vdpau_interop</remarks>
-		public void VDPAUGetSurfaceivNV(GLvdpauSurfaceNV surface, GLEnum pname, int count, int* length, ref int values)
+		public void VDPAUGetSurfaceivNV(GLvdpauSurfaceNV surface, GLEnum pname, uint count, uint* length, ref int values)
 		{
 			fixed (int* pvalues0 = &values)
 			{
@@ -106,9 +106,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vdpau_interop</remarks>
-		public void VDPAUGetSurfaceivNV(GLvdpauSurfaceNV surface, GLEnum pname, int count, Span<int> length, Span<int> values)
+		public void VDPAUGetSurfaceivNV(GLvdpauSurfaceNV surface, GLEnum pname, uint count, Span<uint> length, Span<int> values)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (int* pvalues1 = values)
 				{
@@ -121,9 +121,9 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vdpau_interop</remarks>
-		public void VDPAUGetSurfaceivNV(GLvdpauSurfaceNV surface, GLEnum pname, int count, ref int length, ref int values)
+		public void VDPAUGetSurfaceivNV(GLvdpauSurfaceNV surface, GLEnum pname, uint count, ref uint length, ref int values)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (int* pvalues1 = &values)
 				{
@@ -238,12 +238,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VDPAUMapSurfacesNVNative(int numSurfaces, GLvdpauSurfaceNV* surfaces)
+		internal void VDPAUMapSurfacesNVNative(uint numSurfaces, GLvdpauSurfaceNV* surfaces)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLvdpauSurfaceNV*, void>)funcTable[4])(numSurfaces, surfaces);
+			((delegate* unmanaged[Cdecl]<uint, GLvdpauSurfaceNV*, void>)funcTable[4])(numSurfaces, surfaces);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[4])(numSurfaces, (nint)surfaces);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[4])(numSurfaces, (nint)surfaces);
 			#endif
 		}
 
@@ -251,7 +251,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vdpau_interop</remarks>
-		public void VDPAUMapSurfacesNV(int numSurfaces, GLvdpauSurfaceNV* surfaces)
+		public void VDPAUMapSurfacesNV(uint numSurfaces, GLvdpauSurfaceNV* surfaces)
 		{
 			VDPAUMapSurfacesNVNative(numSurfaces, surfaces);
 		}
@@ -260,7 +260,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vdpau_interop</remarks>
-		public void VDPAUMapSurfacesNV(int numSurfaces, Span<GLvdpauSurfaceNV> surfaces)
+		public void VDPAUMapSurfacesNV(uint numSurfaces, Span<GLvdpauSurfaceNV> surfaces)
 		{
 			fixed (GLvdpauSurfaceNV* psurfaces0 = surfaces)
 			{
@@ -272,7 +272,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vdpau_interop</remarks>
-		public void VDPAUMapSurfacesNV(int numSurfaces, ref GLvdpauSurfaceNV surfaces)
+		public void VDPAUMapSurfacesNV(uint numSurfaces, ref GLvdpauSurfaceNV surfaces)
 		{
 			fixed (GLvdpauSurfaceNV* psurfaces0 = &surfaces)
 			{
@@ -281,12 +281,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal GLvdpauSurfaceNV VDPAURegisterOutputSurfaceNVNative(void* vdpSurface, GLEnum target, int numTextureNames, uint* textureNames)
+		internal GLvdpauSurfaceNV VDPAURegisterOutputSurfaceNVNative(void* vdpSurface, GLEnum target, uint numTextureNames, uint* textureNames)
 		{
 			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<void*, GLEnum, int, uint*, GLvdpauSurfaceNV>)funcTable[5])(vdpSurface, target, numTextureNames, textureNames);
+			return ((delegate* unmanaged[Cdecl]<void*, GLEnum, uint, uint*, GLvdpauSurfaceNV>)funcTable[5])(vdpSurface, target, numTextureNames, textureNames);
 			#else
-			return (GLvdpauSurfaceNV)((delegate* unmanaged[Cdecl]<nint, GLEnum, int, nint, GLvdpauSurfaceNV>)funcTable[5])((nint)vdpSurface, target, numTextureNames, (nint)textureNames);
+			return (GLvdpauSurfaceNV)((delegate* unmanaged[Cdecl]<nint, GLEnum, uint, nint, GLvdpauSurfaceNV>)funcTable[5])((nint)vdpSurface, target, numTextureNames, (nint)textureNames);
 			#endif
 		}
 
@@ -294,7 +294,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vdpau_interop</remarks>
-		public GLvdpauSurfaceNV VDPAURegisterOutputSurfaceNV(void* vdpSurface, GLEnum target, int numTextureNames, uint* textureNames)
+		public GLvdpauSurfaceNV VDPAURegisterOutputSurfaceNV(void* vdpSurface, GLEnum target, uint numTextureNames, uint* textureNames)
 		{
 			GLvdpauSurfaceNV ret = VDPAURegisterOutputSurfaceNVNative(vdpSurface, target, numTextureNames, textureNames);
 			return ret;
@@ -304,7 +304,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vdpau_interop</remarks>
-		public GLvdpauSurfaceNV VDPAURegisterOutputSurfaceNV(nint vdpSurface, GLEnum target, int numTextureNames, uint* textureNames)
+		public GLvdpauSurfaceNV VDPAURegisterOutputSurfaceNV(nint vdpSurface, GLEnum target, uint numTextureNames, uint* textureNames)
 		{
 			GLvdpauSurfaceNV ret = VDPAURegisterOutputSurfaceNVNative((void*)vdpSurface, target, numTextureNames, textureNames);
 			return ret;
@@ -314,7 +314,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vdpau_interop</remarks>
-		public GLvdpauSurfaceNV VDPAURegisterOutputSurfaceNV<TVdpSurface>(Span<TVdpSurface> vdpSurface, GLEnum target, int numTextureNames, uint* textureNames) where TVdpSurface : unmanaged
+		public GLvdpauSurfaceNV VDPAURegisterOutputSurfaceNV<TVdpSurface>(Span<TVdpSurface> vdpSurface, GLEnum target, uint numTextureNames, uint* textureNames) where TVdpSurface : unmanaged
 		{
 			fixed (TVdpSurface* pvdpSurface0 = vdpSurface)
 			{
@@ -327,7 +327,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vdpau_interop</remarks>
-		public GLvdpauSurfaceNV VDPAURegisterOutputSurfaceNV(void* vdpSurface, GLEnum target, int numTextureNames, Span<uint> textureNames)
+		public GLvdpauSurfaceNV VDPAURegisterOutputSurfaceNV(void* vdpSurface, GLEnum target, uint numTextureNames, Span<uint> textureNames)
 		{
 			fixed (uint* ptextureNames0 = textureNames)
 			{
@@ -340,7 +340,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vdpau_interop</remarks>
-		public GLvdpauSurfaceNV VDPAURegisterOutputSurfaceNV(void* vdpSurface, GLEnum target, int numTextureNames, ref uint textureNames)
+		public GLvdpauSurfaceNV VDPAURegisterOutputSurfaceNV(void* vdpSurface, GLEnum target, uint numTextureNames, ref uint textureNames)
 		{
 			fixed (uint* ptextureNames0 = &textureNames)
 			{
@@ -350,12 +350,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal GLvdpauSurfaceNV VDPAURegisterVideoSurfaceNVNative(void* vdpSurface, GLEnum target, int numTextureNames, uint* textureNames)
+		internal GLvdpauSurfaceNV VDPAURegisterVideoSurfaceNVNative(void* vdpSurface, GLEnum target, uint numTextureNames, uint* textureNames)
 		{
 			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<void*, GLEnum, int, uint*, GLvdpauSurfaceNV>)funcTable[6])(vdpSurface, target, numTextureNames, textureNames);
+			return ((delegate* unmanaged[Cdecl]<void*, GLEnum, uint, uint*, GLvdpauSurfaceNV>)funcTable[6])(vdpSurface, target, numTextureNames, textureNames);
 			#else
-			return (GLvdpauSurfaceNV)((delegate* unmanaged[Cdecl]<nint, GLEnum, int, nint, GLvdpauSurfaceNV>)funcTable[6])((nint)vdpSurface, target, numTextureNames, (nint)textureNames);
+			return (GLvdpauSurfaceNV)((delegate* unmanaged[Cdecl]<nint, GLEnum, uint, nint, GLvdpauSurfaceNV>)funcTable[6])((nint)vdpSurface, target, numTextureNames, (nint)textureNames);
 			#endif
 		}
 
@@ -363,7 +363,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vdpau_interop</remarks>
-		public GLvdpauSurfaceNV VDPAURegisterVideoSurfaceNV(void* vdpSurface, GLEnum target, int numTextureNames, uint* textureNames)
+		public GLvdpauSurfaceNV VDPAURegisterVideoSurfaceNV(void* vdpSurface, GLEnum target, uint numTextureNames, uint* textureNames)
 		{
 			GLvdpauSurfaceNV ret = VDPAURegisterVideoSurfaceNVNative(vdpSurface, target, numTextureNames, textureNames);
 			return ret;
@@ -373,7 +373,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vdpau_interop</remarks>
-		public GLvdpauSurfaceNV VDPAURegisterVideoSurfaceNV(nint vdpSurface, GLEnum target, int numTextureNames, uint* textureNames)
+		public GLvdpauSurfaceNV VDPAURegisterVideoSurfaceNV(nint vdpSurface, GLEnum target, uint numTextureNames, uint* textureNames)
 		{
 			GLvdpauSurfaceNV ret = VDPAURegisterVideoSurfaceNVNative((void*)vdpSurface, target, numTextureNames, textureNames);
 			return ret;
@@ -383,7 +383,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vdpau_interop</remarks>
-		public GLvdpauSurfaceNV VDPAURegisterVideoSurfaceNV<TVdpSurface>(Span<TVdpSurface> vdpSurface, GLEnum target, int numTextureNames, uint* textureNames) where TVdpSurface : unmanaged
+		public GLvdpauSurfaceNV VDPAURegisterVideoSurfaceNV<TVdpSurface>(Span<TVdpSurface> vdpSurface, GLEnum target, uint numTextureNames, uint* textureNames) where TVdpSurface : unmanaged
 		{
 			fixed (TVdpSurface* pvdpSurface0 = vdpSurface)
 			{
@@ -396,7 +396,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vdpau_interop</remarks>
-		public GLvdpauSurfaceNV VDPAURegisterVideoSurfaceNV(void* vdpSurface, GLEnum target, int numTextureNames, Span<uint> textureNames)
+		public GLvdpauSurfaceNV VDPAURegisterVideoSurfaceNV(void* vdpSurface, GLEnum target, uint numTextureNames, Span<uint> textureNames)
 		{
 			fixed (uint* ptextureNames0 = textureNames)
 			{
@@ -409,7 +409,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vdpau_interop</remarks>
-		public GLvdpauSurfaceNV VDPAURegisterVideoSurfaceNV(void* vdpSurface, GLEnum target, int numTextureNames, ref uint textureNames)
+		public GLvdpauSurfaceNV VDPAURegisterVideoSurfaceNV(void* vdpSurface, GLEnum target, uint numTextureNames, ref uint textureNames)
 		{
 			fixed (uint* ptextureNames0 = &textureNames)
 			{
@@ -438,12 +438,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VDPAUUnmapSurfacesNVNative(int numSurface, GLvdpauSurfaceNV* surfaces)
+		internal void VDPAUUnmapSurfacesNVNative(uint numSurface, GLvdpauSurfaceNV* surfaces)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLvdpauSurfaceNV*, void>)funcTable[8])(numSurface, surfaces);
+			((delegate* unmanaged[Cdecl]<uint, GLvdpauSurfaceNV*, void>)funcTable[8])(numSurface, surfaces);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[8])(numSurface, (nint)surfaces);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[8])(numSurface, (nint)surfaces);
 			#endif
 		}
 
@@ -451,7 +451,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vdpau_interop</remarks>
-		public void VDPAUUnmapSurfacesNV(int numSurface, GLvdpauSurfaceNV* surfaces)
+		public void VDPAUUnmapSurfacesNV(uint numSurface, GLvdpauSurfaceNV* surfaces)
 		{
 			VDPAUUnmapSurfacesNVNative(numSurface, surfaces);
 		}
@@ -460,7 +460,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vdpau_interop</remarks>
-		public void VDPAUUnmapSurfacesNV(int numSurface, Span<GLvdpauSurfaceNV> surfaces)
+		public void VDPAUUnmapSurfacesNV(uint numSurface, Span<GLvdpauSurfaceNV> surfaces)
 		{
 			fixed (GLvdpauSurfaceNV* psurfaces0 = surfaces)
 			{
@@ -472,7 +472,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vdpau_interop</remarks>
-		public void VDPAUUnmapSurfacesNV(int numSurface, ref GLvdpauSurfaceNV surfaces)
+		public void VDPAUUnmapSurfacesNV(uint numSurface, ref GLvdpauSurfaceNV surfaces)
 		{
 			fixed (GLvdpauSurfaceNV* psurfaces0 = &surfaces)
 			{

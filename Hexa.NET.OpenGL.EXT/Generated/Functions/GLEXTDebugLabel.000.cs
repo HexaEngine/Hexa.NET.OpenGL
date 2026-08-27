@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.EXT
 	public unsafe partial class GLEXTDebugLabel
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetObjectLabelEXTNative(GLEnum type, uint @object, int bufSize, int* length, byte* label)
+		internal void GetObjectLabelEXTNative(GLEnum type, uint @object, uint bufSize, uint* length, byte* label)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLEnum, uint, int, int*, byte*, void>)funcTable[0])(type, @object, bufSize, length, label);
+			((delegate* unmanaged[Cdecl]<GLEnum, uint, uint, uint*, byte*, void>)funcTable[0])(type, @object, bufSize, length, label);
 			#else
-			((delegate* unmanaged[Cdecl]<GLEnum, uint, int, nint, nint, void>)funcTable[0])(type, @object, bufSize, (nint)length, (nint)label);
+			((delegate* unmanaged[Cdecl]<GLEnum, uint, uint, nint, nint, void>)funcTable[0])(type, @object, bufSize, (nint)length, (nint)label);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_debug_label</remarks>
-		public void GetObjectLabelEXT(GLEnum type, uint @object, int bufSize, int* length, byte* label)
+		public void GetObjectLabelEXT(GLEnum type, uint @object, uint bufSize, uint* length, byte* label)
 		{
 			GetObjectLabelEXTNative(type, @object, bufSize, length, label);
 		}
@@ -39,9 +39,9 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_debug_label</remarks>
-		public void GetObjectLabelEXT(GLEnum type, uint @object, int bufSize, Span<int> length, byte* label)
+		public void GetObjectLabelEXT(GLEnum type, uint @object, uint bufSize, Span<uint> length, byte* label)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetObjectLabelEXTNative(type, @object, bufSize, plength0, label);
 			}
@@ -51,9 +51,9 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_debug_label</remarks>
-		public void GetObjectLabelEXT(GLEnum type, uint @object, int bufSize, ref int length, byte* label)
+		public void GetObjectLabelEXT(GLEnum type, uint @object, uint bufSize, ref uint length, byte* label)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetObjectLabelEXTNative(type, @object, bufSize, plength0, label);
 			}
@@ -63,7 +63,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_debug_label</remarks>
-		public void GetObjectLabelEXT(GLEnum type, uint @object, int bufSize, int* length, string label)
+		public void GetObjectLabelEXT(GLEnum type, uint @object, uint bufSize, uint* length, string label)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -93,7 +93,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_debug_label</remarks>
-		public void GetObjectLabelEXT(GLEnum type, uint @object, int bufSize, int* length, Span<byte> label)
+		public void GetObjectLabelEXT(GLEnum type, uint @object, uint bufSize, uint* length, Span<byte> label)
 		{
 			fixed (byte* plabel0 = label)
 			{
@@ -105,7 +105,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_debug_label</remarks>
-		public void GetObjectLabelEXT(GLEnum type, uint @object, int bufSize, int* length, ref byte label)
+		public void GetObjectLabelEXT(GLEnum type, uint @object, uint bufSize, uint* length, ref byte label)
 		{
 			fixed (byte* plabel0 = &label)
 			{
@@ -117,9 +117,9 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_debug_label</remarks>
-		public void GetObjectLabelEXT(GLEnum type, uint @object, int bufSize, Span<int> length, Span<byte> label)
+		public void GetObjectLabelEXT(GLEnum type, uint @object, uint bufSize, Span<uint> length, Span<byte> label)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* plabel1 = label)
 				{
@@ -132,9 +132,9 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_debug_label</remarks>
-		public void GetObjectLabelEXT(GLEnum type, uint @object, int bufSize, ref int length, ref byte label)
+		public void GetObjectLabelEXT(GLEnum type, uint @object, uint bufSize, ref uint length, ref byte label)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* plabel1 = &label)
 				{
@@ -144,12 +144,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void LabelObjectEXTNative(GLEnum type, uint @object, int length, byte* label)
+		internal void LabelObjectEXTNative(GLEnum type, uint @object, uint length, byte* label)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLEnum, uint, int, byte*, void>)funcTable[1])(type, @object, length, label);
+			((delegate* unmanaged[Cdecl]<GLEnum, uint, uint, byte*, void>)funcTable[1])(type, @object, length, label);
 			#else
-			((delegate* unmanaged[Cdecl]<GLEnum, uint, int, nint, void>)funcTable[1])(type, @object, length, (nint)label);
+			((delegate* unmanaged[Cdecl]<GLEnum, uint, uint, nint, void>)funcTable[1])(type, @object, length, (nint)label);
 			#endif
 		}
 
@@ -157,7 +157,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_debug_label</remarks>
-		public void LabelObjectEXT(GLEnum type, uint @object, int length, byte* label)
+		public void LabelObjectEXT(GLEnum type, uint @object, uint length, byte* label)
 		{
 			LabelObjectEXTNative(type, @object, length, label);
 		}
@@ -166,7 +166,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_debug_label</remarks>
-		public void LabelObjectEXT(GLEnum type, uint @object, int length, string label)
+		public void LabelObjectEXT(GLEnum type, uint @object, uint length, string label)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -196,7 +196,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_debug_label</remarks>
-		public void LabelObjectEXT(GLEnum type, uint @object, int length, Span<byte> label)
+		public void LabelObjectEXT(GLEnum type, uint @object, uint length, Span<byte> label)
 		{
 			fixed (byte* plabel0 = label)
 			{
@@ -208,7 +208,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_debug_label</remarks>
-		public void LabelObjectEXT(GLEnum type, uint @object, int length, ref byte label)
+		public void LabelObjectEXT(GLEnum type, uint @object, uint length, ref byte label)
 		{
 			fixed (byte* plabel0 = &label)
 			{

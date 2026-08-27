@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.NV
 	public unsafe partial class GLNVTimelineSemaphore
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CreateSemaphoresNVNative(int n, uint* semaphores)
+		internal void CreateSemaphoresNVNative(uint n, uint* semaphores)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[0])(n, semaphores);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[0])(n, semaphores);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[0])(n, (nint)semaphores);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[0])(n, (nint)semaphores);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_timeline_semaphore</remarks>
-		public void CreateSemaphoresNV(int n, uint* semaphores)
+		public void CreateSemaphoresNV(uint n, uint* semaphores)
 		{
 			CreateSemaphoresNVNative(n, semaphores);
 		}
@@ -39,7 +39,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_timeline_semaphore</remarks>
-		public void CreateSemaphoresNV(int n, Span<uint> semaphores)
+		public void CreateSemaphoresNV(uint n, Span<uint> semaphores)
 		{
 			fixed (uint* psemaphores0 = semaphores)
 			{
@@ -51,7 +51,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_timeline_semaphore</remarks>
-		public void CreateSemaphoresNV(int n, ref uint semaphores)
+		public void CreateSemaphoresNV(uint n, ref uint semaphores)
 		{
 			fixed (uint* psemaphores0 = &semaphores)
 			{

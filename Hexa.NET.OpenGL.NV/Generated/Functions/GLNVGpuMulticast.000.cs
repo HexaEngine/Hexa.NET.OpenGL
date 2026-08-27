@@ -55,12 +55,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MulticastBufferSubDataNVNative(uint gpuMask, uint buffer, nint offset, nint size, void* data)
+		internal void MulticastBufferSubDataNVNative(uint gpuMask, uint buffer, nint offset, nuint size, void* data)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, void*, void>)funcTable[2])(gpuMask, buffer, offset, size, data);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nuint, void*, void>)funcTable[2])(gpuMask, buffer, offset, size, data);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, nint, void>)funcTable[2])(gpuMask, buffer, offset, size, (nint)data);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nuint, nint, void>)funcTable[2])(gpuMask, buffer, offset, size, (nint)data);
 			#endif
 		}
 
@@ -68,7 +68,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_multicast</remarks>
-		public void MulticastBufferSubDataNV(uint gpuMask, uint buffer, nint offset, nint size, void* data)
+		public void MulticastBufferSubDataNV(uint gpuMask, uint buffer, nint offset, nuint size, void* data)
 		{
 			MulticastBufferSubDataNVNative(gpuMask, buffer, offset, size, data);
 		}
@@ -77,7 +77,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_multicast</remarks>
-		public void MulticastBufferSubDataNV(uint gpuMask, uint buffer, nint offset, nint size, nint data)
+		public void MulticastBufferSubDataNV(uint gpuMask, uint buffer, nint offset, nuint size, nint data)
 		{
 			MulticastBufferSubDataNVNative(gpuMask, buffer, offset, size, (void*)data);
 		}
@@ -86,7 +86,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_multicast</remarks>
-		public void MulticastBufferSubDataNV<TData>(uint gpuMask, uint buffer, nint offset, nint size, Span<TData> data) where TData : unmanaged
+		public void MulticastBufferSubDataNV<TData>(uint gpuMask, uint buffer, nint offset, nuint size, Span<TData> data) where TData : unmanaged
 		{
 			fixed (TData* pdata0 = data)
 			{
@@ -95,12 +95,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MulticastCopyBufferSubDataNVNative(uint readGpu, uint writeGpuMask, uint readBuffer, uint writeBuffer, nint readOffset, nint writeOffset, nint size)
+		internal void MulticastCopyBufferSubDataNVNative(uint readGpu, uint writeGpuMask, uint readBuffer, uint writeBuffer, nint readOffset, nint writeOffset, nuint size)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, uint, uint, nint, nint, nint, void>)funcTable[3])(readGpu, writeGpuMask, readBuffer, writeBuffer, readOffset, writeOffset, size);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, uint, nint, nint, nuint, void>)funcTable[3])(readGpu, writeGpuMask, readBuffer, writeBuffer, readOffset, writeOffset, size);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, uint, uint, nint, nint, nint, void>)funcTable[3])(readGpu, writeGpuMask, readBuffer, writeBuffer, readOffset, writeOffset, size);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, uint, nint, nint, nuint, void>)funcTable[3])(readGpu, writeGpuMask, readBuffer, writeBuffer, readOffset, writeOffset, size);
 			#endif
 		}
 
@@ -108,18 +108,18 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_multicast</remarks>
-		public void MulticastCopyBufferSubDataNV(uint readGpu, uint writeGpuMask, uint readBuffer, uint writeBuffer, nint readOffset, nint writeOffset, nint size)
+		public void MulticastCopyBufferSubDataNV(uint readGpu, uint writeGpuMask, uint readBuffer, uint writeBuffer, nint readOffset, nint writeOffset, nuint size)
 		{
 			MulticastCopyBufferSubDataNVNative(readGpu, writeGpuMask, readBuffer, writeBuffer, readOffset, writeOffset, size);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MulticastCopyImageSubDataNVNative(uint srcGpu, uint dstGpuMask, uint srcName, GLEnum srcTarget, int srcLevel, int srcX, int srcY, int srcZ, uint dstName, GLEnum dstTarget, int dstLevel, int dstX, int dstY, int dstZ, int srcWidth, int srcHeight, int srcDepth)
+		internal void MulticastCopyImageSubDataNVNative(uint srcGpu, uint dstGpuMask, uint srcName, GLEnum srcTarget, int srcLevel, int srcX, int srcY, int srcZ, uint dstName, GLEnum dstTarget, int dstLevel, int dstX, int dstY, int dstZ, uint srcWidth, uint srcHeight, uint srcDepth)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, uint, GLEnum, int, int, int, int, uint, GLEnum, int, int, int, int, int, int, int, void>)funcTable[4])(srcGpu, dstGpuMask, srcName, srcTarget, srcLevel, srcX, srcY, srcZ, dstName, dstTarget, dstLevel, dstX, dstY, dstZ, srcWidth, srcHeight, srcDepth);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, GLEnum, int, int, int, int, uint, GLEnum, int, int, int, int, uint, uint, uint, void>)funcTable[4])(srcGpu, dstGpuMask, srcName, srcTarget, srcLevel, srcX, srcY, srcZ, dstName, dstTarget, dstLevel, dstX, dstY, dstZ, srcWidth, srcHeight, srcDepth);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, uint, GLEnum, int, int, int, int, uint, GLEnum, int, int, int, int, int, int, int, void>)funcTable[4])(srcGpu, dstGpuMask, srcName, srcTarget, srcLevel, srcX, srcY, srcZ, dstName, dstTarget, dstLevel, dstX, dstY, dstZ, srcWidth, srcHeight, srcDepth);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, GLEnum, int, int, int, int, uint, GLEnum, int, int, int, int, uint, uint, uint, void>)funcTable[4])(srcGpu, dstGpuMask, srcName, srcTarget, srcLevel, srcX, srcY, srcZ, dstName, dstTarget, dstLevel, dstX, dstY, dstZ, srcWidth, srcHeight, srcDepth);
 			#endif
 		}
 
@@ -127,18 +127,18 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_multicast</remarks>
-		public void MulticastCopyImageSubDataNV(uint srcGpu, uint dstGpuMask, uint srcName, GLEnum srcTarget, int srcLevel, int srcX, int srcY, int srcZ, uint dstName, GLEnum dstTarget, int dstLevel, int dstX, int dstY, int dstZ, int srcWidth, int srcHeight, int srcDepth)
+		public void MulticastCopyImageSubDataNV(uint srcGpu, uint dstGpuMask, uint srcName, GLEnum srcTarget, int srcLevel, int srcX, int srcY, int srcZ, uint dstName, GLEnum dstTarget, int dstLevel, int dstX, int dstY, int dstZ, uint srcWidth, uint srcHeight, uint srcDepth)
 		{
 			MulticastCopyImageSubDataNVNative(srcGpu, dstGpuMask, srcName, srcTarget, srcLevel, srcX, srcY, srcZ, dstName, dstTarget, dstLevel, dstX, dstY, dstZ, srcWidth, srcHeight, srcDepth);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MulticastFramebufferSampleLocationsfvNVNative(uint gpu, uint framebuffer, uint start, int count, float* v)
+		internal void MulticastFramebufferSampleLocationsfvNVNative(uint gpu, uint framebuffer, uint start, uint count, float* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, uint, int, float*, void>)funcTable[5])(gpu, framebuffer, start, count, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, uint, float*, void>)funcTable[5])(gpu, framebuffer, start, count, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, uint, int, nint, void>)funcTable[5])(gpu, framebuffer, start, count, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, uint, nint, void>)funcTable[5])(gpu, framebuffer, start, count, (nint)v);
 			#endif
 		}
 
@@ -146,7 +146,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_multicast</remarks>
-		public void MulticastFramebufferSampleLocationsfvNV(uint gpu, uint framebuffer, uint start, int count, float* v)
+		public void MulticastFramebufferSampleLocationsfvNV(uint gpu, uint framebuffer, uint start, uint count, float* v)
 		{
 			MulticastFramebufferSampleLocationsfvNVNative(gpu, framebuffer, start, count, v);
 		}
@@ -155,7 +155,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_multicast</remarks>
-		public void MulticastFramebufferSampleLocationsfvNV(uint gpu, uint framebuffer, uint start, int count, Span<float> v)
+		public void MulticastFramebufferSampleLocationsfvNV(uint gpu, uint framebuffer, uint start, uint count, Span<float> v)
 		{
 			fixed (float* pv0 = v)
 			{
@@ -167,7 +167,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_gpu_multicast</remarks>
-		public void MulticastFramebufferSampleLocationsfvNV(uint gpu, uint framebuffer, uint start, int count, ref float v)
+		public void MulticastFramebufferSampleLocationsfvNV(uint gpu, uint framebuffer, uint start, uint count, ref float v)
 		{
 			fixed (float* pv0 = &v)
 			{

@@ -115,12 +115,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ClearNamedBufferSubDataNative(uint buffer, GLSizedInternalFormat internalformat, nint offset, nint size, GLPixelFormat format, GLPixelType type, void* data)
+		internal void ClearNamedBufferSubDataNative(uint buffer, GLSizedInternalFormat internalformat, nint offset, nuint size, GLPixelFormat format, GLPixelType type, void* data)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLSizedInternalFormat, nint, nint, GLPixelFormat, GLPixelType, void*, void>)funcTable[4])(buffer, internalformat, offset, size, format, type, data);
+			((delegate* unmanaged[Cdecl]<uint, GLSizedInternalFormat, nint, nuint, GLPixelFormat, GLPixelType, void*, void>)funcTable[4])(buffer, internalformat, offset, size, format, type, data);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLSizedInternalFormat, nint, nint, GLPixelFormat, GLPixelType, nint, void>)funcTable[4])(buffer, internalformat, offset, size, format, type, (nint)data);
+			((delegate* unmanaged[Cdecl]<uint, GLSizedInternalFormat, nint, nuint, GLPixelFormat, GLPixelType, nint, void>)funcTable[4])(buffer, internalformat, offset, size, format, type, (nint)data);
 			#endif
 		}
 
@@ -128,7 +128,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void ClearNamedBufferSubData(uint buffer, GLSizedInternalFormat internalformat, nint offset, nint size, GLPixelFormat format, GLPixelType type, void* data)
+		public void ClearNamedBufferSubData(uint buffer, GLSizedInternalFormat internalformat, nint offset, nuint size, GLPixelFormat format, GLPixelType type, void* data)
 		{
 			ClearNamedBufferSubDataNative(buffer, internalformat, offset, size, format, type, data);
 		}
@@ -137,7 +137,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void ClearNamedBufferSubData(uint buffer, GLSizedInternalFormat internalformat, nint offset, nint size, GLPixelFormat format, GLPixelType type, nint data)
+		public void ClearNamedBufferSubData(uint buffer, GLSizedInternalFormat internalformat, nint offset, nuint size, GLPixelFormat format, GLPixelType type, nint data)
 		{
 			ClearNamedBufferSubDataNative(buffer, internalformat, offset, size, format, type, (void*)data);
 		}
@@ -146,7 +146,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void ClearNamedBufferSubData<TData>(uint buffer, GLSizedInternalFormat internalformat, nint offset, nint size, GLPixelFormat format, GLPixelType type, Span<TData> data) where TData : unmanaged
+		public void ClearNamedBufferSubData<TData>(uint buffer, GLSizedInternalFormat internalformat, nint offset, nuint size, GLPixelFormat format, GLPixelType type, Span<TData> data) where TData : unmanaged
 		{
 			fixed (TData* pdata0 = data)
 			{
@@ -303,12 +303,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CompressedTextureSubImage1DNative(uint texture, int level, int xoffset, int width, GLInternalFormat format, int imageSize, void* data)
+		internal void CompressedTextureSubImage1DNative(uint texture, int level, int xoffset, uint width, GLInternalFormat format, uint imageSize, void* data)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, GLInternalFormat, int, void*, void>)funcTable[9])(texture, level, xoffset, width, format, imageSize, data);
+			((delegate* unmanaged[Cdecl]<uint, int, int, uint, GLInternalFormat, uint, void*, void>)funcTable[9])(texture, level, xoffset, width, format, imageSize, data);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, GLInternalFormat, int, nint, void>)funcTable[9])(texture, level, xoffset, width, format, imageSize, (nint)data);
+			((delegate* unmanaged[Cdecl]<uint, int, int, uint, GLInternalFormat, uint, nint, void>)funcTable[9])(texture, level, xoffset, width, format, imageSize, (nint)data);
 			#endif
 		}
 
@@ -316,7 +316,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CompressedTextureSubImage1D(uint texture, int level, int xoffset, int width, GLInternalFormat format, int imageSize, void* data)
+		public void CompressedTextureSubImage1D(uint texture, int level, int xoffset, uint width, GLInternalFormat format, uint imageSize, void* data)
 		{
 			CompressedTextureSubImage1DNative(texture, level, xoffset, width, format, imageSize, data);
 		}
@@ -325,7 +325,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CompressedTextureSubImage1D(uint texture, int level, int xoffset, int width, GLInternalFormat format, int imageSize, nint data)
+		public void CompressedTextureSubImage1D(uint texture, int level, int xoffset, uint width, GLInternalFormat format, uint imageSize, nint data)
 		{
 			CompressedTextureSubImage1DNative(texture, level, xoffset, width, format, imageSize, (void*)data);
 		}
@@ -334,7 +334,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CompressedTextureSubImage1D<TData>(uint texture, int level, int xoffset, int width, GLInternalFormat format, int imageSize, Span<TData> data) where TData : unmanaged
+		public void CompressedTextureSubImage1D<TData>(uint texture, int level, int xoffset, uint width, GLInternalFormat format, uint imageSize, Span<TData> data) where TData : unmanaged
 		{
 			fixed (TData* pdata0 = data)
 			{
@@ -343,12 +343,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CompressedTextureSubImage2DNative(uint texture, int level, int xoffset, int yoffset, int width, int height, GLInternalFormat format, int imageSize, void* data)
+		internal void CompressedTextureSubImage2DNative(uint texture, int level, int xoffset, int yoffset, uint width, uint height, GLInternalFormat format, uint imageSize, void* data)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, int, GLInternalFormat, int, void*, void>)funcTable[10])(texture, level, xoffset, yoffset, width, height, format, imageSize, data);
+			((delegate* unmanaged[Cdecl]<uint, int, int, int, uint, uint, GLInternalFormat, uint, void*, void>)funcTable[10])(texture, level, xoffset, yoffset, width, height, format, imageSize, data);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, int, GLInternalFormat, int, nint, void>)funcTable[10])(texture, level, xoffset, yoffset, width, height, format, imageSize, (nint)data);
+			((delegate* unmanaged[Cdecl]<uint, int, int, int, uint, uint, GLInternalFormat, uint, nint, void>)funcTable[10])(texture, level, xoffset, yoffset, width, height, format, imageSize, (nint)data);
 			#endif
 		}
 
@@ -356,7 +356,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CompressedTextureSubImage2D(uint texture, int level, int xoffset, int yoffset, int width, int height, GLInternalFormat format, int imageSize, void* data)
+		public void CompressedTextureSubImage2D(uint texture, int level, int xoffset, int yoffset, uint width, uint height, GLInternalFormat format, uint imageSize, void* data)
 		{
 			CompressedTextureSubImage2DNative(texture, level, xoffset, yoffset, width, height, format, imageSize, data);
 		}
@@ -365,7 +365,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CompressedTextureSubImage2D(uint texture, int level, int xoffset, int yoffset, int width, int height, GLInternalFormat format, int imageSize, nint data)
+		public void CompressedTextureSubImage2D(uint texture, int level, int xoffset, int yoffset, uint width, uint height, GLInternalFormat format, uint imageSize, nint data)
 		{
 			CompressedTextureSubImage2DNative(texture, level, xoffset, yoffset, width, height, format, imageSize, (void*)data);
 		}
@@ -374,7 +374,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CompressedTextureSubImage2D<TData>(uint texture, int level, int xoffset, int yoffset, int width, int height, GLInternalFormat format, int imageSize, Span<TData> data) where TData : unmanaged
+		public void CompressedTextureSubImage2D<TData>(uint texture, int level, int xoffset, int yoffset, uint width, uint height, GLInternalFormat format, uint imageSize, Span<TData> data) where TData : unmanaged
 		{
 			fixed (TData* pdata0 = data)
 			{
@@ -383,12 +383,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CompressedTextureSubImage3DNative(uint texture, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, GLInternalFormat format, int imageSize, void* data)
+		internal void CompressedTextureSubImage3DNative(uint texture, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, GLInternalFormat format, uint imageSize, void* data)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, int, int, int, GLInternalFormat, int, void*, void>)funcTable[11])(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, data);
+			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, uint, uint, uint, GLInternalFormat, uint, void*, void>)funcTable[11])(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, data);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, int, int, int, GLInternalFormat, int, nint, void>)funcTable[11])(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, (nint)data);
+			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, uint, uint, uint, GLInternalFormat, uint, nint, void>)funcTable[11])(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, (nint)data);
 			#endif
 		}
 
@@ -396,7 +396,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CompressedTextureSubImage3D(uint texture, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, GLInternalFormat format, int imageSize, void* data)
+		public void CompressedTextureSubImage3D(uint texture, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, GLInternalFormat format, uint imageSize, void* data)
 		{
 			CompressedTextureSubImage3DNative(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, data);
 		}
@@ -405,7 +405,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CompressedTextureSubImage3D(uint texture, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, GLInternalFormat format, int imageSize, nint data)
+		public void CompressedTextureSubImage3D(uint texture, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, GLInternalFormat format, uint imageSize, nint data)
 		{
 			CompressedTextureSubImage3DNative(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, (void*)data);
 		}
@@ -414,7 +414,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CompressedTextureSubImage3D<TData>(uint texture, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, GLInternalFormat format, int imageSize, Span<TData> data) where TData : unmanaged
+		public void CompressedTextureSubImage3D<TData>(uint texture, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, GLInternalFormat format, uint imageSize, Span<TData> data) where TData : unmanaged
 		{
 			fixed (TData* pdata0 = data)
 			{
@@ -423,12 +423,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CopyNamedBufferSubDataNative(uint readBuffer, uint writeBuffer, nint readOffset, nint writeOffset, nint size)
+		internal void CopyNamedBufferSubDataNative(uint readBuffer, uint writeBuffer, nint readOffset, nint writeOffset, nuint size)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, nint, void>)funcTable[12])(readBuffer, writeBuffer, readOffset, writeOffset, size);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, nuint, void>)funcTable[12])(readBuffer, writeBuffer, readOffset, writeOffset, size);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, nint, void>)funcTable[12])(readBuffer, writeBuffer, readOffset, writeOffset, size);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, nuint, void>)funcTable[12])(readBuffer, writeBuffer, readOffset, writeOffset, size);
 			#endif
 		}
 
@@ -436,18 +436,18 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CopyNamedBufferSubData(uint readBuffer, uint writeBuffer, nint readOffset, nint writeOffset, nint size)
+		public void CopyNamedBufferSubData(uint readBuffer, uint writeBuffer, nint readOffset, nint writeOffset, nuint size)
 		{
 			CopyNamedBufferSubDataNative(readBuffer, writeBuffer, readOffset, writeOffset, size);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CopyTextureSubImage1DNative(uint texture, int level, int xoffset, int x, int y, int width)
+		internal void CopyTextureSubImage1DNative(uint texture, int level, int xoffset, int x, int y, uint width)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, int, void>)funcTable[13])(texture, level, xoffset, x, y, width);
+			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, uint, void>)funcTable[13])(texture, level, xoffset, x, y, width);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, int, void>)funcTable[13])(texture, level, xoffset, x, y, width);
+			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, uint, void>)funcTable[13])(texture, level, xoffset, x, y, width);
 			#endif
 		}
 
@@ -455,18 +455,18 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CopyTextureSubImage1D(uint texture, int level, int xoffset, int x, int y, int width)
+		public void CopyTextureSubImage1D(uint texture, int level, int xoffset, int x, int y, uint width)
 		{
 			CopyTextureSubImage1DNative(texture, level, xoffset, x, y, width);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CopyTextureSubImage2DNative(uint texture, int level, int xoffset, int yoffset, int x, int y, int width, int height)
+		internal void CopyTextureSubImage2DNative(uint texture, int level, int xoffset, int yoffset, int x, int y, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, int, int, int, void>)funcTable[14])(texture, level, xoffset, yoffset, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, int, uint, uint, void>)funcTable[14])(texture, level, xoffset, yoffset, x, y, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, int, int, int, void>)funcTable[14])(texture, level, xoffset, yoffset, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, int, uint, uint, void>)funcTable[14])(texture, level, xoffset, yoffset, x, y, width, height);
 			#endif
 		}
 
@@ -474,18 +474,18 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CopyTextureSubImage2D(uint texture, int level, int xoffset, int yoffset, int x, int y, int width, int height)
+		public void CopyTextureSubImage2D(uint texture, int level, int xoffset, int yoffset, int x, int y, uint width, uint height)
 		{
 			CopyTextureSubImage2DNative(texture, level, xoffset, yoffset, x, y, width, height);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CopyTextureSubImage3DNative(uint texture, int level, int xoffset, int yoffset, int zoffset, int x, int y, int width, int height)
+		internal void CopyTextureSubImage3DNative(uint texture, int level, int xoffset, int yoffset, int zoffset, int x, int y, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, int, int, int, int, void>)funcTable[15])(texture, level, xoffset, yoffset, zoffset, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, int, int, uint, uint, void>)funcTable[15])(texture, level, xoffset, yoffset, zoffset, x, y, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, int, int, int, int, void>)funcTable[15])(texture, level, xoffset, yoffset, zoffset, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, int, int, uint, uint, void>)funcTable[15])(texture, level, xoffset, yoffset, zoffset, x, y, width, height);
 			#endif
 		}
 
@@ -493,18 +493,18 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CopyTextureSubImage3D(uint texture, int level, int xoffset, int yoffset, int zoffset, int x, int y, int width, int height)
+		public void CopyTextureSubImage3D(uint texture, int level, int xoffset, int yoffset, int zoffset, int x, int y, uint width, uint height)
 		{
 			CopyTextureSubImage3DNative(texture, level, xoffset, yoffset, zoffset, x, y, width, height);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CreateBuffersNative(int n, uint* buffers)
+		internal void CreateBuffersNative(uint n, uint* buffers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[16])(n, buffers);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[16])(n, buffers);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[16])(n, (nint)buffers);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[16])(n, (nint)buffers);
 			#endif
 		}
 
@@ -512,7 +512,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Create buffer objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateBuffers(int n, uint* buffers)
+		public void CreateBuffers(uint n, uint* buffers)
 		{
 			CreateBuffersNative(n, buffers);
 		}
@@ -521,7 +521,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Create buffer objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateBuffers(int n, Span<uint> buffers)
+		public void CreateBuffers(uint n, Span<uint> buffers)
 		{
 			fixed (uint* pbuffers0 = buffers)
 			{
@@ -533,7 +533,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Create buffer objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateBuffers(int n, ref uint buffers)
+		public void CreateBuffers(uint n, ref uint buffers)
 		{
 			fixed (uint* pbuffers0 = &buffers)
 			{
@@ -542,12 +542,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CreateFramebuffersNative(int n, uint* framebuffers)
+		internal void CreateFramebuffersNative(uint n, uint* framebuffers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[17])(n, framebuffers);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[17])(n, framebuffers);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[17])(n, (nint)framebuffers);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[17])(n, (nint)framebuffers);
 			#endif
 		}
 
@@ -555,7 +555,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Create framebuffer objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateFramebuffers(int n, uint* framebuffers)
+		public void CreateFramebuffers(uint n, uint* framebuffers)
 		{
 			CreateFramebuffersNative(n, framebuffers);
 		}
@@ -564,7 +564,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Create framebuffer objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateFramebuffers(int n, Span<uint> framebuffers)
+		public void CreateFramebuffers(uint n, Span<uint> framebuffers)
 		{
 			fixed (uint* pframebuffers0 = framebuffers)
 			{
@@ -576,7 +576,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Create framebuffer objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateFramebuffers(int n, ref uint framebuffers)
+		public void CreateFramebuffers(uint n, ref uint framebuffers)
 		{
 			fixed (uint* pframebuffers0 = &framebuffers)
 			{
@@ -585,12 +585,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CreateProgramPipelinesNative(int n, uint* pipelines)
+		internal void CreateProgramPipelinesNative(uint n, uint* pipelines)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[18])(n, pipelines);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[18])(n, pipelines);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[18])(n, (nint)pipelines);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[18])(n, (nint)pipelines);
 			#endif
 		}
 
@@ -598,7 +598,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Create program pipeline objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateProgramPipelines(int n, uint* pipelines)
+		public void CreateProgramPipelines(uint n, uint* pipelines)
 		{
 			CreateProgramPipelinesNative(n, pipelines);
 		}
@@ -607,7 +607,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Create program pipeline objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateProgramPipelines(int n, Span<uint> pipelines)
+		public void CreateProgramPipelines(uint n, Span<uint> pipelines)
 		{
 			fixed (uint* ppipelines0 = pipelines)
 			{
@@ -619,7 +619,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Create program pipeline objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateProgramPipelines(int n, ref uint pipelines)
+		public void CreateProgramPipelines(uint n, ref uint pipelines)
 		{
 			fixed (uint* ppipelines0 = &pipelines)
 			{
@@ -628,12 +628,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CreateQueriesNative(GLQueryTarget target, int n, uint* ids)
+		internal void CreateQueriesNative(GLQueryTarget target, uint n, uint* ids)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLQueryTarget, int, uint*, void>)funcTable[19])(target, n, ids);
+			((delegate* unmanaged[Cdecl]<GLQueryTarget, uint, uint*, void>)funcTable[19])(target, n, ids);
 			#else
-			((delegate* unmanaged[Cdecl]<GLQueryTarget, int, nint, void>)funcTable[19])(target, n, (nint)ids);
+			((delegate* unmanaged[Cdecl]<GLQueryTarget, uint, nint, void>)funcTable[19])(target, n, (nint)ids);
 			#endif
 		}
 
@@ -641,7 +641,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Create query objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateQueries(GLQueryTarget target, int n, uint* ids)
+		public void CreateQueries(GLQueryTarget target, uint n, uint* ids)
 		{
 			CreateQueriesNative(target, n, ids);
 		}
@@ -650,7 +650,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Create query objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateQueries(GLQueryTarget target, int n, Span<uint> ids)
+		public void CreateQueries(GLQueryTarget target, uint n, Span<uint> ids)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -662,7 +662,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Create query objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateQueries(GLQueryTarget target, int n, ref uint ids)
+		public void CreateQueries(GLQueryTarget target, uint n, ref uint ids)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -671,12 +671,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CreateRenderbuffersNative(int n, uint* renderbuffers)
+		internal void CreateRenderbuffersNative(uint n, uint* renderbuffers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[20])(n, renderbuffers);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[20])(n, renderbuffers);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[20])(n, (nint)renderbuffers);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[20])(n, (nint)renderbuffers);
 			#endif
 		}
 
@@ -684,7 +684,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Create renderbuffer objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateRenderbuffers(int n, uint* renderbuffers)
+		public void CreateRenderbuffers(uint n, uint* renderbuffers)
 		{
 			CreateRenderbuffersNative(n, renderbuffers);
 		}
@@ -693,7 +693,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Create renderbuffer objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateRenderbuffers(int n, Span<uint> renderbuffers)
+		public void CreateRenderbuffers(uint n, Span<uint> renderbuffers)
 		{
 			fixed (uint* prenderbuffers0 = renderbuffers)
 			{
@@ -705,7 +705,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Create renderbuffer objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateRenderbuffers(int n, ref uint renderbuffers)
+		public void CreateRenderbuffers(uint n, ref uint renderbuffers)
 		{
 			fixed (uint* prenderbuffers0 = &renderbuffers)
 			{
@@ -714,12 +714,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CreateSamplersNative(int n, uint* samplers)
+		internal void CreateSamplersNative(uint n, uint* samplers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[21])(n, samplers);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[21])(n, samplers);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[21])(n, (nint)samplers);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[21])(n, (nint)samplers);
 			#endif
 		}
 
@@ -727,7 +727,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Create sampler objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateSamplers(int n, uint* samplers)
+		public void CreateSamplers(uint n, uint* samplers)
 		{
 			CreateSamplersNative(n, samplers);
 		}
@@ -736,7 +736,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Create sampler objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateSamplers(int n, Span<uint> samplers)
+		public void CreateSamplers(uint n, Span<uint> samplers)
 		{
 			fixed (uint* psamplers0 = samplers)
 			{
@@ -748,7 +748,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Create sampler objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateSamplers(int n, ref uint samplers)
+		public void CreateSamplers(uint n, ref uint samplers)
 		{
 			fixed (uint* psamplers0 = &samplers)
 			{
@@ -757,12 +757,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CreateTexturesNative(GLTextureTarget target, int n, uint* textures)
+		internal void CreateTexturesNative(GLTextureTarget target, uint n, uint* textures)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, uint*, void>)funcTable[22])(target, n, textures);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, uint, uint*, void>)funcTable[22])(target, n, textures);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, nint, void>)funcTable[22])(target, n, (nint)textures);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, uint, nint, void>)funcTable[22])(target, n, (nint)textures);
 			#endif
 		}
 
@@ -770,7 +770,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Create texture objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateTextures(GLTextureTarget target, int n, uint* textures)
+		public void CreateTextures(GLTextureTarget target, uint n, uint* textures)
 		{
 			CreateTexturesNative(target, n, textures);
 		}
@@ -779,7 +779,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Create texture objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateTextures(GLTextureTarget target, int n, Span<uint> textures)
+		public void CreateTextures(GLTextureTarget target, uint n, Span<uint> textures)
 		{
 			fixed (uint* ptextures0 = textures)
 			{
@@ -791,7 +791,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Create texture objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateTextures(GLTextureTarget target, int n, ref uint textures)
+		public void CreateTextures(GLTextureTarget target, uint n, ref uint textures)
 		{
 			fixed (uint* ptextures0 = &textures)
 			{
@@ -800,12 +800,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CreateTransformFeedbacksNative(int n, uint* ids)
+		internal void CreateTransformFeedbacksNative(uint n, uint* ids)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[23])(n, ids);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[23])(n, ids);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[23])(n, (nint)ids);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[23])(n, (nint)ids);
 			#endif
 		}
 
@@ -813,7 +813,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Create transform feedback objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateTransformFeedbacks(int n, uint* ids)
+		public void CreateTransformFeedbacks(uint n, uint* ids)
 		{
 			CreateTransformFeedbacksNative(n, ids);
 		}
@@ -822,7 +822,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Create transform feedback objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateTransformFeedbacks(int n, Span<uint> ids)
+		public void CreateTransformFeedbacks(uint n, Span<uint> ids)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -834,7 +834,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Create transform feedback objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateTransformFeedbacks(int n, ref uint ids)
+		public void CreateTransformFeedbacks(uint n, ref uint ids)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -843,12 +843,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CreateVertexArraysNative(int n, uint* arrays)
+		internal void CreateVertexArraysNative(uint n, uint* arrays)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[24])(n, arrays);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[24])(n, arrays);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[24])(n, (nint)arrays);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[24])(n, (nint)arrays);
 			#endif
 		}
 
@@ -856,7 +856,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Create vertex array objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateVertexArrays(int n, uint* arrays)
+		public void CreateVertexArrays(uint n, uint* arrays)
 		{
 			CreateVertexArraysNative(n, arrays);
 		}
@@ -865,7 +865,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Create vertex array objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateVertexArrays(int n, Span<uint> arrays)
+		public void CreateVertexArrays(uint n, Span<uint> arrays)
 		{
 			fixed (uint* parrays0 = arrays)
 			{
@@ -877,7 +877,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Create vertex array objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void CreateVertexArrays(int n, ref uint arrays)
+		public void CreateVertexArrays(uint n, ref uint arrays)
 		{
 			fixed (uint* parrays0 = &arrays)
 			{
@@ -924,12 +924,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void FlushMappedNamedBufferRangeNative(uint buffer, nint offset, nint length)
+		internal void FlushMappedNamedBufferRangeNative(uint buffer, nint offset, nuint length)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, void>)funcTable[27])(buffer, offset, length);
+			((delegate* unmanaged[Cdecl]<uint, nint, nuint, void>)funcTable[27])(buffer, offset, length);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, void>)funcTable[27])(buffer, offset, length);
+			((delegate* unmanaged[Cdecl]<uint, nint, nuint, void>)funcTable[27])(buffer, offset, length);
 			#endif
 		}
 
@@ -937,7 +937,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void FlushMappedNamedBufferRange(uint buffer, nint offset, nint length)
+		public void FlushMappedNamedBufferRange(uint buffer, nint offset, nuint length)
 		{
 			FlushMappedNamedBufferRangeNative(buffer, offset, length);
 		}
@@ -962,12 +962,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetCompressedTextureImageNative(uint texture, int level, int bufSize, void* pixels)
+		internal void GetCompressedTextureImageNative(uint texture, int level, uint bufSize, void* pixels)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, void*, void>)funcTable[29])(texture, level, bufSize, pixels);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, void*, void>)funcTable[29])(texture, level, bufSize, pixels);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[29])(texture, level, bufSize, (nint)pixels);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[29])(texture, level, bufSize, (nint)pixels);
 			#endif
 		}
 
@@ -975,7 +975,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetCompressedTextureImage(uint texture, int level, int bufSize, void* pixels)
+		public void GetCompressedTextureImage(uint texture, int level, uint bufSize, void* pixels)
 		{
 			GetCompressedTextureImageNative(texture, level, bufSize, pixels);
 		}
@@ -984,7 +984,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetCompressedTextureImage(uint texture, int level, int bufSize, nint pixels)
+		public void GetCompressedTextureImage(uint texture, int level, uint bufSize, nint pixels)
 		{
 			GetCompressedTextureImageNative(texture, level, bufSize, (void*)pixels);
 		}
@@ -993,7 +993,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetCompressedTextureImage<TPixels>(uint texture, int level, int bufSize, Span<TPixels> pixels) where TPixels : unmanaged
+		public void GetCompressedTextureImage<TPixels>(uint texture, int level, uint bufSize, Span<TPixels> pixels) where TPixels : unmanaged
 		{
 			fixed (TPixels* ppixels0 = pixels)
 			{
@@ -1105,12 +1105,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetNamedBufferSubDataNative(uint buffer, nint offset, nint size, void* data)
+		internal void GetNamedBufferSubDataNative(uint buffer, nint offset, nuint size, void* data)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, void*, void>)funcTable[33])(buffer, offset, size, data);
+			((delegate* unmanaged[Cdecl]<uint, nint, nuint, void*, void>)funcTable[33])(buffer, offset, size, data);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, nint, void>)funcTable[33])(buffer, offset, size, (nint)data);
+			((delegate* unmanaged[Cdecl]<uint, nint, nuint, nint, void>)funcTable[33])(buffer, offset, size, (nint)data);
 			#endif
 		}
 
@@ -1118,7 +1118,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetNamedBufferSubData(uint buffer, nint offset, nint size, void* data)
+		public void GetNamedBufferSubData(uint buffer, nint offset, nuint size, void* data)
 		{
 			GetNamedBufferSubDataNative(buffer, offset, size, data);
 		}
@@ -1127,7 +1127,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetNamedBufferSubData(uint buffer, nint offset, nint size, nint data)
+		public void GetNamedBufferSubData(uint buffer, nint offset, nuint size, nint data)
 		{
 			GetNamedBufferSubDataNative(buffer, offset, size, (void*)data);
 		}
@@ -1136,7 +1136,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetNamedBufferSubData<TData>(uint buffer, nint offset, nint size, Span<TData> data) where TData : unmanaged
+		public void GetNamedBufferSubData<TData>(uint buffer, nint offset, nuint size, Span<TData> data) where TData : unmanaged
 		{
 			fixed (TData* pdata0 = data)
 			{
@@ -1347,12 +1347,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetTextureImageNative(uint texture, int level, GLPixelFormat format, GLPixelType type, int bufSize, void* pixels)
+		internal void GetTextureImageNative(uint texture, int level, GLPixelFormat format, GLPixelType type, uint bufSize, void* pixels)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLPixelFormat, GLPixelType, int, void*, void>)funcTable[41])(texture, level, format, type, bufSize, pixels);
+			((delegate* unmanaged[Cdecl]<uint, int, GLPixelFormat, GLPixelType, uint, void*, void>)funcTable[41])(texture, level, format, type, bufSize, pixels);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLPixelFormat, GLPixelType, int, nint, void>)funcTable[41])(texture, level, format, type, bufSize, (nint)pixels);
+			((delegate* unmanaged[Cdecl]<uint, int, GLPixelFormat, GLPixelType, uint, nint, void>)funcTable[41])(texture, level, format, type, bufSize, (nint)pixels);
 			#endif
 		}
 
@@ -1360,7 +1360,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetTextureImage(uint texture, int level, GLPixelFormat format, GLPixelType type, int bufSize, void* pixels)
+		public void GetTextureImage(uint texture, int level, GLPixelFormat format, GLPixelType type, uint bufSize, void* pixels)
 		{
 			GetTextureImageNative(texture, level, format, type, bufSize, pixels);
 		}
@@ -1369,7 +1369,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetTextureImage(uint texture, int level, GLPixelFormat format, GLPixelType type, int bufSize, nint pixels)
+		public void GetTextureImage(uint texture, int level, GLPixelFormat format, GLPixelType type, uint bufSize, nint pixels)
 		{
 			GetTextureImageNative(texture, level, format, type, bufSize, (void*)pixels);
 		}
@@ -1378,7 +1378,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetTextureImage<TPixels>(uint texture, int level, GLPixelFormat format, GLPixelType type, int bufSize, Span<TPixels> pixels) where TPixels : unmanaged
+		public void GetTextureImage<TPixels>(uint texture, int level, GLPixelFormat format, GLPixelType type, uint bufSize, Span<TPixels> pixels) where TPixels : unmanaged
 		{
 			fixed (TPixels* ppixels0 = pixels)
 			{
@@ -1891,12 +1891,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void InvalidateNamedFramebufferDataNative(uint framebuffer, int numAttachments, GLFramebufferAttachment attachments)
+		internal void InvalidateNamedFramebufferDataNative(uint framebuffer, uint numAttachments, GLFramebufferAttachment* attachments)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLFramebufferAttachment, void>)funcTable[54])(framebuffer, numAttachments, attachments);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLFramebufferAttachment*, void>)funcTable[54])(framebuffer, numAttachments, attachments);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLFramebufferAttachment, void>)funcTable[54])(framebuffer, numAttachments, attachments);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[54])(framebuffer, numAttachments, (nint)attachments);
 			#endif
 		}
 
@@ -1904,18 +1904,42 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void InvalidateNamedFramebufferData(uint framebuffer, int numAttachments, GLFramebufferAttachment attachments)
+		public void InvalidateNamedFramebufferData(uint framebuffer, uint numAttachments, GLFramebufferAttachment* attachments)
 		{
 			InvalidateNamedFramebufferDataNative(framebuffer, numAttachments, attachments);
 		}
 
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
+		public void InvalidateNamedFramebufferData(uint framebuffer, uint numAttachments, Span<GLFramebufferAttachment> attachments)
+		{
+			fixed (GLFramebufferAttachment* pattachments0 = attachments)
+			{
+				InvalidateNamedFramebufferDataNative(framebuffer, numAttachments, pattachments0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
+		public void InvalidateNamedFramebufferData(uint framebuffer, uint numAttachments, ref GLFramebufferAttachment attachments)
+		{
+			fixed (GLFramebufferAttachment* pattachments0 = &attachments)
+			{
+				InvalidateNamedFramebufferDataNative(framebuffer, numAttachments, pattachments0);
+			}
+		}
+
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void InvalidateNamedFramebufferSubDataNative(uint framebuffer, int numAttachments, GLFramebufferAttachment attachments, int x, int y, int width, int height)
+		internal void InvalidateNamedFramebufferSubDataNative(uint framebuffer, uint numAttachments, GLFramebufferAttachment* attachments, int x, int y, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLFramebufferAttachment, int, int, int, int, void>)funcTable[55])(framebuffer, numAttachments, attachments, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLFramebufferAttachment*, int, int, uint, uint, void>)funcTable[55])(framebuffer, numAttachments, attachments, x, y, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLFramebufferAttachment, int, int, int, int, void>)funcTable[55])(framebuffer, numAttachments, attachments, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, int, int, uint, uint, void>)funcTable[55])(framebuffer, numAttachments, (nint)attachments, x, y, width, height);
 			#endif
 		}
 
@@ -1923,9 +1947,33 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void InvalidateNamedFramebufferSubData(uint framebuffer, int numAttachments, GLFramebufferAttachment attachments, int x, int y, int width, int height)
+		public void InvalidateNamedFramebufferSubData(uint framebuffer, uint numAttachments, GLFramebufferAttachment* attachments, int x, int y, uint width, uint height)
 		{
 			InvalidateNamedFramebufferSubDataNative(framebuffer, numAttachments, attachments, x, y, width, height);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
+		public void InvalidateNamedFramebufferSubData(uint framebuffer, uint numAttachments, Span<GLFramebufferAttachment> attachments, int x, int y, uint width, uint height)
+		{
+			fixed (GLFramebufferAttachment* pattachments0 = attachments)
+			{
+				InvalidateNamedFramebufferSubDataNative(framebuffer, numAttachments, pattachments0, x, y, width, height);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
+		public void InvalidateNamedFramebufferSubData(uint framebuffer, uint numAttachments, ref GLFramebufferAttachment attachments, int x, int y, uint width, uint height)
+		{
+			fixed (GLFramebufferAttachment* pattachments0 = &attachments)
+			{
+				InvalidateNamedFramebufferSubDataNative(framebuffer, numAttachments, pattachments0, x, y, width, height);
+			}
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1949,12 +1997,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void* MapNamedBufferRangeNative(uint buffer, nint offset, nint length, GLMapBufferAccessMask access)
+		internal void* MapNamedBufferRangeNative(uint buffer, nint offset, nuint length, GLMapBufferAccessMask access)
 		{
 			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<uint, nint, nint, GLMapBufferAccessMask, void*>)funcTable[57])(buffer, offset, length, access);
+			return ((delegate* unmanaged[Cdecl]<uint, nint, nuint, GLMapBufferAccessMask, void*>)funcTable[57])(buffer, offset, length, access);
 			#else
-			return (void*)((delegate* unmanaged[Cdecl]<uint, nint, nint, GLMapBufferAccessMask, nint>)funcTable[57])(buffer, offset, length, access);
+			return (void*)((delegate* unmanaged[Cdecl]<uint, nint, nuint, GLMapBufferAccessMask, nint>)funcTable[57])(buffer, offset, length, access);
 			#endif
 		}
 
@@ -1962,19 +2010,19 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void* MapNamedBufferRange(uint buffer, nint offset, nint length, GLMapBufferAccessMask access)
+		public void* MapNamedBufferRange(uint buffer, nint offset, nuint length, GLMapBufferAccessMask access)
 		{
 			void* ret = MapNamedBufferRangeNative(buffer, offset, length, access);
 			return ret;
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedBufferDataNative(uint buffer, nint size, void* data, GLVertexBufferObjectUsage usage)
+		internal void NamedBufferDataNative(uint buffer, nuint size, void* data, GLVertexBufferObjectUsage usage)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, nint, void*, GLVertexBufferObjectUsage, void>)funcTable[58])(buffer, size, data, usage);
+			((delegate* unmanaged[Cdecl]<uint, nuint, void*, GLVertexBufferObjectUsage, void>)funcTable[58])(buffer, size, data, usage);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, GLVertexBufferObjectUsage, void>)funcTable[58])(buffer, size, (nint)data, usage);
+			((delegate* unmanaged[Cdecl]<uint, nuint, nint, GLVertexBufferObjectUsage, void>)funcTable[58])(buffer, size, (nint)data, usage);
 			#endif
 		}
 
@@ -1982,7 +2030,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void NamedBufferData(uint buffer, nint size, void* data, GLVertexBufferObjectUsage usage)
+		public void NamedBufferData(uint buffer, nuint size, void* data, GLVertexBufferObjectUsage usage)
 		{
 			NamedBufferDataNative(buffer, size, data, usage);
 		}
@@ -1991,7 +2039,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void NamedBufferData(uint buffer, nint size, nint data, GLVertexBufferObjectUsage usage)
+		public void NamedBufferData(uint buffer, nuint size, nint data, GLVertexBufferObjectUsage usage)
 		{
 			NamedBufferDataNative(buffer, size, (void*)data, usage);
 		}
@@ -2000,7 +2048,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void NamedBufferData<TData>(uint buffer, nint size, Span<TData> data, GLVertexBufferObjectUsage usage) where TData : unmanaged
+		public void NamedBufferData<TData>(uint buffer, nuint size, Span<TData> data, GLVertexBufferObjectUsage usage) where TData : unmanaged
 		{
 			fixed (TData* pdata0 = data)
 			{
@@ -2009,12 +2057,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedBufferStorageNative(uint buffer, nint size, void* data, GLBufferStorageMask flags)
+		internal void NamedBufferStorageNative(uint buffer, nuint size, void* data, GLBufferStorageMask flags)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, nint, void*, GLBufferStorageMask, void>)funcTable[59])(buffer, size, data, flags);
+			((delegate* unmanaged[Cdecl]<uint, nuint, void*, GLBufferStorageMask, void>)funcTable[59])(buffer, size, data, flags);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, GLBufferStorageMask, void>)funcTable[59])(buffer, size, (nint)data, flags);
+			((delegate* unmanaged[Cdecl]<uint, nuint, nint, GLBufferStorageMask, void>)funcTable[59])(buffer, size, (nint)data, flags);
 			#endif
 		}
 
@@ -2022,7 +2070,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void NamedBufferStorage(uint buffer, nint size, void* data, GLBufferStorageMask flags)
+		public void NamedBufferStorage(uint buffer, nuint size, void* data, GLBufferStorageMask flags)
 		{
 			NamedBufferStorageNative(buffer, size, data, flags);
 		}
@@ -2031,7 +2079,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void NamedBufferStorage(uint buffer, nint size, nint data, GLBufferStorageMask flags)
+		public void NamedBufferStorage(uint buffer, nuint size, nint data, GLBufferStorageMask flags)
 		{
 			NamedBufferStorageNative(buffer, size, (void*)data, flags);
 		}
@@ -2040,7 +2088,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void NamedBufferStorage<TData>(uint buffer, nint size, Span<TData> data, GLBufferStorageMask flags) where TData : unmanaged
+		public void NamedBufferStorage<TData>(uint buffer, nuint size, Span<TData> data, GLBufferStorageMask flags) where TData : unmanaged
 		{
 			fixed (TData* pdata0 = data)
 			{
@@ -2049,12 +2097,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedBufferSubDataNative(uint buffer, nint offset, nint size, void* data)
+		internal void NamedBufferSubDataNative(uint buffer, nint offset, nuint size, void* data)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, void*, void>)funcTable[60])(buffer, offset, size, data);
+			((delegate* unmanaged[Cdecl]<uint, nint, nuint, void*, void>)funcTable[60])(buffer, offset, size, data);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, nint, void>)funcTable[60])(buffer, offset, size, (nint)data);
+			((delegate* unmanaged[Cdecl]<uint, nint, nuint, nint, void>)funcTable[60])(buffer, offset, size, (nint)data);
 			#endif
 		}
 
@@ -2062,7 +2110,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void NamedBufferSubData(uint buffer, nint offset, nint size, void* data)
+		public void NamedBufferSubData(uint buffer, nint offset, nuint size, void* data)
 		{
 			NamedBufferSubDataNative(buffer, offset, size, data);
 		}
@@ -2071,7 +2119,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void NamedBufferSubData(uint buffer, nint offset, nint size, nint data)
+		public void NamedBufferSubData(uint buffer, nint offset, nuint size, nint data)
 		{
 			NamedBufferSubDataNative(buffer, offset, size, (void*)data);
 		}
@@ -2080,7 +2128,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void NamedBufferSubData<TData>(uint buffer, nint offset, nint size, Span<TData> data) where TData : unmanaged
+		public void NamedBufferSubData<TData>(uint buffer, nint offset, nuint size, Span<TData> data) where TData : unmanaged
 		{
 			fixed (TData* pdata0 = data)
 			{
@@ -2108,12 +2156,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedFramebufferDrawBuffersNative(uint framebuffer, int n, GLColorBuffer bufs)
+		internal void NamedFramebufferDrawBuffersNative(uint framebuffer, uint n, GLColorBuffer* bufs)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLColorBuffer, void>)funcTable[62])(framebuffer, n, bufs);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLColorBuffer*, void>)funcTable[62])(framebuffer, n, bufs);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLColorBuffer, void>)funcTable[62])(framebuffer, n, bufs);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[62])(framebuffer, n, (nint)bufs);
 			#endif
 		}
 
@@ -2121,9 +2169,33 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void NamedFramebufferDrawBuffers(uint framebuffer, int n, GLColorBuffer bufs)
+		public void NamedFramebufferDrawBuffers(uint framebuffer, uint n, GLColorBuffer* bufs)
 		{
 			NamedFramebufferDrawBuffersNative(framebuffer, n, bufs);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
+		public void NamedFramebufferDrawBuffers(uint framebuffer, uint n, Span<GLColorBuffer> bufs)
+		{
+			fixed (GLColorBuffer* pbufs0 = bufs)
+			{
+				NamedFramebufferDrawBuffersNative(framebuffer, n, pbufs0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
+		public void NamedFramebufferDrawBuffers(uint framebuffer, uint n, ref GLColorBuffer bufs)
+		{
+			fixed (GLColorBuffer* pbufs0 = &bufs)
+			{
+				NamedFramebufferDrawBuffersNative(framebuffer, n, pbufs0);
+			}
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -2222,12 +2294,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedRenderbufferStorageNative(uint renderbuffer, GLInternalFormat internalformat, int width, int height)
+		internal void NamedRenderbufferStorageNative(uint renderbuffer, GLInternalFormat internalformat, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLInternalFormat, int, int, void>)funcTable[68])(renderbuffer, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<uint, GLInternalFormat, uint, uint, void>)funcTable[68])(renderbuffer, internalformat, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLInternalFormat, int, int, void>)funcTable[68])(renderbuffer, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<uint, GLInternalFormat, uint, uint, void>)funcTable[68])(renderbuffer, internalformat, width, height);
 			#endif
 		}
 
@@ -2235,18 +2307,18 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void NamedRenderbufferStorage(uint renderbuffer, GLInternalFormat internalformat, int width, int height)
+		public void NamedRenderbufferStorage(uint renderbuffer, GLInternalFormat internalformat, uint width, uint height)
 		{
 			NamedRenderbufferStorageNative(renderbuffer, internalformat, width, height);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedRenderbufferStorageMultisampleNative(uint renderbuffer, int samples, GLInternalFormat internalformat, int width, int height)
+		internal void NamedRenderbufferStorageMultisampleNative(uint renderbuffer, uint samples, GLInternalFormat internalformat, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLInternalFormat, int, int, void>)funcTable[69])(renderbuffer, samples, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLInternalFormat, uint, uint, void>)funcTable[69])(renderbuffer, samples, internalformat, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLInternalFormat, int, int, void>)funcTable[69])(renderbuffer, samples, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLInternalFormat, uint, uint, void>)funcTable[69])(renderbuffer, samples, internalformat, width, height);
 			#endif
 		}
 
@@ -2254,7 +2326,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void NamedRenderbufferStorageMultisample(uint renderbuffer, int samples, GLInternalFormat internalformat, int width, int height)
+		public void NamedRenderbufferStorageMultisample(uint renderbuffer, uint samples, GLInternalFormat internalformat, uint width, uint height)
 		{
 			NamedRenderbufferStorageMultisampleNative(renderbuffer, samples, internalformat, width, height);
 		}
@@ -2279,12 +2351,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureBufferRangeNative(uint texture, GLSizedInternalFormat internalformat, uint buffer, nint offset, nint size)
+		internal void TextureBufferRangeNative(uint texture, GLSizedInternalFormat internalformat, uint buffer, nint offset, nuint size)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLSizedInternalFormat, uint, nint, nint, void>)funcTable[71])(texture, internalformat, buffer, offset, size);
+			((delegate* unmanaged[Cdecl]<uint, GLSizedInternalFormat, uint, nint, nuint, void>)funcTable[71])(texture, internalformat, buffer, offset, size);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLSizedInternalFormat, uint, nint, nint, void>)funcTable[71])(texture, internalformat, buffer, offset, size);
+			((delegate* unmanaged[Cdecl]<uint, GLSizedInternalFormat, uint, nint, nuint, void>)funcTable[71])(texture, internalformat, buffer, offset, size);
 			#endif
 		}
 
@@ -2292,7 +2364,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void TextureBufferRange(uint texture, GLSizedInternalFormat internalformat, uint buffer, nint offset, nint size)
+		public void TextureBufferRange(uint texture, GLSizedInternalFormat internalformat, uint buffer, nint offset, nuint size)
 		{
 			TextureBufferRangeNative(texture, internalformat, buffer, offset, size);
 		}
@@ -2508,12 +2580,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureStorage1DNative(uint texture, int levels, GLSizedInternalFormat internalformat, int width)
+		internal void TextureStorage1DNative(uint texture, uint levels, GLSizedInternalFormat internalformat, uint width)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLSizedInternalFormat, int, void>)funcTable[78])(texture, levels, internalformat, width);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLSizedInternalFormat, uint, void>)funcTable[78])(texture, levels, internalformat, width);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLSizedInternalFormat, int, void>)funcTable[78])(texture, levels, internalformat, width);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLSizedInternalFormat, uint, void>)funcTable[78])(texture, levels, internalformat, width);
 			#endif
 		}
 
@@ -2521,18 +2593,18 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void TextureStorage1D(uint texture, int levels, GLSizedInternalFormat internalformat, int width)
+		public void TextureStorage1D(uint texture, uint levels, GLSizedInternalFormat internalformat, uint width)
 		{
 			TextureStorage1DNative(texture, levels, internalformat, width);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureStorage2DNative(uint texture, int levels, GLSizedInternalFormat internalformat, int width, int height)
+		internal void TextureStorage2DNative(uint texture, uint levels, GLSizedInternalFormat internalformat, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLSizedInternalFormat, int, int, void>)funcTable[79])(texture, levels, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLSizedInternalFormat, uint, uint, void>)funcTable[79])(texture, levels, internalformat, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLSizedInternalFormat, int, int, void>)funcTable[79])(texture, levels, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLSizedInternalFormat, uint, uint, void>)funcTable[79])(texture, levels, internalformat, width, height);
 			#endif
 		}
 
@@ -2540,18 +2612,18 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void TextureStorage2D(uint texture, int levels, GLSizedInternalFormat internalformat, int width, int height)
+		public void TextureStorage2D(uint texture, uint levels, GLSizedInternalFormat internalformat, uint width, uint height)
 		{
 			TextureStorage2DNative(texture, levels, internalformat, width, height);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureStorage2DMultisampleNative(uint texture, int samples, GLSizedInternalFormat internalformat, int width, int height, bool fixedsamplelocations)
+		internal void TextureStorage2DMultisampleNative(uint texture, uint samples, GLSizedInternalFormat internalformat, uint width, uint height, bool fixedsamplelocations)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLSizedInternalFormat, int, int, byte, void>)funcTable[80])(texture, samples, internalformat, width, height, *((byte*)(&fixedsamplelocations)));
+			((delegate* unmanaged[Cdecl]<uint, uint, GLSizedInternalFormat, uint, uint, byte, void>)funcTable[80])(texture, samples, internalformat, width, height, *((byte*)(&fixedsamplelocations)));
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLSizedInternalFormat, int, int, byte, void>)funcTable[80])(texture, samples, internalformat, width, height, *((byte*)(&fixedsamplelocations)));
+			((delegate* unmanaged[Cdecl]<uint, uint, GLSizedInternalFormat, uint, uint, byte, void>)funcTable[80])(texture, samples, internalformat, width, height, *((byte*)(&fixedsamplelocations)));
 			#endif
 		}
 
@@ -2559,18 +2631,18 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void TextureStorage2DMultisample(uint texture, int samples, GLSizedInternalFormat internalformat, int width, int height, bool fixedsamplelocations)
+		public void TextureStorage2DMultisample(uint texture, uint samples, GLSizedInternalFormat internalformat, uint width, uint height, bool fixedsamplelocations)
 		{
 			TextureStorage2DMultisampleNative(texture, samples, internalformat, width, height, fixedsamplelocations);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureStorage3DNative(uint texture, int levels, GLSizedInternalFormat internalformat, int width, int height, int depth)
+		internal void TextureStorage3DNative(uint texture, uint levels, GLSizedInternalFormat internalformat, uint width, uint height, uint depth)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLSizedInternalFormat, int, int, int, void>)funcTable[81])(texture, levels, internalformat, width, height, depth);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLSizedInternalFormat, uint, uint, uint, void>)funcTable[81])(texture, levels, internalformat, width, height, depth);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLSizedInternalFormat, int, int, int, void>)funcTable[81])(texture, levels, internalformat, width, height, depth);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLSizedInternalFormat, uint, uint, uint, void>)funcTable[81])(texture, levels, internalformat, width, height, depth);
 			#endif
 		}
 
@@ -2578,18 +2650,18 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void TextureStorage3D(uint texture, int levels, GLSizedInternalFormat internalformat, int width, int height, int depth)
+		public void TextureStorage3D(uint texture, uint levels, GLSizedInternalFormat internalformat, uint width, uint height, uint depth)
 		{
 			TextureStorage3DNative(texture, levels, internalformat, width, height, depth);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureStorage3DMultisampleNative(uint texture, int samples, GLSizedInternalFormat internalformat, int width, int height, int depth, bool fixedsamplelocations)
+		internal void TextureStorage3DMultisampleNative(uint texture, uint samples, GLSizedInternalFormat internalformat, uint width, uint height, uint depth, bool fixedsamplelocations)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLSizedInternalFormat, int, int, int, byte, void>)funcTable[82])(texture, samples, internalformat, width, height, depth, *((byte*)(&fixedsamplelocations)));
+			((delegate* unmanaged[Cdecl]<uint, uint, GLSizedInternalFormat, uint, uint, uint, byte, void>)funcTable[82])(texture, samples, internalformat, width, height, depth, *((byte*)(&fixedsamplelocations)));
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLSizedInternalFormat, int, int, int, byte, void>)funcTable[82])(texture, samples, internalformat, width, height, depth, *((byte*)(&fixedsamplelocations)));
+			((delegate* unmanaged[Cdecl]<uint, uint, GLSizedInternalFormat, uint, uint, uint, byte, void>)funcTable[82])(texture, samples, internalformat, width, height, depth, *((byte*)(&fixedsamplelocations)));
 			#endif
 		}
 
@@ -2597,18 +2669,18 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void TextureStorage3DMultisample(uint texture, int samples, GLSizedInternalFormat internalformat, int width, int height, int depth, bool fixedsamplelocations)
+		public void TextureStorage3DMultisample(uint texture, uint samples, GLSizedInternalFormat internalformat, uint width, uint height, uint depth, bool fixedsamplelocations)
 		{
 			TextureStorage3DMultisampleNative(texture, samples, internalformat, width, height, depth, fixedsamplelocations);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureSubImage1DNative(uint texture, int level, int xoffset, int width, GLPixelFormat format, GLPixelType type, void* pixels)
+		internal void TextureSubImage1DNative(uint texture, int level, int xoffset, uint width, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[83])(texture, level, xoffset, width, format, type, pixels);
+			((delegate* unmanaged[Cdecl]<uint, int, int, uint, GLPixelFormat, GLPixelType, void*, void>)funcTable[83])(texture, level, xoffset, width, format, type, pixels);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[83])(texture, level, xoffset, width, format, type, (nint)pixels);
+			((delegate* unmanaged[Cdecl]<uint, int, int, uint, GLPixelFormat, GLPixelType, nint, void>)funcTable[83])(texture, level, xoffset, width, format, type, (nint)pixels);
 			#endif
 		}
 
@@ -2616,7 +2688,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void TextureSubImage1D(uint texture, int level, int xoffset, int width, GLPixelFormat format, GLPixelType type, void* pixels)
+		public void TextureSubImage1D(uint texture, int level, int xoffset, uint width, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			TextureSubImage1DNative(texture, level, xoffset, width, format, type, pixels);
 		}
@@ -2625,7 +2697,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void TextureSubImage1D(uint texture, int level, int xoffset, int width, GLPixelFormat format, GLPixelType type, nint pixels)
+		public void TextureSubImage1D(uint texture, int level, int xoffset, uint width, GLPixelFormat format, GLPixelType type, nint pixels)
 		{
 			TextureSubImage1DNative(texture, level, xoffset, width, format, type, (void*)pixels);
 		}
@@ -2634,7 +2706,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void TextureSubImage1D<TPixels>(uint texture, int level, int xoffset, int width, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
+		public void TextureSubImage1D<TPixels>(uint texture, int level, int xoffset, uint width, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
 		{
 			fixed (TPixels* ppixels0 = pixels)
 			{
@@ -2643,12 +2715,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureSubImage2DNative(uint texture, int level, int xoffset, int yoffset, int width, int height, GLPixelFormat format, GLPixelType type, void* pixels)
+		internal void TextureSubImage2DNative(uint texture, int level, int xoffset, int yoffset, uint width, uint height, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[84])(texture, level, xoffset, yoffset, width, height, format, type, pixels);
+			((delegate* unmanaged[Cdecl]<uint, int, int, int, uint, uint, GLPixelFormat, GLPixelType, void*, void>)funcTable[84])(texture, level, xoffset, yoffset, width, height, format, type, pixels);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[84])(texture, level, xoffset, yoffset, width, height, format, type, (nint)pixels);
+			((delegate* unmanaged[Cdecl]<uint, int, int, int, uint, uint, GLPixelFormat, GLPixelType, nint, void>)funcTable[84])(texture, level, xoffset, yoffset, width, height, format, type, (nint)pixels);
 			#endif
 		}
 
@@ -2656,7 +2728,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void TextureSubImage2D(uint texture, int level, int xoffset, int yoffset, int width, int height, GLPixelFormat format, GLPixelType type, void* pixels)
+		public void TextureSubImage2D(uint texture, int level, int xoffset, int yoffset, uint width, uint height, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			TextureSubImage2DNative(texture, level, xoffset, yoffset, width, height, format, type, pixels);
 		}
@@ -2665,7 +2737,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void TextureSubImage2D(uint texture, int level, int xoffset, int yoffset, int width, int height, GLPixelFormat format, GLPixelType type, nint pixels)
+		public void TextureSubImage2D(uint texture, int level, int xoffset, int yoffset, uint width, uint height, GLPixelFormat format, GLPixelType type, nint pixels)
 		{
 			TextureSubImage2DNative(texture, level, xoffset, yoffset, width, height, format, type, (void*)pixels);
 		}
@@ -2674,7 +2746,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void TextureSubImage2D<TPixels>(uint texture, int level, int xoffset, int yoffset, int width, int height, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
+		public void TextureSubImage2D<TPixels>(uint texture, int level, int xoffset, int yoffset, uint width, uint height, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
 		{
 			fixed (TPixels* ppixels0 = pixels)
 			{
@@ -2683,12 +2755,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureSubImage3DNative(uint texture, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, GLPixelFormat format, GLPixelType type, void* pixels)
+		internal void TextureSubImage3DNative(uint texture, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, int, int, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[85])(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, type, pixels);
+			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, uint, uint, uint, GLPixelFormat, GLPixelType, void*, void>)funcTable[85])(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, type, pixels);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, int, int, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[85])(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, type, (nint)pixels);
+			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, uint, uint, uint, GLPixelFormat, GLPixelType, nint, void>)funcTable[85])(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, type, (nint)pixels);
 			#endif
 		}
 
@@ -2696,7 +2768,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void TextureSubImage3D(uint texture, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, GLPixelFormat format, GLPixelType type, void* pixels)
+		public void TextureSubImage3D(uint texture, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, GLPixelFormat format, GLPixelType type, void* pixels)
 		{
 			TextureSubImage3DNative(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, type, pixels);
 		}
@@ -2705,7 +2777,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void TextureSubImage3D(uint texture, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, GLPixelFormat format, GLPixelType type, nint pixels)
+		public void TextureSubImage3D(uint texture, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, GLPixelFormat format, GLPixelType type, nint pixels)
 		{
 			TextureSubImage3DNative(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, type, (void*)pixels);
 		}
@@ -2714,7 +2786,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void TextureSubImage3D<TPixels>(uint texture, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
+		public void TextureSubImage3D<TPixels>(uint texture, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, GLPixelFormat format, GLPixelType type, Span<TPixels> pixels) where TPixels : unmanaged
 		{
 			fixed (TPixels* ppixels0 = pixels)
 			{
@@ -2742,12 +2814,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TransformFeedbackBufferRangeNative(uint xfb, uint index, uint buffer, nint offset, nint size)
+		internal void TransformFeedbackBufferRangeNative(uint xfb, uint index, uint buffer, nint offset, nuint size)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, nint, void>)funcTable[87])(xfb, index, buffer, offset, size);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, nuint, void>)funcTable[87])(xfb, index, buffer, offset, size);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, nint, void>)funcTable[87])(xfb, index, buffer, offset, size);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, nuint, void>)funcTable[87])(xfb, index, buffer, offset, size);
 			#endif
 		}
 
@@ -2755,7 +2827,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Bind a range within a buffer object to a transform feedback buffer object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void TransformFeedbackBufferRange(uint xfb, uint index, uint buffer, nint offset, nint size)
+		public void TransformFeedbackBufferRange(uint xfb, uint index, uint buffer, nint offset, nuint size)
 		{
 			TransformFeedbackBufferRangeNative(xfb, index, buffer, offset, size);
 		}
@@ -2895,12 +2967,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexArrayVertexBufferNative(uint vaobj, uint bindingindex, uint buffer, nint offset, int stride)
+		internal void VertexArrayVertexBufferNative(uint vaobj, uint bindingindex, uint buffer, nint offset, uint stride)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, int, void>)funcTable[95])(vaobj, bindingindex, buffer, offset, stride);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, uint, void>)funcTable[95])(vaobj, bindingindex, buffer, offset, stride);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, int, void>)funcTable[95])(vaobj, bindingindex, buffer, offset, stride);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, uint, void>)funcTable[95])(vaobj, bindingindex, buffer, offset, stride);
 			#endif
 		}
 
@@ -2908,18 +2980,18 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffer(uint vaobj, uint bindingindex, uint buffer, nint offset, int stride)
+		public void VertexArrayVertexBuffer(uint vaobj, uint bindingindex, uint buffer, nint offset, uint stride)
 		{
 			VertexArrayVertexBufferNative(vaobj, bindingindex, buffer, offset, stride);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexArrayVertexBuffersNative(uint vaobj, uint first, int count, uint* buffers, nint* offsets, int* strides)
+		internal void VertexArrayVertexBuffersNative(uint vaobj, uint first, uint count, uint* buffers, nint* offsets, uint* strides)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, int, uint*, nint*, int*, void>)funcTable[96])(vaobj, first, count, buffers, offsets, strides);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, uint*, nint*, uint*, void>)funcTable[96])(vaobj, first, count, buffers, offsets, strides);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, int, nint, nint, nint, void>)funcTable[96])(vaobj, first, count, (nint)buffers, (nint)offsets, (nint)strides);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, nint, nint, void>)funcTable[96])(vaobj, first, count, (nint)buffers, (nint)offsets, (nint)strides);
 			#endif
 		}
 
@@ -2927,7 +2999,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, uint* buffers, nint* offsets, int* strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, uint* buffers, nint* offsets, uint* strides)
 		{
 			VertexArrayVertexBuffersNative(vaobj, first, count, buffers, offsets, strides);
 		}
@@ -2936,7 +3008,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, Span<uint> buffers, nint* offsets, int* strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, Span<uint> buffers, nint* offsets, uint* strides)
 		{
 			fixed (uint* pbuffers0 = buffers)
 			{
@@ -2948,7 +3020,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, ref uint buffers, nint* offsets, int* strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, ref uint buffers, nint* offsets, uint* strides)
 		{
 			fixed (uint* pbuffers0 = &buffers)
 			{
@@ -2960,7 +3032,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, uint* buffers, Span<nint> offsets, int* strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, uint* buffers, Span<nint> offsets, uint* strides)
 		{
 			fixed (nint* poffsets0 = offsets)
 			{
@@ -2972,7 +3044,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, uint* buffers, ref nint offsets, int* strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, uint* buffers, ref nint offsets, uint* strides)
 		{
 			fixed (nint* poffsets0 = &offsets)
 			{
@@ -2984,7 +3056,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, Span<uint> buffers, Span<nint> offsets, int* strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, Span<uint> buffers, Span<nint> offsets, uint* strides)
 		{
 			fixed (uint* pbuffers0 = buffers)
 			{
@@ -2999,7 +3071,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, ref uint buffers, ref nint offsets, int* strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, ref uint buffers, ref nint offsets, uint* strides)
 		{
 			fixed (uint* pbuffers0 = &buffers)
 			{
@@ -3014,9 +3086,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, uint* buffers, nint* offsets, Span<int> strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, uint* buffers, nint* offsets, Span<uint> strides)
 		{
-			fixed (int* pstrides0 = strides)
+			fixed (uint* pstrides0 = strides)
 			{
 				VertexArrayVertexBuffersNative(vaobj, first, count, buffers, offsets, pstrides0);
 			}
@@ -3026,9 +3098,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, uint* buffers, nint* offsets, ref int strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, uint* buffers, nint* offsets, ref uint strides)
 		{
-			fixed (int* pstrides0 = &strides)
+			fixed (uint* pstrides0 = &strides)
 			{
 				VertexArrayVertexBuffersNative(vaobj, first, count, buffers, offsets, pstrides0);
 			}
@@ -3038,11 +3110,11 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, Span<uint> buffers, nint* offsets, Span<int> strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, Span<uint> buffers, nint* offsets, Span<uint> strides)
 		{
 			fixed (uint* pbuffers0 = buffers)
 			{
-				fixed (int* pstrides1 = strides)
+				fixed (uint* pstrides1 = strides)
 				{
 					VertexArrayVertexBuffersNative(vaobj, first, count, pbuffers0, offsets, pstrides1);
 				}
@@ -3053,11 +3125,11 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, ref uint buffers, nint* offsets, ref int strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, ref uint buffers, nint* offsets, ref uint strides)
 		{
 			fixed (uint* pbuffers0 = &buffers)
 			{
-				fixed (int* pstrides1 = &strides)
+				fixed (uint* pstrides1 = &strides)
 				{
 					VertexArrayVertexBuffersNative(vaobj, first, count, pbuffers0, offsets, pstrides1);
 				}
@@ -3068,11 +3140,11 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, uint* buffers, Span<nint> offsets, Span<int> strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, uint* buffers, Span<nint> offsets, Span<uint> strides)
 		{
 			fixed (nint* poffsets0 = offsets)
 			{
-				fixed (int* pstrides1 = strides)
+				fixed (uint* pstrides1 = strides)
 				{
 					VertexArrayVertexBuffersNative(vaobj, first, count, buffers, poffsets0, pstrides1);
 				}
@@ -3083,11 +3155,11 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, uint* buffers, ref nint offsets, ref int strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, uint* buffers, ref nint offsets, ref uint strides)
 		{
 			fixed (nint* poffsets0 = &offsets)
 			{
-				fixed (int* pstrides1 = &strides)
+				fixed (uint* pstrides1 = &strides)
 				{
 					VertexArrayVertexBuffersNative(vaobj, first, count, buffers, poffsets0, pstrides1);
 				}
@@ -3098,13 +3170,13 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, Span<uint> buffers, Span<nint> offsets, Span<int> strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, Span<uint> buffers, Span<nint> offsets, Span<uint> strides)
 		{
 			fixed (uint* pbuffers0 = buffers)
 			{
 				fixed (nint* poffsets1 = offsets)
 				{
-					fixed (int* pstrides2 = strides)
+					fixed (uint* pstrides2 = strides)
 					{
 						VertexArrayVertexBuffersNative(vaobj, first, count, pbuffers0, poffsets1, pstrides2);
 					}
@@ -3116,13 +3188,13 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, ref uint buffers, ref nint offsets, ref int strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, ref uint buffers, ref nint offsets, ref uint strides)
 		{
 			fixed (uint* pbuffers0 = &buffers)
 			{
 				fixed (nint* poffsets1 = &offsets)
 				{
-					fixed (int* pstrides2 = &strides)
+					fixed (uint* pstrides2 = &strides)
 					{
 						VertexArrayVertexBuffersNative(vaobj, first, count, pbuffers0, poffsets1, pstrides2);
 					}

@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.NV
 	public unsafe partial class GLNVFragmentProgram
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetProgramNamedParameterdvNVNative(uint id, int len, byte* name, double* @params)
+		internal void GetProgramNamedParameterdvNVNative(uint id, uint len, byte* name, double* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, byte*, double*, void>)funcTable[0])(id, len, name, @params);
+			((delegate* unmanaged[Cdecl]<uint, uint, byte*, double*, void>)funcTable[0])(id, len, name, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, nint, void>)funcTable[0])(id, len, (nint)name, (nint)@params);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, void>)funcTable[0])(id, len, (nint)name, (nint)@params);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void GetProgramNamedParameterdvNV(uint id, int len, byte* name, double* @params)
+		public void GetProgramNamedParameterdvNV(uint id, uint len, byte* name, double* @params)
 		{
 			GetProgramNamedParameterdvNVNative(id, len, name, @params);
 		}
@@ -39,7 +39,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void GetProgramNamedParameterdvNV(uint id, int len, string name, double* @params)
+		public void GetProgramNamedParameterdvNV(uint id, uint len, string name, double* @params)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -69,7 +69,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void GetProgramNamedParameterdvNV(uint id, int len, Span<byte> name, double* @params)
+		public void GetProgramNamedParameterdvNV(uint id, uint len, Span<byte> name, double* @params)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -81,7 +81,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void GetProgramNamedParameterdvNV(uint id, int len, ref byte name, double* @params)
+		public void GetProgramNamedParameterdvNV(uint id, uint len, ref byte name, double* @params)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -93,7 +93,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void GetProgramNamedParameterdvNV(uint id, int len, byte* name, Span<double> @params)
+		public void GetProgramNamedParameterdvNV(uint id, uint len, byte* name, Span<double> @params)
 		{
 			fixed (double* pparams0 = @params)
 			{
@@ -105,7 +105,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void GetProgramNamedParameterdvNV(uint id, int len, byte* name, ref double @params)
+		public void GetProgramNamedParameterdvNV(uint id, uint len, byte* name, ref double @params)
 		{
 			fixed (double* pparams0 = &@params)
 			{
@@ -117,7 +117,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void GetProgramNamedParameterdvNV(uint id, int len, Span<byte> name, Span<double> @params)
+		public void GetProgramNamedParameterdvNV(uint id, uint len, Span<byte> name, Span<double> @params)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -132,7 +132,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void GetProgramNamedParameterdvNV(uint id, int len, ref byte name, ref double @params)
+		public void GetProgramNamedParameterdvNV(uint id, uint len, ref byte name, ref double @params)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -144,12 +144,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetProgramNamedParameterfvNVNative(uint id, int len, byte* name, float* @params)
+		internal void GetProgramNamedParameterfvNVNative(uint id, uint len, byte* name, float* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, byte*, float*, void>)funcTable[1])(id, len, name, @params);
+			((delegate* unmanaged[Cdecl]<uint, uint, byte*, float*, void>)funcTable[1])(id, len, name, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, nint, void>)funcTable[1])(id, len, (nint)name, (nint)@params);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, void>)funcTable[1])(id, len, (nint)name, (nint)@params);
 			#endif
 		}
 
@@ -157,7 +157,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void GetProgramNamedParameterfvNV(uint id, int len, byte* name, float* @params)
+		public void GetProgramNamedParameterfvNV(uint id, uint len, byte* name, float* @params)
 		{
 			GetProgramNamedParameterfvNVNative(id, len, name, @params);
 		}
@@ -166,7 +166,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void GetProgramNamedParameterfvNV(uint id, int len, string name, float* @params)
+		public void GetProgramNamedParameterfvNV(uint id, uint len, string name, float* @params)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -196,7 +196,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void GetProgramNamedParameterfvNV(uint id, int len, Span<byte> name, float* @params)
+		public void GetProgramNamedParameterfvNV(uint id, uint len, Span<byte> name, float* @params)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -208,7 +208,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void GetProgramNamedParameterfvNV(uint id, int len, ref byte name, float* @params)
+		public void GetProgramNamedParameterfvNV(uint id, uint len, ref byte name, float* @params)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -220,7 +220,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void GetProgramNamedParameterfvNV(uint id, int len, byte* name, Span<float> @params)
+		public void GetProgramNamedParameterfvNV(uint id, uint len, byte* name, Span<float> @params)
 		{
 			fixed (float* pparams0 = @params)
 			{
@@ -232,7 +232,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void GetProgramNamedParameterfvNV(uint id, int len, byte* name, ref float @params)
+		public void GetProgramNamedParameterfvNV(uint id, uint len, byte* name, ref float @params)
 		{
 			fixed (float* pparams0 = &@params)
 			{
@@ -244,7 +244,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void GetProgramNamedParameterfvNV(uint id, int len, Span<byte> name, Span<float> @params)
+		public void GetProgramNamedParameterfvNV(uint id, uint len, Span<byte> name, Span<float> @params)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -259,7 +259,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void GetProgramNamedParameterfvNV(uint id, int len, ref byte name, ref float @params)
+		public void GetProgramNamedParameterfvNV(uint id, uint len, ref byte name, ref float @params)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -271,12 +271,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramNamedParameter4dNVNative(uint id, int len, byte* name, double x, double y, double z, double w)
+		internal void ProgramNamedParameter4dNVNative(uint id, uint len, byte* name, double x, double y, double z, double w)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, byte*, double, double, double, double, void>)funcTable[2])(id, len, name, x, y, z, w);
+			((delegate* unmanaged[Cdecl]<uint, uint, byte*, double, double, double, double, void>)funcTable[2])(id, len, name, x, y, z, w);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, double, double, double, double, void>)funcTable[2])(id, len, (nint)name, x, y, z, w);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, double, double, double, double, void>)funcTable[2])(id, len, (nint)name, x, y, z, w);
 			#endif
 		}
 
@@ -284,7 +284,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void ProgramNamedParameter4dNV(uint id, int len, byte* name, double x, double y, double z, double w)
+		public void ProgramNamedParameter4dNV(uint id, uint len, byte* name, double x, double y, double z, double w)
 		{
 			ProgramNamedParameter4dNVNative(id, len, name, x, y, z, w);
 		}
@@ -293,7 +293,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void ProgramNamedParameter4dNV(uint id, int len, string name, double x, double y, double z, double w)
+		public void ProgramNamedParameter4dNV(uint id, uint len, string name, double x, double y, double z, double w)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -323,7 +323,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void ProgramNamedParameter4dNV(uint id, int len, Span<byte> name, double x, double y, double z, double w)
+		public void ProgramNamedParameter4dNV(uint id, uint len, Span<byte> name, double x, double y, double z, double w)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -335,7 +335,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void ProgramNamedParameter4dNV(uint id, int len, ref byte name, double x, double y, double z, double w)
+		public void ProgramNamedParameter4dNV(uint id, uint len, ref byte name, double x, double y, double z, double w)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -344,12 +344,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramNamedParameter4dvNVNative(uint id, int len, byte* name, double* v)
+		internal void ProgramNamedParameter4dvNVNative(uint id, uint len, byte* name, double* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, byte*, double*, void>)funcTable[3])(id, len, name, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, byte*, double*, void>)funcTable[3])(id, len, name, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, nint, void>)funcTable[3])(id, len, (nint)name, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, void>)funcTable[3])(id, len, (nint)name, (nint)v);
 			#endif
 		}
 
@@ -357,7 +357,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void ProgramNamedParameter4dvNV(uint id, int len, byte* name, double* v)
+		public void ProgramNamedParameter4dvNV(uint id, uint len, byte* name, double* v)
 		{
 			ProgramNamedParameter4dvNVNative(id, len, name, v);
 		}
@@ -366,7 +366,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void ProgramNamedParameter4dvNV(uint id, int len, string name, double* v)
+		public void ProgramNamedParameter4dvNV(uint id, uint len, string name, double* v)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -396,7 +396,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void ProgramNamedParameter4dvNV(uint id, int len, Span<byte> name, double* v)
+		public void ProgramNamedParameter4dvNV(uint id, uint len, Span<byte> name, double* v)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -408,7 +408,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void ProgramNamedParameter4dvNV(uint id, int len, ref byte name, double* v)
+		public void ProgramNamedParameter4dvNV(uint id, uint len, ref byte name, double* v)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -420,7 +420,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void ProgramNamedParameter4dvNV(uint id, int len, byte* name, Span<double> v)
+		public void ProgramNamedParameter4dvNV(uint id, uint len, byte* name, Span<double> v)
 		{
 			fixed (double* pv0 = v)
 			{
@@ -432,7 +432,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void ProgramNamedParameter4dvNV(uint id, int len, byte* name, ref double v)
+		public void ProgramNamedParameter4dvNV(uint id, uint len, byte* name, ref double v)
 		{
 			fixed (double* pv0 = &v)
 			{
@@ -444,7 +444,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void ProgramNamedParameter4dvNV(uint id, int len, Span<byte> name, Span<double> v)
+		public void ProgramNamedParameter4dvNV(uint id, uint len, Span<byte> name, Span<double> v)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -459,7 +459,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void ProgramNamedParameter4dvNV(uint id, int len, ref byte name, ref double v)
+		public void ProgramNamedParameter4dvNV(uint id, uint len, ref byte name, ref double v)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -471,12 +471,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramNamedParameter4fNVNative(uint id, int len, byte* name, float x, float y, float z, float w)
+		internal void ProgramNamedParameter4fNVNative(uint id, uint len, byte* name, float x, float y, float z, float w)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, byte*, float, float, float, float, void>)funcTable[4])(id, len, name, x, y, z, w);
+			((delegate* unmanaged[Cdecl]<uint, uint, byte*, float, float, float, float, void>)funcTable[4])(id, len, name, x, y, z, w);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, float, float, float, float, void>)funcTable[4])(id, len, (nint)name, x, y, z, w);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, float, float, float, float, void>)funcTable[4])(id, len, (nint)name, x, y, z, w);
 			#endif
 		}
 
@@ -484,7 +484,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void ProgramNamedParameter4fNV(uint id, int len, byte* name, float x, float y, float z, float w)
+		public void ProgramNamedParameter4fNV(uint id, uint len, byte* name, float x, float y, float z, float w)
 		{
 			ProgramNamedParameter4fNVNative(id, len, name, x, y, z, w);
 		}
@@ -493,7 +493,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void ProgramNamedParameter4fNV(uint id, int len, string name, float x, float y, float z, float w)
+		public void ProgramNamedParameter4fNV(uint id, uint len, string name, float x, float y, float z, float w)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -523,7 +523,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void ProgramNamedParameter4fNV(uint id, int len, Span<byte> name, float x, float y, float z, float w)
+		public void ProgramNamedParameter4fNV(uint id, uint len, Span<byte> name, float x, float y, float z, float w)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -535,7 +535,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void ProgramNamedParameter4fNV(uint id, int len, ref byte name, float x, float y, float z, float w)
+		public void ProgramNamedParameter4fNV(uint id, uint len, ref byte name, float x, float y, float z, float w)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -544,12 +544,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramNamedParameter4fvNVNative(uint id, int len, byte* name, float* v)
+		internal void ProgramNamedParameter4fvNVNative(uint id, uint len, byte* name, float* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, byte*, float*, void>)funcTable[5])(id, len, name, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, byte*, float*, void>)funcTable[5])(id, len, name, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, nint, void>)funcTable[5])(id, len, (nint)name, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, void>)funcTable[5])(id, len, (nint)name, (nint)v);
 			#endif
 		}
 
@@ -557,7 +557,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void ProgramNamedParameter4fvNV(uint id, int len, byte* name, float* v)
+		public void ProgramNamedParameter4fvNV(uint id, uint len, byte* name, float* v)
 		{
 			ProgramNamedParameter4fvNVNative(id, len, name, v);
 		}
@@ -566,7 +566,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void ProgramNamedParameter4fvNV(uint id, int len, string name, float* v)
+		public void ProgramNamedParameter4fvNV(uint id, uint len, string name, float* v)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -596,7 +596,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void ProgramNamedParameter4fvNV(uint id, int len, Span<byte> name, float* v)
+		public void ProgramNamedParameter4fvNV(uint id, uint len, Span<byte> name, float* v)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -608,7 +608,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void ProgramNamedParameter4fvNV(uint id, int len, ref byte name, float* v)
+		public void ProgramNamedParameter4fvNV(uint id, uint len, ref byte name, float* v)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -620,7 +620,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void ProgramNamedParameter4fvNV(uint id, int len, byte* name, Span<float> v)
+		public void ProgramNamedParameter4fvNV(uint id, uint len, byte* name, Span<float> v)
 		{
 			fixed (float* pv0 = v)
 			{
@@ -632,7 +632,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void ProgramNamedParameter4fvNV(uint id, int len, byte* name, ref float v)
+		public void ProgramNamedParameter4fvNV(uint id, uint len, byte* name, ref float v)
 		{
 			fixed (float* pv0 = &v)
 			{
@@ -644,7 +644,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void ProgramNamedParameter4fvNV(uint id, int len, Span<byte> name, Span<float> v)
+		public void ProgramNamedParameter4fvNV(uint id, uint len, Span<byte> name, Span<float> v)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -659,7 +659,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fragment_program</remarks>
-		public void ProgramNamedParameter4fvNV(uint id, int len, ref byte name, ref float v)
+		public void ProgramNamedParameter4fvNV(uint id, uint len, ref byte name, ref float v)
 		{
 			fixed (byte* pname0 = &name)
 			{

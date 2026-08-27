@@ -324,12 +324,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformui64vNVNative(uint program, int location, int count, ulong* value)
+		internal void ProgramUniformui64vNVNative(uint program, int location, uint count, ulong* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, ulong*, void>)funcTable[11])(program, location, count, value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, ulong*, void>)funcTable[11])(program, location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[11])(program, location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[11])(program, location, count, (nint)value);
 			#endif
 		}
 
@@ -337,7 +337,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_shader_buffer_load</remarks>
-		public void ProgramUniformui64vNV(uint program, int location, int count, ulong* value)
+		public void ProgramUniformui64vNV(uint program, int location, uint count, ulong* value)
 		{
 			ProgramUniformui64vNVNative(program, location, count, value);
 		}
@@ -346,7 +346,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_shader_buffer_load</remarks>
-		public void ProgramUniformui64vNV(uint program, int location, int count, Span<ulong> value)
+		public void ProgramUniformui64vNV(uint program, int location, uint count, Span<ulong> value)
 		{
 			fixed (ulong* pvalue0 = value)
 			{
@@ -358,7 +358,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_shader_buffer_load</remarks>
-		public void ProgramUniformui64vNV(uint program, int location, int count, ref ulong value)
+		public void ProgramUniformui64vNV(uint program, int location, uint count, ref ulong value)
 		{
 			fixed (ulong* pvalue0 = &value)
 			{
@@ -386,12 +386,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniformui64vNVNative(int location, int count, ulong* value)
+		internal void Uniformui64vNVNative(int location, uint count, ulong* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, ulong*, void>)funcTable[13])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, ulong*, void>)funcTable[13])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[13])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[13])(location, count, (nint)value);
 			#endif
 		}
 
@@ -399,7 +399,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_shader_buffer_load</remarks>
-		public void Uniformui64vNV(int location, int count, ulong* value)
+		public void Uniformui64vNV(int location, uint count, ulong* value)
 		{
 			Uniformui64vNVNative(location, count, value);
 		}
@@ -408,7 +408,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_shader_buffer_load</remarks>
-		public void Uniformui64vNV(int location, int count, Span<ulong> value)
+		public void Uniformui64vNV(int location, uint count, Span<ulong> value)
 		{
 			fixed (ulong* pvalue0 = value)
 			{
@@ -420,7 +420,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_shader_buffer_load</remarks>
-		public void Uniformui64vNV(int location, int count, ref ulong value)
+		public void Uniformui64vNV(int location, uint count, ref ulong value)
 		{
 			fixed (ulong* pvalue0 = &value)
 			{

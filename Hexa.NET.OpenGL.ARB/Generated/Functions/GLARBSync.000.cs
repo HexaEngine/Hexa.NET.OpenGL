@@ -118,12 +118,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetSyncivNative(GLSync sync, GLSyncParameterName pname, int count, int* length, int* values)
+		internal void GetSyncivNative(GLSync sync, GLSyncParameterName pname, uint count, uint* length, int* values)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLSync, GLSyncParameterName, int, int*, int*, void>)funcTable[4])(sync, pname, count, length, values);
+			((delegate* unmanaged[Cdecl]<GLSync, GLSyncParameterName, uint, uint*, int*, void>)funcTable[4])(sync, pname, count, length, values);
 			#else
-			((delegate* unmanaged[Cdecl]<GLSync, GLSyncParameterName, int, nint, nint, void>)funcTable[4])(sync, pname, count, (nint)length, (nint)values);
+			((delegate* unmanaged[Cdecl]<GLSync, GLSyncParameterName, uint, nint, nint, void>)funcTable[4])(sync, pname, count, (nint)length, (nint)values);
 			#endif
 		}
 
@@ -131,7 +131,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the properties of a sync object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.2 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_sync</remarks>
-		public void GetSynciv(GLSync sync, GLSyncParameterName pname, int count, int* length, int* values)
+		public void GetSynciv(GLSync sync, GLSyncParameterName pname, uint count, uint* length, int* values)
 		{
 			GetSyncivNative(sync, pname, count, length, values);
 		}
@@ -140,7 +140,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the properties of a sync object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.2 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_sync</remarks>
-		public void GetSynciv(GLSync sync, GLSyncParameterName pname, int count, int* length, out int values)
+		public void GetSynciv(GLSync sync, GLSyncParameterName pname, uint count, uint* length, out int values)
 		{
 			int pparam;
 			GetSyncivNative(sync, pname, count, length, &pparam);
@@ -151,7 +151,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the properties of a sync object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.2 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_sync</remarks>
-		public void GetSynciv(GLSync sync, GLSyncParameterName pname, int count, int* length, Span<int> values)
+		public void GetSynciv(GLSync sync, GLSyncParameterName pname, uint count, uint* length, Span<int> values)
 		{
 			fixed (int* pparams = values)
 			{
@@ -163,9 +163,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the properties of a sync object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.2 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_sync</remarks>
-		public void GetSynciv(GLSync sync, GLSyncParameterName pname, int count, Span<int> length, int* values)
+		public void GetSynciv(GLSync sync, GLSyncParameterName pname, uint count, Span<uint> length, int* values)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetSyncivNative(sync, pname, count, plength0, values);
 			}
@@ -175,9 +175,9 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Query the properties of a sync object
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.2 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_sync</remarks>
-		public void GetSynciv(GLSync sync, GLSyncParameterName pname, int count, ref int length, int* values)
+		public void GetSynciv(GLSync sync, GLSyncParameterName pname, uint count, ref uint length, int* values)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetSyncivNative(sync, pname, count, plength0, values);
 			}

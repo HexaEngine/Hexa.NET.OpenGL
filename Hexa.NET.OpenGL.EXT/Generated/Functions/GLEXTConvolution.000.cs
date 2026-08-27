@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGL.EXT
 	public unsafe partial class GLEXTConvolution
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ConvolutionFilter1DEXTNative(GLConvolutionTargetEXT target, GLInternalFormat internalformat, int width, GLPixelFormat format, GLPixelType type, void* image)
+		internal void ConvolutionFilter1DEXTNative(GLConvolutionTargetEXT target, GLInternalFormat internalformat, uint width, GLPixelFormat format, GLPixelType type, void* image)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLConvolutionTargetEXT, GLInternalFormat, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[0])(target, internalformat, width, format, type, image);
+			((delegate* unmanaged[Cdecl]<GLConvolutionTargetEXT, GLInternalFormat, uint, GLPixelFormat, GLPixelType, void*, void>)funcTable[0])(target, internalformat, width, format, type, image);
 			#else
-			((delegate* unmanaged[Cdecl]<GLConvolutionTargetEXT, GLInternalFormat, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[0])(target, internalformat, width, format, type, (nint)image);
+			((delegate* unmanaged[Cdecl]<GLConvolutionTargetEXT, GLInternalFormat, uint, GLPixelFormat, GLPixelType, nint, void>)funcTable[0])(target, internalformat, width, format, type, (nint)image);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_convolution</remarks>
-		public void ConvolutionFilter1DEXT(GLConvolutionTargetEXT target, GLInternalFormat internalformat, int width, GLPixelFormat format, GLPixelType type, void* image)
+		public void ConvolutionFilter1DEXT(GLConvolutionTargetEXT target, GLInternalFormat internalformat, uint width, GLPixelFormat format, GLPixelType type, void* image)
 		{
 			ConvolutionFilter1DEXTNative(target, internalformat, width, format, type, image);
 		}
@@ -39,7 +39,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_convolution</remarks>
-		public void ConvolutionFilter1DEXT(GLConvolutionTargetEXT target, GLInternalFormat internalformat, int width, GLPixelFormat format, GLPixelType type, nint image)
+		public void ConvolutionFilter1DEXT(GLConvolutionTargetEXT target, GLInternalFormat internalformat, uint width, GLPixelFormat format, GLPixelType type, nint image)
 		{
 			ConvolutionFilter1DEXTNative(target, internalformat, width, format, type, (void*)image);
 		}
@@ -48,7 +48,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_convolution</remarks>
-		public void ConvolutionFilter1DEXT<TImage>(GLConvolutionTargetEXT target, GLInternalFormat internalformat, int width, GLPixelFormat format, GLPixelType type, Span<TImage> image) where TImage : unmanaged
+		public void ConvolutionFilter1DEXT<TImage>(GLConvolutionTargetEXT target, GLInternalFormat internalformat, uint width, GLPixelFormat format, GLPixelType type, Span<TImage> image) where TImage : unmanaged
 		{
 			fixed (TImage* pimage0 = image)
 			{
@@ -57,12 +57,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ConvolutionFilter2DEXTNative(GLConvolutionTargetEXT target, GLInternalFormat internalformat, int width, int height, GLPixelFormat format, GLPixelType type, void* image)
+		internal void ConvolutionFilter2DEXTNative(GLConvolutionTargetEXT target, GLInternalFormat internalformat, uint width, uint height, GLPixelFormat format, GLPixelType type, void* image)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLConvolutionTargetEXT, GLInternalFormat, int, int, GLPixelFormat, GLPixelType, void*, void>)funcTable[1])(target, internalformat, width, height, format, type, image);
+			((delegate* unmanaged[Cdecl]<GLConvolutionTargetEXT, GLInternalFormat, uint, uint, GLPixelFormat, GLPixelType, void*, void>)funcTable[1])(target, internalformat, width, height, format, type, image);
 			#else
-			((delegate* unmanaged[Cdecl]<GLConvolutionTargetEXT, GLInternalFormat, int, int, GLPixelFormat, GLPixelType, nint, void>)funcTable[1])(target, internalformat, width, height, format, type, (nint)image);
+			((delegate* unmanaged[Cdecl]<GLConvolutionTargetEXT, GLInternalFormat, uint, uint, GLPixelFormat, GLPixelType, nint, void>)funcTable[1])(target, internalformat, width, height, format, type, (nint)image);
 			#endif
 		}
 
@@ -70,7 +70,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_convolution</remarks>
-		public void ConvolutionFilter2DEXT(GLConvolutionTargetEXT target, GLInternalFormat internalformat, int width, int height, GLPixelFormat format, GLPixelType type, void* image)
+		public void ConvolutionFilter2DEXT(GLConvolutionTargetEXT target, GLInternalFormat internalformat, uint width, uint height, GLPixelFormat format, GLPixelType type, void* image)
 		{
 			ConvolutionFilter2DEXTNative(target, internalformat, width, height, format, type, image);
 		}
@@ -79,7 +79,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_convolution</remarks>
-		public void ConvolutionFilter2DEXT(GLConvolutionTargetEXT target, GLInternalFormat internalformat, int width, int height, GLPixelFormat format, GLPixelType type, nint image)
+		public void ConvolutionFilter2DEXT(GLConvolutionTargetEXT target, GLInternalFormat internalformat, uint width, uint height, GLPixelFormat format, GLPixelType type, nint image)
 		{
 			ConvolutionFilter2DEXTNative(target, internalformat, width, height, format, type, (void*)image);
 		}
@@ -88,7 +88,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_convolution</remarks>
-		public void ConvolutionFilter2DEXT<TImage>(GLConvolutionTargetEXT target, GLInternalFormat internalformat, int width, int height, GLPixelFormat format, GLPixelType type, Span<TImage> image) where TImage : unmanaged
+		public void ConvolutionFilter2DEXT<TImage>(GLConvolutionTargetEXT target, GLInternalFormat internalformat, uint width, uint height, GLPixelFormat format, GLPixelType type, Span<TImage> image) where TImage : unmanaged
 		{
 			fixed (TImage* pimage0 = image)
 			{
@@ -221,12 +221,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CopyConvolutionFilter1DEXTNative(GLConvolutionTargetEXT target, GLInternalFormat internalformat, int x, int y, int width)
+		internal void CopyConvolutionFilter1DEXTNative(GLConvolutionTargetEXT target, GLInternalFormat internalformat, int x, int y, uint width)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLConvolutionTargetEXT, GLInternalFormat, int, int, int, void>)funcTable[6])(target, internalformat, x, y, width);
+			((delegate* unmanaged[Cdecl]<GLConvolutionTargetEXT, GLInternalFormat, int, int, uint, void>)funcTable[6])(target, internalformat, x, y, width);
 			#else
-			((delegate* unmanaged[Cdecl]<GLConvolutionTargetEXT, GLInternalFormat, int, int, int, void>)funcTable[6])(target, internalformat, x, y, width);
+			((delegate* unmanaged[Cdecl]<GLConvolutionTargetEXT, GLInternalFormat, int, int, uint, void>)funcTable[6])(target, internalformat, x, y, width);
 			#endif
 		}
 
@@ -234,18 +234,18 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_convolution</remarks>
-		public void CopyConvolutionFilter1DEXT(GLConvolutionTargetEXT target, GLInternalFormat internalformat, int x, int y, int width)
+		public void CopyConvolutionFilter1DEXT(GLConvolutionTargetEXT target, GLInternalFormat internalformat, int x, int y, uint width)
 		{
 			CopyConvolutionFilter1DEXTNative(target, internalformat, x, y, width);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CopyConvolutionFilter2DEXTNative(GLConvolutionTargetEXT target, GLInternalFormat internalformat, int x, int y, int width, int height)
+		internal void CopyConvolutionFilter2DEXTNative(GLConvolutionTargetEXT target, GLInternalFormat internalformat, int x, int y, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLConvolutionTargetEXT, GLInternalFormat, int, int, int, int, void>)funcTable[7])(target, internalformat, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<GLConvolutionTargetEXT, GLInternalFormat, int, int, uint, uint, void>)funcTable[7])(target, internalformat, x, y, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<GLConvolutionTargetEXT, GLInternalFormat, int, int, int, int, void>)funcTable[7])(target, internalformat, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<GLConvolutionTargetEXT, GLInternalFormat, int, int, uint, uint, void>)funcTable[7])(target, internalformat, x, y, width, height);
 			#endif
 		}
 
@@ -253,7 +253,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_convolution</remarks>
-		public void CopyConvolutionFilter2DEXT(GLConvolutionTargetEXT target, GLInternalFormat internalformat, int x, int y, int width, int height)
+		public void CopyConvolutionFilter2DEXT(GLConvolutionTargetEXT target, GLInternalFormat internalformat, int x, int y, uint width, uint height)
 		{
 			CopyConvolutionFilter2DEXTNative(target, internalformat, x, y, width, height);
 		}
@@ -566,12 +566,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void SeparableFilter2DEXTNative(GLSeparableTargetEXT target, GLInternalFormat internalformat, int width, int height, GLPixelFormat format, GLPixelType type, void* row, void* column)
+		internal void SeparableFilter2DEXTNative(GLSeparableTargetEXT target, GLInternalFormat internalformat, uint width, uint height, GLPixelFormat format, GLPixelType type, void* row, void* column)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLSeparableTargetEXT, GLInternalFormat, int, int, GLPixelFormat, GLPixelType, void*, void*, void>)funcTable[12])(target, internalformat, width, height, format, type, row, column);
+			((delegate* unmanaged[Cdecl]<GLSeparableTargetEXT, GLInternalFormat, uint, uint, GLPixelFormat, GLPixelType, void*, void*, void>)funcTable[12])(target, internalformat, width, height, format, type, row, column);
 			#else
-			((delegate* unmanaged[Cdecl]<GLSeparableTargetEXT, GLInternalFormat, int, int, GLPixelFormat, GLPixelType, nint, nint, void>)funcTable[12])(target, internalformat, width, height, format, type, (nint)row, (nint)column);
+			((delegate* unmanaged[Cdecl]<GLSeparableTargetEXT, GLInternalFormat, uint, uint, GLPixelFormat, GLPixelType, nint, nint, void>)funcTable[12])(target, internalformat, width, height, format, type, (nint)row, (nint)column);
 			#endif
 		}
 
@@ -579,7 +579,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_convolution</remarks>
-		public void SeparableFilter2DEXT(GLSeparableTargetEXT target, GLInternalFormat internalformat, int width, int height, GLPixelFormat format, GLPixelType type, void* row, void* column)
+		public void SeparableFilter2DEXT(GLSeparableTargetEXT target, GLInternalFormat internalformat, uint width, uint height, GLPixelFormat format, GLPixelType type, void* row, void* column)
 		{
 			SeparableFilter2DEXTNative(target, internalformat, width, height, format, type, row, column);
 		}
@@ -588,7 +588,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_convolution</remarks>
-		public void SeparableFilter2DEXT(GLSeparableTargetEXT target, GLInternalFormat internalformat, int width, int height, GLPixelFormat format, GLPixelType type, nint row, void* column)
+		public void SeparableFilter2DEXT(GLSeparableTargetEXT target, GLInternalFormat internalformat, uint width, uint height, GLPixelFormat format, GLPixelType type, nint row, void* column)
 		{
 			SeparableFilter2DEXTNative(target, internalformat, width, height, format, type, (void*)row, column);
 		}
@@ -597,7 +597,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_convolution</remarks>
-		public void SeparableFilter2DEXT<TRow>(GLSeparableTargetEXT target, GLInternalFormat internalformat, int width, int height, GLPixelFormat format, GLPixelType type, Span<TRow> row, void* column) where TRow : unmanaged
+		public void SeparableFilter2DEXT<TRow>(GLSeparableTargetEXT target, GLInternalFormat internalformat, uint width, uint height, GLPixelFormat format, GLPixelType type, Span<TRow> row, void* column) where TRow : unmanaged
 		{
 			fixed (TRow* prow0 = row)
 			{
@@ -609,7 +609,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_convolution</remarks>
-		public void SeparableFilter2DEXT(GLSeparableTargetEXT target, GLInternalFormat internalformat, int width, int height, GLPixelFormat format, GLPixelType type, void* row, nint column)
+		public void SeparableFilter2DEXT(GLSeparableTargetEXT target, GLInternalFormat internalformat, uint width, uint height, GLPixelFormat format, GLPixelType type, void* row, nint column)
 		{
 			SeparableFilter2DEXTNative(target, internalformat, width, height, format, type, row, (void*)column);
 		}
@@ -618,7 +618,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_convolution</remarks>
-		public void SeparableFilter2DEXT<TColumn>(GLSeparableTargetEXT target, GLInternalFormat internalformat, int width, int height, GLPixelFormat format, GLPixelType type, void* row, Span<TColumn> column) where TColumn : unmanaged
+		public void SeparableFilter2DEXT<TColumn>(GLSeparableTargetEXT target, GLInternalFormat internalformat, uint width, uint height, GLPixelFormat format, GLPixelType type, void* row, Span<TColumn> column) where TColumn : unmanaged
 		{
 			fixed (TColumn* pcolumn0 = column)
 			{
@@ -630,7 +630,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_convolution</remarks>
-		public void SeparableFilter2DEXT(GLSeparableTargetEXT target, GLInternalFormat internalformat, int width, int height, GLPixelFormat format, GLPixelType type, nint row, nint column)
+		public void SeparableFilter2DEXT(GLSeparableTargetEXT target, GLInternalFormat internalformat, uint width, uint height, GLPixelFormat format, GLPixelType type, nint row, nint column)
 		{
 			SeparableFilter2DEXTNative(target, internalformat, width, height, format, type, (void*)row, (void*)column);
 		}
@@ -639,7 +639,7 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_convolution</remarks>
-		public void SeparableFilter2DEXT<TRow, TColumn>(GLSeparableTargetEXT target, GLInternalFormat internalformat, int width, int height, GLPixelFormat format, GLPixelType type, Span<TRow> row, Span<TColumn> column) where TRow : unmanaged where TColumn : unmanaged
+		public void SeparableFilter2DEXT<TRow, TColumn>(GLSeparableTargetEXT target, GLInternalFormat internalformat, uint width, uint height, GLPixelFormat format, GLPixelType type, Span<TRow> row, Span<TColumn> column) where TRow : unmanaged where TColumn : unmanaged
 		{
 			fixed (TRow* prow0 = row)
 			{

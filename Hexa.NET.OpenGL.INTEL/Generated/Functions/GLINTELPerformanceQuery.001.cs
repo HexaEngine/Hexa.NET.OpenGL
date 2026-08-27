@@ -288,12 +288,12 @@ namespace Hexa.NET.OpenGL.INTEL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetPerfQueryDataINTELNative(uint queryHandle, GLPerfQueryDataFlags flags, int dataSize, void* data, uint* bytesWritten)
+		internal void GetPerfQueryDataINTELNative(uint queryHandle, GLPerfQueryDataFlags flags, uint dataSize, void* data, uint* bytesWritten)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLPerfQueryDataFlags, int, void*, uint*, void>)funcTable[7])(queryHandle, flags, dataSize, data, bytesWritten);
+			((delegate* unmanaged[Cdecl]<uint, GLPerfQueryDataFlags, uint, void*, uint*, void>)funcTable[7])(queryHandle, flags, dataSize, data, bytesWritten);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLPerfQueryDataFlags, int, nint, nint, void>)funcTable[7])(queryHandle, flags, dataSize, (nint)data, (nint)bytesWritten);
+			((delegate* unmanaged[Cdecl]<uint, GLPerfQueryDataFlags, uint, nint, nint, void>)funcTable[7])(queryHandle, flags, dataSize, (nint)data, (nint)bytesWritten);
 			#endif
 		}
 
@@ -301,7 +301,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryDataINTEL(uint queryHandle, GLPerfQueryDataFlags flags, int dataSize, void* data, uint* bytesWritten)
+		public void GetPerfQueryDataINTEL(uint queryHandle, GLPerfQueryDataFlags flags, uint dataSize, void* data, uint* bytesWritten)
 		{
 			GetPerfQueryDataINTELNative(queryHandle, flags, dataSize, data, bytesWritten);
 		}
@@ -310,7 +310,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryDataINTEL(uint queryHandle, GLPerfQueryDataFlags flags, int dataSize, nint data, uint* bytesWritten)
+		public void GetPerfQueryDataINTEL(uint queryHandle, GLPerfQueryDataFlags flags, uint dataSize, nint data, uint* bytesWritten)
 		{
 			GetPerfQueryDataINTELNative(queryHandle, flags, dataSize, (void*)data, bytesWritten);
 		}
@@ -319,7 +319,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryDataINTEL<TData>(uint queryHandle, GLPerfQueryDataFlags flags, int dataSize, Span<TData> data, uint* bytesWritten) where TData : unmanaged
+		public void GetPerfQueryDataINTEL<TData>(uint queryHandle, GLPerfQueryDataFlags flags, uint dataSize, Span<TData> data, uint* bytesWritten) where TData : unmanaged
 		{
 			fixed (TData* pdata0 = data)
 			{
@@ -331,7 +331,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryDataINTEL(uint queryHandle, GLPerfQueryDataFlags flags, int dataSize, void* data, Span<uint> bytesWritten)
+		public void GetPerfQueryDataINTEL(uint queryHandle, GLPerfQueryDataFlags flags, uint dataSize, void* data, Span<uint> bytesWritten)
 		{
 			fixed (uint* pbytesWritten0 = bytesWritten)
 			{
@@ -343,7 +343,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryDataINTEL(uint queryHandle, GLPerfQueryDataFlags flags, int dataSize, void* data, ref uint bytesWritten)
+		public void GetPerfQueryDataINTEL(uint queryHandle, GLPerfQueryDataFlags flags, uint dataSize, void* data, ref uint bytesWritten)
 		{
 			fixed (uint* pbytesWritten0 = &bytesWritten)
 			{
@@ -479,12 +479,12 @@ namespace Hexa.NET.OpenGL.INTEL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetPerfQueryInfoINTELNative(uint queryId, uint queryNameLength, byte* queryName, uint* dataSize, uint* noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		internal void GetPerfQueryInfoINTELNative(uint queryId, uint queryNameLength, byte* queryName, uint* dataSize, uint* noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, byte*, uint*, uint*, uint*, GLPerformanceQueryCapsMaskINTEL, void>)funcTable[9])(queryId, queryNameLength, queryName, dataSize, noCounters, noInstances, capsMask);
+			((delegate* unmanaged[Cdecl]<uint, uint, byte*, uint*, uint*, uint*, GLPerformanceQueryCapsMaskINTEL*, void>)funcTable[9])(queryId, queryNameLength, queryName, dataSize, noCounters, noInstances, capsMask);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, nint, nint, GLPerformanceQueryCapsMaskINTEL, void>)funcTable[9])(queryId, queryNameLength, (nint)queryName, (nint)dataSize, (nint)noCounters, (nint)noInstances, capsMask);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, nint, nint, nint, void>)funcTable[9])(queryId, queryNameLength, (nint)queryName, (nint)dataSize, (nint)noCounters, (nint)noInstances, (nint)capsMask);
 			#endif
 		}
 
@@ -492,7 +492,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, uint* dataSize, uint* noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, uint* dataSize, uint* noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			GetPerfQueryInfoINTELNative(queryId, queryNameLength, queryName, dataSize, noCounters, noInstances, capsMask);
 		}
@@ -501,7 +501,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, string queryName, uint* dataSize, uint* noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, string queryName, uint* dataSize, uint* noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -531,7 +531,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, Span<byte> queryName, uint* dataSize, uint* noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, Span<byte> queryName, uint* dataSize, uint* noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (byte* pqueryName0 = queryName)
 			{
@@ -543,7 +543,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, ref byte queryName, uint* dataSize, uint* noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, ref byte queryName, uint* dataSize, uint* noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (byte* pqueryName0 = &queryName)
 			{
@@ -555,7 +555,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, Span<uint> dataSize, uint* noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, Span<uint> dataSize, uint* noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (uint* pdataSize0 = dataSize)
 			{
@@ -567,7 +567,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, ref uint dataSize, uint* noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, ref uint dataSize, uint* noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (uint* pdataSize0 = &dataSize)
 			{
@@ -579,7 +579,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, Span<byte> queryName, Span<uint> dataSize, uint* noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, Span<byte> queryName, Span<uint> dataSize, uint* noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (byte* pqueryName0 = queryName)
 			{
@@ -594,7 +594,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, ref byte queryName, ref uint dataSize, uint* noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, ref byte queryName, ref uint dataSize, uint* noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (byte* pqueryName0 = &queryName)
 			{
@@ -609,7 +609,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, uint* dataSize, Span<uint> noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, uint* dataSize, Span<uint> noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (uint* pnoCounters0 = noCounters)
 			{
@@ -621,7 +621,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, uint* dataSize, ref uint noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, uint* dataSize, ref uint noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (uint* pnoCounters0 = &noCounters)
 			{
@@ -633,7 +633,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, Span<byte> queryName, uint* dataSize, Span<uint> noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, Span<byte> queryName, uint* dataSize, Span<uint> noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (byte* pqueryName0 = queryName)
 			{
@@ -648,7 +648,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, ref byte queryName, uint* dataSize, ref uint noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, ref byte queryName, uint* dataSize, ref uint noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (byte* pqueryName0 = &queryName)
 			{
@@ -663,7 +663,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, Span<uint> dataSize, Span<uint> noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, Span<uint> dataSize, Span<uint> noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (uint* pdataSize0 = dataSize)
 			{
@@ -678,7 +678,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, ref uint dataSize, ref uint noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, ref uint dataSize, ref uint noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (uint* pdataSize0 = &dataSize)
 			{
@@ -693,7 +693,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, Span<byte> queryName, Span<uint> dataSize, Span<uint> noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, Span<byte> queryName, Span<uint> dataSize, Span<uint> noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (byte* pqueryName0 = queryName)
 			{
@@ -711,7 +711,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, ref byte queryName, ref uint dataSize, ref uint noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, ref byte queryName, ref uint dataSize, ref uint noCounters, uint* noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (byte* pqueryName0 = &queryName)
 			{
@@ -729,7 +729,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, uint* dataSize, uint* noCounters, Span<uint> noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, uint* dataSize, uint* noCounters, Span<uint> noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (uint* pnoInstances0 = noInstances)
 			{
@@ -741,7 +741,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, uint* dataSize, uint* noCounters, ref uint noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, uint* dataSize, uint* noCounters, ref uint noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (uint* pnoInstances0 = &noInstances)
 			{
@@ -753,7 +753,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, Span<byte> queryName, uint* dataSize, uint* noCounters, Span<uint> noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, Span<byte> queryName, uint* dataSize, uint* noCounters, Span<uint> noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (byte* pqueryName0 = queryName)
 			{
@@ -768,7 +768,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, ref byte queryName, uint* dataSize, uint* noCounters, ref uint noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, ref byte queryName, uint* dataSize, uint* noCounters, ref uint noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (byte* pqueryName0 = &queryName)
 			{
@@ -783,7 +783,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, Span<uint> dataSize, uint* noCounters, Span<uint> noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, Span<uint> dataSize, uint* noCounters, Span<uint> noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (uint* pdataSize0 = dataSize)
 			{
@@ -798,7 +798,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, ref uint dataSize, uint* noCounters, ref uint noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, ref uint dataSize, uint* noCounters, ref uint noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (uint* pdataSize0 = &dataSize)
 			{
@@ -813,7 +813,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, Span<byte> queryName, Span<uint> dataSize, uint* noCounters, Span<uint> noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, Span<byte> queryName, Span<uint> dataSize, uint* noCounters, Span<uint> noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (byte* pqueryName0 = queryName)
 			{
@@ -831,7 +831,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, ref byte queryName, ref uint dataSize, uint* noCounters, ref uint noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, ref byte queryName, ref uint dataSize, uint* noCounters, ref uint noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (byte* pqueryName0 = &queryName)
 			{
@@ -849,7 +849,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, uint* dataSize, Span<uint> noCounters, Span<uint> noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, uint* dataSize, Span<uint> noCounters, Span<uint> noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (uint* pnoCounters0 = noCounters)
 			{
@@ -864,7 +864,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, uint* dataSize, ref uint noCounters, ref uint noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, uint* dataSize, ref uint noCounters, ref uint noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (uint* pnoCounters0 = &noCounters)
 			{
@@ -879,7 +879,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, Span<byte> queryName, uint* dataSize, Span<uint> noCounters, Span<uint> noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, Span<byte> queryName, uint* dataSize, Span<uint> noCounters, Span<uint> noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (byte* pqueryName0 = queryName)
 			{
@@ -897,7 +897,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, ref byte queryName, uint* dataSize, ref uint noCounters, ref uint noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, ref byte queryName, uint* dataSize, ref uint noCounters, ref uint noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (byte* pqueryName0 = &queryName)
 			{
@@ -915,7 +915,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, Span<uint> dataSize, Span<uint> noCounters, Span<uint> noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, Span<uint> dataSize, Span<uint> noCounters, Span<uint> noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (uint* pdataSize0 = dataSize)
 			{
@@ -933,7 +933,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, ref uint dataSize, ref uint noCounters, ref uint noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, ref uint dataSize, ref uint noCounters, ref uint noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (uint* pdataSize0 = &dataSize)
 			{
@@ -951,7 +951,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, Span<byte> queryName, Span<uint> dataSize, Span<uint> noCounters, Span<uint> noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, Span<byte> queryName, Span<uint> dataSize, Span<uint> noCounters, Span<uint> noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (byte* pqueryName0 = queryName)
 			{
@@ -972,7 +972,7 @@ namespace Hexa.NET.OpenGL.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, ref byte queryName, ref uint dataSize, ref uint noCounters, ref uint noInstances, GLPerformanceQueryCapsMaskINTEL capsMask)
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, ref byte queryName, ref uint dataSize, ref uint noCounters, ref uint noInstances, GLPerformanceQueryCapsMaskINTEL* capsMask)
 		{
 			fixed (byte* pqueryName0 = &queryName)
 			{
@@ -983,6 +983,582 @@ namespace Hexa.NET.OpenGL.INTEL
 						fixed (uint* pnoInstances3 = &noInstances)
 						{
 							GetPerfQueryInfoINTELNative(queryId, queryNameLength, pqueryName0, pdataSize1, pnoCounters2, pnoInstances3, capsMask);
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, uint* dataSize, uint* noCounters, uint* noInstances, Span<GLPerformanceQueryCapsMaskINTEL> capsMask)
+		{
+			fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask0 = capsMask)
+			{
+				GetPerfQueryInfoINTELNative(queryId, queryNameLength, queryName, dataSize, noCounters, noInstances, pcapsMask0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, uint* dataSize, uint* noCounters, uint* noInstances, ref GLPerformanceQueryCapsMaskINTEL capsMask)
+		{
+			fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask0 = &capsMask)
+			{
+				GetPerfQueryInfoINTELNative(queryId, queryNameLength, queryName, dataSize, noCounters, noInstances, pcapsMask0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, Span<byte> queryName, uint* dataSize, uint* noCounters, uint* noInstances, Span<GLPerformanceQueryCapsMaskINTEL> capsMask)
+		{
+			fixed (byte* pqueryName0 = queryName)
+			{
+				fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask1 = capsMask)
+				{
+					GetPerfQueryInfoINTELNative(queryId, queryNameLength, pqueryName0, dataSize, noCounters, noInstances, pcapsMask1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, ref byte queryName, uint* dataSize, uint* noCounters, uint* noInstances, ref GLPerformanceQueryCapsMaskINTEL capsMask)
+		{
+			fixed (byte* pqueryName0 = &queryName)
+			{
+				fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask1 = &capsMask)
+				{
+					GetPerfQueryInfoINTELNative(queryId, queryNameLength, pqueryName0, dataSize, noCounters, noInstances, pcapsMask1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, Span<uint> dataSize, uint* noCounters, uint* noInstances, Span<GLPerformanceQueryCapsMaskINTEL> capsMask)
+		{
+			fixed (uint* pdataSize0 = dataSize)
+			{
+				fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask1 = capsMask)
+				{
+					GetPerfQueryInfoINTELNative(queryId, queryNameLength, queryName, pdataSize0, noCounters, noInstances, pcapsMask1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, ref uint dataSize, uint* noCounters, uint* noInstances, ref GLPerformanceQueryCapsMaskINTEL capsMask)
+		{
+			fixed (uint* pdataSize0 = &dataSize)
+			{
+				fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask1 = &capsMask)
+				{
+					GetPerfQueryInfoINTELNative(queryId, queryNameLength, queryName, pdataSize0, noCounters, noInstances, pcapsMask1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, Span<byte> queryName, Span<uint> dataSize, uint* noCounters, uint* noInstances, Span<GLPerformanceQueryCapsMaskINTEL> capsMask)
+		{
+			fixed (byte* pqueryName0 = queryName)
+			{
+				fixed (uint* pdataSize1 = dataSize)
+				{
+					fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask2 = capsMask)
+					{
+						GetPerfQueryInfoINTELNative(queryId, queryNameLength, pqueryName0, pdataSize1, noCounters, noInstances, pcapsMask2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, ref byte queryName, ref uint dataSize, uint* noCounters, uint* noInstances, ref GLPerformanceQueryCapsMaskINTEL capsMask)
+		{
+			fixed (byte* pqueryName0 = &queryName)
+			{
+				fixed (uint* pdataSize1 = &dataSize)
+				{
+					fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask2 = &capsMask)
+					{
+						GetPerfQueryInfoINTELNative(queryId, queryNameLength, pqueryName0, pdataSize1, noCounters, noInstances, pcapsMask2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, uint* dataSize, Span<uint> noCounters, uint* noInstances, Span<GLPerformanceQueryCapsMaskINTEL> capsMask)
+		{
+			fixed (uint* pnoCounters0 = noCounters)
+			{
+				fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask1 = capsMask)
+				{
+					GetPerfQueryInfoINTELNative(queryId, queryNameLength, queryName, dataSize, pnoCounters0, noInstances, pcapsMask1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, uint* dataSize, ref uint noCounters, uint* noInstances, ref GLPerformanceQueryCapsMaskINTEL capsMask)
+		{
+			fixed (uint* pnoCounters0 = &noCounters)
+			{
+				fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask1 = &capsMask)
+				{
+					GetPerfQueryInfoINTELNative(queryId, queryNameLength, queryName, dataSize, pnoCounters0, noInstances, pcapsMask1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, Span<byte> queryName, uint* dataSize, Span<uint> noCounters, uint* noInstances, Span<GLPerformanceQueryCapsMaskINTEL> capsMask)
+		{
+			fixed (byte* pqueryName0 = queryName)
+			{
+				fixed (uint* pnoCounters1 = noCounters)
+				{
+					fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask2 = capsMask)
+					{
+						GetPerfQueryInfoINTELNative(queryId, queryNameLength, pqueryName0, dataSize, pnoCounters1, noInstances, pcapsMask2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, ref byte queryName, uint* dataSize, ref uint noCounters, uint* noInstances, ref GLPerformanceQueryCapsMaskINTEL capsMask)
+		{
+			fixed (byte* pqueryName0 = &queryName)
+			{
+				fixed (uint* pnoCounters1 = &noCounters)
+				{
+					fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask2 = &capsMask)
+					{
+						GetPerfQueryInfoINTELNative(queryId, queryNameLength, pqueryName0, dataSize, pnoCounters1, noInstances, pcapsMask2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, Span<uint> dataSize, Span<uint> noCounters, uint* noInstances, Span<GLPerformanceQueryCapsMaskINTEL> capsMask)
+		{
+			fixed (uint* pdataSize0 = dataSize)
+			{
+				fixed (uint* pnoCounters1 = noCounters)
+				{
+					fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask2 = capsMask)
+					{
+						GetPerfQueryInfoINTELNative(queryId, queryNameLength, queryName, pdataSize0, pnoCounters1, noInstances, pcapsMask2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, ref uint dataSize, ref uint noCounters, uint* noInstances, ref GLPerformanceQueryCapsMaskINTEL capsMask)
+		{
+			fixed (uint* pdataSize0 = &dataSize)
+			{
+				fixed (uint* pnoCounters1 = &noCounters)
+				{
+					fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask2 = &capsMask)
+					{
+						GetPerfQueryInfoINTELNative(queryId, queryNameLength, queryName, pdataSize0, pnoCounters1, noInstances, pcapsMask2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, Span<byte> queryName, Span<uint> dataSize, Span<uint> noCounters, uint* noInstances, Span<GLPerformanceQueryCapsMaskINTEL> capsMask)
+		{
+			fixed (byte* pqueryName0 = queryName)
+			{
+				fixed (uint* pdataSize1 = dataSize)
+				{
+					fixed (uint* pnoCounters2 = noCounters)
+					{
+						fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask3 = capsMask)
+						{
+							GetPerfQueryInfoINTELNative(queryId, queryNameLength, pqueryName0, pdataSize1, pnoCounters2, noInstances, pcapsMask3);
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, ref byte queryName, ref uint dataSize, ref uint noCounters, uint* noInstances, ref GLPerformanceQueryCapsMaskINTEL capsMask)
+		{
+			fixed (byte* pqueryName0 = &queryName)
+			{
+				fixed (uint* pdataSize1 = &dataSize)
+				{
+					fixed (uint* pnoCounters2 = &noCounters)
+					{
+						fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask3 = &capsMask)
+						{
+							GetPerfQueryInfoINTELNative(queryId, queryNameLength, pqueryName0, pdataSize1, pnoCounters2, noInstances, pcapsMask3);
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, uint* dataSize, uint* noCounters, Span<uint> noInstances, Span<GLPerformanceQueryCapsMaskINTEL> capsMask)
+		{
+			fixed (uint* pnoInstances0 = noInstances)
+			{
+				fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask1 = capsMask)
+				{
+					GetPerfQueryInfoINTELNative(queryId, queryNameLength, queryName, dataSize, noCounters, pnoInstances0, pcapsMask1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, uint* dataSize, uint* noCounters, ref uint noInstances, ref GLPerformanceQueryCapsMaskINTEL capsMask)
+		{
+			fixed (uint* pnoInstances0 = &noInstances)
+			{
+				fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask1 = &capsMask)
+				{
+					GetPerfQueryInfoINTELNative(queryId, queryNameLength, queryName, dataSize, noCounters, pnoInstances0, pcapsMask1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, Span<byte> queryName, uint* dataSize, uint* noCounters, Span<uint> noInstances, Span<GLPerformanceQueryCapsMaskINTEL> capsMask)
+		{
+			fixed (byte* pqueryName0 = queryName)
+			{
+				fixed (uint* pnoInstances1 = noInstances)
+				{
+					fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask2 = capsMask)
+					{
+						GetPerfQueryInfoINTELNative(queryId, queryNameLength, pqueryName0, dataSize, noCounters, pnoInstances1, pcapsMask2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, ref byte queryName, uint* dataSize, uint* noCounters, ref uint noInstances, ref GLPerformanceQueryCapsMaskINTEL capsMask)
+		{
+			fixed (byte* pqueryName0 = &queryName)
+			{
+				fixed (uint* pnoInstances1 = &noInstances)
+				{
+					fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask2 = &capsMask)
+					{
+						GetPerfQueryInfoINTELNative(queryId, queryNameLength, pqueryName0, dataSize, noCounters, pnoInstances1, pcapsMask2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, Span<uint> dataSize, uint* noCounters, Span<uint> noInstances, Span<GLPerformanceQueryCapsMaskINTEL> capsMask)
+		{
+			fixed (uint* pdataSize0 = dataSize)
+			{
+				fixed (uint* pnoInstances1 = noInstances)
+				{
+					fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask2 = capsMask)
+					{
+						GetPerfQueryInfoINTELNative(queryId, queryNameLength, queryName, pdataSize0, noCounters, pnoInstances1, pcapsMask2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, ref uint dataSize, uint* noCounters, ref uint noInstances, ref GLPerformanceQueryCapsMaskINTEL capsMask)
+		{
+			fixed (uint* pdataSize0 = &dataSize)
+			{
+				fixed (uint* pnoInstances1 = &noInstances)
+				{
+					fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask2 = &capsMask)
+					{
+						GetPerfQueryInfoINTELNative(queryId, queryNameLength, queryName, pdataSize0, noCounters, pnoInstances1, pcapsMask2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, Span<byte> queryName, Span<uint> dataSize, uint* noCounters, Span<uint> noInstances, Span<GLPerformanceQueryCapsMaskINTEL> capsMask)
+		{
+			fixed (byte* pqueryName0 = queryName)
+			{
+				fixed (uint* pdataSize1 = dataSize)
+				{
+					fixed (uint* pnoInstances2 = noInstances)
+					{
+						fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask3 = capsMask)
+						{
+							GetPerfQueryInfoINTELNative(queryId, queryNameLength, pqueryName0, pdataSize1, noCounters, pnoInstances2, pcapsMask3);
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, ref byte queryName, ref uint dataSize, uint* noCounters, ref uint noInstances, ref GLPerformanceQueryCapsMaskINTEL capsMask)
+		{
+			fixed (byte* pqueryName0 = &queryName)
+			{
+				fixed (uint* pdataSize1 = &dataSize)
+				{
+					fixed (uint* pnoInstances2 = &noInstances)
+					{
+						fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask3 = &capsMask)
+						{
+							GetPerfQueryInfoINTELNative(queryId, queryNameLength, pqueryName0, pdataSize1, noCounters, pnoInstances2, pcapsMask3);
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, uint* dataSize, Span<uint> noCounters, Span<uint> noInstances, Span<GLPerformanceQueryCapsMaskINTEL> capsMask)
+		{
+			fixed (uint* pnoCounters0 = noCounters)
+			{
+				fixed (uint* pnoInstances1 = noInstances)
+				{
+					fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask2 = capsMask)
+					{
+						GetPerfQueryInfoINTELNative(queryId, queryNameLength, queryName, dataSize, pnoCounters0, pnoInstances1, pcapsMask2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, uint* dataSize, ref uint noCounters, ref uint noInstances, ref GLPerformanceQueryCapsMaskINTEL capsMask)
+		{
+			fixed (uint* pnoCounters0 = &noCounters)
+			{
+				fixed (uint* pnoInstances1 = &noInstances)
+				{
+					fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask2 = &capsMask)
+					{
+						GetPerfQueryInfoINTELNative(queryId, queryNameLength, queryName, dataSize, pnoCounters0, pnoInstances1, pcapsMask2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, Span<byte> queryName, uint* dataSize, Span<uint> noCounters, Span<uint> noInstances, Span<GLPerformanceQueryCapsMaskINTEL> capsMask)
+		{
+			fixed (byte* pqueryName0 = queryName)
+			{
+				fixed (uint* pnoCounters1 = noCounters)
+				{
+					fixed (uint* pnoInstances2 = noInstances)
+					{
+						fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask3 = capsMask)
+						{
+							GetPerfQueryInfoINTELNative(queryId, queryNameLength, pqueryName0, dataSize, pnoCounters1, pnoInstances2, pcapsMask3);
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, ref byte queryName, uint* dataSize, ref uint noCounters, ref uint noInstances, ref GLPerformanceQueryCapsMaskINTEL capsMask)
+		{
+			fixed (byte* pqueryName0 = &queryName)
+			{
+				fixed (uint* pnoCounters1 = &noCounters)
+				{
+					fixed (uint* pnoInstances2 = &noInstances)
+					{
+						fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask3 = &capsMask)
+						{
+							GetPerfQueryInfoINTELNative(queryId, queryNameLength, pqueryName0, dataSize, pnoCounters1, pnoInstances2, pcapsMask3);
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, Span<uint> dataSize, Span<uint> noCounters, Span<uint> noInstances, Span<GLPerformanceQueryCapsMaskINTEL> capsMask)
+		{
+			fixed (uint* pdataSize0 = dataSize)
+			{
+				fixed (uint* pnoCounters1 = noCounters)
+				{
+					fixed (uint* pnoInstances2 = noInstances)
+					{
+						fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask3 = capsMask)
+						{
+							GetPerfQueryInfoINTELNative(queryId, queryNameLength, queryName, pdataSize0, pnoCounters1, pnoInstances2, pcapsMask3);
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, byte* queryName, ref uint dataSize, ref uint noCounters, ref uint noInstances, ref GLPerformanceQueryCapsMaskINTEL capsMask)
+		{
+			fixed (uint* pdataSize0 = &dataSize)
+			{
+				fixed (uint* pnoCounters1 = &noCounters)
+				{
+					fixed (uint* pnoInstances2 = &noInstances)
+					{
+						fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask3 = &capsMask)
+						{
+							GetPerfQueryInfoINTELNative(queryId, queryNameLength, queryName, pdataSize0, pnoCounters1, pnoInstances2, pcapsMask3);
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, Span<byte> queryName, Span<uint> dataSize, Span<uint> noCounters, Span<uint> noInstances, Span<GLPerformanceQueryCapsMaskINTEL> capsMask)
+		{
+			fixed (byte* pqueryName0 = queryName)
+			{
+				fixed (uint* pdataSize1 = dataSize)
+				{
+					fixed (uint* pnoCounters2 = noCounters)
+					{
+						fixed (uint* pnoInstances3 = noInstances)
+						{
+							fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask4 = capsMask)
+							{
+								GetPerfQueryInfoINTELNative(queryId, queryNameLength, pqueryName0, pdataSize1, pnoCounters2, pnoInstances3, pcapsMask4);
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
+		public void GetPerfQueryInfoINTEL(uint queryId, uint queryNameLength, ref byte queryName, ref uint dataSize, ref uint noCounters, ref uint noInstances, ref GLPerformanceQueryCapsMaskINTEL capsMask)
+		{
+			fixed (byte* pqueryName0 = &queryName)
+			{
+				fixed (uint* pdataSize1 = &dataSize)
+				{
+					fixed (uint* pnoCounters2 = &noCounters)
+					{
+						fixed (uint* pnoInstances3 = &noInstances)
+						{
+							fixed (GLPerformanceQueryCapsMaskINTEL* pcapsMask4 = &capsMask)
+							{
+								GetPerfQueryInfoINTELNative(queryId, queryNameLength, pqueryName0, pdataSize1, pnoCounters2, pnoInstances3, pcapsMask4);
+							}
 						}
 					}
 				}

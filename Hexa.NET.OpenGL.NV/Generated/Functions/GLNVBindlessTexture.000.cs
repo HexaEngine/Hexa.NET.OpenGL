@@ -212,12 +212,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ProgramUniformHandleui64vNVNative(uint program, int location, int count, ulong* values)
+		internal void ProgramUniformHandleui64vNVNative(uint program, int location, uint count, ulong* values)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, ulong*, void>)funcTable[10])(program, location, count, values);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, ulong*, void>)funcTable[10])(program, location, count, values);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[10])(program, location, count, (nint)values);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[10])(program, location, count, (nint)values);
 			#endif
 		}
 
@@ -225,7 +225,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_bindless_texture</remarks>
-		public void ProgramUniformHandleui64vNV(uint program, int location, int count, ulong* values)
+		public void ProgramUniformHandleui64vNV(uint program, int location, uint count, ulong* values)
 		{
 			ProgramUniformHandleui64vNVNative(program, location, count, values);
 		}
@@ -234,7 +234,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_bindless_texture</remarks>
-		public void ProgramUniformHandleui64vNV(uint program, int location, int count, Span<ulong> values)
+		public void ProgramUniformHandleui64vNV(uint program, int location, uint count, Span<ulong> values)
 		{
 			fixed (ulong* pvalues0 = values)
 			{
@@ -246,7 +246,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_bindless_texture</remarks>
-		public void ProgramUniformHandleui64vNV(uint program, int location, int count, ref ulong values)
+		public void ProgramUniformHandleui64vNV(uint program, int location, uint count, ref ulong values)
 		{
 			fixed (ulong* pvalues0 = &values)
 			{
@@ -274,12 +274,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformHandleui64vNVNative(int location, int count, ulong* value)
+		internal void UniformHandleui64vNVNative(int location, uint count, ulong* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, ulong*, void>)funcTable[12])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, ulong*, void>)funcTable[12])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[12])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[12])(location, count, (nint)value);
 			#endif
 		}
 
@@ -287,7 +287,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_bindless_texture</remarks>
-		public void UniformHandleui64vNV(int location, int count, ulong* value)
+		public void UniformHandleui64vNV(int location, uint count, ulong* value)
 		{
 			UniformHandleui64vNVNative(location, count, value);
 		}
@@ -296,7 +296,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_bindless_texture</remarks>
-		public void UniformHandleui64vNV(int location, int count, Span<ulong> value)
+		public void UniformHandleui64vNV(int location, uint count, Span<ulong> value)
 		{
 			fixed (ulong* pvalue0 = value)
 			{
@@ -308,7 +308,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_bindless_texture</remarks>
-		public void UniformHandleui64vNV(int location, int count, ref ulong value)
+		public void UniformHandleui64vNV(int location, uint count, ref ulong value)
 		{
 			fixed (ulong* pvalue0 = &value)
 			{
