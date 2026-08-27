@@ -809,7 +809,7 @@ internal class Program
 
                 if (param.Group != null)
                 {
-                    paramType = groupToEnumName[param.Group];
+                    paramType = groupToEnumName[param.Group] + (paramType.EndsWith('*') ? "*" : "");
                 }
 
                 if (config.TypeMappings.TryGetValue(paramType, out var newType))
