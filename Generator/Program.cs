@@ -869,7 +869,7 @@ internal class Program
 
             logger.LogInfo($"defined {$"{(isBool ? "bool" : returnType)} {name}({paramSignature})"}");
 
-            if (name.StartsWith("Gen") && parameters.Count == 2 && parameters[0].Type == "int" && parameters[1].Type == "uint*")
+            if (name.StartsWith("Gen") && parameters.Count == 2 && parameters[0].Type == "uint" && parameters[1].Type == "uint*")
             {
                 var newName = name[..^1];
                 var signature = $"uint {newName}()";
@@ -884,7 +884,7 @@ internal class Program
                 logger.LogInfo($"defined {signature}");
             }
 
-            if (name.StartsWith("Delete") && parameters.Count == 2 && parameters[0].Type == "int" && parameters[1].Type == "uint*")
+            if (name.StartsWith("Delete") && parameters.Count == 2 && parameters[0].Type == "uint" && parameters[1].Type == "uint*")
             {
                 var newName = name[..^1];
                 var newParamName = parameters[1].Name[..^1];
@@ -962,15 +962,15 @@ internal class Program
                 VariationFor(writer, commandComment, delegateSigApi, csSigApi, arrayParams, "long", parameters[^1].Name == "param");
             }*/
 
-            // void GetShaderInfoLogNative(uint shader, int bufSize, int* length, byte* infoLog) For reference
+            // void GetShaderInfoLogNative(uint shader, uint bufSize, uint* length, byte* infoLog) For reference
             if (name.StartsWith("Get") &&
                 parameters.Count == 4 &&
                 returnType == "void" &&
                 parameters[^1].Type == "byte*" &&
                 parameters[^2].Name == "length" &&
-                parameters[^2].Type == "int*" &&
+                parameters[^2].Type == "uint*" &&
                 parameters[^3].Name == "bufSize" &&
-                parameters[^3].Type == "int")
+                parameters[^3].Type == "uint")
             {
                 List<string> postfixes = ["Source", "InfoLog"];
 
@@ -996,7 +996,7 @@ internal class Program
                     if (enumName != null)
                     {
                         string enumItem = $"{enumName}.{postfix}Length";
-                        string sig = $"{(isBool ? "bool" : returnType)} {name}({paramSignature})".Replace("void", "string").Replace($", int bufSize, int* length, byte* {parameters[^1].Name}", "");
+                        string sig = $"{(isBool ? "bool" : returnType)} {name}({paramSignature})".Replace("void", "string").Replace($", uint bufSize, uint* length, byte* {parameters[^1].Name}", "");
                         writer.WriteLines(commandComment);
                         writer.BeginBlock($"public {sig}");
                         writer.WriteLine("int pStrSize0;");
@@ -1005,14 +1005,14 @@ internal class Program
 
                         writer.WriteLine("byte* pStr0 = null;");
                         writer.BeginBlock("if (pStrSize0 >= Utils.MaxStackallocSize)");
-                        writer.WriteLine("pStr0 = Utils.Alloc<byte>(pStrSize0 + 1);");
+                        writer.WriteLine("pStr0 = Utils.Alloc<byte>((int)pStrSize0 + 1);");
                         writer.EndBlock();
                         writer.BeginBlock("else");
                         writer.WriteLine("byte* pStrStack0 = stackalloc byte[pStrSize0 + 1];");
                         writer.WriteLine("pStr0 = pStrStack0;");
                         writer.EndBlock();
 
-                        writer.WriteLine($"{name}Native({parameters[0].Name}, pStrSize0, null, pStr0);");
+                        writer.WriteLine($"{name}Native({parameters[0].Name}, (uint)pStrSize0, null, pStr0);");
                         writer.WriteLine("string ret = Utils.DecodeStringUTF8(pStr0);");
 
                         MarshalHelper.WriteFreeString(writer, 0);
@@ -1024,14 +1024,14 @@ internal class Program
                 }
             }
 
-            // void ShaderSourceNative(uint shader, int count, byte** str, int* length) For reference
+            // void ShaderSourceNative(uint shader, uint count, byte** str, int* length) For reference
             if (parameters.Count == 4 &&
                 returnType == "void" &&
                 parameters[^1].Type == "int*" &&
                 parameters[^1].Name == "length" &&
                 parameters[^2].Type == "byte**" &&
                 parameters[^2].Name == "str" &&
-                parameters[^3].Type == "int" &&
+                parameters[^3].Type == "uint" &&
                 parameters[^3].Name == "count")
             {
                 var firstParam = parameters[0];
@@ -1046,7 +1046,7 @@ internal class Program
                 writer.WriteLines(commandComment);
                 writer.BeginBlock($"public void {name}({firstParam.Type} {firstParam.Name}, string[] sources)");
                 WriteStringConvertToUnmanagedWithSizeArray(writer, "sources", 0);
-                writer.WriteLine($"{name}Native({firstParam.Name}, sources.Length, pStrArray0, pStrArraySizes0);");
+                writer.WriteLine($"{name}Native({firstParam.Name}, (uint)sources.Length, pStrArray0, pStrArraySizes0);");
                 WriteFreeUnmanagedStringArrayWithSizeArray(writer, "sources", 0);
                 writer.EndBlock();
                 writer.WriteLine();
