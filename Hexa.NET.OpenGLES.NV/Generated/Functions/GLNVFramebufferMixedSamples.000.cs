@@ -36,12 +36,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CoverageModulationTableNVNative(int n, float* v)
+		internal void CoverageModulationTableNVNative(uint n, float* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, float*, void>)funcTable[1])(n, v);
+			((delegate* unmanaged[Cdecl]<uint, float*, void>)funcTable[1])(n, v);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[1])(n, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[1])(n, (nint)v);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_framebuffer_mixed_samples</remarks>
-		public void CoverageModulationTableNV(int n, float* v)
+		public void CoverageModulationTableNV(uint n, float* v)
 		{
 			CoverageModulationTableNVNative(n, v);
 		}
@@ -58,7 +58,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_framebuffer_mixed_samples</remarks>
-		public void CoverageModulationTableNV(int n, Span<float> v)
+		public void CoverageModulationTableNV(uint n, Span<float> v)
 		{
 			fixed (float* pv0 = v)
 			{
@@ -70,7 +70,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_framebuffer_mixed_samples</remarks>
-		public void CoverageModulationTableNV(int n, ref float v)
+		public void CoverageModulationTableNV(uint n, ref float v)
 		{
 			fixed (float* pv0 = &v)
 			{
@@ -79,12 +79,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetCoverageModulationTableNVNative(int bufSize, float* v)
+		internal void GetCoverageModulationTableNVNative(uint bufSize, float* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, float*, void>)funcTable[2])(bufSize, v);
+			((delegate* unmanaged[Cdecl]<uint, float*, void>)funcTable[2])(bufSize, v);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[2])(bufSize, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[2])(bufSize, (nint)v);
 			#endif
 		}
 
@@ -92,7 +92,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_framebuffer_mixed_samples</remarks>
-		public void GetCoverageModulationTableNV(int bufSize, float* v)
+		public void GetCoverageModulationTableNV(uint bufSize, float* v)
 		{
 			GetCoverageModulationTableNVNative(bufSize, v);
 		}
@@ -101,7 +101,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_framebuffer_mixed_samples</remarks>
-		public void GetCoverageModulationTableNV(int bufSize, Span<float> v)
+		public void GetCoverageModulationTableNV(uint bufSize, Span<float> v)
 		{
 			fixed (float* pv0 = v)
 			{
@@ -113,7 +113,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_framebuffer_mixed_samples</remarks>
-		public void GetCoverageModulationTableNV(int bufSize, ref float v)
+		public void GetCoverageModulationTableNV(uint bufSize, ref float v)
 		{
 			fixed (float* pv0 = &v)
 			{

@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGLES.ANGLE
 	public unsafe partial class GLANGLEFramebufferMultisample
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void RenderbufferStorageMultisampleANGLENative(GLRenderbufferTarget target, int samples, GLInternalFormat internalformat, int width, int height)
+		internal void RenderbufferStorageMultisampleANGLENative(GLRenderbufferTarget target, uint samples, GLInternalFormat internalformat, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLRenderbufferTarget, int, GLInternalFormat, int, int, void>)funcTable[0])(target, samples, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<GLRenderbufferTarget, uint, GLInternalFormat, uint, uint, void>)funcTable[0])(target, samples, internalformat, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<GLRenderbufferTarget, int, GLInternalFormat, int, int, void>)funcTable[0])(target, samples, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<GLRenderbufferTarget, uint, GLInternalFormat, uint, uint, void>)funcTable[0])(target, samples, internalformat, width, height);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGLES.ANGLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ANGLE_framebuffer_multisample</remarks>
-		public void RenderbufferStorageMultisampleANGLE(GLRenderbufferTarget target, int samples, GLInternalFormat internalformat, int width, int height)
+		public void RenderbufferStorageMultisampleANGLE(GLRenderbufferTarget target, uint samples, GLInternalFormat internalformat, uint width, uint height)
 		{
 			RenderbufferStorageMultisampleANGLENative(target, samples, internalformat, width, height);
 		}

@@ -58,6 +58,15 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_vertex_array_object</remarks>
+		public void DeleteVertexArraysAPPL(uint array)
+		{
+			DeleteVertexArraysAPPLENative(1, &array);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_APPLE_vertex_array_object</remarks>
 		public void DeleteVertexArraysAPPLE(uint n, Span<uint> arrays)
 		{
 			fixed (uint* parrays0 = arrays)
@@ -95,6 +104,17 @@ namespace Hexa.NET.OpenGL.APPLE
 		public void GenVertexArraysAPPLE(uint n, uint* arrays)
 		{
 			GenVertexArraysAPPLENative(n, arrays);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_APPLE_vertex_array_object</remarks>
+		public uint GenVertexArraysAPPL()
+		{
+			uint result;
+			GenVertexArraysAPPLENative(1, &result);
+			return result;
 		}
 
 		/// <summary>

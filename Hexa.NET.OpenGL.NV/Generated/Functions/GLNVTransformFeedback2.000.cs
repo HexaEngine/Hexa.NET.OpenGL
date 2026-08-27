@@ -58,6 +58,15 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback2</remarks>
+		public void DeleteTransformFeedbacksN(uint id)
+		{
+			DeleteTransformFeedbacksNVNative(1, &id);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback2</remarks>
 		public void DeleteTransformFeedbacksNV(uint n, Span<uint> ids)
 		{
 			fixed (uint* pids0 = ids)
@@ -114,6 +123,17 @@ namespace Hexa.NET.OpenGL.NV
 		public void GenTransformFeedbacksNV(uint n, uint* ids)
 		{
 			GenTransformFeedbacksNVNative(n, ids);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback2</remarks>
+		public uint GenTransformFeedbacksN()
+		{
+			uint result;
+			GenTransformFeedbacksNVNative(1, &result);
+			return result;
 		}
 
 		/// <summary>

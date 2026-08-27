@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGLES.EXT
 	public unsafe partial class GLEXTBaseInstance
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawArraysInstancedBaseInstanceEXTNative(GLPrimitiveType mode, int first, int count, int instancecount, uint baseinstance)
+		internal void DrawArraysInstancedBaseInstanceEXTNative(GLPrimitiveType mode, int first, uint count, uint instancecount, uint baseinstance)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, int, int, uint, void>)funcTable[0])(mode, first, count, instancecount, baseinstance);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, uint, uint, uint, void>)funcTable[0])(mode, first, count, instancecount, baseinstance);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, int, int, uint, void>)funcTable[0])(mode, first, count, instancecount, baseinstance);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, uint, uint, uint, void>)funcTable[0])(mode, first, count, instancecount, baseinstance);
 			#endif
 		}
 
@@ -30,18 +30,18 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_base_instance</remarks>
-		public void DrawArraysInstancedBaseInstanceEXT(GLPrimitiveType mode, int first, int count, int instancecount, uint baseinstance)
+		public void DrawArraysInstancedBaseInstanceEXT(GLPrimitiveType mode, int first, uint count, uint instancecount, uint baseinstance)
 		{
 			DrawArraysInstancedBaseInstanceEXTNative(mode, first, count, instancecount, baseinstance);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawElementsInstancedBaseInstanceEXTNative(GLPrimitiveType mode, int count, GLDrawElementsType type, void* indices, int instancecount, uint baseinstance)
+		internal void DrawElementsInstancedBaseInstanceEXTNative(GLPrimitiveType mode, uint count, GLDrawElementsType type, void* indices, uint instancecount, uint baseinstance)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, GLDrawElementsType, void*, int, uint, void>)funcTable[1])(mode, count, type, indices, instancecount, baseinstance);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, GLDrawElementsType, void*, uint, uint, void>)funcTable[1])(mode, count, type, indices, instancecount, baseinstance);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, GLDrawElementsType, nint, int, uint, void>)funcTable[1])(mode, count, type, (nint)indices, instancecount, baseinstance);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, GLDrawElementsType, nint, uint, uint, void>)funcTable[1])(mode, count, type, (nint)indices, instancecount, baseinstance);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_base_instance</remarks>
-		public void DrawElementsInstancedBaseInstanceEXT(GLPrimitiveType mode, int count, GLDrawElementsType type, void* indices, int instancecount, uint baseinstance)
+		public void DrawElementsInstancedBaseInstanceEXT(GLPrimitiveType mode, uint count, GLDrawElementsType type, void* indices, uint instancecount, uint baseinstance)
 		{
 			DrawElementsInstancedBaseInstanceEXTNative(mode, count, type, indices, instancecount, baseinstance);
 		}
@@ -58,7 +58,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_base_instance</remarks>
-		public void DrawElementsInstancedBaseInstanceEXT(GLPrimitiveType mode, int count, GLDrawElementsType type, nint indices, int instancecount, uint baseinstance)
+		public void DrawElementsInstancedBaseInstanceEXT(GLPrimitiveType mode, uint count, GLDrawElementsType type, nint indices, uint instancecount, uint baseinstance)
 		{
 			DrawElementsInstancedBaseInstanceEXTNative(mode, count, type, (void*)indices, instancecount, baseinstance);
 		}
@@ -67,7 +67,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_base_instance</remarks>
-		public void DrawElementsInstancedBaseInstanceEXT<TIndices>(GLPrimitiveType mode, int count, GLDrawElementsType type, Span<TIndices> indices, int instancecount, uint baseinstance) where TIndices : unmanaged
+		public void DrawElementsInstancedBaseInstanceEXT<TIndices>(GLPrimitiveType mode, uint count, GLDrawElementsType type, Span<TIndices> indices, uint instancecount, uint baseinstance) where TIndices : unmanaged
 		{
 			fixed (TIndices* pindices0 = indices)
 			{
@@ -76,12 +76,12 @@ namespace Hexa.NET.OpenGLES.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawElementsInstancedBaseVertexBaseInstanceEXTNative(GLPrimitiveType mode, int count, GLDrawElementsType type, void* indices, int instancecount, int basevertex, uint baseinstance)
+		internal void DrawElementsInstancedBaseVertexBaseInstanceEXTNative(GLPrimitiveType mode, uint count, GLDrawElementsType type, void* indices, uint instancecount, int basevertex, uint baseinstance)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, GLDrawElementsType, void*, int, int, uint, void>)funcTable[2])(mode, count, type, indices, instancecount, basevertex, baseinstance);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, GLDrawElementsType, void*, uint, int, uint, void>)funcTable[2])(mode, count, type, indices, instancecount, basevertex, baseinstance);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, GLDrawElementsType, nint, int, int, uint, void>)funcTable[2])(mode, count, type, (nint)indices, instancecount, basevertex, baseinstance);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, GLDrawElementsType, nint, uint, int, uint, void>)funcTable[2])(mode, count, type, (nint)indices, instancecount, basevertex, baseinstance);
 			#endif
 		}
 
@@ -89,7 +89,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_base_instance</remarks>
-		public void DrawElementsInstancedBaseVertexBaseInstanceEXT(GLPrimitiveType mode, int count, GLDrawElementsType type, void* indices, int instancecount, int basevertex, uint baseinstance)
+		public void DrawElementsInstancedBaseVertexBaseInstanceEXT(GLPrimitiveType mode, uint count, GLDrawElementsType type, void* indices, uint instancecount, int basevertex, uint baseinstance)
 		{
 			DrawElementsInstancedBaseVertexBaseInstanceEXTNative(mode, count, type, indices, instancecount, basevertex, baseinstance);
 		}
@@ -98,7 +98,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_base_instance</remarks>
-		public void DrawElementsInstancedBaseVertexBaseInstanceEXT(GLPrimitiveType mode, int count, GLDrawElementsType type, nint indices, int instancecount, int basevertex, uint baseinstance)
+		public void DrawElementsInstancedBaseVertexBaseInstanceEXT(GLPrimitiveType mode, uint count, GLDrawElementsType type, nint indices, uint instancecount, int basevertex, uint baseinstance)
 		{
 			DrawElementsInstancedBaseVertexBaseInstanceEXTNative(mode, count, type, (void*)indices, instancecount, basevertex, baseinstance);
 		}
@@ -107,7 +107,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_base_instance</remarks>
-		public void DrawElementsInstancedBaseVertexBaseInstanceEXT<TIndices>(GLPrimitiveType mode, int count, GLDrawElementsType type, Span<TIndices> indices, int instancecount, int basevertex, uint baseinstance) where TIndices : unmanaged
+		public void DrawElementsInstancedBaseVertexBaseInstanceEXT<TIndices>(GLPrimitiveType mode, uint count, GLDrawElementsType type, Span<TIndices> indices, uint instancecount, int basevertex, uint baseinstance) where TIndices : unmanaged
 		{
 			fixed (TIndices* pindices0 = indices)
 			{

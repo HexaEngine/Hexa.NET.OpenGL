@@ -21,7 +21,7 @@ namespace Hexa.NET.OpenGLES
 		/// Query the properties of a sync object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_sync</remarks>
-		public void GetSynciv(GLSync sync, GLSyncParameterName pname, int count, int* length, Span<int> values)
+		public void GetSynciv(GLSync sync, GLSyncParameterName pname, uint count, uint* length, Span<int> values)
 		{
 			fixed (int* pparams = values)
 			{
@@ -33,9 +33,9 @@ namespace Hexa.NET.OpenGLES
 		/// Query the properties of a sync object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_sync</remarks>
-		public void GetSynciv(GLSync sync, GLSyncParameterName pname, int count, Span<int> length, int* values)
+		public void GetSynciv(GLSync sync, GLSyncParameterName pname, uint count, Span<uint> length, int* values)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetSyncivNative(sync, pname, count, plength0, values);
 			}
@@ -45,9 +45,9 @@ namespace Hexa.NET.OpenGLES
 		/// Query the properties of a sync object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_sync</remarks>
-		public void GetSynciv(GLSync sync, GLSyncParameterName pname, int count, ref int length, int* values)
+		public void GetSynciv(GLSync sync, GLSyncParameterName pname, uint count, ref uint length, int* values)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetSyncivNative(sync, pname, count, plength0, values);
 			}
@@ -514,12 +514,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetTextureImageNative(uint texture, int level, GLPixelFormat format, GLPixelType type, int bufSize, void* pixels)
+		internal void GetTextureImageNative(uint texture, int level, GLPixelFormat format, GLPixelType type, uint bufSize, void* pixels)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLPixelFormat, GLPixelType, int, void*, void>)funcTable[306])(texture, level, format, type, bufSize, pixels);
+			((delegate* unmanaged[Cdecl]<uint, int, GLPixelFormat, GLPixelType, uint, void*, void>)funcTable[306])(texture, level, format, type, bufSize, pixels);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLPixelFormat, GLPixelType, int, nint, void>)funcTable[306])(texture, level, format, type, bufSize, (nint)pixels);
+			((delegate* unmanaged[Cdecl]<uint, int, GLPixelFormat, GLPixelType, uint, nint, void>)funcTable[306])(texture, level, format, type, bufSize, (nint)pixels);
 			#endif
 		}
 
@@ -527,7 +527,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetTextureImage(uint texture, int level, GLPixelFormat format, GLPixelType type, int bufSize, void* pixels)
+		public void GetTextureImage(uint texture, int level, GLPixelFormat format, GLPixelType type, uint bufSize, void* pixels)
 		{
 			GetTextureImageNative(texture, level, format, type, bufSize, pixels);
 		}
@@ -536,7 +536,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetTextureImage(uint texture, int level, GLPixelFormat format, GLPixelType type, int bufSize, nint pixels)
+		public void GetTextureImage(uint texture, int level, GLPixelFormat format, GLPixelType type, uint bufSize, nint pixels)
 		{
 			GetTextureImageNative(texture, level, format, type, bufSize, (void*)pixels);
 		}
@@ -545,7 +545,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetTextureImage<TPixels>(uint texture, int level, GLPixelFormat format, GLPixelType type, int bufSize, Span<TPixels> pixels) where TPixels : unmanaged
+		public void GetTextureImage<TPixels>(uint texture, int level, GLPixelFormat format, GLPixelType type, uint bufSize, Span<TPixels> pixels) where TPixels : unmanaged
 		{
 			fixed (TPixels* ppixels0 = pixels)
 			{
@@ -806,12 +806,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetTextureSubImageNative(uint texture, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, GLPixelFormat format, GLPixelType type, int bufSize, void* pixels)
+		internal void GetTextureSubImageNative(uint texture, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, GLPixelFormat format, GLPixelType type, uint bufSize, void* pixels)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, int, int, int, GLPixelFormat, GLPixelType, int, void*, void>)funcTable[313])(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, type, bufSize, pixels);
+			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, uint, uint, uint, GLPixelFormat, GLPixelType, uint, void*, void>)funcTable[313])(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, type, bufSize, pixels);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, int, int, int, GLPixelFormat, GLPixelType, int, nint, void>)funcTable[313])(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, type, bufSize, (nint)pixels);
+			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, uint, uint, uint, GLPixelFormat, GLPixelType, uint, nint, void>)funcTable[313])(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, type, bufSize, (nint)pixels);
 			#endif
 		}
 
@@ -819,7 +819,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_get_texture_sub_image</remarks>
-		public void GetTextureSubImage(uint texture, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, GLPixelFormat format, GLPixelType type, int bufSize, void* pixels)
+		public void GetTextureSubImage(uint texture, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, GLPixelFormat format, GLPixelType type, uint bufSize, void* pixels)
 		{
 			GetTextureSubImageNative(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, type, bufSize, pixels);
 		}
@@ -828,7 +828,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_get_texture_sub_image</remarks>
-		public void GetTextureSubImage(uint texture, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, GLPixelFormat format, GLPixelType type, int bufSize, nint pixels)
+		public void GetTextureSubImage(uint texture, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, GLPixelFormat format, GLPixelType type, uint bufSize, nint pixels)
 		{
 			GetTextureSubImageNative(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, type, bufSize, (void*)pixels);
 		}
@@ -837,7 +837,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_get_texture_sub_image</remarks>
-		public void GetTextureSubImage<TPixels>(uint texture, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, GLPixelFormat format, GLPixelType type, int bufSize, Span<TPixels> pixels) where TPixels : unmanaged
+		public void GetTextureSubImage<TPixels>(uint texture, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, GLPixelFormat format, GLPixelType type, uint bufSize, Span<TPixels> pixels) where TPixels : unmanaged
 		{
 			fixed (TPixels* ppixels0 = pixels)
 			{
@@ -846,12 +846,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetTransformFeedbackVaryingNative(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType* type, byte* name)
+		internal void GetTransformFeedbackVaryingNative(uint program, uint index, uint bufSize, uint* length, uint* size, GLAttributeType* type, byte* name)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, int, int*, int*, GLAttributeType*, byte*, void>)funcTable[314])(program, index, bufSize, length, size, type, name);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, uint*, uint*, GLAttributeType*, byte*, void>)funcTable[314])(program, index, bufSize, length, size, type, name);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, int, nint, nint, nint, nint, void>)funcTable[314])(program, index, bufSize, (nint)length, (nint)size, (nint)type, (nint)name);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, nint, nint, nint, void>)funcTable[314])(program, index, bufSize, (nint)length, (nint)size, (nint)type, (nint)name);
 			#endif
 		}
 
@@ -859,7 +859,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType* type, byte* name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, uint* size, GLAttributeType* type, byte* name)
 		{
 			GetTransformFeedbackVaryingNative(program, index, bufSize, length, size, type, name);
 		}
@@ -868,9 +868,9 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, Span<int> length, int* size, GLAttributeType* type, byte* name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, Span<uint> length, uint* size, GLAttributeType* type, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetTransformFeedbackVaryingNative(program, index, bufSize, plength0, size, type, name);
 			}
@@ -880,9 +880,9 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, ref int length, int* size, GLAttributeType* type, byte* name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, ref uint length, uint* size, GLAttributeType* type, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetTransformFeedbackVaryingNative(program, index, bufSize, plength0, size, type, name);
 			}
@@ -892,9 +892,9 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, int* length, Span<int> size, GLAttributeType* type, byte* name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, Span<uint> size, GLAttributeType* type, byte* name)
 		{
-			fixed (int* psize0 = size)
+			fixed (uint* psize0 = size)
 			{
 				GetTransformFeedbackVaryingNative(program, index, bufSize, length, psize0, type, name);
 			}
@@ -904,9 +904,9 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, int* length, ref int size, GLAttributeType* type, byte* name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, ref uint size, GLAttributeType* type, byte* name)
 		{
-			fixed (int* psize0 = &size)
+			fixed (uint* psize0 = &size)
 			{
 				GetTransformFeedbackVaryingNative(program, index, bufSize, length, psize0, type, name);
 			}
@@ -916,11 +916,11 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, Span<int> length, Span<int> size, GLAttributeType* type, byte* name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, Span<uint> length, Span<uint> size, GLAttributeType* type, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
-				fixed (int* psize1 = size)
+				fixed (uint* psize1 = size)
 				{
 					GetTransformFeedbackVaryingNative(program, index, bufSize, plength0, psize1, type, name);
 				}
@@ -931,11 +931,11 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, ref int length, ref int size, GLAttributeType* type, byte* name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, ref uint length, ref uint size, GLAttributeType* type, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
-				fixed (int* psize1 = &size)
+				fixed (uint* psize1 = &size)
 				{
 					GetTransformFeedbackVaryingNative(program, index, bufSize, plength0, psize1, type, name);
 				}
@@ -946,7 +946,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, int* length, int* size, Span<GLAttributeType> type, byte* name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, uint* size, Span<GLAttributeType> type, byte* name)
 		{
 			fixed (GLAttributeType* ptype0 = type)
 			{
@@ -958,7 +958,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, int* length, int* size, ref GLAttributeType type, byte* name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, uint* size, ref GLAttributeType type, byte* name)
 		{
 			fixed (GLAttributeType* ptype0 = &type)
 			{
@@ -970,9 +970,9 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, Span<int> length, int* size, Span<GLAttributeType> type, byte* name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, Span<uint> length, uint* size, Span<GLAttributeType> type, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (GLAttributeType* ptype1 = type)
 				{
@@ -985,9 +985,9 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, ref int length, int* size, ref GLAttributeType type, byte* name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, ref uint length, uint* size, ref GLAttributeType type, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (GLAttributeType* ptype1 = &type)
 				{
@@ -1000,9 +1000,9 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, int* length, Span<int> size, Span<GLAttributeType> type, byte* name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, Span<uint> size, Span<GLAttributeType> type, byte* name)
 		{
-			fixed (int* psize0 = size)
+			fixed (uint* psize0 = size)
 			{
 				fixed (GLAttributeType* ptype1 = type)
 				{
@@ -1015,9 +1015,9 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, int* length, ref int size, ref GLAttributeType type, byte* name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, ref uint size, ref GLAttributeType type, byte* name)
 		{
-			fixed (int* psize0 = &size)
+			fixed (uint* psize0 = &size)
 			{
 				fixed (GLAttributeType* ptype1 = &type)
 				{
@@ -1030,11 +1030,11 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, Span<int> length, Span<int> size, Span<GLAttributeType> type, byte* name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, Span<uint> length, Span<uint> size, Span<GLAttributeType> type, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
-				fixed (int* psize1 = size)
+				fixed (uint* psize1 = size)
 				{
 					fixed (GLAttributeType* ptype2 = type)
 					{
@@ -1048,11 +1048,11 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, ref int length, ref int size, ref GLAttributeType type, byte* name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, ref uint length, ref uint size, ref GLAttributeType type, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
-				fixed (int* psize1 = &size)
+				fixed (uint* psize1 = &size)
 				{
 					fixed (GLAttributeType* ptype2 = &type)
 					{
@@ -1066,7 +1066,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType* type, string name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, uint* size, GLAttributeType* type, string name)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -1096,7 +1096,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType* type, Span<byte> name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, uint* size, GLAttributeType* type, Span<byte> name)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -1108,7 +1108,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType* type, ref byte name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, uint* size, GLAttributeType* type, ref byte name)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -1120,9 +1120,9 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, Span<int> length, int* size, GLAttributeType* type, Span<byte> name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, Span<uint> length, uint* size, GLAttributeType* type, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* pname1 = name)
 				{
@@ -1135,9 +1135,9 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, ref int length, int* size, GLAttributeType* type, ref byte name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, ref uint length, uint* size, GLAttributeType* type, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* pname1 = &name)
 				{
@@ -1150,9 +1150,9 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, int* length, Span<int> size, GLAttributeType* type, Span<byte> name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, Span<uint> size, GLAttributeType* type, Span<byte> name)
 		{
-			fixed (int* psize0 = size)
+			fixed (uint* psize0 = size)
 			{
 				fixed (byte* pname1 = name)
 				{
@@ -1165,9 +1165,9 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, int* length, ref int size, GLAttributeType* type, ref byte name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, ref uint size, GLAttributeType* type, ref byte name)
 		{
-			fixed (int* psize0 = &size)
+			fixed (uint* psize0 = &size)
 			{
 				fixed (byte* pname1 = &name)
 				{
@@ -1180,11 +1180,11 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, Span<int> length, Span<int> size, GLAttributeType* type, Span<byte> name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, Span<uint> length, Span<uint> size, GLAttributeType* type, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
-				fixed (int* psize1 = size)
+				fixed (uint* psize1 = size)
 				{
 					fixed (byte* pname2 = name)
 					{
@@ -1198,11 +1198,11 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, ref int length, ref int size, GLAttributeType* type, ref byte name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, ref uint length, ref uint size, GLAttributeType* type, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
-				fixed (int* psize1 = &size)
+				fixed (uint* psize1 = &size)
 				{
 					fixed (byte* pname2 = &name)
 					{
@@ -1216,7 +1216,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, int* length, int* size, Span<GLAttributeType> type, Span<byte> name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, uint* size, Span<GLAttributeType> type, Span<byte> name)
 		{
 			fixed (GLAttributeType* ptype0 = type)
 			{
@@ -1231,7 +1231,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, int* length, int* size, ref GLAttributeType type, ref byte name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, uint* size, ref GLAttributeType type, ref byte name)
 		{
 			fixed (GLAttributeType* ptype0 = &type)
 			{
@@ -1246,9 +1246,9 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, Span<int> length, int* size, Span<GLAttributeType> type, Span<byte> name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, Span<uint> length, uint* size, Span<GLAttributeType> type, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (GLAttributeType* ptype1 = type)
 				{
@@ -1264,9 +1264,9 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, ref int length, int* size, ref GLAttributeType type, ref byte name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, ref uint length, uint* size, ref GLAttributeType type, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (GLAttributeType* ptype1 = &type)
 				{
@@ -1282,9 +1282,9 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, int* length, Span<int> size, Span<GLAttributeType> type, Span<byte> name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, Span<uint> size, Span<GLAttributeType> type, Span<byte> name)
 		{
-			fixed (int* psize0 = size)
+			fixed (uint* psize0 = size)
 			{
 				fixed (GLAttributeType* ptype1 = type)
 				{
@@ -1300,9 +1300,9 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, int* length, ref int size, ref GLAttributeType type, ref byte name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, uint* length, ref uint size, ref GLAttributeType type, ref byte name)
 		{
-			fixed (int* psize0 = &size)
+			fixed (uint* psize0 = &size)
 			{
 				fixed (GLAttributeType* ptype1 = &type)
 				{
@@ -1318,11 +1318,11 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, Span<int> length, Span<int> size, Span<GLAttributeType> type, Span<byte> name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, Span<uint> length, Span<uint> size, Span<GLAttributeType> type, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
-				fixed (int* psize1 = size)
+				fixed (uint* psize1 = size)
 				{
 					fixed (GLAttributeType* ptype2 = type)
 					{
@@ -1339,11 +1339,11 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve information about varying variables selected for transform feedback
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetTransformFeedbackVarying(uint program, uint index, int bufSize, ref int length, ref int size, ref GLAttributeType type, ref byte name)
+		public void GetTransformFeedbackVarying(uint program, uint index, uint bufSize, ref uint length, ref uint size, ref GLAttributeType type, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
-				fixed (int* psize1 = &size)
+				fixed (uint* psize1 = &size)
 				{
 					fixed (GLAttributeType* ptype2 = &type)
 					{
@@ -1560,12 +1560,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetUniformIndicesNative(uint program, int uniformCount, byte** uniformNames, uint* uniformIndices)
+		internal void GetUniformIndicesNative(uint program, uint uniformCount, byte** uniformNames, uint* uniformIndices)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, byte**, uint*, void>)funcTable[319])(program, uniformCount, uniformNames, uniformIndices);
+			((delegate* unmanaged[Cdecl]<uint, uint, byte**, uint*, void>)funcTable[319])(program, uniformCount, uniformNames, uniformIndices);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, nint, void>)funcTable[319])(program, uniformCount, (nint)uniformNames, (nint)uniformIndices);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, void>)funcTable[319])(program, uniformCount, (nint)uniformNames, (nint)uniformIndices);
 			#endif
 		}
 
@@ -1573,7 +1573,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve the index of a named uniform block
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetUniformIndices(uint program, int uniformCount, byte** uniformNames, uint* uniformIndices)
+		public void GetUniformIndices(uint program, uint uniformCount, byte** uniformNames, uint* uniformIndices)
 		{
 			GetUniformIndicesNative(program, uniformCount, uniformNames, uniformIndices);
 		}
@@ -1582,7 +1582,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve the index of a named uniform block
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetUniformIndices(uint program, int uniformCount, byte** uniformNames, Span<uint> uniformIndices)
+		public void GetUniformIndices(uint program, uint uniformCount, byte** uniformNames, Span<uint> uniformIndices)
 		{
 			fixed (uint* puniformIndices0 = uniformIndices)
 			{
@@ -1594,7 +1594,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve the index of a named uniform block
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetUniformIndices(uint program, int uniformCount, byte** uniformNames, ref uint uniformIndices)
+		public void GetUniformIndices(uint program, uint uniformCount, byte** uniformNames, ref uint uniformIndices)
 		{
 			fixed (uint* puniformIndices0 = &uniformIndices)
 			{
@@ -2287,12 +2287,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetnCompressedTexImageNative(GLTextureTarget target, int lod, int bufSize, void* pixels)
+		internal void GetnCompressedTexImageNative(GLTextureTarget target, int lod, uint bufSize, void* pixels)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, int, void*, void>)funcTable[336])(target, lod, bufSize, pixels);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, uint, void*, void>)funcTable[336])(target, lod, bufSize, pixels);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, int, nint, void>)funcTable[336])(target, lod, bufSize, (nint)pixels);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, uint, nint, void>)funcTable[336])(target, lod, bufSize, (nint)pixels);
 			#endif
 		}
 
@@ -2300,7 +2300,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetnCompressedTexImage(GLTextureTarget target, int lod, int bufSize, void* pixels)
+		public void GetnCompressedTexImage(GLTextureTarget target, int lod, uint bufSize, void* pixels)
 		{
 			GetnCompressedTexImageNative(target, lod, bufSize, pixels);
 		}
@@ -2309,7 +2309,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetnCompressedTexImage(GLTextureTarget target, int lod, int bufSize, nint pixels)
+		public void GetnCompressedTexImage(GLTextureTarget target, int lod, uint bufSize, nint pixels)
 		{
 			GetnCompressedTexImageNative(target, lod, bufSize, (void*)pixels);
 		}
@@ -2318,7 +2318,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetnCompressedTexImage<TPixels>(GLTextureTarget target, int lod, int bufSize, Span<TPixels> pixels) where TPixels : unmanaged
+		public void GetnCompressedTexImage<TPixels>(GLTextureTarget target, int lod, uint bufSize, Span<TPixels> pixels) where TPixels : unmanaged
 		{
 			fixed (TPixels* ppixels0 = pixels)
 			{
@@ -2327,12 +2327,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetnTexImageNative(GLTextureTarget target, int level, GLPixelFormat format, GLPixelType type, int bufSize, void* pixels)
+		internal void GetnTexImageNative(GLTextureTarget target, int level, GLPixelFormat format, GLPixelType type, uint bufSize, void* pixels)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLPixelFormat, GLPixelType, int, void*, void>)funcTable[337])(target, level, format, type, bufSize, pixels);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLPixelFormat, GLPixelType, uint, void*, void>)funcTable[337])(target, level, format, type, bufSize, pixels);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLPixelFormat, GLPixelType, int, nint, void>)funcTable[337])(target, level, format, type, bufSize, (nint)pixels);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLPixelFormat, GLPixelType, uint, nint, void>)funcTable[337])(target, level, format, type, bufSize, (nint)pixels);
 			#endif
 		}
 
@@ -2340,7 +2340,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetnTexImage(GLTextureTarget target, int level, GLPixelFormat format, GLPixelType type, int bufSize, void* pixels)
+		public void GetnTexImage(GLTextureTarget target, int level, GLPixelFormat format, GLPixelType type, uint bufSize, void* pixels)
 		{
 			GetnTexImageNative(target, level, format, type, bufSize, pixels);
 		}
@@ -2349,7 +2349,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetnTexImage(GLTextureTarget target, int level, GLPixelFormat format, GLPixelType type, int bufSize, nint pixels)
+		public void GetnTexImage(GLTextureTarget target, int level, GLPixelFormat format, GLPixelType type, uint bufSize, nint pixels)
 		{
 			GetnTexImageNative(target, level, format, type, bufSize, (void*)pixels);
 		}
@@ -2358,7 +2358,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetnTexImage<TPixels>(GLTextureTarget target, int level, GLPixelFormat format, GLPixelType type, int bufSize, Span<TPixels> pixels) where TPixels : unmanaged
+		public void GetnTexImage<TPixels>(GLTextureTarget target, int level, GLPixelFormat format, GLPixelType type, uint bufSize, Span<TPixels> pixels) where TPixels : unmanaged
 		{
 			fixed (TPixels* ppixels0 = pixels)
 			{
@@ -2367,12 +2367,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetnUniformdvNative(uint program, int location, int bufSize, double* @params)
+		internal void GetnUniformdvNative(uint program, int location, uint bufSize, double* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, double*, void>)funcTable[338])(program, location, bufSize, @params);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, double*, void>)funcTable[338])(program, location, bufSize, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[338])(program, location, bufSize, (nint)@params);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[338])(program, location, bufSize, (nint)@params);
 			#endif
 		}
 
@@ -2380,7 +2380,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetnUniformdv(uint program, int location, int bufSize, double* @params)
+		public void GetnUniformdv(uint program, int location, uint bufSize, double* @params)
 		{
 			GetnUniformdvNative(program, location, bufSize, @params);
 		}
@@ -2389,7 +2389,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetnUniformdv(uint program, int location, int bufSize, out double @params)
+		public void GetnUniformdv(uint program, int location, uint bufSize, out double @params)
 		{
 			double pparam;
 			GetnUniformdvNative(program, location, bufSize, &pparam);
@@ -2400,7 +2400,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetnUniformdv(uint program, int location, int bufSize, Span<double> @params)
+		public void GetnUniformdv(uint program, int location, uint bufSize, Span<double> @params)
 		{
 			fixed (double* pparams = @params)
 			{
@@ -2409,12 +2409,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetnUniformfvNative(uint program, int location, int bufSize, float* @params)
+		internal void GetnUniformfvNative(uint program, int location, uint bufSize, float* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, float*, void>)funcTable[339])(program, location, bufSize, @params);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, float*, void>)funcTable[339])(program, location, bufSize, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[339])(program, location, bufSize, (nint)@params);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[339])(program, location, bufSize, (nint)@params);
 			#endif
 		}
 
@@ -2422,7 +2422,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void GetnUniformfv(uint program, int location, int bufSize, float* @params)
+		public void GetnUniformfv(uint program, int location, uint bufSize, float* @params)
 		{
 			GetnUniformfvNative(program, location, bufSize, @params);
 		}
@@ -2431,7 +2431,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void GetnUniformfv(uint program, int location, int bufSize, out float @params)
+		public void GetnUniformfv(uint program, int location, uint bufSize, out float @params)
 		{
 			float pparam;
 			GetnUniformfvNative(program, location, bufSize, &pparam);
@@ -2442,7 +2442,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void GetnUniformfv(uint program, int location, int bufSize, Span<float> @params)
+		public void GetnUniformfv(uint program, int location, uint bufSize, Span<float> @params)
 		{
 			fixed (float* pparams = @params)
 			{
@@ -2451,12 +2451,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetnUniformivNative(uint program, int location, int bufSize, int* @params)
+		internal void GetnUniformivNative(uint program, int location, uint bufSize, int* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int*, void>)funcTable[340])(program, location, bufSize, @params);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, int*, void>)funcTable[340])(program, location, bufSize, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[340])(program, location, bufSize, (nint)@params);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[340])(program, location, bufSize, (nint)@params);
 			#endif
 		}
 
@@ -2464,7 +2464,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void GetnUniformiv(uint program, int location, int bufSize, int* @params)
+		public void GetnUniformiv(uint program, int location, uint bufSize, int* @params)
 		{
 			GetnUniformivNative(program, location, bufSize, @params);
 		}
@@ -2473,7 +2473,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void GetnUniformiv(uint program, int location, int bufSize, out int @params)
+		public void GetnUniformiv(uint program, int location, uint bufSize, out int @params)
 		{
 			int pparam;
 			GetnUniformivNative(program, location, bufSize, &pparam);
@@ -2484,7 +2484,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void GetnUniformiv(uint program, int location, int bufSize, Span<int> @params)
+		public void GetnUniformiv(uint program, int location, uint bufSize, Span<int> @params)
 		{
 			fixed (int* pparams = @params)
 			{
@@ -2493,12 +2493,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetnUniformuivNative(uint program, int location, int bufSize, uint* @params)
+		internal void GetnUniformuivNative(uint program, int location, uint bufSize, uint* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, uint*, void>)funcTable[341])(program, location, bufSize, @params);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, uint*, void>)funcTable[341])(program, location, bufSize, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[341])(program, location, bufSize, (nint)@params);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[341])(program, location, bufSize, (nint)@params);
 			#endif
 		}
 
@@ -2506,7 +2506,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void GetnUniformuiv(uint program, int location, int bufSize, uint* @params)
+		public void GetnUniformuiv(uint program, int location, uint bufSize, uint* @params)
 		{
 			GetnUniformuivNative(program, location, bufSize, @params);
 		}
@@ -2515,7 +2515,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void GetnUniformuiv(uint program, int location, int bufSize, out uint @params)
+		public void GetnUniformuiv(uint program, int location, uint bufSize, out uint @params)
 		{
 			uint pparam;
 			GetnUniformuivNative(program, location, bufSize, &pparam);
@@ -2526,7 +2526,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void GetnUniformuiv(uint program, int location, int bufSize, Span<uint> @params)
+		public void GetnUniformuiv(uint program, int location, uint bufSize, Span<uint> @params)
 		{
 			fixed (uint* pparams = @params)
 			{
@@ -2573,12 +2573,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void InvalidateBufferSubDataNative(uint buffer, nint offset, nint length)
+		internal void InvalidateBufferSubDataNative(uint buffer, nint offset, nuint length)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, void>)funcTable[344])(buffer, offset, length);
+			((delegate* unmanaged[Cdecl]<uint, nint, nuint, void>)funcTable[344])(buffer, offset, length);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, void>)funcTable[344])(buffer, offset, length);
+			((delegate* unmanaged[Cdecl]<uint, nint, nuint, void>)funcTable[344])(buffer, offset, length);
 			#endif
 		}
 
@@ -2586,18 +2586,18 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_invalidate_subdata</remarks>
-		public void InvalidateBufferSubData(uint buffer, nint offset, nint length)
+		public void InvalidateBufferSubData(uint buffer, nint offset, nuint length)
 		{
 			InvalidateBufferSubDataNative(buffer, offset, length);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void InvalidateFramebufferNative(GLFramebufferTarget target, int numAttachments, GLInvalidateFramebufferAttachment* attachments)
+		internal void InvalidateFramebufferNative(GLFramebufferTarget target, uint numAttachments, GLInvalidateFramebufferAttachment* attachments)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, int, GLInvalidateFramebufferAttachment*, void>)funcTable[345])(target, numAttachments, attachments);
+			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, uint, GLInvalidateFramebufferAttachment*, void>)funcTable[345])(target, numAttachments, attachments);
 			#else
-			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, int, nint, void>)funcTable[345])(target, numAttachments, (nint)attachments);
+			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, uint, nint, void>)funcTable[345])(target, numAttachments, (nint)attachments);
 			#endif
 		}
 
@@ -2605,7 +2605,7 @@ namespace Hexa.NET.OpenGLES
 		/// Invalidate the content of some or all of a framebuffer's attachments
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_invalidate_subdata</remarks>
-		public void InvalidateFramebuffer(GLFramebufferTarget target, int numAttachments, GLInvalidateFramebufferAttachment* attachments)
+		public void InvalidateFramebuffer(GLFramebufferTarget target, uint numAttachments, GLInvalidateFramebufferAttachment* attachments)
 		{
 			InvalidateFramebufferNative(target, numAttachments, attachments);
 		}
@@ -2614,7 +2614,7 @@ namespace Hexa.NET.OpenGLES
 		/// Invalidate the content of some or all of a framebuffer's attachments
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_invalidate_subdata</remarks>
-		public void InvalidateFramebuffer(GLFramebufferTarget target, int numAttachments, Span<GLInvalidateFramebufferAttachment> attachments)
+		public void InvalidateFramebuffer(GLFramebufferTarget target, uint numAttachments, Span<GLInvalidateFramebufferAttachment> attachments)
 		{
 			fixed (GLInvalidateFramebufferAttachment* pattachments0 = attachments)
 			{
@@ -2626,7 +2626,7 @@ namespace Hexa.NET.OpenGLES
 		/// Invalidate the content of some or all of a framebuffer's attachments
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_invalidate_subdata</remarks>
-		public void InvalidateFramebuffer(GLFramebufferTarget target, int numAttachments, ref GLInvalidateFramebufferAttachment attachments)
+		public void InvalidateFramebuffer(GLFramebufferTarget target, uint numAttachments, ref GLInvalidateFramebufferAttachment attachments)
 		{
 			fixed (GLInvalidateFramebufferAttachment* pattachments0 = &attachments)
 			{
@@ -2635,12 +2635,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void InvalidateNamedFramebufferDataNative(uint framebuffer, int numAttachments, GLFramebufferAttachment* attachments)
+		internal void InvalidateNamedFramebufferDataNative(uint framebuffer, uint numAttachments, GLFramebufferAttachment* attachments)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLFramebufferAttachment*, void>)funcTable[346])(framebuffer, numAttachments, attachments);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLFramebufferAttachment*, void>)funcTable[346])(framebuffer, numAttachments, attachments);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[346])(framebuffer, numAttachments, (nint)attachments);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[346])(framebuffer, numAttachments, (nint)attachments);
 			#endif
 		}
 
@@ -2648,7 +2648,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void InvalidateNamedFramebufferData(uint framebuffer, int numAttachments, GLFramebufferAttachment* attachments)
+		public void InvalidateNamedFramebufferData(uint framebuffer, uint numAttachments, GLFramebufferAttachment* attachments)
 		{
 			InvalidateNamedFramebufferDataNative(framebuffer, numAttachments, attachments);
 		}
@@ -2657,7 +2657,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void InvalidateNamedFramebufferData(uint framebuffer, int numAttachments, Span<GLFramebufferAttachment> attachments)
+		public void InvalidateNamedFramebufferData(uint framebuffer, uint numAttachments, Span<GLFramebufferAttachment> attachments)
 		{
 			fixed (GLFramebufferAttachment* pattachments0 = attachments)
 			{
@@ -2669,7 +2669,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void InvalidateNamedFramebufferData(uint framebuffer, int numAttachments, ref GLFramebufferAttachment attachments)
+		public void InvalidateNamedFramebufferData(uint framebuffer, uint numAttachments, ref GLFramebufferAttachment attachments)
 		{
 			fixed (GLFramebufferAttachment* pattachments0 = &attachments)
 			{
@@ -2678,12 +2678,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void InvalidateNamedFramebufferSubDataNative(uint framebuffer, int numAttachments, GLFramebufferAttachment* attachments, int x, int y, int width, int height)
+		internal void InvalidateNamedFramebufferSubDataNative(uint framebuffer, uint numAttachments, GLFramebufferAttachment* attachments, int x, int y, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLFramebufferAttachment*, int, int, int, int, void>)funcTable[347])(framebuffer, numAttachments, attachments, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLFramebufferAttachment*, int, int, uint, uint, void>)funcTable[347])(framebuffer, numAttachments, attachments, x, y, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, int, int, int, int, void>)funcTable[347])(framebuffer, numAttachments, (nint)attachments, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, int, int, uint, uint, void>)funcTable[347])(framebuffer, numAttachments, (nint)attachments, x, y, width, height);
 			#endif
 		}
 
@@ -2691,7 +2691,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void InvalidateNamedFramebufferSubData(uint framebuffer, int numAttachments, GLFramebufferAttachment* attachments, int x, int y, int width, int height)
+		public void InvalidateNamedFramebufferSubData(uint framebuffer, uint numAttachments, GLFramebufferAttachment* attachments, int x, int y, uint width, uint height)
 		{
 			InvalidateNamedFramebufferSubDataNative(framebuffer, numAttachments, attachments, x, y, width, height);
 		}
@@ -2700,7 +2700,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void InvalidateNamedFramebufferSubData(uint framebuffer, int numAttachments, Span<GLFramebufferAttachment> attachments, int x, int y, int width, int height)
+		public void InvalidateNamedFramebufferSubData(uint framebuffer, uint numAttachments, Span<GLFramebufferAttachment> attachments, int x, int y, uint width, uint height)
 		{
 			fixed (GLFramebufferAttachment* pattachments0 = attachments)
 			{
@@ -2712,7 +2712,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void InvalidateNamedFramebufferSubData(uint framebuffer, int numAttachments, ref GLFramebufferAttachment attachments, int x, int y, int width, int height)
+		public void InvalidateNamedFramebufferSubData(uint framebuffer, uint numAttachments, ref GLFramebufferAttachment attachments, int x, int y, uint width, uint height)
 		{
 			fixed (GLFramebufferAttachment* pattachments0 = &attachments)
 			{
@@ -2721,12 +2721,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void InvalidateSubFramebufferNative(GLFramebufferTarget target, int numAttachments, GLInvalidateFramebufferAttachment* attachments, int x, int y, int width, int height)
+		internal void InvalidateSubFramebufferNative(GLFramebufferTarget target, uint numAttachments, GLInvalidateFramebufferAttachment* attachments, int x, int y, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, int, GLInvalidateFramebufferAttachment*, int, int, int, int, void>)funcTable[348])(target, numAttachments, attachments, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, uint, GLInvalidateFramebufferAttachment*, int, int, uint, uint, void>)funcTable[348])(target, numAttachments, attachments, x, y, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, int, nint, int, int, int, int, void>)funcTable[348])(target, numAttachments, (nint)attachments, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, uint, nint, int, int, uint, uint, void>)funcTable[348])(target, numAttachments, (nint)attachments, x, y, width, height);
 			#endif
 		}
 
@@ -2734,7 +2734,7 @@ namespace Hexa.NET.OpenGLES
 		/// Invalidate the content of a region of some or all of a framebuffer's attachments
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_invalidate_subdata</remarks>
-		public void InvalidateSubFramebuffer(GLFramebufferTarget target, int numAttachments, GLInvalidateFramebufferAttachment* attachments, int x, int y, int width, int height)
+		public void InvalidateSubFramebuffer(GLFramebufferTarget target, uint numAttachments, GLInvalidateFramebufferAttachment* attachments, int x, int y, uint width, uint height)
 		{
 			InvalidateSubFramebufferNative(target, numAttachments, attachments, x, y, width, height);
 		}
@@ -2743,7 +2743,7 @@ namespace Hexa.NET.OpenGLES
 		/// Invalidate the content of a region of some or all of a framebuffer's attachments
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_invalidate_subdata</remarks>
-		public void InvalidateSubFramebuffer(GLFramebufferTarget target, int numAttachments, Span<GLInvalidateFramebufferAttachment> attachments, int x, int y, int width, int height)
+		public void InvalidateSubFramebuffer(GLFramebufferTarget target, uint numAttachments, Span<GLInvalidateFramebufferAttachment> attachments, int x, int y, uint width, uint height)
 		{
 			fixed (GLInvalidateFramebufferAttachment* pattachments0 = attachments)
 			{
@@ -2755,7 +2755,7 @@ namespace Hexa.NET.OpenGLES
 		/// Invalidate the content of a region of some or all of a framebuffer's attachments
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_invalidate_subdata</remarks>
-		public void InvalidateSubFramebuffer(GLFramebufferTarget target, int numAttachments, ref GLInvalidateFramebufferAttachment attachments, int x, int y, int width, int height)
+		public void InvalidateSubFramebuffer(GLFramebufferTarget target, uint numAttachments, ref GLInvalidateFramebufferAttachment attachments, int x, int y, uint width, uint height)
 		{
 			fixed (GLInvalidateFramebufferAttachment* pattachments0 = &attachments)
 			{
@@ -2783,12 +2783,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void InvalidateTexSubImageNative(uint texture, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth)
+		internal void InvalidateTexSubImageNative(uint texture, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, int, int, int, void>)funcTable[350])(texture, level, xoffset, yoffset, zoffset, width, height, depth);
+			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, uint, uint, uint, void>)funcTable[350])(texture, level, xoffset, yoffset, zoffset, width, height, depth);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, int, int, int, void>)funcTable[350])(texture, level, xoffset, yoffset, zoffset, width, height, depth);
+			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, uint, uint, uint, void>)funcTable[350])(texture, level, xoffset, yoffset, zoffset, width, height, depth);
 			#endif
 		}
 
@@ -2796,7 +2796,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_invalidate_subdata</remarks>
-		public void InvalidateTexSubImage(uint texture, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth)
+		public void InvalidateTexSubImage(uint texture, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth)
 		{
 			InvalidateTexSubImageNative(texture, level, xoffset, yoffset, zoffset, width, height, depth);
 		}
@@ -3531,12 +3531,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void* MapBufferRangeNative(GLBufferTargetARB target, nint offset, nint length, GLMapBufferAccessMask access)
+		internal void* MapBufferRangeNative(GLBufferTargetARB target, nint offset, nuint length, GLMapBufferAccessMask access)
 		{
 			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nint, GLMapBufferAccessMask, void*>)funcTable[381])(target, offset, length, access);
+			return ((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nuint, GLMapBufferAccessMask, void*>)funcTable[381])(target, offset, length, access);
 			#else
-			return (void*)((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nint, GLMapBufferAccessMask, nint>)funcTable[381])(target, offset, length, access);
+			return (void*)((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nuint, GLMapBufferAccessMask, nint>)funcTable[381])(target, offset, length, access);
 			#endif
 		}
 
@@ -3544,7 +3544,7 @@ namespace Hexa.NET.OpenGLES
 		/// Map all or part of a buffer object's data store into the client's address space
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_map_buffer_range</remarks>
-		public void* MapBufferRange(GLBufferTargetARB target, nint offset, nint length, GLMapBufferAccessMask access)
+		public void* MapBufferRange(GLBufferTargetARB target, nint offset, nuint length, GLMapBufferAccessMask access)
 		{
 			void* ret = MapBufferRangeNative(target, offset, length, access);
 			return ret;
@@ -3571,12 +3571,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void* MapNamedBufferRangeNative(uint buffer, nint offset, nint length, GLMapBufferAccessMask access)
+		internal void* MapNamedBufferRangeNative(uint buffer, nint offset, nuint length, GLMapBufferAccessMask access)
 		{
 			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<uint, nint, nint, GLMapBufferAccessMask, void*>)funcTable[383])(buffer, offset, length, access);
+			return ((delegate* unmanaged[Cdecl]<uint, nint, nuint, GLMapBufferAccessMask, void*>)funcTable[383])(buffer, offset, length, access);
 			#else
-			return (void*)((delegate* unmanaged[Cdecl]<uint, nint, nint, GLMapBufferAccessMask, nint>)funcTable[383])(buffer, offset, length, access);
+			return (void*)((delegate* unmanaged[Cdecl]<uint, nint, nuint, GLMapBufferAccessMask, nint>)funcTable[383])(buffer, offset, length, access);
 			#endif
 		}
 
@@ -3584,7 +3584,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void* MapNamedBufferRange(uint buffer, nint offset, nint length, GLMapBufferAccessMask access)
+		public void* MapNamedBufferRange(uint buffer, nint offset, nuint length, GLMapBufferAccessMask access)
 		{
 			void* ret = MapNamedBufferRangeNative(buffer, offset, length, access);
 			return ret;
@@ -3877,12 +3877,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiDrawArraysNative(GLPrimitiveType mode, int* first, int* count, int drawcount)
+		internal void MultiDrawArraysNative(GLPrimitiveType mode, int* first, uint* count, uint drawcount)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int*, int*, int, void>)funcTable[394])(mode, first, count, drawcount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int*, uint*, uint, void>)funcTable[394])(mode, first, count, drawcount);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, nint, int, void>)funcTable[394])(mode, (nint)first, (nint)count, drawcount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, nint, uint, void>)funcTable[394])(mode, (nint)first, (nint)count, drawcount);
 			#endif
 		}
 
@@ -3890,7 +3890,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void MultiDrawArrays(GLPrimitiveType mode, int* first, int* count, int drawcount)
+		public void MultiDrawArrays(GLPrimitiveType mode, int* first, uint* count, uint drawcount)
 		{
 			MultiDrawArraysNative(mode, first, count, drawcount);
 		}
@@ -3899,7 +3899,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void MultiDrawArrays(GLPrimitiveType mode, Span<int> first, int* count, int drawcount)
+		public void MultiDrawArrays(GLPrimitiveType mode, Span<int> first, uint* count, uint drawcount)
 		{
 			fixed (int* pfirst0 = first)
 			{
@@ -3911,7 +3911,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void MultiDrawArrays(GLPrimitiveType mode, ref int first, int* count, int drawcount)
+		public void MultiDrawArrays(GLPrimitiveType mode, ref int first, uint* count, uint drawcount)
 		{
 			fixed (int* pfirst0 = &first)
 			{
@@ -3923,9 +3923,9 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void MultiDrawArrays(GLPrimitiveType mode, int* first, Span<int> count, int drawcount)
+		public void MultiDrawArrays(GLPrimitiveType mode, int* first, Span<uint> count, uint drawcount)
 		{
-			fixed (int* pcount0 = count)
+			fixed (uint* pcount0 = count)
 			{
 				MultiDrawArraysNative(mode, first, pcount0, drawcount);
 			}
@@ -3935,9 +3935,9 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void MultiDrawArrays(GLPrimitiveType mode, int* first, ref int count, int drawcount)
+		public void MultiDrawArrays(GLPrimitiveType mode, int* first, ref uint count, uint drawcount)
 		{
-			fixed (int* pcount0 = &count)
+			fixed (uint* pcount0 = &count)
 			{
 				MultiDrawArraysNative(mode, first, pcount0, drawcount);
 			}
@@ -3947,11 +3947,11 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void MultiDrawArrays(GLPrimitiveType mode, Span<int> first, Span<int> count, int drawcount)
+		public void MultiDrawArrays(GLPrimitiveType mode, Span<int> first, Span<uint> count, uint drawcount)
 		{
 			fixed (int* pfirst0 = first)
 			{
-				fixed (int* pcount1 = count)
+				fixed (uint* pcount1 = count)
 				{
 					MultiDrawArraysNative(mode, pfirst0, pcount1, drawcount);
 				}
@@ -3962,11 +3962,11 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void MultiDrawArrays(GLPrimitiveType mode, ref int first, ref int count, int drawcount)
+		public void MultiDrawArrays(GLPrimitiveType mode, ref int first, ref uint count, uint drawcount)
 		{
 			fixed (int* pfirst0 = &first)
 			{
-				fixed (int* pcount1 = &count)
+				fixed (uint* pcount1 = &count)
 				{
 					MultiDrawArraysNative(mode, pfirst0, pcount1, drawcount);
 				}
@@ -3974,12 +3974,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiDrawArraysIndirectNative(GLPrimitiveType mode, void* indirect, int drawcount, int stride)
+		internal void MultiDrawArraysIndirectNative(GLPrimitiveType mode, void* indirect, uint drawcount, uint stride)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, void*, int, int, void>)funcTable[395])(mode, indirect, drawcount, stride);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, void*, uint, uint, void>)funcTable[395])(mode, indirect, drawcount, stride);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, int, int, void>)funcTable[395])(mode, (nint)indirect, drawcount, stride);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, uint, uint, void>)funcTable[395])(mode, (nint)indirect, drawcount, stride);
 			#endif
 		}
 
@@ -3987,7 +3987,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_multi_draw_indirect</remarks>
-		public void MultiDrawArraysIndirect(GLPrimitiveType mode, void* indirect, int drawcount, int stride)
+		public void MultiDrawArraysIndirect(GLPrimitiveType mode, void* indirect, uint drawcount, uint stride)
 		{
 			MultiDrawArraysIndirectNative(mode, indirect, drawcount, stride);
 		}
@@ -3996,7 +3996,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_multi_draw_indirect</remarks>
-		public void MultiDrawArraysIndirect(GLPrimitiveType mode, nint indirect, int drawcount, int stride)
+		public void MultiDrawArraysIndirect(GLPrimitiveType mode, nint indirect, uint drawcount, uint stride)
 		{
 			MultiDrawArraysIndirectNative(mode, (void*)indirect, drawcount, stride);
 		}
@@ -4005,7 +4005,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_multi_draw_indirect</remarks>
-		public void MultiDrawArraysIndirect<TIndirect>(GLPrimitiveType mode, Span<TIndirect> indirect, int drawcount, int stride) where TIndirect : unmanaged
+		public void MultiDrawArraysIndirect<TIndirect>(GLPrimitiveType mode, Span<TIndirect> indirect, uint drawcount, uint stride) where TIndirect : unmanaged
 		{
 			fixed (TIndirect* pindirect0 = indirect)
 			{
@@ -4014,12 +4014,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiDrawArraysIndirectCountNative(GLPrimitiveType mode, void* indirect, nint drawcount, int maxdrawcount, int stride)
+		internal void MultiDrawArraysIndirectCountNative(GLPrimitiveType mode, void* indirect, nint drawcount, uint maxdrawcount, uint stride)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, void*, nint, int, int, void>)funcTable[396])(mode, indirect, drawcount, maxdrawcount, stride);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, void*, nint, uint, uint, void>)funcTable[396])(mode, indirect, drawcount, maxdrawcount, stride);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, nint, int, int, void>)funcTable[396])(mode, (nint)indirect, drawcount, maxdrawcount, stride);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, nint, uint, uint, void>)funcTable[396])(mode, (nint)indirect, drawcount, maxdrawcount, stride);
 			#endif
 		}
 
@@ -4027,7 +4027,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void MultiDrawArraysIndirectCount(GLPrimitiveType mode, void* indirect, nint drawcount, int maxdrawcount, int stride)
+		public void MultiDrawArraysIndirectCount(GLPrimitiveType mode, void* indirect, nint drawcount, uint maxdrawcount, uint stride)
 		{
 			MultiDrawArraysIndirectCountNative(mode, indirect, drawcount, maxdrawcount, stride);
 		}
@@ -4036,7 +4036,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void MultiDrawArraysIndirectCount(GLPrimitiveType mode, nint indirect, nint drawcount, int maxdrawcount, int stride)
+		public void MultiDrawArraysIndirectCount(GLPrimitiveType mode, nint indirect, nint drawcount, uint maxdrawcount, uint stride)
 		{
 			MultiDrawArraysIndirectCountNative(mode, (void*)indirect, drawcount, maxdrawcount, stride);
 		}
@@ -4045,7 +4045,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void MultiDrawArraysIndirectCount<TIndirect>(GLPrimitiveType mode, Span<TIndirect> indirect, nint drawcount, int maxdrawcount, int stride) where TIndirect : unmanaged
+		public void MultiDrawArraysIndirectCount<TIndirect>(GLPrimitiveType mode, Span<TIndirect> indirect, nint drawcount, uint maxdrawcount, uint stride) where TIndirect : unmanaged
 		{
 			fixed (TIndirect* pindirect0 = indirect)
 			{
@@ -4054,12 +4054,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiDrawElementsNative(GLPrimitiveType mode, int* count, GLDrawElementsType type, void** indices, int drawcount)
+		internal void MultiDrawElementsNative(GLPrimitiveType mode, uint* count, GLDrawElementsType type, void** indices, uint drawcount)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int*, GLDrawElementsType, void**, int, void>)funcTable[397])(mode, count, type, indices, drawcount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint*, GLDrawElementsType, void**, uint, void>)funcTable[397])(mode, count, type, indices, drawcount);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, GLDrawElementsType, nint, int, void>)funcTable[397])(mode, (nint)count, type, (nint)indices, drawcount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, GLDrawElementsType, nint, uint, void>)funcTable[397])(mode, (nint)count, type, (nint)indices, drawcount);
 			#endif
 		}
 
@@ -4067,7 +4067,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void MultiDrawElements(GLPrimitiveType mode, int* count, GLDrawElementsType type, void** indices, int drawcount)
+		public void MultiDrawElements(GLPrimitiveType mode, uint* count, GLDrawElementsType type, void** indices, uint drawcount)
 		{
 			MultiDrawElementsNative(mode, count, type, indices, drawcount);
 		}
@@ -4076,9 +4076,9 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void MultiDrawElements(GLPrimitiveType mode, Span<int> count, GLDrawElementsType type, void** indices, int drawcount)
+		public void MultiDrawElements(GLPrimitiveType mode, Span<uint> count, GLDrawElementsType type, void** indices, uint drawcount)
 		{
-			fixed (int* pcount0 = count)
+			fixed (uint* pcount0 = count)
 			{
 				MultiDrawElementsNative(mode, pcount0, type, indices, drawcount);
 			}
@@ -4088,21 +4088,21 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void MultiDrawElements(GLPrimitiveType mode, ref int count, GLDrawElementsType type, void** indices, int drawcount)
+		public void MultiDrawElements(GLPrimitiveType mode, ref uint count, GLDrawElementsType type, void** indices, uint drawcount)
 		{
-			fixed (int* pcount0 = &count)
+			fixed (uint* pcount0 = &count)
 			{
 				MultiDrawElementsNative(mode, pcount0, type, indices, drawcount);
 			}
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiDrawElementsBaseVertexNative(GLPrimitiveType mode, int* count, GLDrawElementsType type, void** indices, int drawcount, int* basevertex)
+		internal void MultiDrawElementsBaseVertexNative(GLPrimitiveType mode, uint* count, GLDrawElementsType type, void** indices, uint drawcount, int* basevertex)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int*, GLDrawElementsType, void**, int, int*, void>)funcTable[398])(mode, count, type, indices, drawcount, basevertex);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint*, GLDrawElementsType, void**, uint, int*, void>)funcTable[398])(mode, count, type, indices, drawcount, basevertex);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, GLDrawElementsType, nint, int, nint, void>)funcTable[398])(mode, (nint)count, type, (nint)indices, drawcount, (nint)basevertex);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, GLDrawElementsType, nint, uint, nint, void>)funcTable[398])(mode, (nint)count, type, (nint)indices, drawcount, (nint)basevertex);
 			#endif
 		}
 
@@ -4110,7 +4110,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void MultiDrawElementsBaseVertex(GLPrimitiveType mode, int* count, GLDrawElementsType type, void** indices, int drawcount, int* basevertex)
+		public void MultiDrawElementsBaseVertex(GLPrimitiveType mode, uint* count, GLDrawElementsType type, void** indices, uint drawcount, int* basevertex)
 		{
 			MultiDrawElementsBaseVertexNative(mode, count, type, indices, drawcount, basevertex);
 		}
@@ -4119,9 +4119,9 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void MultiDrawElementsBaseVertex(GLPrimitiveType mode, Span<int> count, GLDrawElementsType type, void** indices, int drawcount, int* basevertex)
+		public void MultiDrawElementsBaseVertex(GLPrimitiveType mode, Span<uint> count, GLDrawElementsType type, void** indices, uint drawcount, int* basevertex)
 		{
-			fixed (int* pcount0 = count)
+			fixed (uint* pcount0 = count)
 			{
 				MultiDrawElementsBaseVertexNative(mode, pcount0, type, indices, drawcount, basevertex);
 			}
@@ -4131,9 +4131,9 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void MultiDrawElementsBaseVertex(GLPrimitiveType mode, ref int count, GLDrawElementsType type, void** indices, int drawcount, int* basevertex)
+		public void MultiDrawElementsBaseVertex(GLPrimitiveType mode, ref uint count, GLDrawElementsType type, void** indices, uint drawcount, int* basevertex)
 		{
-			fixed (int* pcount0 = &count)
+			fixed (uint* pcount0 = &count)
 			{
 				MultiDrawElementsBaseVertexNative(mode, pcount0, type, indices, drawcount, basevertex);
 			}
@@ -4143,7 +4143,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void MultiDrawElementsBaseVertex(GLPrimitiveType mode, int* count, GLDrawElementsType type, void** indices, int drawcount, Span<int> basevertex)
+		public void MultiDrawElementsBaseVertex(GLPrimitiveType mode, uint* count, GLDrawElementsType type, void** indices, uint drawcount, Span<int> basevertex)
 		{
 			fixed (int* pbasevertex0 = basevertex)
 			{
@@ -4155,7 +4155,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void MultiDrawElementsBaseVertex(GLPrimitiveType mode, int* count, GLDrawElementsType type, void** indices, int drawcount, ref int basevertex)
+		public void MultiDrawElementsBaseVertex(GLPrimitiveType mode, uint* count, GLDrawElementsType type, void** indices, uint drawcount, ref int basevertex)
 		{
 			fixed (int* pbasevertex0 = &basevertex)
 			{
@@ -4167,9 +4167,9 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void MultiDrawElementsBaseVertex(GLPrimitiveType mode, Span<int> count, GLDrawElementsType type, void** indices, int drawcount, Span<int> basevertex)
+		public void MultiDrawElementsBaseVertex(GLPrimitiveType mode, Span<uint> count, GLDrawElementsType type, void** indices, uint drawcount, Span<int> basevertex)
 		{
-			fixed (int* pcount0 = count)
+			fixed (uint* pcount0 = count)
 			{
 				fixed (int* pbasevertex1 = basevertex)
 				{
@@ -4182,9 +4182,9 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void MultiDrawElementsBaseVertex(GLPrimitiveType mode, ref int count, GLDrawElementsType type, void** indices, int drawcount, ref int basevertex)
+		public void MultiDrawElementsBaseVertex(GLPrimitiveType mode, ref uint count, GLDrawElementsType type, void** indices, uint drawcount, ref int basevertex)
 		{
-			fixed (int* pcount0 = &count)
+			fixed (uint* pcount0 = &count)
 			{
 				fixed (int* pbasevertex1 = &basevertex)
 				{
@@ -4194,12 +4194,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiDrawElementsIndirectNative(GLPrimitiveType mode, GLDrawElementsType type, void* indirect, int drawcount, int stride)
+		internal void MultiDrawElementsIndirectNative(GLPrimitiveType mode, GLDrawElementsType type, void* indirect, uint drawcount, uint stride)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, GLDrawElementsType, void*, int, int, void>)funcTable[399])(mode, type, indirect, drawcount, stride);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, GLDrawElementsType, void*, uint, uint, void>)funcTable[399])(mode, type, indirect, drawcount, stride);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, GLDrawElementsType, nint, int, int, void>)funcTable[399])(mode, type, (nint)indirect, drawcount, stride);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, GLDrawElementsType, nint, uint, uint, void>)funcTable[399])(mode, type, (nint)indirect, drawcount, stride);
 			#endif
 		}
 
@@ -4207,7 +4207,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_multi_draw_indirect</remarks>
-		public void MultiDrawElementsIndirect(GLPrimitiveType mode, GLDrawElementsType type, void* indirect, int drawcount, int stride)
+		public void MultiDrawElementsIndirect(GLPrimitiveType mode, GLDrawElementsType type, void* indirect, uint drawcount, uint stride)
 		{
 			MultiDrawElementsIndirectNative(mode, type, indirect, drawcount, stride);
 		}
@@ -4216,7 +4216,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_multi_draw_indirect</remarks>
-		public void MultiDrawElementsIndirect(GLPrimitiveType mode, GLDrawElementsType type, nint indirect, int drawcount, int stride)
+		public void MultiDrawElementsIndirect(GLPrimitiveType mode, GLDrawElementsType type, nint indirect, uint drawcount, uint stride)
 		{
 			MultiDrawElementsIndirectNative(mode, type, (void*)indirect, drawcount, stride);
 		}
@@ -4225,7 +4225,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_multi_draw_indirect</remarks>
-		public void MultiDrawElementsIndirect<TIndirect>(GLPrimitiveType mode, GLDrawElementsType type, Span<TIndirect> indirect, int drawcount, int stride) where TIndirect : unmanaged
+		public void MultiDrawElementsIndirect<TIndirect>(GLPrimitiveType mode, GLDrawElementsType type, Span<TIndirect> indirect, uint drawcount, uint stride) where TIndirect : unmanaged
 		{
 			fixed (TIndirect* pindirect0 = indirect)
 			{
@@ -4234,12 +4234,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiDrawElementsIndirectCountNative(GLPrimitiveType mode, GLDrawElementsType type, void* indirect, nint drawcount, int maxdrawcount, int stride)
+		internal void MultiDrawElementsIndirectCountNative(GLPrimitiveType mode, GLDrawElementsType type, void* indirect, nint drawcount, uint maxdrawcount, uint stride)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, GLDrawElementsType, void*, nint, int, int, void>)funcTable[400])(mode, type, indirect, drawcount, maxdrawcount, stride);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, GLDrawElementsType, void*, nint, uint, uint, void>)funcTable[400])(mode, type, indirect, drawcount, maxdrawcount, stride);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, GLDrawElementsType, nint, nint, int, int, void>)funcTable[400])(mode, type, (nint)indirect, drawcount, maxdrawcount, stride);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, GLDrawElementsType, nint, nint, uint, uint, void>)funcTable[400])(mode, type, (nint)indirect, drawcount, maxdrawcount, stride);
 			#endif
 		}
 
@@ -4247,7 +4247,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void MultiDrawElementsIndirectCount(GLPrimitiveType mode, GLDrawElementsType type, void* indirect, nint drawcount, int maxdrawcount, int stride)
+		public void MultiDrawElementsIndirectCount(GLPrimitiveType mode, GLDrawElementsType type, void* indirect, nint drawcount, uint maxdrawcount, uint stride)
 		{
 			MultiDrawElementsIndirectCountNative(mode, type, indirect, drawcount, maxdrawcount, stride);
 		}
@@ -4256,7 +4256,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void MultiDrawElementsIndirectCount(GLPrimitiveType mode, GLDrawElementsType type, nint indirect, nint drawcount, int maxdrawcount, int stride)
+		public void MultiDrawElementsIndirectCount(GLPrimitiveType mode, GLDrawElementsType type, nint indirect, nint drawcount, uint maxdrawcount, uint stride)
 		{
 			MultiDrawElementsIndirectCountNative(mode, type, (void*)indirect, drawcount, maxdrawcount, stride);
 		}
@@ -4265,7 +4265,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void MultiDrawElementsIndirectCount<TIndirect>(GLPrimitiveType mode, GLDrawElementsType type, Span<TIndirect> indirect, nint drawcount, int maxdrawcount, int stride) where TIndirect : unmanaged
+		public void MultiDrawElementsIndirectCount<TIndirect>(GLPrimitiveType mode, GLDrawElementsType type, Span<TIndirect> indirect, nint drawcount, uint maxdrawcount, uint stride) where TIndirect : unmanaged
 		{
 			fixed (TIndirect* pindirect0 = indirect)
 			{
@@ -4312,12 +4312,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedBufferDataNative(uint buffer, nint size, void* data, GLVertexBufferObjectUsage usage)
+		internal void NamedBufferDataNative(uint buffer, nuint size, void* data, GLVertexBufferObjectUsage usage)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, nint, void*, GLVertexBufferObjectUsage, void>)funcTable[403])(buffer, size, data, usage);
+			((delegate* unmanaged[Cdecl]<uint, nuint, void*, GLVertexBufferObjectUsage, void>)funcTable[403])(buffer, size, data, usage);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, GLVertexBufferObjectUsage, void>)funcTable[403])(buffer, size, (nint)data, usage);
+			((delegate* unmanaged[Cdecl]<uint, nuint, nint, GLVertexBufferObjectUsage, void>)funcTable[403])(buffer, size, (nint)data, usage);
 			#endif
 		}
 
@@ -4325,7 +4325,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void NamedBufferData(uint buffer, nint size, void* data, GLVertexBufferObjectUsage usage)
+		public void NamedBufferData(uint buffer, nuint size, void* data, GLVertexBufferObjectUsage usage)
 		{
 			NamedBufferDataNative(buffer, size, data, usage);
 		}
@@ -4334,7 +4334,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void NamedBufferData(uint buffer, nint size, nint data, GLVertexBufferObjectUsage usage)
+		public void NamedBufferData(uint buffer, nuint size, nint data, GLVertexBufferObjectUsage usage)
 		{
 			NamedBufferDataNative(buffer, size, (void*)data, usage);
 		}
@@ -4343,7 +4343,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void NamedBufferData<TData>(uint buffer, nint size, Span<TData> data, GLVertexBufferObjectUsage usage) where TData : unmanaged
+		public void NamedBufferData<TData>(uint buffer, nuint size, Span<TData> data, GLVertexBufferObjectUsage usage) where TData : unmanaged
 		{
 			fixed (TData* pdata0 = data)
 			{
@@ -4352,12 +4352,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedBufferStorageNative(uint buffer, nint size, void* data, GLBufferStorageMask flags)
+		internal void NamedBufferStorageNative(uint buffer, nuint size, void* data, GLBufferStorageMask flags)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, nint, void*, GLBufferStorageMask, void>)funcTable[404])(buffer, size, data, flags);
+			((delegate* unmanaged[Cdecl]<uint, nuint, void*, GLBufferStorageMask, void>)funcTable[404])(buffer, size, data, flags);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, GLBufferStorageMask, void>)funcTable[404])(buffer, size, (nint)data, flags);
+			((delegate* unmanaged[Cdecl]<uint, nuint, nint, GLBufferStorageMask, void>)funcTable[404])(buffer, size, (nint)data, flags);
 			#endif
 		}
 
@@ -4365,7 +4365,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void NamedBufferStorage(uint buffer, nint size, void* data, GLBufferStorageMask flags)
+		public void NamedBufferStorage(uint buffer, nuint size, void* data, GLBufferStorageMask flags)
 		{
 			NamedBufferStorageNative(buffer, size, data, flags);
 		}
@@ -4374,7 +4374,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void NamedBufferStorage(uint buffer, nint size, nint data, GLBufferStorageMask flags)
+		public void NamedBufferStorage(uint buffer, nuint size, nint data, GLBufferStorageMask flags)
 		{
 			NamedBufferStorageNative(buffer, size, (void*)data, flags);
 		}
@@ -4383,7 +4383,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void NamedBufferStorage<TData>(uint buffer, nint size, Span<TData> data, GLBufferStorageMask flags) where TData : unmanaged
+		public void NamedBufferStorage<TData>(uint buffer, nuint size, Span<TData> data, GLBufferStorageMask flags) where TData : unmanaged
 		{
 			fixed (TData* pdata0 = data)
 			{
@@ -4392,12 +4392,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedBufferSubDataNative(uint buffer, nint offset, nint size, void* data)
+		internal void NamedBufferSubDataNative(uint buffer, nint offset, nuint size, void* data)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, void*, void>)funcTable[405])(buffer, offset, size, data);
+			((delegate* unmanaged[Cdecl]<uint, nint, nuint, void*, void>)funcTable[405])(buffer, offset, size, data);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, nint, void>)funcTable[405])(buffer, offset, size, (nint)data);
+			((delegate* unmanaged[Cdecl]<uint, nint, nuint, nint, void>)funcTable[405])(buffer, offset, size, (nint)data);
 			#endif
 		}
 
@@ -4405,7 +4405,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void NamedBufferSubData(uint buffer, nint offset, nint size, void* data)
+		public void NamedBufferSubData(uint buffer, nint offset, nuint size, void* data)
 		{
 			NamedBufferSubDataNative(buffer, offset, size, data);
 		}
@@ -4414,7 +4414,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void NamedBufferSubData(uint buffer, nint offset, nint size, nint data)
+		public void NamedBufferSubData(uint buffer, nint offset, nuint size, nint data)
 		{
 			NamedBufferSubDataNative(buffer, offset, size, (void*)data);
 		}
@@ -4423,7 +4423,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void NamedBufferSubData<TData>(uint buffer, nint offset, nint size, Span<TData> data) where TData : unmanaged
+		public void NamedBufferSubData<TData>(uint buffer, nint offset, nuint size, Span<TData> data) where TData : unmanaged
 		{
 			fixed (TData* pdata0 = data)
 			{
@@ -4451,12 +4451,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedFramebufferDrawBuffersNative(uint framebuffer, int n, GLColorBuffer* bufs)
+		internal void NamedFramebufferDrawBuffersNative(uint framebuffer, uint n, GLColorBuffer* bufs)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLColorBuffer*, void>)funcTable[407])(framebuffer, n, bufs);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLColorBuffer*, void>)funcTable[407])(framebuffer, n, bufs);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[407])(framebuffer, n, (nint)bufs);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[407])(framebuffer, n, (nint)bufs);
 			#endif
 		}
 
@@ -4464,7 +4464,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void NamedFramebufferDrawBuffers(uint framebuffer, int n, GLColorBuffer* bufs)
+		public void NamedFramebufferDrawBuffers(uint framebuffer, uint n, GLColorBuffer* bufs)
 		{
 			NamedFramebufferDrawBuffersNative(framebuffer, n, bufs);
 		}
@@ -4473,7 +4473,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void NamedFramebufferDrawBuffers(uint framebuffer, int n, Span<GLColorBuffer> bufs)
+		public void NamedFramebufferDrawBuffers(uint framebuffer, uint n, Span<GLColorBuffer> bufs)
 		{
 			fixed (GLColorBuffer* pbufs0 = bufs)
 			{
@@ -4485,7 +4485,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void NamedFramebufferDrawBuffers(uint framebuffer, int n, ref GLColorBuffer bufs)
+		public void NamedFramebufferDrawBuffers(uint framebuffer, uint n, ref GLColorBuffer bufs)
 		{
 			fixed (GLColorBuffer* pbufs0 = &bufs)
 			{
@@ -4589,12 +4589,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedRenderbufferStorageNative(uint renderbuffer, GLInternalFormat internalformat, int width, int height)
+		internal void NamedRenderbufferStorageNative(uint renderbuffer, GLInternalFormat internalformat, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLInternalFormat, int, int, void>)funcTable[413])(renderbuffer, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<uint, GLInternalFormat, uint, uint, void>)funcTable[413])(renderbuffer, internalformat, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLInternalFormat, int, int, void>)funcTable[413])(renderbuffer, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<uint, GLInternalFormat, uint, uint, void>)funcTable[413])(renderbuffer, internalformat, width, height);
 			#endif
 		}
 
@@ -4602,18 +4602,18 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void NamedRenderbufferStorage(uint renderbuffer, GLInternalFormat internalformat, int width, int height)
+		public void NamedRenderbufferStorage(uint renderbuffer, GLInternalFormat internalformat, uint width, uint height)
 		{
 			NamedRenderbufferStorageNative(renderbuffer, internalformat, width, height);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedRenderbufferStorageMultisampleNative(uint renderbuffer, int samples, GLInternalFormat internalformat, int width, int height)
+		internal void NamedRenderbufferStorageMultisampleNative(uint renderbuffer, uint samples, GLInternalFormat internalformat, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLInternalFormat, int, int, void>)funcTable[414])(renderbuffer, samples, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLInternalFormat, uint, uint, void>)funcTable[414])(renderbuffer, samples, internalformat, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLInternalFormat, int, int, void>)funcTable[414])(renderbuffer, samples, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLInternalFormat, uint, uint, void>)funcTable[414])(renderbuffer, samples, internalformat, width, height);
 			#endif
 		}
 
@@ -4621,7 +4621,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void NamedRenderbufferStorageMultisample(uint renderbuffer, int samples, GLInternalFormat internalformat, int width, int height)
+		public void NamedRenderbufferStorageMultisample(uint renderbuffer, uint samples, GLInternalFormat internalformat, uint width, uint height)
 		{
 			NamedRenderbufferStorageMultisampleNative(renderbuffer, samples, internalformat, width, height);
 		}
@@ -4665,12 +4665,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NormalPointerNative(GLNormalPointerType type, int stride, void* pointer)
+		internal void NormalPointerNative(GLNormalPointerType type, uint stride, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLNormalPointerType, int, void*, void>)funcTable[417])(type, stride, pointer);
+			((delegate* unmanaged[Cdecl]<GLNormalPointerType, uint, void*, void>)funcTable[417])(type, stride, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<GLNormalPointerType, int, nint, void>)funcTable[417])(type, stride, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<GLNormalPointerType, uint, nint, void>)funcTable[417])(type, stride, (nint)pointer);
 			#endif
 		}
 
@@ -4678,7 +4678,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void NormalPointer(GLNormalPointerType type, int stride, void* pointer)
+		public void NormalPointer(GLNormalPointerType type, uint stride, void* pointer)
 		{
 			NormalPointerNative(type, stride, pointer);
 		}
@@ -4687,7 +4687,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void NormalPointer(GLNormalPointerType type, int stride, nint pointer)
+		public void NormalPointer(GLNormalPointerType type, uint stride, nint pointer)
 		{
 			NormalPointerNative(type, stride, (void*)pointer);
 		}
@@ -4696,7 +4696,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void NormalPointer<TPointer>(GLNormalPointerType type, int stride, Span<TPointer> pointer) where TPointer : unmanaged
+		public void NormalPointer<TPointer>(GLNormalPointerType type, uint stride, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{
@@ -4705,12 +4705,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ObjectLabelNative(GLObjectIdentifier identifier, uint name, int length, byte* label)
+		internal void ObjectLabelNative(GLObjectIdentifier identifier, uint name, uint length, byte* label)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLObjectIdentifier, uint, int, byte*, void>)funcTable[418])(identifier, name, length, label);
+			((delegate* unmanaged[Cdecl]<GLObjectIdentifier, uint, uint, byte*, void>)funcTable[418])(identifier, name, length, label);
 			#else
-			((delegate* unmanaged[Cdecl]<GLObjectIdentifier, uint, int, nint, void>)funcTable[418])(identifier, name, length, (nint)label);
+			((delegate* unmanaged[Cdecl]<GLObjectIdentifier, uint, uint, nint, void>)funcTable[418])(identifier, name, length, (nint)label);
 			#endif
 		}
 
@@ -4718,7 +4718,7 @@ namespace Hexa.NET.OpenGLES
 		/// Label a named object identified within a namespace
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectLabel(GLObjectIdentifier identifier, uint name, int length, byte* label)
+		public void ObjectLabel(GLObjectIdentifier identifier, uint name, uint length, byte* label)
 		{
 			ObjectLabelNative(identifier, name, length, label);
 		}
@@ -4727,7 +4727,7 @@ namespace Hexa.NET.OpenGLES
 		/// Label a named object identified within a namespace
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectLabel(GLObjectIdentifier identifier, uint name, int length, string label)
+		public void ObjectLabel(GLObjectIdentifier identifier, uint name, uint length, string label)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -4757,7 +4757,7 @@ namespace Hexa.NET.OpenGLES
 		/// Label a named object identified within a namespace
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectLabel(GLObjectIdentifier identifier, uint name, int length, Span<byte> label)
+		public void ObjectLabel(GLObjectIdentifier identifier, uint name, uint length, Span<byte> label)
 		{
 			fixed (byte* plabel0 = label)
 			{
@@ -4769,7 +4769,7 @@ namespace Hexa.NET.OpenGLES
 		/// Label a named object identified within a namespace
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectLabel(GLObjectIdentifier identifier, uint name, int length, ref byte label)
+		public void ObjectLabel(GLObjectIdentifier identifier, uint name, uint length, ref byte label)
 		{
 			fixed (byte* plabel0 = &label)
 			{
@@ -4778,12 +4778,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ObjectPtrLabelNative(void* ptr, int length, byte* label)
+		internal void ObjectPtrLabelNative(void* ptr, uint length, byte* label)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<void*, int, byte*, void>)funcTable[419])(ptr, length, label);
+			((delegate* unmanaged[Cdecl]<void*, uint, byte*, void>)funcTable[419])(ptr, length, label);
 			#else
-			((delegate* unmanaged[Cdecl]<nint, int, nint, void>)funcTable[419])((nint)ptr, length, (nint)label);
+			((delegate* unmanaged[Cdecl]<nint, uint, nint, void>)funcTable[419])((nint)ptr, length, (nint)label);
 			#endif
 		}
 
@@ -4791,7 +4791,7 @@ namespace Hexa.NET.OpenGLES
 		/// Label a sync object identified by a pointer
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabel(void* ptr, int length, byte* label)
+		public void ObjectPtrLabel(void* ptr, uint length, byte* label)
 		{
 			ObjectPtrLabelNative(ptr, length, label);
 		}
@@ -4800,7 +4800,7 @@ namespace Hexa.NET.OpenGLES
 		/// Label a sync object identified by a pointer
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabel(nint ptr, int length, byte* label)
+		public void ObjectPtrLabel(nint ptr, uint length, byte* label)
 		{
 			ObjectPtrLabelNative((void*)ptr, length, label);
 		}
@@ -4809,7 +4809,7 @@ namespace Hexa.NET.OpenGLES
 		/// Label a sync object identified by a pointer
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabel<TPtr>(Span<TPtr> ptr, int length, byte* label) where TPtr : unmanaged
+		public void ObjectPtrLabel<TPtr>(Span<TPtr> ptr, uint length, byte* label) where TPtr : unmanaged
 		{
 			fixed (TPtr* pptr0 = ptr)
 			{
@@ -4821,7 +4821,7 @@ namespace Hexa.NET.OpenGLES
 		/// Label a sync object identified by a pointer
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabel(void* ptr, int length, string label)
+		public void ObjectPtrLabel(void* ptr, uint length, string label)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -4851,7 +4851,7 @@ namespace Hexa.NET.OpenGLES
 		/// Label a sync object identified by a pointer
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabel(void* ptr, int length, Span<byte> label)
+		public void ObjectPtrLabel(void* ptr, uint length, Span<byte> label)
 		{
 			fixed (byte* plabel0 = label)
 			{
@@ -4863,7 +4863,7 @@ namespace Hexa.NET.OpenGLES
 		/// Label a sync object identified by a pointer
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabel(void* ptr, int length, ref byte label)
+		public void ObjectPtrLabel(void* ptr, uint length, ref byte label)
 		{
 			fixed (byte* plabel0 = &label)
 			{

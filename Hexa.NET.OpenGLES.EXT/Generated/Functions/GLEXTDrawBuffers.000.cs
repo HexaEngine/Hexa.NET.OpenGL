@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGLES.EXT
 	public unsafe partial class GLEXTDrawBuffers
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawBuffersEXTNative(int n, GLEnum* bufs)
+		internal void DrawBuffersEXTNative(uint n, GLEnum* bufs)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLEnum*, void>)funcTable[0])(n, bufs);
+			((delegate* unmanaged[Cdecl]<uint, GLEnum*, void>)funcTable[0])(n, bufs);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[0])(n, (nint)bufs);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[0])(n, (nint)bufs);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_draw_buffers</remarks>
-		public void DrawBuffersEXT(int n, GLEnum* bufs)
+		public void DrawBuffersEXT(uint n, GLEnum* bufs)
 		{
 			DrawBuffersEXTNative(n, bufs);
 		}
@@ -39,7 +39,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_draw_buffers</remarks>
-		public void DrawBuffersEXT(int n, Span<GLEnum> bufs)
+		public void DrawBuffersEXT(uint n, Span<GLEnum> bufs)
 		{
 			fixed (GLEnum* pbufs0 = bufs)
 			{
@@ -51,7 +51,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_draw_buffers</remarks>
-		public void DrawBuffersEXT(int n, ref GLEnum bufs)
+		public void DrawBuffersEXT(uint n, ref GLEnum bufs)
 		{
 			fixed (GLEnum* pbufs0 = &bufs)
 			{

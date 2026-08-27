@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGLES.NV
 	public unsafe partial class GLNVInternalformatSampleQuery
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetInternalformatSampleivNVNative(GLTextureTarget target, GLInternalFormat internalformat, int samples, GLInternalFormatPName pname, int count, int* @params)
+		internal void GetInternalformatSampleivNVNative(GLTextureTarget target, GLInternalFormat internalformat, uint samples, GLInternalFormatPName pname, uint count, int* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, GLInternalFormat, int, GLInternalFormatPName, int, int*, void>)funcTable[0])(target, internalformat, samples, pname, count, @params);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, GLInternalFormat, uint, GLInternalFormatPName, uint, int*, void>)funcTable[0])(target, internalformat, samples, pname, count, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, GLInternalFormat, int, GLInternalFormatPName, int, nint, void>)funcTable[0])(target, internalformat, samples, pname, count, (nint)@params);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, GLInternalFormat, uint, GLInternalFormatPName, uint, nint, void>)funcTable[0])(target, internalformat, samples, pname, count, (nint)@params);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_internalformat_sample_query</remarks>
-		public void GetInternalformatSampleivNV(GLTextureTarget target, GLInternalFormat internalformat, int samples, GLInternalFormatPName pname, int count, int* @params)
+		public void GetInternalformatSampleivNV(GLTextureTarget target, GLInternalFormat internalformat, uint samples, GLInternalFormatPName pname, uint count, int* @params)
 		{
 			GetInternalformatSampleivNVNative(target, internalformat, samples, pname, count, @params);
 		}
@@ -39,7 +39,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_internalformat_sample_query</remarks>
-		public void GetInternalformatSampleivNV(GLTextureTarget target, GLInternalFormat internalformat, int samples, GLInternalFormatPName pname, int count, Span<int> @params)
+		public void GetInternalformatSampleivNV(GLTextureTarget target, GLInternalFormat internalformat, uint samples, GLInternalFormatPName pname, uint count, Span<int> @params)
 		{
 			fixed (int* pparams0 = @params)
 			{
@@ -51,7 +51,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_internalformat_sample_query</remarks>
-		public void GetInternalformatSampleivNV(GLTextureTarget target, GLInternalFormat internalformat, int samples, GLInternalFormatPName pname, int count, ref int @params)
+		public void GetInternalformatSampleivNV(GLTextureTarget target, GLInternalFormat internalformat, uint samples, GLInternalFormatPName pname, uint count, ref int @params)
 		{
 			fixed (int* pparams0 = &@params)
 			{

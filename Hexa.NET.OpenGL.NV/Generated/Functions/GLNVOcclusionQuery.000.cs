@@ -58,6 +58,15 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_occlusion_query</remarks>
+		public void DeleteOcclusionQueriesN(uint id)
+		{
+			DeleteOcclusionQueriesNVNative(1, &id);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_NV_occlusion_query</remarks>
 		public void DeleteOcclusionQueriesNV(uint n, Span<uint> ids)
 		{
 			fixed (uint* pids0 = ids)
@@ -114,6 +123,17 @@ namespace Hexa.NET.OpenGL.NV
 		public void GenOcclusionQueriesNV(uint n, uint* ids)
 		{
 			GenOcclusionQueriesNVNative(n, ids);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_NV_occlusion_query</remarks>
+		public uint GenOcclusionQueriesN()
+		{
+			uint result;
+			GenOcclusionQueriesNVNative(1, &result);
+			return result;
 		}
 
 		/// <summary>

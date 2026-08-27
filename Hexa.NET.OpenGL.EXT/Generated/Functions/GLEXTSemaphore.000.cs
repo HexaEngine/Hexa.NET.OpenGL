@@ -39,6 +39,15 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
+		public void DeleteSemaphoresEX(uint semaphore)
+		{
+			DeleteSemaphoresEXTNative(1, &semaphore);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
 		public void DeleteSemaphoresEXT(uint n, Span<uint> semaphores)
 		{
 			fixed (uint* psemaphores0 = semaphores)
@@ -76,6 +85,17 @@ namespace Hexa.NET.OpenGL.EXT
 		public void GenSemaphoresEXT(uint n, uint* semaphores)
 		{
 			GenSemaphoresEXTNative(n, semaphores);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
+		public uint GenSemaphoresEX()
+		{
+			uint result;
+			GenSemaphoresEXTNative(1, &result);
+			return result;
 		}
 
 		/// <summary>

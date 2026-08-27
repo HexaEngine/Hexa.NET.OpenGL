@@ -21,18 +21,18 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void TransformFeedbackBufferRange(uint xfb, uint index, uint buffer, nint offset, nint size)
+		public void TransformFeedbackBufferRange(uint xfb, uint index, uint buffer, nint offset, nuint size)
 		{
 			TransformFeedbackBufferRangeNative(xfb, index, buffer, offset, size);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TransformFeedbackVaryingsNative(uint program, int count, byte** varyings, GLTransformFeedbackBufferMode bufferMode)
+		internal void TransformFeedbackVaryingsNative(uint program, uint count, byte** varyings, GLTransformFeedbackBufferMode bufferMode)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, byte**, GLTransformFeedbackBufferMode, void>)funcTable[584])(program, count, varyings, bufferMode);
+			((delegate* unmanaged[Cdecl]<uint, uint, byte**, GLTransformFeedbackBufferMode, void>)funcTable[584])(program, count, varyings, bufferMode);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, GLTransformFeedbackBufferMode, void>)funcTable[584])(program, count, (nint)varyings, bufferMode);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, GLTransformFeedbackBufferMode, void>)funcTable[584])(program, count, (nint)varyings, bufferMode);
 			#endif
 		}
 
@@ -40,7 +40,7 @@ namespace Hexa.NET.OpenGLES
 		/// Specify values to record in transform feedback buffers
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void TransformFeedbackVaryings(uint program, int count, byte** varyings, GLTransformFeedbackBufferMode bufferMode)
+		public void TransformFeedbackVaryings(uint program, uint count, byte** varyings, GLTransformFeedbackBufferMode bufferMode)
 		{
 			TransformFeedbackVaryingsNative(program, count, varyings, bufferMode);
 		}
@@ -103,12 +103,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform1dvNative(int location, int count, double* value)
+		internal void Uniform1dvNative(int location, uint count, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, double*, void>)funcTable[588])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, double*, void>)funcTable[588])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[588])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[588])(location, count, (nint)value);
 			#endif
 		}
 
@@ -116,7 +116,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void Uniform1dv(int location, int count, double* value)
+		public void Uniform1dv(int location, uint count, double* value)
 		{
 			Uniform1dvNative(location, count, value);
 		}
@@ -125,7 +125,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void Uniform1dv(int location, int count, Span<double> value)
+		public void Uniform1dv(int location, uint count, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -137,7 +137,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void Uniform1dv(int location, int count, ref double value)
+		public void Uniform1dv(int location, uint count, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -165,12 +165,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform1fvNative(int location, int count, float* value)
+		internal void Uniform1fvNative(int location, uint count, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, float*, void>)funcTable[590])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, float*, void>)funcTable[590])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[590])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[590])(location, count, (nint)value);
 			#endif
 		}
 
@@ -178,7 +178,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform1fv(int location, int count, float* value)
+		public void Uniform1fv(int location, uint count, float* value)
 		{
 			Uniform1fvNative(location, count, value);
 		}
@@ -187,7 +187,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform1fv(int location, int count, Span<float> value)
+		public void Uniform1fv(int location, uint count, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -199,7 +199,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform1fv(int location, int count, ref float value)
+		public void Uniform1fv(int location, uint count, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -227,12 +227,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform1ivNative(int location, int count, int* value)
+		internal void Uniform1ivNative(int location, uint count, int* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, int*, void>)funcTable[592])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, int*, void>)funcTable[592])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[592])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[592])(location, count, (nint)value);
 			#endif
 		}
 
@@ -240,7 +240,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform1iv(int location, int count, int* value)
+		public void Uniform1iv(int location, uint count, int* value)
 		{
 			Uniform1ivNative(location, count, value);
 		}
@@ -249,7 +249,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform1iv(int location, int count, Span<int> value)
+		public void Uniform1iv(int location, uint count, Span<int> value)
 		{
 			fixed (int* pvalue0 = value)
 			{
@@ -261,7 +261,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform1iv(int location, int count, ref int value)
+		public void Uniform1iv(int location, uint count, ref int value)
 		{
 			fixed (int* pvalue0 = &value)
 			{
@@ -289,12 +289,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform1uivNative(int location, int count, uint* value)
+		internal void Uniform1uivNative(int location, uint count, uint* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, uint*, void>)funcTable[594])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, uint*, void>)funcTable[594])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[594])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[594])(location, count, (nint)value);
 			#endif
 		}
 
@@ -302,7 +302,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform1uiv(int location, int count, uint* value)
+		public void Uniform1uiv(int location, uint count, uint* value)
 		{
 			Uniform1uivNative(location, count, value);
 		}
@@ -311,7 +311,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform1uiv(int location, int count, Span<uint> value)
+		public void Uniform1uiv(int location, uint count, Span<uint> value)
 		{
 			fixed (uint* pvalue0 = value)
 			{
@@ -323,7 +323,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform1uiv(int location, int count, ref uint value)
+		public void Uniform1uiv(int location, uint count, ref uint value)
 		{
 			fixed (uint* pvalue0 = &value)
 			{
@@ -351,12 +351,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform2dvNative(int location, int count, double* value)
+		internal void Uniform2dvNative(int location, uint count, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, double*, void>)funcTable[596])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, double*, void>)funcTable[596])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[596])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[596])(location, count, (nint)value);
 			#endif
 		}
 
@@ -364,7 +364,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void Uniform2dv(int location, int count, double* value)
+		public void Uniform2dv(int location, uint count, double* value)
 		{
 			Uniform2dvNative(location, count, value);
 		}
@@ -373,7 +373,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void Uniform2dv(int location, int count, Span<double> value)
+		public void Uniform2dv(int location, uint count, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -385,7 +385,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void Uniform2dv(int location, int count, ref double value)
+		public void Uniform2dv(int location, uint count, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -413,12 +413,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform2fvNative(int location, int count, float* value)
+		internal void Uniform2fvNative(int location, uint count, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, float*, void>)funcTable[598])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, float*, void>)funcTable[598])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[598])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[598])(location, count, (nint)value);
 			#endif
 		}
 
@@ -426,7 +426,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform2fv(int location, int count, float* value)
+		public void Uniform2fv(int location, uint count, float* value)
 		{
 			Uniform2fvNative(location, count, value);
 		}
@@ -435,7 +435,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform2fv(int location, int count, Span<float> value)
+		public void Uniform2fv(int location, uint count, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -447,7 +447,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform2fv(int location, int count, ref float value)
+		public void Uniform2fv(int location, uint count, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -475,12 +475,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform2ivNative(int location, int count, int* value)
+		internal void Uniform2ivNative(int location, uint count, int* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, int*, void>)funcTable[600])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, int*, void>)funcTable[600])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[600])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[600])(location, count, (nint)value);
 			#endif
 		}
 
@@ -488,7 +488,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform2iv(int location, int count, int* value)
+		public void Uniform2iv(int location, uint count, int* value)
 		{
 			Uniform2ivNative(location, count, value);
 		}
@@ -497,7 +497,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform2iv(int location, int count, Span<int> value)
+		public void Uniform2iv(int location, uint count, Span<int> value)
 		{
 			fixed (int* pvalue0 = value)
 			{
@@ -509,7 +509,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform2iv(int location, int count, ref int value)
+		public void Uniform2iv(int location, uint count, ref int value)
 		{
 			fixed (int* pvalue0 = &value)
 			{
@@ -537,12 +537,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform2uivNative(int location, int count, uint* value)
+		internal void Uniform2uivNative(int location, uint count, uint* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, uint*, void>)funcTable[602])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, uint*, void>)funcTable[602])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[602])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[602])(location, count, (nint)value);
 			#endif
 		}
 
@@ -550,7 +550,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform2uiv(int location, int count, uint* value)
+		public void Uniform2uiv(int location, uint count, uint* value)
 		{
 			Uniform2uivNative(location, count, value);
 		}
@@ -559,7 +559,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform2uiv(int location, int count, Span<uint> value)
+		public void Uniform2uiv(int location, uint count, Span<uint> value)
 		{
 			fixed (uint* pvalue0 = value)
 			{
@@ -571,7 +571,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform2uiv(int location, int count, ref uint value)
+		public void Uniform2uiv(int location, uint count, ref uint value)
 		{
 			fixed (uint* pvalue0 = &value)
 			{
@@ -599,12 +599,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform3dvNative(int location, int count, double* value)
+		internal void Uniform3dvNative(int location, uint count, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, double*, void>)funcTable[604])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, double*, void>)funcTable[604])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[604])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[604])(location, count, (nint)value);
 			#endif
 		}
 
@@ -612,7 +612,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void Uniform3dv(int location, int count, double* value)
+		public void Uniform3dv(int location, uint count, double* value)
 		{
 			Uniform3dvNative(location, count, value);
 		}
@@ -621,7 +621,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void Uniform3dv(int location, int count, Span<double> value)
+		public void Uniform3dv(int location, uint count, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -633,7 +633,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void Uniform3dv(int location, int count, ref double value)
+		public void Uniform3dv(int location, uint count, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -661,12 +661,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform3fvNative(int location, int count, float* value)
+		internal void Uniform3fvNative(int location, uint count, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, float*, void>)funcTable[606])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, float*, void>)funcTable[606])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[606])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[606])(location, count, (nint)value);
 			#endif
 		}
 
@@ -674,7 +674,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform3fv(int location, int count, float* value)
+		public void Uniform3fv(int location, uint count, float* value)
 		{
 			Uniform3fvNative(location, count, value);
 		}
@@ -683,7 +683,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform3fv(int location, int count, Span<float> value)
+		public void Uniform3fv(int location, uint count, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -695,7 +695,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform3fv(int location, int count, ref float value)
+		public void Uniform3fv(int location, uint count, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -723,12 +723,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform3ivNative(int location, int count, int* value)
+		internal void Uniform3ivNative(int location, uint count, int* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, int*, void>)funcTable[608])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, int*, void>)funcTable[608])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[608])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[608])(location, count, (nint)value);
 			#endif
 		}
 
@@ -736,7 +736,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform3iv(int location, int count, int* value)
+		public void Uniform3iv(int location, uint count, int* value)
 		{
 			Uniform3ivNative(location, count, value);
 		}
@@ -745,7 +745,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform3iv(int location, int count, Span<int> value)
+		public void Uniform3iv(int location, uint count, Span<int> value)
 		{
 			fixed (int* pvalue0 = value)
 			{
@@ -757,7 +757,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform3iv(int location, int count, ref int value)
+		public void Uniform3iv(int location, uint count, ref int value)
 		{
 			fixed (int* pvalue0 = &value)
 			{
@@ -785,12 +785,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform3uivNative(int location, int count, uint* value)
+		internal void Uniform3uivNative(int location, uint count, uint* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, uint*, void>)funcTable[610])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, uint*, void>)funcTable[610])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[610])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[610])(location, count, (nint)value);
 			#endif
 		}
 
@@ -798,7 +798,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform3uiv(int location, int count, uint* value)
+		public void Uniform3uiv(int location, uint count, uint* value)
 		{
 			Uniform3uivNative(location, count, value);
 		}
@@ -807,7 +807,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform3uiv(int location, int count, Span<uint> value)
+		public void Uniform3uiv(int location, uint count, Span<uint> value)
 		{
 			fixed (uint* pvalue0 = value)
 			{
@@ -819,7 +819,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform3uiv(int location, int count, ref uint value)
+		public void Uniform3uiv(int location, uint count, ref uint value)
 		{
 			fixed (uint* pvalue0 = &value)
 			{
@@ -847,12 +847,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform4dvNative(int location, int count, double* value)
+		internal void Uniform4dvNative(int location, uint count, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, double*, void>)funcTable[612])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, double*, void>)funcTable[612])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[612])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[612])(location, count, (nint)value);
 			#endif
 		}
 
@@ -860,7 +860,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void Uniform4dv(int location, int count, double* value)
+		public void Uniform4dv(int location, uint count, double* value)
 		{
 			Uniform4dvNative(location, count, value);
 		}
@@ -869,7 +869,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void Uniform4dv(int location, int count, Span<double> value)
+		public void Uniform4dv(int location, uint count, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -881,7 +881,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void Uniform4dv(int location, int count, ref double value)
+		public void Uniform4dv(int location, uint count, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -909,12 +909,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform4fvNative(int location, int count, float* value)
+		internal void Uniform4fvNative(int location, uint count, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, float*, void>)funcTable[614])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, float*, void>)funcTable[614])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[614])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[614])(location, count, (nint)value);
 			#endif
 		}
 
@@ -922,7 +922,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform4fv(int location, int count, float* value)
+		public void Uniform4fv(int location, uint count, float* value)
 		{
 			Uniform4fvNative(location, count, value);
 		}
@@ -931,7 +931,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform4fv(int location, int count, Span<float> value)
+		public void Uniform4fv(int location, uint count, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -943,7 +943,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform4fv(int location, int count, ref float value)
+		public void Uniform4fv(int location, uint count, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -971,12 +971,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform4ivNative(int location, int count, int* value)
+		internal void Uniform4ivNative(int location, uint count, int* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, int*, void>)funcTable[616])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, int*, void>)funcTable[616])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[616])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[616])(location, count, (nint)value);
 			#endif
 		}
 
@@ -984,7 +984,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform4iv(int location, int count, int* value)
+		public void Uniform4iv(int location, uint count, int* value)
 		{
 			Uniform4ivNative(location, count, value);
 		}
@@ -993,7 +993,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform4iv(int location, int count, Span<int> value)
+		public void Uniform4iv(int location, uint count, Span<int> value)
 		{
 			fixed (int* pvalue0 = value)
 			{
@@ -1005,7 +1005,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform4iv(int location, int count, ref int value)
+		public void Uniform4iv(int location, uint count, ref int value)
 		{
 			fixed (int* pvalue0 = &value)
 			{
@@ -1033,12 +1033,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void Uniform4uivNative(int location, int count, uint* value)
+		internal void Uniform4uivNative(int location, uint count, uint* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, uint*, void>)funcTable[618])(location, count, value);
+			((delegate* unmanaged[Cdecl]<int, uint, uint*, void>)funcTable[618])(location, count, value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[618])(location, count, (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, nint, void>)funcTable[618])(location, count, (nint)value);
 			#endif
 		}
 
@@ -1046,7 +1046,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform4uiv(int location, int count, uint* value)
+		public void Uniform4uiv(int location, uint count, uint* value)
 		{
 			Uniform4uivNative(location, count, value);
 		}
@@ -1055,7 +1055,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform4uiv(int location, int count, Span<uint> value)
+		public void Uniform4uiv(int location, uint count, Span<uint> value)
 		{
 			fixed (uint* pvalue0 = value)
 			{
@@ -1067,7 +1067,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void Uniform4uiv(int location, int count, ref uint value)
+		public void Uniform4uiv(int location, uint count, ref uint value)
 		{
 			fixed (uint* pvalue0 = &value)
 			{
@@ -1095,12 +1095,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix2dvNative(int location, int count, bool transpose, double* value)
+		internal void UniformMatrix2dvNative(int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, double*, void>)funcTable[620])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, double*, void>)funcTable[620])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[620])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[620])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1108,7 +1108,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix2dv(int location, int count, bool transpose, double* value)
+		public void UniformMatrix2dv(int location, uint count, bool transpose, double* value)
 		{
 			UniformMatrix2dvNative(location, count, transpose, value);
 		}
@@ -1117,7 +1117,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix2dv(int location, int count, bool transpose, Span<double> value)
+		public void UniformMatrix2dv(int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -1129,7 +1129,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix2dv(int location, int count, bool transpose, ref double value)
+		public void UniformMatrix2dv(int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -1138,12 +1138,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix2fvNative(int location, int count, bool transpose, float* value)
+		internal void UniformMatrix2fvNative(int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, float*, void>)funcTable[621])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, float*, void>)funcTable[621])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[621])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[621])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1151,7 +1151,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void UniformMatrix2fv(int location, int count, bool transpose, float* value)
+		public void UniformMatrix2fv(int location, uint count, bool transpose, float* value)
 		{
 			UniformMatrix2fvNative(location, count, transpose, value);
 		}
@@ -1160,7 +1160,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void UniformMatrix2fv(int location, int count, bool transpose, Span<float> value)
+		public void UniformMatrix2fv(int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1172,7 +1172,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void UniformMatrix2fv(int location, int count, bool transpose, ref float value)
+		public void UniformMatrix2fv(int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1181,12 +1181,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix2x3dvNative(int location, int count, bool transpose, double* value)
+		internal void UniformMatrix2x3dvNative(int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, double*, void>)funcTable[622])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, double*, void>)funcTable[622])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[622])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[622])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1194,7 +1194,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix2x3dv(int location, int count, bool transpose, double* value)
+		public void UniformMatrix2x3dv(int location, uint count, bool transpose, double* value)
 		{
 			UniformMatrix2x3dvNative(location, count, transpose, value);
 		}
@@ -1203,7 +1203,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix2x3dv(int location, int count, bool transpose, Span<double> value)
+		public void UniformMatrix2x3dv(int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -1215,7 +1215,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix2x3dv(int location, int count, bool transpose, ref double value)
+		public void UniformMatrix2x3dv(int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -1224,12 +1224,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix2x3fvNative(int location, int count, bool transpose, float* value)
+		internal void UniformMatrix2x3fvNative(int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, float*, void>)funcTable[623])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, float*, void>)funcTable[623])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[623])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[623])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1237,7 +1237,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void UniformMatrix2x3fv(int location, int count, bool transpose, float* value)
+		public void UniformMatrix2x3fv(int location, uint count, bool transpose, float* value)
 		{
 			UniformMatrix2x3fvNative(location, count, transpose, value);
 		}
@@ -1246,7 +1246,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void UniformMatrix2x3fv(int location, int count, bool transpose, Span<float> value)
+		public void UniformMatrix2x3fv(int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1258,7 +1258,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void UniformMatrix2x3fv(int location, int count, bool transpose, ref float value)
+		public void UniformMatrix2x3fv(int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1267,12 +1267,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix2x4dvNative(int location, int count, bool transpose, double* value)
+		internal void UniformMatrix2x4dvNative(int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, double*, void>)funcTable[624])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, double*, void>)funcTable[624])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[624])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[624])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1280,7 +1280,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix2x4dv(int location, int count, bool transpose, double* value)
+		public void UniformMatrix2x4dv(int location, uint count, bool transpose, double* value)
 		{
 			UniformMatrix2x4dvNative(location, count, transpose, value);
 		}
@@ -1289,7 +1289,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix2x4dv(int location, int count, bool transpose, Span<double> value)
+		public void UniformMatrix2x4dv(int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -1301,7 +1301,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix2x4dv(int location, int count, bool transpose, ref double value)
+		public void UniformMatrix2x4dv(int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -1310,12 +1310,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix2x4fvNative(int location, int count, bool transpose, float* value)
+		internal void UniformMatrix2x4fvNative(int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, float*, void>)funcTable[625])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, float*, void>)funcTable[625])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[625])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[625])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1323,7 +1323,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void UniformMatrix2x4fv(int location, int count, bool transpose, float* value)
+		public void UniformMatrix2x4fv(int location, uint count, bool transpose, float* value)
 		{
 			UniformMatrix2x4fvNative(location, count, transpose, value);
 		}
@@ -1332,7 +1332,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void UniformMatrix2x4fv(int location, int count, bool transpose, Span<float> value)
+		public void UniformMatrix2x4fv(int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1344,7 +1344,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void UniformMatrix2x4fv(int location, int count, bool transpose, ref float value)
+		public void UniformMatrix2x4fv(int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1353,12 +1353,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix3dvNative(int location, int count, bool transpose, double* value)
+		internal void UniformMatrix3dvNative(int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, double*, void>)funcTable[626])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, double*, void>)funcTable[626])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[626])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[626])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1366,7 +1366,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix3dv(int location, int count, bool transpose, double* value)
+		public void UniformMatrix3dv(int location, uint count, bool transpose, double* value)
 		{
 			UniformMatrix3dvNative(location, count, transpose, value);
 		}
@@ -1375,7 +1375,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix3dv(int location, int count, bool transpose, Span<double> value)
+		public void UniformMatrix3dv(int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -1387,7 +1387,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix3dv(int location, int count, bool transpose, ref double value)
+		public void UniformMatrix3dv(int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -1396,12 +1396,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix3fvNative(int location, int count, bool transpose, float* value)
+		internal void UniformMatrix3fvNative(int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, float*, void>)funcTable[627])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, float*, void>)funcTable[627])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[627])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[627])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1409,7 +1409,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void UniformMatrix3fv(int location, int count, bool transpose, float* value)
+		public void UniformMatrix3fv(int location, uint count, bool transpose, float* value)
 		{
 			UniformMatrix3fvNative(location, count, transpose, value);
 		}
@@ -1418,7 +1418,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void UniformMatrix3fv(int location, int count, bool transpose, Span<float> value)
+		public void UniformMatrix3fv(int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1430,7 +1430,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void UniformMatrix3fv(int location, int count, bool transpose, ref float value)
+		public void UniformMatrix3fv(int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1439,12 +1439,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix3x2dvNative(int location, int count, bool transpose, double* value)
+		internal void UniformMatrix3x2dvNative(int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, double*, void>)funcTable[628])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, double*, void>)funcTable[628])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[628])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[628])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1452,7 +1452,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix3x2dv(int location, int count, bool transpose, double* value)
+		public void UniformMatrix3x2dv(int location, uint count, bool transpose, double* value)
 		{
 			UniformMatrix3x2dvNative(location, count, transpose, value);
 		}
@@ -1461,7 +1461,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix3x2dv(int location, int count, bool transpose, Span<double> value)
+		public void UniformMatrix3x2dv(int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -1473,7 +1473,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix3x2dv(int location, int count, bool transpose, ref double value)
+		public void UniformMatrix3x2dv(int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -1482,12 +1482,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix3x2fvNative(int location, int count, bool transpose, float* value)
+		internal void UniformMatrix3x2fvNative(int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, float*, void>)funcTable[629])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, float*, void>)funcTable[629])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[629])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[629])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1495,7 +1495,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void UniformMatrix3x2fv(int location, int count, bool transpose, float* value)
+		public void UniformMatrix3x2fv(int location, uint count, bool transpose, float* value)
 		{
 			UniformMatrix3x2fvNative(location, count, transpose, value);
 		}
@@ -1504,7 +1504,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void UniformMatrix3x2fv(int location, int count, bool transpose, Span<float> value)
+		public void UniformMatrix3x2fv(int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1516,7 +1516,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void UniformMatrix3x2fv(int location, int count, bool transpose, ref float value)
+		public void UniformMatrix3x2fv(int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1525,12 +1525,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix3x4dvNative(int location, int count, bool transpose, double* value)
+		internal void UniformMatrix3x4dvNative(int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, double*, void>)funcTable[630])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, double*, void>)funcTable[630])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[630])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[630])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1538,7 +1538,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix3x4dv(int location, int count, bool transpose, double* value)
+		public void UniformMatrix3x4dv(int location, uint count, bool transpose, double* value)
 		{
 			UniformMatrix3x4dvNative(location, count, transpose, value);
 		}
@@ -1547,7 +1547,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix3x4dv(int location, int count, bool transpose, Span<double> value)
+		public void UniformMatrix3x4dv(int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -1559,7 +1559,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix3x4dv(int location, int count, bool transpose, ref double value)
+		public void UniformMatrix3x4dv(int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -1568,12 +1568,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix3x4fvNative(int location, int count, bool transpose, float* value)
+		internal void UniformMatrix3x4fvNative(int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, float*, void>)funcTable[631])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, float*, void>)funcTable[631])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[631])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[631])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1581,7 +1581,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void UniformMatrix3x4fv(int location, int count, bool transpose, float* value)
+		public void UniformMatrix3x4fv(int location, uint count, bool transpose, float* value)
 		{
 			UniformMatrix3x4fvNative(location, count, transpose, value);
 		}
@@ -1590,7 +1590,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void UniformMatrix3x4fv(int location, int count, bool transpose, Span<float> value)
+		public void UniformMatrix3x4fv(int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1602,7 +1602,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void UniformMatrix3x4fv(int location, int count, bool transpose, ref float value)
+		public void UniformMatrix3x4fv(int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1611,12 +1611,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix4dvNative(int location, int count, bool transpose, double* value)
+		internal void UniformMatrix4dvNative(int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, double*, void>)funcTable[632])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, double*, void>)funcTable[632])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[632])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[632])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1624,7 +1624,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix4dv(int location, int count, bool transpose, double* value)
+		public void UniformMatrix4dv(int location, uint count, bool transpose, double* value)
 		{
 			UniformMatrix4dvNative(location, count, transpose, value);
 		}
@@ -1633,7 +1633,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix4dv(int location, int count, bool transpose, Span<double> value)
+		public void UniformMatrix4dv(int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -1645,7 +1645,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix4dv(int location, int count, bool transpose, ref double value)
+		public void UniformMatrix4dv(int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -1654,12 +1654,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix4fvNative(int location, int count, bool transpose, float* value)
+		internal void UniformMatrix4fvNative(int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, float*, void>)funcTable[633])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, float*, void>)funcTable[633])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[633])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[633])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1667,7 +1667,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void UniformMatrix4fv(int location, int count, bool transpose, float* value)
+		public void UniformMatrix4fv(int location, uint count, bool transpose, float* value)
 		{
 			UniformMatrix4fvNative(location, count, transpose, value);
 		}
@@ -1676,7 +1676,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void UniformMatrix4fv(int location, int count, bool transpose, Span<float> value)
+		public void UniformMatrix4fv(int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1688,7 +1688,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void UniformMatrix4fv(int location, int count, bool transpose, ref float value)
+		public void UniformMatrix4fv(int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1697,12 +1697,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix4x2dvNative(int location, int count, bool transpose, double* value)
+		internal void UniformMatrix4x2dvNative(int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, double*, void>)funcTable[634])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, double*, void>)funcTable[634])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[634])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[634])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1710,7 +1710,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix4x2dv(int location, int count, bool transpose, double* value)
+		public void UniformMatrix4x2dv(int location, uint count, bool transpose, double* value)
 		{
 			UniformMatrix4x2dvNative(location, count, transpose, value);
 		}
@@ -1719,7 +1719,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix4x2dv(int location, int count, bool transpose, Span<double> value)
+		public void UniformMatrix4x2dv(int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -1731,7 +1731,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix4x2dv(int location, int count, bool transpose, ref double value)
+		public void UniformMatrix4x2dv(int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -1740,12 +1740,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix4x2fvNative(int location, int count, bool transpose, float* value)
+		internal void UniformMatrix4x2fvNative(int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, float*, void>)funcTable[635])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, float*, void>)funcTable[635])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[635])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[635])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1753,7 +1753,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void UniformMatrix4x2fv(int location, int count, bool transpose, float* value)
+		public void UniformMatrix4x2fv(int location, uint count, bool transpose, float* value)
 		{
 			UniformMatrix4x2fvNative(location, count, transpose, value);
 		}
@@ -1762,7 +1762,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void UniformMatrix4x2fv(int location, int count, bool transpose, Span<float> value)
+		public void UniformMatrix4x2fv(int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1774,7 +1774,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void UniformMatrix4x2fv(int location, int count, bool transpose, ref float value)
+		public void UniformMatrix4x2fv(int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1783,12 +1783,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix4x3dvNative(int location, int count, bool transpose, double* value)
+		internal void UniformMatrix4x3dvNative(int location, uint count, bool transpose, double* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, double*, void>)funcTable[636])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, double*, void>)funcTable[636])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[636])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[636])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1796,7 +1796,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix4x3dv(int location, int count, bool transpose, double* value)
+		public void UniformMatrix4x3dv(int location, uint count, bool transpose, double* value)
 		{
 			UniformMatrix4x3dvNative(location, count, transpose, value);
 		}
@@ -1805,7 +1805,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix4x3dv(int location, int count, bool transpose, Span<double> value)
+		public void UniformMatrix4x3dv(int location, uint count, bool transpose, Span<double> value)
 		{
 			fixed (double* pvalue0 = value)
 			{
@@ -1817,7 +1817,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_gpu_shader_fp64</remarks>
-		public void UniformMatrix4x3dv(int location, int count, bool transpose, ref double value)
+		public void UniformMatrix4x3dv(int location, uint count, bool transpose, ref double value)
 		{
 			fixed (double* pvalue0 = &value)
 			{
@@ -1826,12 +1826,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformMatrix4x3fvNative(int location, int count, bool transpose, float* value)
+		internal void UniformMatrix4x3fvNative(int location, uint count, bool transpose, float* value)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, byte, float*, void>)funcTable[637])(location, count, *((byte*)(&transpose)), value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, float*, void>)funcTable[637])(location, count, *((byte*)(&transpose)), value);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, byte, nint, void>)funcTable[637])(location, count, *((byte*)(&transpose)), (nint)value);
+			((delegate* unmanaged[Cdecl]<int, uint, byte, nint, void>)funcTable[637])(location, count, *((byte*)(&transpose)), (nint)value);
 			#endif
 		}
 
@@ -1839,7 +1839,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void UniformMatrix4x3fv(int location, int count, bool transpose, float* value)
+		public void UniformMatrix4x3fv(int location, uint count, bool transpose, float* value)
 		{
 			UniformMatrix4x3fvNative(location, count, transpose, value);
 		}
@@ -1848,7 +1848,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void UniformMatrix4x3fv(int location, int count, bool transpose, Span<float> value)
+		public void UniformMatrix4x3fv(int location, uint count, bool transpose, Span<float> value)
 		{
 			fixed (float* pvalue0 = value)
 			{
@@ -1860,7 +1860,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void UniformMatrix4x3fv(int location, int count, bool transpose, ref float value)
+		public void UniformMatrix4x3fv(int location, uint count, bool transpose, ref float value)
 		{
 			fixed (float* pvalue0 = &value)
 			{
@@ -1869,12 +1869,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void UniformSubroutinesuivNative(GLShaderType shadertype, int count, uint* indices)
+		internal void UniformSubroutinesuivNative(GLShaderType shadertype, uint count, uint* indices)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLShaderType, int, uint*, void>)funcTable[638])(shadertype, count, indices);
+			((delegate* unmanaged[Cdecl]<GLShaderType, uint, uint*, void>)funcTable[638])(shadertype, count, indices);
 			#else
-			((delegate* unmanaged[Cdecl]<GLShaderType, int, nint, void>)funcTable[638])(shadertype, count, (nint)indices);
+			((delegate* unmanaged[Cdecl]<GLShaderType, uint, nint, void>)funcTable[638])(shadertype, count, (nint)indices);
 			#endif
 		}
 
@@ -1882,7 +1882,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void UniformSubroutinesuiv(GLShaderType shadertype, int count, uint* indices)
+		public void UniformSubroutinesuiv(GLShaderType shadertype, uint count, uint* indices)
 		{
 			UniformSubroutinesuivNative(shadertype, count, indices);
 		}
@@ -1891,7 +1891,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void UniformSubroutinesuiv(GLShaderType shadertype, int count, Span<uint> indices)
+		public void UniformSubroutinesuiv(GLShaderType shadertype, uint count, Span<uint> indices)
 		{
 			fixed (uint* pindices0 = indices)
 			{
@@ -1903,7 +1903,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void UniformSubroutinesuiv(GLShaderType shadertype, int count, ref uint indices)
+		public void UniformSubroutinesuiv(GLShaderType shadertype, uint count, ref uint indices)
 		{
 			fixed (uint* pindices0 = &indices)
 			{
@@ -2142,12 +2142,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexArrayVertexBufferNative(uint vaobj, uint bindingindex, uint buffer, nint offset, int stride)
+		internal void VertexArrayVertexBufferNative(uint vaobj, uint bindingindex, uint buffer, nint offset, uint stride)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, int, void>)funcTable[651])(vaobj, bindingindex, buffer, offset, stride);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, uint, void>)funcTable[651])(vaobj, bindingindex, buffer, offset, stride);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, int, void>)funcTable[651])(vaobj, bindingindex, buffer, offset, stride);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, uint, void>)funcTable[651])(vaobj, bindingindex, buffer, offset, stride);
 			#endif
 		}
 
@@ -2155,18 +2155,18 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffer(uint vaobj, uint bindingindex, uint buffer, nint offset, int stride)
+		public void VertexArrayVertexBuffer(uint vaobj, uint bindingindex, uint buffer, nint offset, uint stride)
 		{
 			VertexArrayVertexBufferNative(vaobj, bindingindex, buffer, offset, stride);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexArrayVertexBuffersNative(uint vaobj, uint first, int count, uint* buffers, nint* offsets, int* strides)
+		internal void VertexArrayVertexBuffersNative(uint vaobj, uint first, uint count, uint* buffers, nint* offsets, uint* strides)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, int, uint*, nint*, int*, void>)funcTable[652])(vaobj, first, count, buffers, offsets, strides);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, uint*, nint*, uint*, void>)funcTable[652])(vaobj, first, count, buffers, offsets, strides);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, int, nint, nint, nint, void>)funcTable[652])(vaobj, first, count, (nint)buffers, (nint)offsets, (nint)strides);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, nint, nint, void>)funcTable[652])(vaobj, first, count, (nint)buffers, (nint)offsets, (nint)strides);
 			#endif
 		}
 
@@ -2174,7 +2174,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, uint* buffers, nint* offsets, int* strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, uint* buffers, nint* offsets, uint* strides)
 		{
 			VertexArrayVertexBuffersNative(vaobj, first, count, buffers, offsets, strides);
 		}
@@ -2183,7 +2183,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, Span<uint> buffers, nint* offsets, int* strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, Span<uint> buffers, nint* offsets, uint* strides)
 		{
 			fixed (uint* pbuffers0 = buffers)
 			{
@@ -2195,7 +2195,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, ref uint buffers, nint* offsets, int* strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, ref uint buffers, nint* offsets, uint* strides)
 		{
 			fixed (uint* pbuffers0 = &buffers)
 			{
@@ -2207,7 +2207,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, uint* buffers, Span<nint> offsets, int* strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, uint* buffers, Span<nint> offsets, uint* strides)
 		{
 			fixed (nint* poffsets0 = offsets)
 			{
@@ -2219,7 +2219,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, uint* buffers, ref nint offsets, int* strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, uint* buffers, ref nint offsets, uint* strides)
 		{
 			fixed (nint* poffsets0 = &offsets)
 			{
@@ -2231,7 +2231,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, Span<uint> buffers, Span<nint> offsets, int* strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, Span<uint> buffers, Span<nint> offsets, uint* strides)
 		{
 			fixed (uint* pbuffers0 = buffers)
 			{
@@ -2246,7 +2246,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, ref uint buffers, ref nint offsets, int* strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, ref uint buffers, ref nint offsets, uint* strides)
 		{
 			fixed (uint* pbuffers0 = &buffers)
 			{
@@ -2261,9 +2261,9 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, uint* buffers, nint* offsets, Span<int> strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, uint* buffers, nint* offsets, Span<uint> strides)
 		{
-			fixed (int* pstrides0 = strides)
+			fixed (uint* pstrides0 = strides)
 			{
 				VertexArrayVertexBuffersNative(vaobj, first, count, buffers, offsets, pstrides0);
 			}
@@ -2273,9 +2273,9 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, uint* buffers, nint* offsets, ref int strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, uint* buffers, nint* offsets, ref uint strides)
 		{
-			fixed (int* pstrides0 = &strides)
+			fixed (uint* pstrides0 = &strides)
 			{
 				VertexArrayVertexBuffersNative(vaobj, first, count, buffers, offsets, pstrides0);
 			}
@@ -2285,11 +2285,11 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, Span<uint> buffers, nint* offsets, Span<int> strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, Span<uint> buffers, nint* offsets, Span<uint> strides)
 		{
 			fixed (uint* pbuffers0 = buffers)
 			{
-				fixed (int* pstrides1 = strides)
+				fixed (uint* pstrides1 = strides)
 				{
 					VertexArrayVertexBuffersNative(vaobj, first, count, pbuffers0, offsets, pstrides1);
 				}
@@ -2300,11 +2300,11 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, ref uint buffers, nint* offsets, ref int strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, ref uint buffers, nint* offsets, ref uint strides)
 		{
 			fixed (uint* pbuffers0 = &buffers)
 			{
-				fixed (int* pstrides1 = &strides)
+				fixed (uint* pstrides1 = &strides)
 				{
 					VertexArrayVertexBuffersNative(vaobj, first, count, pbuffers0, offsets, pstrides1);
 				}
@@ -2315,11 +2315,11 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, uint* buffers, Span<nint> offsets, Span<int> strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, uint* buffers, Span<nint> offsets, Span<uint> strides)
 		{
 			fixed (nint* poffsets0 = offsets)
 			{
-				fixed (int* pstrides1 = strides)
+				fixed (uint* pstrides1 = strides)
 				{
 					VertexArrayVertexBuffersNative(vaobj, first, count, buffers, poffsets0, pstrides1);
 				}
@@ -2330,11 +2330,11 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, uint* buffers, ref nint offsets, ref int strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, uint* buffers, ref nint offsets, ref uint strides)
 		{
 			fixed (nint* poffsets0 = &offsets)
 			{
-				fixed (int* pstrides1 = &strides)
+				fixed (uint* pstrides1 = &strides)
 				{
 					VertexArrayVertexBuffersNative(vaobj, first, count, buffers, poffsets0, pstrides1);
 				}
@@ -2345,13 +2345,13 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, Span<uint> buffers, Span<nint> offsets, Span<int> strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, Span<uint> buffers, Span<nint> offsets, Span<uint> strides)
 		{
 			fixed (uint* pbuffers0 = buffers)
 			{
 				fixed (nint* poffsets1 = offsets)
 				{
-					fixed (int* pstrides2 = strides)
+					fixed (uint* pstrides2 = strides)
 					{
 						VertexArrayVertexBuffersNative(vaobj, first, count, pbuffers0, poffsets1, pstrides2);
 					}
@@ -2363,13 +2363,13 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void VertexArrayVertexBuffers(uint vaobj, uint first, int count, ref uint buffers, ref nint offsets, ref int strides)
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, ref uint buffers, ref nint offsets, ref uint strides)
 		{
 			fixed (uint* pbuffers0 = &buffers)
 			{
 				fixed (nint* poffsets1 = &offsets)
 				{
-					fixed (int* pstrides2 = &strides)
+					fixed (uint* pstrides2 = &strides)
 					{
 						VertexArrayVertexBuffersNative(vaobj, first, count, pbuffers0, poffsets1, pstrides2);
 					}
@@ -4448,12 +4448,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexAttribIPointerNative(uint index, int size, GLVertexAttribIType type, int stride, void* pointer)
+		internal void VertexAttribIPointerNative(uint index, int size, GLVertexAttribIType type, uint stride, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribIType, int, void*, void>)funcTable[713])(index, size, type, stride, pointer);
+			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribIType, uint, void*, void>)funcTable[713])(index, size, type, stride, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribIType, int, nint, void>)funcTable[713])(index, size, type, stride, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribIType, uint, nint, void>)funcTable[713])(index, size, type, stride, (nint)pointer);
 			#endif
 		}
 
@@ -4461,7 +4461,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void VertexAttribIPointer(uint index, int size, GLVertexAttribIType type, int stride, void* pointer)
+		public void VertexAttribIPointer(uint index, int size, GLVertexAttribIType type, uint stride, void* pointer)
 		{
 			VertexAttribIPointerNative(index, size, type, stride, pointer);
 		}
@@ -4470,7 +4470,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void VertexAttribIPointer(uint index, int size, GLVertexAttribIType type, int stride, nint pointer)
+		public void VertexAttribIPointer(uint index, int size, GLVertexAttribIType type, uint stride, nint pointer)
 		{
 			VertexAttribIPointerNative(index, size, type, stride, (void*)pointer);
 		}
@@ -4479,7 +4479,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void VertexAttribIPointer<TPointer>(uint index, int size, GLVertexAttribIType type, int stride, Span<TPointer> pointer) where TPointer : unmanaged
+		public void VertexAttribIPointer<TPointer>(uint index, int size, GLVertexAttribIType type, uint stride, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{
@@ -4755,12 +4755,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void VertexAttribLPointerNative(uint index, int size, GLVertexAttribLType type, int stride, void* pointer)
+		internal void VertexAttribLPointerNative(uint index, int size, GLVertexAttribLType type, uint stride, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribLType, int, void*, void>)funcTable[723])(index, size, type, stride, pointer);
+			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribLType, uint, void*, void>)funcTable[723])(index, size, type, stride, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribLType, int, nint, void>)funcTable[723])(index, size, type, stride, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<uint, int, GLVertexAttribLType, uint, nint, void>)funcTable[723])(index, size, type, stride, (nint)pointer);
 			#endif
 		}
 
@@ -4768,7 +4768,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_attrib_64bit</remarks>
-		public void VertexAttribLPointer(uint index, int size, GLVertexAttribLType type, int stride, void* pointer)
+		public void VertexAttribLPointer(uint index, int size, GLVertexAttribLType type, uint stride, void* pointer)
 		{
 			VertexAttribLPointerNative(index, size, type, stride, pointer);
 		}
@@ -4777,7 +4777,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_attrib_64bit</remarks>
-		public void VertexAttribLPointer(uint index, int size, GLVertexAttribLType type, int stride, nint pointer)
+		public void VertexAttribLPointer(uint index, int size, GLVertexAttribLType type, uint stride, nint pointer)
 		{
 			VertexAttribLPointerNative(index, size, type, stride, (void*)pointer);
 		}
@@ -4786,7 +4786,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_attrib_64bit</remarks>
-		public void VertexAttribLPointer<TPointer>(uint index, int size, GLVertexAttribLType type, int stride, Span<TPointer> pointer) where TPointer : unmanaged
+		public void VertexAttribLPointer<TPointer>(uint index, int size, GLVertexAttribLType type, uint stride, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{

@@ -55,12 +55,12 @@ namespace Hexa.NET.OpenGLES.OES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MatrixIndexPointerOESNative(int size, GLMatrixIndexPointerTypeARB type, int stride, void* pointer)
+		internal void MatrixIndexPointerOESNative(int size, GLMatrixIndexPointerTypeARB type, uint stride, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLMatrixIndexPointerTypeARB, int, void*, void>)funcTable[2])(size, type, stride, pointer);
+			((delegate* unmanaged[Cdecl]<int, GLMatrixIndexPointerTypeARB, uint, void*, void>)funcTable[2])(size, type, stride, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<int, GLMatrixIndexPointerTypeARB, int, nint, void>)funcTable[2])(size, type, stride, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<int, GLMatrixIndexPointerTypeARB, uint, nint, void>)funcTable[2])(size, type, stride, (nint)pointer);
 			#endif
 		}
 
@@ -68,7 +68,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_matrix_palette</remarks>
-		public void MatrixIndexPointerOES(int size, GLMatrixIndexPointerTypeARB type, int stride, void* pointer)
+		public void MatrixIndexPointerOES(int size, GLMatrixIndexPointerTypeARB type, uint stride, void* pointer)
 		{
 			MatrixIndexPointerOESNative(size, type, stride, pointer);
 		}
@@ -77,7 +77,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_matrix_palette</remarks>
-		public void MatrixIndexPointerOES(int size, GLMatrixIndexPointerTypeARB type, int stride, nint pointer)
+		public void MatrixIndexPointerOES(int size, GLMatrixIndexPointerTypeARB type, uint stride, nint pointer)
 		{
 			MatrixIndexPointerOESNative(size, type, stride, (void*)pointer);
 		}
@@ -86,7 +86,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_matrix_palette</remarks>
-		public void MatrixIndexPointerOES<TPointer>(int size, GLMatrixIndexPointerTypeARB type, int stride, Span<TPointer> pointer) where TPointer : unmanaged
+		public void MatrixIndexPointerOES<TPointer>(int size, GLMatrixIndexPointerTypeARB type, uint stride, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{
@@ -95,12 +95,12 @@ namespace Hexa.NET.OpenGLES.OES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void WeightPointerOESNative(int size, GLEnum type, int stride, void* pointer)
+		internal void WeightPointerOESNative(int size, GLEnum type, uint stride, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLEnum, int, void*, void>)funcTable[3])(size, type, stride, pointer);
+			((delegate* unmanaged[Cdecl]<int, GLEnum, uint, void*, void>)funcTable[3])(size, type, stride, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<int, GLEnum, int, nint, void>)funcTable[3])(size, type, stride, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<int, GLEnum, uint, nint, void>)funcTable[3])(size, type, stride, (nint)pointer);
 			#endif
 		}
 
@@ -108,7 +108,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_matrix_palette</remarks>
-		public void WeightPointerOES(int size, GLEnum type, int stride, void* pointer)
+		public void WeightPointerOES(int size, GLEnum type, uint stride, void* pointer)
 		{
 			WeightPointerOESNative(size, type, stride, pointer);
 		}
@@ -117,7 +117,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_matrix_palette</remarks>
-		public void WeightPointerOES(int size, GLEnum type, int stride, nint pointer)
+		public void WeightPointerOES(int size, GLEnum type, uint stride, nint pointer)
 		{
 			WeightPointerOESNative(size, type, stride, (void*)pointer);
 		}
@@ -126,7 +126,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_matrix_palette</remarks>
-		public void WeightPointerOES<TPointer>(int size, GLEnum type, int stride, Span<TPointer> pointer) where TPointer : unmanaged
+		public void WeightPointerOES<TPointer>(int size, GLEnum type, uint stride, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{

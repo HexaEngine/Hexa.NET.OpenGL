@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGLES.OES
 	public unsafe partial class GLOESPointSizeArray
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PointSizePointerOESNative(GLEnum type, int stride, void* pointer)
+		internal void PointSizePointerOESNative(GLEnum type, uint stride, void* pointer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLEnum, int, void*, void>)funcTable[0])(type, stride, pointer);
+			((delegate* unmanaged[Cdecl]<GLEnum, uint, void*, void>)funcTable[0])(type, stride, pointer);
 			#else
-			((delegate* unmanaged[Cdecl]<GLEnum, int, nint, void>)funcTable[0])(type, stride, (nint)pointer);
+			((delegate* unmanaged[Cdecl]<GLEnum, uint, nint, void>)funcTable[0])(type, stride, (nint)pointer);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_point_size_array</remarks>
-		public void PointSizePointerOES(GLEnum type, int stride, void* pointer)
+		public void PointSizePointerOES(GLEnum type, uint stride, void* pointer)
 		{
 			PointSizePointerOESNative(type, stride, pointer);
 		}
@@ -39,7 +39,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_point_size_array</remarks>
-		public void PointSizePointerOES(GLEnum type, int stride, nint pointer)
+		public void PointSizePointerOES(GLEnum type, uint stride, nint pointer)
 		{
 			PointSizePointerOESNative(type, stride, (void*)pointer);
 		}
@@ -48,7 +48,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_point_size_array</remarks>
-		public void PointSizePointerOES<TPointer>(GLEnum type, int stride, Span<TPointer> pointer) where TPointer : unmanaged
+		public void PointSizePointerOES<TPointer>(GLEnum type, uint stride, Span<TPointer> pointer) where TPointer : unmanaged
 		{
 			fixed (TPointer* ppointer0 = pointer)
 			{

@@ -17,6 +17,92 @@ namespace Hexa.NET.OpenGL
 	public unsafe partial class GL
 	{
 
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void EndConditionalRender()
+		{
+			EndConditionalRenderNative();
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void EndQueryNative(GLQueryTarget target)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<GLQueryTarget, void>)funcTable[155])(target);
+			#else
+			((delegate* unmanaged[Cdecl]<GLQueryTarget, void>)funcTable[155])(target);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
+		public void EndQuery(GLQueryTarget target)
+		{
+			EndQueryNative(target);
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void EndQueryIndexedNative(GLQueryTarget target, uint index)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<GLQueryTarget, uint, void>)funcTable[156])(target, index);
+			#else
+			((delegate* unmanaged[Cdecl]<GLQueryTarget, uint, void>)funcTable[156])(target, index);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback3</remarks>
+		public void EndQueryIndexed(GLQueryTarget target, uint index)
+		{
+			EndQueryIndexedNative(target, index);
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void EndTransformFeedbackNative()
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<void>)funcTable[157])();
+			#else
+			((delegate* unmanaged[Cdecl]<void>)funcTable[157])();
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void EndTransformFeedback()
+		{
+			EndTransformFeedbackNative();
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal GLSync FenceSyncNative(GLSyncCondition condition, GLSyncBehaviorFlags flags)
+		{
+			#if NET5_0_OR_GREATER
+			return ((delegate* unmanaged[Cdecl]<GLSyncCondition, GLSyncBehaviorFlags, GLSync>)funcTable[158])(condition, flags);
+			#else
+			return (GLSync)((delegate* unmanaged[Cdecl]<GLSyncCondition, GLSyncBehaviorFlags, GLSync>)funcTable[158])(condition, flags);
+			#endif
+		}
+
+		/// <summary>
+		/// Create a new sync object and insert it into the GL command stream
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 3.2 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_sync</remarks>
+		public GLSync FenceSync(GLSyncCondition condition, GLSyncBehaviorFlags flags)
+		{
+			GLSync ret = FenceSyncNative(condition, flags);
+			return ret;
+		}
+
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		internal void FinishNative()
 		{
@@ -268,6 +354,17 @@ namespace Hexa.NET.OpenGL
 		/// Generate buffer object names
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
+		public uint GenBuffer()
+		{
+			uint result;
+			GenBuffersNative(1, &result);
+			return result;
+		}
+
+		/// <summary>
+		/// Generate buffer object names
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
 		public void GenBuffers(uint n, Span<uint> buffers)
 		{
 			fixed (uint* pbuffers0 = buffers)
@@ -305,6 +402,17 @@ namespace Hexa.NET.OpenGL
 		public void GenFramebuffers(uint n, uint* framebuffers)
 		{
 			GenFramebuffersNative(n, framebuffers);
+		}
+
+		/// <summary>
+		/// Generate framebuffer object names
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
+		public uint GenFramebuffer()
+		{
+			uint result;
+			GenFramebuffersNative(1, &result);
+			return result;
 		}
 
 		/// <summary>
@@ -354,6 +462,17 @@ namespace Hexa.NET.OpenGL
 		/// Reserve program pipeline object names
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
+		public uint GenProgramPipeline()
+		{
+			uint result;
+			GenProgramPipelinesNative(1, &result);
+			return result;
+		}
+
+		/// <summary>
+		/// Reserve program pipeline object names
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
 		public void GenProgramPipelines(uint n, Span<uint> pipelines)
 		{
 			fixed (uint* ppipelines0 = pipelines)
@@ -391,6 +510,17 @@ namespace Hexa.NET.OpenGL
 		public void GenQueries(uint n, uint* ids)
 		{
 			GenQueriesNative(n, ids);
+		}
+
+		/// <summary>
+		/// Generate query object names
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
+		public uint GenQuerie()
+		{
+			uint result;
+			GenQueriesNative(1, &result);
+			return result;
 		}
 
 		/// <summary>
@@ -440,6 +570,17 @@ namespace Hexa.NET.OpenGL
 		/// Generate renderbuffer object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
+		public uint GenRenderbuffer()
+		{
+			uint result;
+			GenRenderbuffersNative(1, &result);
+			return result;
+		}
+
+		/// <summary>
+		/// Generate renderbuffer object names
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
 		public void GenRenderbuffers(uint n, Span<uint> renderbuffers)
 		{
 			fixed (uint* prenderbuffers0 = renderbuffers)
@@ -477,6 +618,17 @@ namespace Hexa.NET.OpenGL
 		public void GenSamplers(uint count, uint* samplers)
 		{
 			GenSamplersNative(count, samplers);
+		}
+
+		/// <summary>
+		/// Generate sampler object names
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_sampler_objects</remarks>
+		public uint GenSampler()
+		{
+			uint result;
+			GenSamplersNative(1, &result);
+			return result;
 		}
 
 		/// <summary>
@@ -526,6 +678,17 @@ namespace Hexa.NET.OpenGL
 		/// Generate texture names
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
+		public uint GenTexture()
+		{
+			uint result;
+			GenTexturesNative(1, &result);
+			return result;
+		}
+
+		/// <summary>
+		/// Generate texture names
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
 		public void GenTextures(uint n, Span<uint> textures)
 		{
 			fixed (uint* ptextures0 = textures)
@@ -569,6 +732,17 @@ namespace Hexa.NET.OpenGL
 		/// Reserve transform feedback object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
+		public uint GenTransformFeedback()
+		{
+			uint result;
+			GenTransformFeedbacksNative(1, &result);
+			return result;
+		}
+
+		/// <summary>
+		/// Reserve transform feedback object names
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
 		public void GenTransformFeedbacks(uint n, Span<uint> ids)
 		{
 			fixed (uint* pids0 = ids)
@@ -606,6 +780,17 @@ namespace Hexa.NET.OpenGL
 		public void GenVertexArrays(uint n, uint* arrays)
 		{
 			GenVertexArraysNative(n, arrays);
+		}
+
+		/// <summary>
+		/// Generate vertex array object names
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_array_object</remarks>
+		public uint GenVertexArray()
+		{
+			uint result;
+			GenVertexArraysNative(1, &result);
+			return result;
 		}
 
 		/// <summary>
@@ -4843,195 +5028,6 @@ namespace Hexa.NET.OpenGL
 					{
 						uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, severities, plengths1, pmessageLog2);
 						return ret;
-					}
-				}
-			}
-		}
-
-		/// <summary>
-		/// Retrieve messages from the debug message log
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref uint lengths, ref byte messageLog)
-		{
-			fixed (GLDebugType* ptypes0 = &types)
-			{
-				fixed (uint* plengths1 = &lengths)
-				{
-					fixed (byte* pmessageLog2 = &messageLog)
-					{
-						uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, severities, plengths1, pmessageLog2);
-						return ret;
-					}
-				}
-			}
-		}
-
-		/// <summary>
-		/// Retrieve messages from the debug message log
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<uint> lengths, Span<byte> messageLog)
-		{
-			fixed (GLDebugSource* psources0 = sources)
-			{
-				fixed (GLDebugType* ptypes1 = types)
-				{
-					fixed (uint* plengths2 = lengths)
-					{
-						fixed (byte* pmessageLog3 = messageLog)
-						{
-							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, severities, plengths2, pmessageLog3);
-							return ret;
-						}
-					}
-				}
-			}
-		}
-
-		/// <summary>
-		/// Retrieve messages from the debug message log
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref uint lengths, ref byte messageLog)
-		{
-			fixed (GLDebugSource* psources0 = &sources)
-			{
-				fixed (GLDebugType* ptypes1 = &types)
-				{
-					fixed (uint* plengths2 = &lengths)
-					{
-						fixed (byte* pmessageLog3 = &messageLog)
-						{
-							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, severities, plengths2, pmessageLog3);
-							return ret;
-						}
-					}
-				}
-			}
-		}
-
-		/// <summary>
-		/// Retrieve messages from the debug message log
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, Span<byte> messageLog)
-		{
-			fixed (uint* pids0 = ids)
-			{
-				fixed (uint* plengths1 = lengths)
-				{
-					fixed (byte* pmessageLog2 = messageLog)
-					{
-						uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, pids0, severities, plengths1, pmessageLog2);
-						return ret;
-					}
-				}
-			}
-		}
-
-		/// <summary>
-		/// Retrieve messages from the debug message log
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, ref byte messageLog)
-		{
-			fixed (uint* pids0 = &ids)
-			{
-				fixed (uint* plengths1 = &lengths)
-				{
-					fixed (byte* pmessageLog2 = &messageLog)
-					{
-						uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, pids0, severities, plengths1, pmessageLog2);
-						return ret;
-					}
-				}
-			}
-		}
-
-		/// <summary>
-		/// Retrieve messages from the debug message log
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, Span<byte> messageLog)
-		{
-			fixed (GLDebugSource* psources0 = sources)
-			{
-				fixed (uint* pids1 = ids)
-				{
-					fixed (uint* plengths2 = lengths)
-					{
-						fixed (byte* pmessageLog3 = messageLog)
-						{
-							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, severities, plengths2, pmessageLog3);
-							return ret;
-						}
-					}
-				}
-			}
-		}
-
-		/// <summary>
-		/// Retrieve messages from the debug message log
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, ref byte messageLog)
-		{
-			fixed (GLDebugSource* psources0 = &sources)
-			{
-				fixed (uint* pids1 = &ids)
-				{
-					fixed (uint* plengths2 = &lengths)
-					{
-						fixed (byte* pmessageLog3 = &messageLog)
-						{
-							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, severities, plengths2, pmessageLog3);
-							return ret;
-						}
-					}
-				}
-			}
-		}
-
-		/// <summary>
-		/// Retrieve messages from the debug message log
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, Span<byte> messageLog)
-		{
-			fixed (GLDebugType* ptypes0 = types)
-			{
-				fixed (uint* pids1 = ids)
-				{
-					fixed (uint* plengths2 = lengths)
-					{
-						fixed (byte* pmessageLog3 = messageLog)
-						{
-							uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, severities, plengths2, pmessageLog3);
-							return ret;
-						}
-					}
-				}
-			}
-		}
-
-		/// <summary>
-		/// Retrieve messages from the debug message log
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, ref byte messageLog)
-		{
-			fixed (GLDebugType* ptypes0 = &types)
-			{
-				fixed (uint* pids1 = &ids)
-				{
-					fixed (uint* plengths2 = &lengths)
-					{
-						fixed (byte* pmessageLog3 = &messageLog)
-						{
-							uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, severities, plengths2, pmessageLog3);
-							return ret;
-						}
 					}
 				}
 			}

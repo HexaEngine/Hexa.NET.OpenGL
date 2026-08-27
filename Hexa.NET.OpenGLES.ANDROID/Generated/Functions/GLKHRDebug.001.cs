@@ -21,7 +21,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -29,7 +29,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 				{
 					fixed (GLDebugSeverity* pseverities2 = &severities)
 					{
-						fixed (int* plengths3 = &lengths)
+						fixed (uint* plengths3 = &lengths)
 						{
 							fixed (byte* pmessageLog4 = &messageLog)
 							{
@@ -46,13 +46,13 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
 				fixed (GLDebugSeverity* pseverities1 = severities)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						fixed (byte* pmessageLog3 = messageLog)
 						{
@@ -68,13 +68,13 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
 				fixed (GLDebugSeverity* pseverities1 = &severities)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						fixed (byte* pmessageLog3 = &messageLog)
 						{
@@ -90,7 +90,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -98,7 +98,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 				{
 					fixed (GLDebugSeverity* pseverities2 = severities)
 					{
-						fixed (int* plengths3 = lengths)
+						fixed (uint* plengths3 = lengths)
 						{
 							fixed (byte* pmessageLog4 = messageLog)
 							{
@@ -115,7 +115,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -123,7 +123,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 				{
 					fixed (GLDebugSeverity* pseverities2 = &severities)
 					{
-						fixed (int* plengths3 = &lengths)
+						fixed (uint* plengths3 = &lengths)
 						{
 							fixed (byte* pmessageLog4 = &messageLog)
 							{
@@ -140,7 +140,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
@@ -148,7 +148,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 				{
 					fixed (GLDebugSeverity* pseverities2 = severities)
 					{
-						fixed (int* plengths3 = lengths)
+						fixed (uint* plengths3 = lengths)
 						{
 							fixed (byte* pmessageLog4 = messageLog)
 							{
@@ -165,7 +165,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
@@ -173,7 +173,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 				{
 					fixed (GLDebugSeverity* pseverities2 = &severities)
 					{
-						fixed (int* plengths3 = &lengths)
+						fixed (uint* plengths3 = &lengths)
 						{
 							fixed (byte* pmessageLog4 = &messageLog)
 							{
@@ -190,7 +190,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -200,7 +200,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 					{
 						fixed (GLDebugSeverity* pseverities3 = severities)
 						{
-							fixed (int* plengths4 = lengths)
+							fixed (uint* plengths4 = lengths)
 							{
 								fixed (byte* pmessageLog5 = messageLog)
 								{
@@ -218,7 +218,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -228,7 +228,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 					{
 						fixed (GLDebugSeverity* pseverities3 = &severities)
 						{
-							fixed (int* plengths4 = &lengths)
+							fixed (uint* plengths4 = &lengths)
 							{
 								fixed (byte* pmessageLog5 = &messageLog)
 								{
@@ -243,12 +243,12 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetObjectLabelNative(GLObjectIdentifier identifier, uint name, int bufSize, int* length, byte* label)
+		internal void GetObjectLabelNative(GLObjectIdentifier identifier, uint name, uint bufSize, uint* length, byte* label)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLObjectIdentifier, uint, int, int*, byte*, void>)funcTable[8])(identifier, name, bufSize, length, label);
+			((delegate* unmanaged[Cdecl]<GLObjectIdentifier, uint, uint, uint*, byte*, void>)funcTable[8])(identifier, name, bufSize, length, label);
 			#else
-			((delegate* unmanaged[Cdecl]<GLObjectIdentifier, uint, int, nint, nint, void>)funcTable[8])(identifier, name, bufSize, (nint)length, (nint)label);
+			((delegate* unmanaged[Cdecl]<GLObjectIdentifier, uint, uint, nint, nint, void>)funcTable[8])(identifier, name, bufSize, (nint)length, (nint)label);
 			#endif
 		}
 
@@ -256,7 +256,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Retrieve the label of a named object identified within a namespace
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, int bufSize, int* length, byte* label)
+		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, uint bufSize, uint* length, byte* label)
 		{
 			GetObjectLabelNative(identifier, name, bufSize, length, label);
 		}
@@ -265,9 +265,9 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Retrieve the label of a named object identified within a namespace
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, int bufSize, Span<int> length, byte* label)
+		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, uint bufSize, Span<uint> length, byte* label)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetObjectLabelNative(identifier, name, bufSize, plength0, label);
 			}
@@ -277,9 +277,9 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Retrieve the label of a named object identified within a namespace
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, int bufSize, ref int length, byte* label)
+		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, uint bufSize, ref uint length, byte* label)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetObjectLabelNative(identifier, name, bufSize, plength0, label);
 			}
@@ -289,7 +289,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Retrieve the label of a named object identified within a namespace
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, int bufSize, int* length, string label)
+		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, uint bufSize, uint* length, string label)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -319,7 +319,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Retrieve the label of a named object identified within a namespace
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, int bufSize, int* length, Span<byte> label)
+		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, uint bufSize, uint* length, Span<byte> label)
 		{
 			fixed (byte* plabel0 = label)
 			{
@@ -331,7 +331,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Retrieve the label of a named object identified within a namespace
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, int bufSize, int* length, ref byte label)
+		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, uint bufSize, uint* length, ref byte label)
 		{
 			fixed (byte* plabel0 = &label)
 			{
@@ -343,9 +343,9 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Retrieve the label of a named object identified within a namespace
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, int bufSize, Span<int> length, Span<byte> label)
+		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, uint bufSize, Span<uint> length, Span<byte> label)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* plabel1 = label)
 				{
@@ -358,9 +358,9 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Retrieve the label of a named object identified within a namespace
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, int bufSize, ref int length, ref byte label)
+		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, uint bufSize, ref uint length, ref byte label)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* plabel1 = &label)
 				{
@@ -370,12 +370,12 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetObjectLabelKHRNative(GLEnum identifier, uint name, int bufSize, int* length, byte* label)
+		internal void GetObjectLabelKHRNative(GLEnum identifier, uint name, uint bufSize, uint* length, byte* label)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLEnum, uint, int, int*, byte*, void>)funcTable[9])(identifier, name, bufSize, length, label);
+			((delegate* unmanaged[Cdecl]<GLEnum, uint, uint, uint*, byte*, void>)funcTable[9])(identifier, name, bufSize, length, label);
 			#else
-			((delegate* unmanaged[Cdecl]<GLEnum, uint, int, nint, nint, void>)funcTable[9])(identifier, name, bufSize, (nint)length, (nint)label);
+			((delegate* unmanaged[Cdecl]<GLEnum, uint, uint, nint, nint, void>)funcTable[9])(identifier, name, bufSize, (nint)length, (nint)label);
 			#endif
 		}
 
@@ -383,7 +383,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabelKHR(GLEnum identifier, uint name, int bufSize, int* length, byte* label)
+		public void GetObjectLabelKHR(GLEnum identifier, uint name, uint bufSize, uint* length, byte* label)
 		{
 			GetObjectLabelKHRNative(identifier, name, bufSize, length, label);
 		}
@@ -392,9 +392,9 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabelKHR(GLEnum identifier, uint name, int bufSize, Span<int> length, byte* label)
+		public void GetObjectLabelKHR(GLEnum identifier, uint name, uint bufSize, Span<uint> length, byte* label)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetObjectLabelKHRNative(identifier, name, bufSize, plength0, label);
 			}
@@ -404,9 +404,9 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabelKHR(GLEnum identifier, uint name, int bufSize, ref int length, byte* label)
+		public void GetObjectLabelKHR(GLEnum identifier, uint name, uint bufSize, ref uint length, byte* label)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetObjectLabelKHRNative(identifier, name, bufSize, plength0, label);
 			}
@@ -416,7 +416,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabelKHR(GLEnum identifier, uint name, int bufSize, int* length, string label)
+		public void GetObjectLabelKHR(GLEnum identifier, uint name, uint bufSize, uint* length, string label)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -446,7 +446,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabelKHR(GLEnum identifier, uint name, int bufSize, int* length, Span<byte> label)
+		public void GetObjectLabelKHR(GLEnum identifier, uint name, uint bufSize, uint* length, Span<byte> label)
 		{
 			fixed (byte* plabel0 = label)
 			{
@@ -458,7 +458,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabelKHR(GLEnum identifier, uint name, int bufSize, int* length, ref byte label)
+		public void GetObjectLabelKHR(GLEnum identifier, uint name, uint bufSize, uint* length, ref byte label)
 		{
 			fixed (byte* plabel0 = &label)
 			{
@@ -470,9 +470,9 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabelKHR(GLEnum identifier, uint name, int bufSize, Span<int> length, Span<byte> label)
+		public void GetObjectLabelKHR(GLEnum identifier, uint name, uint bufSize, Span<uint> length, Span<byte> label)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* plabel1 = label)
 				{
@@ -485,9 +485,9 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabelKHR(GLEnum identifier, uint name, int bufSize, ref int length, ref byte label)
+		public void GetObjectLabelKHR(GLEnum identifier, uint name, uint bufSize, ref uint length, ref byte label)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* plabel1 = &label)
 				{
@@ -497,12 +497,12 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetObjectPtrLabelNative(void* ptr, int bufSize, int* length, byte* label)
+		internal void GetObjectPtrLabelNative(void* ptr, uint bufSize, uint* length, byte* label)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<void*, int, int*, byte*, void>)funcTable[10])(ptr, bufSize, length, label);
+			((delegate* unmanaged[Cdecl]<void*, uint, uint*, byte*, void>)funcTable[10])(ptr, bufSize, length, label);
 			#else
-			((delegate* unmanaged[Cdecl]<nint, int, nint, nint, void>)funcTable[10])((nint)ptr, bufSize, (nint)length, (nint)label);
+			((delegate* unmanaged[Cdecl]<nint, uint, nint, nint, void>)funcTable[10])((nint)ptr, bufSize, (nint)length, (nint)label);
 			#endif
 		}
 
@@ -510,7 +510,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Retrieve the label of a sync object identified by a pointer
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel(void* ptr, int bufSize, int* length, byte* label)
+		public void GetObjectPtrLabel(void* ptr, uint bufSize, uint* length, byte* label)
 		{
 			GetObjectPtrLabelNative(ptr, bufSize, length, label);
 		}
@@ -519,7 +519,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Retrieve the label of a sync object identified by a pointer
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel(nint ptr, int bufSize, int* length, byte* label)
+		public void GetObjectPtrLabel(nint ptr, uint bufSize, uint* length, byte* label)
 		{
 			GetObjectPtrLabelNative((void*)ptr, bufSize, length, label);
 		}
@@ -528,7 +528,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Retrieve the label of a sync object identified by a pointer
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel<TPtr>(Span<TPtr> ptr, int bufSize, int* length, byte* label) where TPtr : unmanaged
+		public void GetObjectPtrLabel<TPtr>(Span<TPtr> ptr, uint bufSize, uint* length, byte* label) where TPtr : unmanaged
 		{
 			fixed (TPtr* pptr0 = ptr)
 			{
@@ -540,9 +540,9 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Retrieve the label of a sync object identified by a pointer
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel(void* ptr, int bufSize, Span<int> length, byte* label)
+		public void GetObjectPtrLabel(void* ptr, uint bufSize, Span<uint> length, byte* label)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetObjectPtrLabelNative(ptr, bufSize, plength0, label);
 			}
@@ -552,9 +552,9 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Retrieve the label of a sync object identified by a pointer
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel(void* ptr, int bufSize, ref int length, byte* label)
+		public void GetObjectPtrLabel(void* ptr, uint bufSize, ref uint length, byte* label)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetObjectPtrLabelNative(ptr, bufSize, plength0, label);
 			}
@@ -564,7 +564,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Retrieve the label of a sync object identified by a pointer
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel(void* ptr, int bufSize, int* length, string label)
+		public void GetObjectPtrLabel(void* ptr, uint bufSize, uint* length, string label)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -594,7 +594,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Retrieve the label of a sync object identified by a pointer
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel(void* ptr, int bufSize, int* length, Span<byte> label)
+		public void GetObjectPtrLabel(void* ptr, uint bufSize, uint* length, Span<byte> label)
 		{
 			fixed (byte* plabel0 = label)
 			{
@@ -606,7 +606,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Retrieve the label of a sync object identified by a pointer
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel(void* ptr, int bufSize, int* length, ref byte label)
+		public void GetObjectPtrLabel(void* ptr, uint bufSize, uint* length, ref byte label)
 		{
 			fixed (byte* plabel0 = &label)
 			{
@@ -618,9 +618,9 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Retrieve the label of a sync object identified by a pointer
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel(void* ptr, int bufSize, Span<int> length, Span<byte> label)
+		public void GetObjectPtrLabel(void* ptr, uint bufSize, Span<uint> length, Span<byte> label)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* plabel1 = label)
 				{
@@ -633,9 +633,9 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Retrieve the label of a sync object identified by a pointer
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel(void* ptr, int bufSize, ref int length, ref byte label)
+		public void GetObjectPtrLabel(void* ptr, uint bufSize, ref uint length, ref byte label)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* plabel1 = &label)
 				{
@@ -645,12 +645,12 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetObjectPtrLabelKHRNative(void* ptr, int bufSize, int* length, byte* label)
+		internal void GetObjectPtrLabelKHRNative(void* ptr, uint bufSize, uint* length, byte* label)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<void*, int, int*, byte*, void>)funcTable[11])(ptr, bufSize, length, label);
+			((delegate* unmanaged[Cdecl]<void*, uint, uint*, byte*, void>)funcTable[11])(ptr, bufSize, length, label);
 			#else
-			((delegate* unmanaged[Cdecl]<nint, int, nint, nint, void>)funcTable[11])((nint)ptr, bufSize, (nint)length, (nint)label);
+			((delegate* unmanaged[Cdecl]<nint, uint, nint, nint, void>)funcTable[11])((nint)ptr, bufSize, (nint)length, (nint)label);
 			#endif
 		}
 
@@ -658,7 +658,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabelKHR(void* ptr, int bufSize, int* length, byte* label)
+		public void GetObjectPtrLabelKHR(void* ptr, uint bufSize, uint* length, byte* label)
 		{
 			GetObjectPtrLabelKHRNative(ptr, bufSize, length, label);
 		}
@@ -667,7 +667,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabelKHR(nint ptr, int bufSize, int* length, byte* label)
+		public void GetObjectPtrLabelKHR(nint ptr, uint bufSize, uint* length, byte* label)
 		{
 			GetObjectPtrLabelKHRNative((void*)ptr, bufSize, length, label);
 		}
@@ -676,7 +676,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabelKHR<TPtr>(Span<TPtr> ptr, int bufSize, int* length, byte* label) where TPtr : unmanaged
+		public void GetObjectPtrLabelKHR<TPtr>(Span<TPtr> ptr, uint bufSize, uint* length, byte* label) where TPtr : unmanaged
 		{
 			fixed (TPtr* pptr0 = ptr)
 			{
@@ -688,9 +688,9 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabelKHR(void* ptr, int bufSize, Span<int> length, byte* label)
+		public void GetObjectPtrLabelKHR(void* ptr, uint bufSize, Span<uint> length, byte* label)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetObjectPtrLabelKHRNative(ptr, bufSize, plength0, label);
 			}
@@ -700,9 +700,9 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabelKHR(void* ptr, int bufSize, ref int length, byte* label)
+		public void GetObjectPtrLabelKHR(void* ptr, uint bufSize, ref uint length, byte* label)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetObjectPtrLabelKHRNative(ptr, bufSize, plength0, label);
 			}
@@ -712,7 +712,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabelKHR(void* ptr, int bufSize, int* length, string label)
+		public void GetObjectPtrLabelKHR(void* ptr, uint bufSize, uint* length, string label)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -742,7 +742,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabelKHR(void* ptr, int bufSize, int* length, Span<byte> label)
+		public void GetObjectPtrLabelKHR(void* ptr, uint bufSize, uint* length, Span<byte> label)
 		{
 			fixed (byte* plabel0 = label)
 			{
@@ -754,7 +754,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabelKHR(void* ptr, int bufSize, int* length, ref byte label)
+		public void GetObjectPtrLabelKHR(void* ptr, uint bufSize, uint* length, ref byte label)
 		{
 			fixed (byte* plabel0 = &label)
 			{
@@ -766,9 +766,9 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabelKHR(void* ptr, int bufSize, Span<int> length, Span<byte> label)
+		public void GetObjectPtrLabelKHR(void* ptr, uint bufSize, Span<uint> length, Span<byte> label)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* plabel1 = label)
 				{
@@ -781,9 +781,9 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabelKHR(void* ptr, int bufSize, ref int length, ref byte label)
+		public void GetObjectPtrLabelKHR(void* ptr, uint bufSize, ref uint length, ref byte label)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* plabel1 = &label)
 				{
@@ -831,12 +831,12 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ObjectLabelNative(GLObjectIdentifier identifier, uint name, int length, byte* label)
+		internal void ObjectLabelNative(GLObjectIdentifier identifier, uint name, uint length, byte* label)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLObjectIdentifier, uint, int, byte*, void>)funcTable[14])(identifier, name, length, label);
+			((delegate* unmanaged[Cdecl]<GLObjectIdentifier, uint, uint, byte*, void>)funcTable[14])(identifier, name, length, label);
 			#else
-			((delegate* unmanaged[Cdecl]<GLObjectIdentifier, uint, int, nint, void>)funcTable[14])(identifier, name, length, (nint)label);
+			((delegate* unmanaged[Cdecl]<GLObjectIdentifier, uint, uint, nint, void>)funcTable[14])(identifier, name, length, (nint)label);
 			#endif
 		}
 
@@ -844,7 +844,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Label a named object identified within a namespace
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectLabel(GLObjectIdentifier identifier, uint name, int length, byte* label)
+		public void ObjectLabel(GLObjectIdentifier identifier, uint name, uint length, byte* label)
 		{
 			ObjectLabelNative(identifier, name, length, label);
 		}
@@ -853,7 +853,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Label a named object identified within a namespace
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectLabel(GLObjectIdentifier identifier, uint name, int length, string label)
+		public void ObjectLabel(GLObjectIdentifier identifier, uint name, uint length, string label)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -883,7 +883,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Label a named object identified within a namespace
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectLabel(GLObjectIdentifier identifier, uint name, int length, Span<byte> label)
+		public void ObjectLabel(GLObjectIdentifier identifier, uint name, uint length, Span<byte> label)
 		{
 			fixed (byte* plabel0 = label)
 			{
@@ -895,7 +895,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Label a named object identified within a namespace
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectLabel(GLObjectIdentifier identifier, uint name, int length, ref byte label)
+		public void ObjectLabel(GLObjectIdentifier identifier, uint name, uint length, ref byte label)
 		{
 			fixed (byte* plabel0 = &label)
 			{
@@ -904,12 +904,12 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ObjectLabelKHRNative(GLObjectIdentifier identifier, uint name, int length, byte* label)
+		internal void ObjectLabelKHRNative(GLObjectIdentifier identifier, uint name, uint length, byte* label)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLObjectIdentifier, uint, int, byte*, void>)funcTable[15])(identifier, name, length, label);
+			((delegate* unmanaged[Cdecl]<GLObjectIdentifier, uint, uint, byte*, void>)funcTable[15])(identifier, name, length, label);
 			#else
-			((delegate* unmanaged[Cdecl]<GLObjectIdentifier, uint, int, nint, void>)funcTable[15])(identifier, name, length, (nint)label);
+			((delegate* unmanaged[Cdecl]<GLObjectIdentifier, uint, uint, nint, void>)funcTable[15])(identifier, name, length, (nint)label);
 			#endif
 		}
 
@@ -917,7 +917,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectLabelKHR(GLObjectIdentifier identifier, uint name, int length, byte* label)
+		public void ObjectLabelKHR(GLObjectIdentifier identifier, uint name, uint length, byte* label)
 		{
 			ObjectLabelKHRNative(identifier, name, length, label);
 		}
@@ -926,7 +926,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectLabelKHR(GLObjectIdentifier identifier, uint name, int length, string label)
+		public void ObjectLabelKHR(GLObjectIdentifier identifier, uint name, uint length, string label)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -956,7 +956,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectLabelKHR(GLObjectIdentifier identifier, uint name, int length, Span<byte> label)
+		public void ObjectLabelKHR(GLObjectIdentifier identifier, uint name, uint length, Span<byte> label)
 		{
 			fixed (byte* plabel0 = label)
 			{
@@ -968,7 +968,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectLabelKHR(GLObjectIdentifier identifier, uint name, int length, ref byte label)
+		public void ObjectLabelKHR(GLObjectIdentifier identifier, uint name, uint length, ref byte label)
 		{
 			fixed (byte* plabel0 = &label)
 			{
@@ -977,12 +977,12 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ObjectPtrLabelNative(void* ptr, int length, byte* label)
+		internal void ObjectPtrLabelNative(void* ptr, uint length, byte* label)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<void*, int, byte*, void>)funcTable[16])(ptr, length, label);
+			((delegate* unmanaged[Cdecl]<void*, uint, byte*, void>)funcTable[16])(ptr, length, label);
 			#else
-			((delegate* unmanaged[Cdecl]<nint, int, nint, void>)funcTable[16])((nint)ptr, length, (nint)label);
+			((delegate* unmanaged[Cdecl]<nint, uint, nint, void>)funcTable[16])((nint)ptr, length, (nint)label);
 			#endif
 		}
 
@@ -990,7 +990,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Label a sync object identified by a pointer
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabel(void* ptr, int length, byte* label)
+		public void ObjectPtrLabel(void* ptr, uint length, byte* label)
 		{
 			ObjectPtrLabelNative(ptr, length, label);
 		}
@@ -999,7 +999,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Label a sync object identified by a pointer
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabel(nint ptr, int length, byte* label)
+		public void ObjectPtrLabel(nint ptr, uint length, byte* label)
 		{
 			ObjectPtrLabelNative((void*)ptr, length, label);
 		}
@@ -1008,7 +1008,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Label a sync object identified by a pointer
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabel<TPtr>(Span<TPtr> ptr, int length, byte* label) where TPtr : unmanaged
+		public void ObjectPtrLabel<TPtr>(Span<TPtr> ptr, uint length, byte* label) where TPtr : unmanaged
 		{
 			fixed (TPtr* pptr0 = ptr)
 			{
@@ -1020,7 +1020,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Label a sync object identified by a pointer
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabel(void* ptr, int length, string label)
+		public void ObjectPtrLabel(void* ptr, uint length, string label)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -1050,7 +1050,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Label a sync object identified by a pointer
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabel(void* ptr, int length, Span<byte> label)
+		public void ObjectPtrLabel(void* ptr, uint length, Span<byte> label)
 		{
 			fixed (byte* plabel0 = label)
 			{
@@ -1062,7 +1062,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Label a sync object identified by a pointer
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabel(void* ptr, int length, ref byte label)
+		public void ObjectPtrLabel(void* ptr, uint length, ref byte label)
 		{
 			fixed (byte* plabel0 = &label)
 			{
@@ -1071,12 +1071,12 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ObjectPtrLabelKHRNative(void* ptr, int length, byte* label)
+		internal void ObjectPtrLabelKHRNative(void* ptr, uint length, byte* label)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<void*, int, byte*, void>)funcTable[17])(ptr, length, label);
+			((delegate* unmanaged[Cdecl]<void*, uint, byte*, void>)funcTable[17])(ptr, length, label);
 			#else
-			((delegate* unmanaged[Cdecl]<nint, int, nint, void>)funcTable[17])((nint)ptr, length, (nint)label);
+			((delegate* unmanaged[Cdecl]<nint, uint, nint, void>)funcTable[17])((nint)ptr, length, (nint)label);
 			#endif
 		}
 
@@ -1084,7 +1084,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabelKHR(void* ptr, int length, byte* label)
+		public void ObjectPtrLabelKHR(void* ptr, uint length, byte* label)
 		{
 			ObjectPtrLabelKHRNative(ptr, length, label);
 		}
@@ -1093,7 +1093,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabelKHR(nint ptr, int length, byte* label)
+		public void ObjectPtrLabelKHR(nint ptr, uint length, byte* label)
 		{
 			ObjectPtrLabelKHRNative((void*)ptr, length, label);
 		}
@@ -1102,7 +1102,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabelKHR<TPtr>(Span<TPtr> ptr, int length, byte* label) where TPtr : unmanaged
+		public void ObjectPtrLabelKHR<TPtr>(Span<TPtr> ptr, uint length, byte* label) where TPtr : unmanaged
 		{
 			fixed (TPtr* pptr0 = ptr)
 			{
@@ -1114,7 +1114,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabelKHR(void* ptr, int length, string label)
+		public void ObjectPtrLabelKHR(void* ptr, uint length, string label)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -1144,7 +1144,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabelKHR(void* ptr, int length, Span<byte> label)
+		public void ObjectPtrLabelKHR(void* ptr, uint length, Span<byte> label)
 		{
 			fixed (byte* plabel0 = label)
 			{
@@ -1156,7 +1156,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabelKHR(void* ptr, int length, ref byte label)
+		public void ObjectPtrLabelKHR(void* ptr, uint length, ref byte label)
 		{
 			fixed (byte* plabel0 = &label)
 			{
@@ -1203,12 +1203,12 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PushDebugGroupNative(GLDebugSource source, uint id, int length, byte* message)
+		internal void PushDebugGroupNative(GLDebugSource source, uint id, uint length, byte* message)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLDebugSource, uint, int, byte*, void>)funcTable[20])(source, id, length, message);
+			((delegate* unmanaged[Cdecl]<GLDebugSource, uint, uint, byte*, void>)funcTable[20])(source, id, length, message);
 			#else
-			((delegate* unmanaged[Cdecl]<GLDebugSource, uint, int, nint, void>)funcTable[20])(source, id, length, (nint)message);
+			((delegate* unmanaged[Cdecl]<GLDebugSource, uint, uint, nint, void>)funcTable[20])(source, id, length, (nint)message);
 			#endif
 		}
 
@@ -1216,7 +1216,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Push a named debug group into the command stream
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void PushDebugGroup(GLDebugSource source, uint id, int length, byte* message)
+		public void PushDebugGroup(GLDebugSource source, uint id, uint length, byte* message)
 		{
 			PushDebugGroupNative(source, id, length, message);
 		}
@@ -1225,7 +1225,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Push a named debug group into the command stream
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void PushDebugGroup(GLDebugSource source, uint id, int length, string message)
+		public void PushDebugGroup(GLDebugSource source, uint id, uint length, string message)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -1255,7 +1255,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Push a named debug group into the command stream
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void PushDebugGroup(GLDebugSource source, uint id, int length, Span<byte> message)
+		public void PushDebugGroup(GLDebugSource source, uint id, uint length, Span<byte> message)
 		{
 			fixed (byte* pmessage0 = message)
 			{
@@ -1267,7 +1267,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// Push a named debug group into the command stream
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void PushDebugGroup(GLDebugSource source, uint id, int length, ref byte message)
+		public void PushDebugGroup(GLDebugSource source, uint id, uint length, ref byte message)
 		{
 			fixed (byte* pmessage0 = &message)
 			{
@@ -1276,12 +1276,12 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PushDebugGroupKHRNative(GLDebugSource source, uint id, int length, byte* message)
+		internal void PushDebugGroupKHRNative(GLDebugSource source, uint id, uint length, byte* message)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLDebugSource, uint, int, byte*, void>)funcTable[21])(source, id, length, message);
+			((delegate* unmanaged[Cdecl]<GLDebugSource, uint, uint, byte*, void>)funcTable[21])(source, id, length, message);
 			#else
-			((delegate* unmanaged[Cdecl]<GLDebugSource, uint, int, nint, void>)funcTable[21])(source, id, length, (nint)message);
+			((delegate* unmanaged[Cdecl]<GLDebugSource, uint, uint, nint, void>)funcTable[21])(source, id, length, (nint)message);
 			#endif
 		}
 
@@ -1289,7 +1289,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void PushDebugGroupKHR(GLDebugSource source, uint id, int length, byte* message)
+		public void PushDebugGroupKHR(GLDebugSource source, uint id, uint length, byte* message)
 		{
 			PushDebugGroupKHRNative(source, id, length, message);
 		}
@@ -1298,7 +1298,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void PushDebugGroupKHR(GLDebugSource source, uint id, int length, string message)
+		public void PushDebugGroupKHR(GLDebugSource source, uint id, uint length, string message)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -1328,7 +1328,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void PushDebugGroupKHR(GLDebugSource source, uint id, int length, Span<byte> message)
+		public void PushDebugGroupKHR(GLDebugSource source, uint id, uint length, Span<byte> message)
 		{
 			fixed (byte* pmessage0 = message)
 			{
@@ -1340,7 +1340,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void PushDebugGroupKHR(GLDebugSource source, uint id, int length, ref byte message)
+		public void PushDebugGroupKHR(GLDebugSource source, uint id, uint length, ref byte message)
 		{
 			fixed (byte* pmessage0 = &message)
 			{

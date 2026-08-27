@@ -36,12 +36,12 @@ namespace Hexa.NET.OpenGLES.AMD
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeletePerfMonitorsAMDNative(int n, uint* monitors)
+		internal void DeletePerfMonitorsAMDNative(uint n, uint* monitors)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[1])(n, monitors);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[1])(n, monitors);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[1])(n, (nint)monitors);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[1])(n, (nint)monitors);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void DeletePerfMonitorsAMD(int n, uint* monitors)
+		public void DeletePerfMonitorsAMD(uint n, uint* monitors)
 		{
 			DeletePerfMonitorsAMDNative(n, monitors);
 		}
@@ -67,7 +67,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void DeletePerfMonitorsAMD(int n, Span<uint> monitors)
+		public void DeletePerfMonitorsAMD(uint n, Span<uint> monitors)
 		{
 			fixed (uint* pmonitors0 = monitors)
 			{
@@ -79,7 +79,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void DeletePerfMonitorsAMD(int n, ref uint monitors)
+		public void DeletePerfMonitorsAMD(uint n, ref uint monitors)
 		{
 			fixed (uint* pmonitors0 = &monitors)
 			{
@@ -107,12 +107,12 @@ namespace Hexa.NET.OpenGLES.AMD
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenPerfMonitorsAMDNative(int n, uint* monitors)
+		internal void GenPerfMonitorsAMDNative(uint n, uint* monitors)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[3])(n, monitors);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[3])(n, monitors);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[3])(n, (nint)monitors);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[3])(n, (nint)monitors);
 			#endif
 		}
 
@@ -120,7 +120,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GenPerfMonitorsAMD(int n, uint* monitors)
+		public void GenPerfMonitorsAMD(uint n, uint* monitors)
 		{
 			GenPerfMonitorsAMDNative(n, monitors);
 		}
@@ -140,7 +140,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GenPerfMonitorsAMD(int n, Span<uint> monitors)
+		public void GenPerfMonitorsAMD(uint n, Span<uint> monitors)
 		{
 			fixed (uint* pmonitors0 = monitors)
 			{
@@ -152,7 +152,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GenPerfMonitorsAMD(int n, ref uint monitors)
+		public void GenPerfMonitorsAMD(uint n, ref uint monitors)
 		{
 			fixed (uint* pmonitors0 = &monitors)
 			{
@@ -161,12 +161,12 @@ namespace Hexa.NET.OpenGLES.AMD
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetPerfMonitorCounterDataAMDNative(uint monitor, GLEnum pname, int dataSize, uint* data, int* bytesWritten)
+		internal void GetPerfMonitorCounterDataAMDNative(uint monitor, GLEnum pname, uint dataSize, uint* data, int* bytesWritten)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLEnum, int, uint*, int*, void>)funcTable[4])(monitor, pname, dataSize, data, bytesWritten);
+			((delegate* unmanaged[Cdecl]<uint, GLEnum, uint, uint*, int*, void>)funcTable[4])(monitor, pname, dataSize, data, bytesWritten);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLEnum, int, nint, nint, void>)funcTable[4])(monitor, pname, dataSize, (nint)data, (nint)bytesWritten);
+			((delegate* unmanaged[Cdecl]<uint, GLEnum, uint, nint, nint, void>)funcTable[4])(monitor, pname, dataSize, (nint)data, (nint)bytesWritten);
 			#endif
 		}
 
@@ -174,7 +174,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCounterDataAMD(uint monitor, GLEnum pname, int dataSize, uint* data, int* bytesWritten)
+		public void GetPerfMonitorCounterDataAMD(uint monitor, GLEnum pname, uint dataSize, uint* data, int* bytesWritten)
 		{
 			GetPerfMonitorCounterDataAMDNative(monitor, pname, dataSize, data, bytesWritten);
 		}
@@ -183,7 +183,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCounterDataAMD(uint monitor, GLEnum pname, int dataSize, Span<uint> data, int* bytesWritten)
+		public void GetPerfMonitorCounterDataAMD(uint monitor, GLEnum pname, uint dataSize, Span<uint> data, int* bytesWritten)
 		{
 			fixed (uint* pdata0 = data)
 			{
@@ -195,7 +195,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCounterDataAMD(uint monitor, GLEnum pname, int dataSize, ref uint data, int* bytesWritten)
+		public void GetPerfMonitorCounterDataAMD(uint monitor, GLEnum pname, uint dataSize, ref uint data, int* bytesWritten)
 		{
 			fixed (uint* pdata0 = &data)
 			{
@@ -207,7 +207,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCounterDataAMD(uint monitor, GLEnum pname, int dataSize, uint* data, Span<int> bytesWritten)
+		public void GetPerfMonitorCounterDataAMD(uint monitor, GLEnum pname, uint dataSize, uint* data, Span<int> bytesWritten)
 		{
 			fixed (int* pbytesWritten0 = bytesWritten)
 			{
@@ -219,7 +219,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCounterDataAMD(uint monitor, GLEnum pname, int dataSize, uint* data, ref int bytesWritten)
+		public void GetPerfMonitorCounterDataAMD(uint monitor, GLEnum pname, uint dataSize, uint* data, ref int bytesWritten)
 		{
 			fixed (int* pbytesWritten0 = &bytesWritten)
 			{
@@ -231,7 +231,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCounterDataAMD(uint monitor, GLEnum pname, int dataSize, Span<uint> data, Span<int> bytesWritten)
+		public void GetPerfMonitorCounterDataAMD(uint monitor, GLEnum pname, uint dataSize, Span<uint> data, Span<int> bytesWritten)
 		{
 			fixed (uint* pdata0 = data)
 			{
@@ -246,7 +246,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCounterDataAMD(uint monitor, GLEnum pname, int dataSize, ref uint data, ref int bytesWritten)
+		public void GetPerfMonitorCounterDataAMD(uint monitor, GLEnum pname, uint dataSize, ref uint data, ref int bytesWritten)
 		{
 			fixed (uint* pdata0 = &data)
 			{
@@ -298,12 +298,12 @@ namespace Hexa.NET.OpenGLES.AMD
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetPerfMonitorCounterStringAMDNative(uint group, uint counter, int bufSize, int* length, byte* counterString)
+		internal void GetPerfMonitorCounterStringAMDNative(uint group, uint counter, uint bufSize, uint* length, byte* counterString)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, int, int*, byte*, void>)funcTable[6])(group, counter, bufSize, length, counterString);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, uint*, byte*, void>)funcTable[6])(group, counter, bufSize, length, counterString);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, int, nint, nint, void>)funcTable[6])(group, counter, bufSize, (nint)length, (nint)counterString);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, nint, void>)funcTable[6])(group, counter, bufSize, (nint)length, (nint)counterString);
 			#endif
 		}
 
@@ -311,7 +311,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCounterStringAMD(uint group, uint counter, int bufSize, int* length, byte* counterString)
+		public void GetPerfMonitorCounterStringAMD(uint group, uint counter, uint bufSize, uint* length, byte* counterString)
 		{
 			GetPerfMonitorCounterStringAMDNative(group, counter, bufSize, length, counterString);
 		}
@@ -320,9 +320,9 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCounterStringAMD(uint group, uint counter, int bufSize, Span<int> length, byte* counterString)
+		public void GetPerfMonitorCounterStringAMD(uint group, uint counter, uint bufSize, Span<uint> length, byte* counterString)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetPerfMonitorCounterStringAMDNative(group, counter, bufSize, plength0, counterString);
 			}
@@ -332,9 +332,9 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCounterStringAMD(uint group, uint counter, int bufSize, ref int length, byte* counterString)
+		public void GetPerfMonitorCounterStringAMD(uint group, uint counter, uint bufSize, ref uint length, byte* counterString)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetPerfMonitorCounterStringAMDNative(group, counter, bufSize, plength0, counterString);
 			}
@@ -344,7 +344,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCounterStringAMD(uint group, uint counter, int bufSize, int* length, string counterString)
+		public void GetPerfMonitorCounterStringAMD(uint group, uint counter, uint bufSize, uint* length, string counterString)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -374,7 +374,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCounterStringAMD(uint group, uint counter, int bufSize, int* length, Span<byte> counterString)
+		public void GetPerfMonitorCounterStringAMD(uint group, uint counter, uint bufSize, uint* length, Span<byte> counterString)
 		{
 			fixed (byte* pcounterString0 = counterString)
 			{
@@ -386,7 +386,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCounterStringAMD(uint group, uint counter, int bufSize, int* length, ref byte counterString)
+		public void GetPerfMonitorCounterStringAMD(uint group, uint counter, uint bufSize, uint* length, ref byte counterString)
 		{
 			fixed (byte* pcounterString0 = &counterString)
 			{
@@ -398,9 +398,9 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCounterStringAMD(uint group, uint counter, int bufSize, Span<int> length, Span<byte> counterString)
+		public void GetPerfMonitorCounterStringAMD(uint group, uint counter, uint bufSize, Span<uint> length, Span<byte> counterString)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* pcounterString1 = counterString)
 				{
@@ -413,9 +413,9 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCounterStringAMD(uint group, uint counter, int bufSize, ref int length, ref byte counterString)
+		public void GetPerfMonitorCounterStringAMD(uint group, uint counter, uint bufSize, ref uint length, ref byte counterString)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* pcounterString1 = &counterString)
 				{
@@ -425,12 +425,12 @@ namespace Hexa.NET.OpenGLES.AMD
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetPerfMonitorCountersAMDNative(uint group, int* numCounters, int* maxActiveCounters, int counterSize, uint* counters)
+		internal void GetPerfMonitorCountersAMDNative(uint group, int* numCounters, int* maxActiveCounters, uint counterSize, uint* counters)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int*, int*, int, uint*, void>)funcTable[7])(group, numCounters, maxActiveCounters, counterSize, counters);
+			((delegate* unmanaged[Cdecl]<uint, int*, int*, uint, uint*, void>)funcTable[7])(group, numCounters, maxActiveCounters, counterSize, counters);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, int, nint, void>)funcTable[7])(group, (nint)numCounters, (nint)maxActiveCounters, counterSize, (nint)counters);
+			((delegate* unmanaged[Cdecl]<uint, nint, nint, uint, nint, void>)funcTable[7])(group, (nint)numCounters, (nint)maxActiveCounters, counterSize, (nint)counters);
 			#endif
 		}
 
@@ -438,7 +438,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCountersAMD(uint group, int* numCounters, int* maxActiveCounters, int counterSize, uint* counters)
+		public void GetPerfMonitorCountersAMD(uint group, int* numCounters, int* maxActiveCounters, uint counterSize, uint* counters)
 		{
 			GetPerfMonitorCountersAMDNative(group, numCounters, maxActiveCounters, counterSize, counters);
 		}
@@ -447,7 +447,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCountersAMD(uint group, Span<int> numCounters, int* maxActiveCounters, int counterSize, uint* counters)
+		public void GetPerfMonitorCountersAMD(uint group, Span<int> numCounters, int* maxActiveCounters, uint counterSize, uint* counters)
 		{
 			fixed (int* pnumCounters0 = numCounters)
 			{
@@ -459,7 +459,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCountersAMD(uint group, ref int numCounters, int* maxActiveCounters, int counterSize, uint* counters)
+		public void GetPerfMonitorCountersAMD(uint group, ref int numCounters, int* maxActiveCounters, uint counterSize, uint* counters)
 		{
 			fixed (int* pnumCounters0 = &numCounters)
 			{
@@ -471,7 +471,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCountersAMD(uint group, int* numCounters, Span<int> maxActiveCounters, int counterSize, uint* counters)
+		public void GetPerfMonitorCountersAMD(uint group, int* numCounters, Span<int> maxActiveCounters, uint counterSize, uint* counters)
 		{
 			fixed (int* pmaxActiveCounters0 = maxActiveCounters)
 			{
@@ -483,7 +483,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCountersAMD(uint group, int* numCounters, ref int maxActiveCounters, int counterSize, uint* counters)
+		public void GetPerfMonitorCountersAMD(uint group, int* numCounters, ref int maxActiveCounters, uint counterSize, uint* counters)
 		{
 			fixed (int* pmaxActiveCounters0 = &maxActiveCounters)
 			{
@@ -495,7 +495,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCountersAMD(uint group, Span<int> numCounters, Span<int> maxActiveCounters, int counterSize, uint* counters)
+		public void GetPerfMonitorCountersAMD(uint group, Span<int> numCounters, Span<int> maxActiveCounters, uint counterSize, uint* counters)
 		{
 			fixed (int* pnumCounters0 = numCounters)
 			{
@@ -510,7 +510,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCountersAMD(uint group, ref int numCounters, ref int maxActiveCounters, int counterSize, uint* counters)
+		public void GetPerfMonitorCountersAMD(uint group, ref int numCounters, ref int maxActiveCounters, uint counterSize, uint* counters)
 		{
 			fixed (int* pnumCounters0 = &numCounters)
 			{
@@ -525,7 +525,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCountersAMD(uint group, int* numCounters, int* maxActiveCounters, int counterSize, Span<uint> counters)
+		public void GetPerfMonitorCountersAMD(uint group, int* numCounters, int* maxActiveCounters, uint counterSize, Span<uint> counters)
 		{
 			fixed (uint* pcounters0 = counters)
 			{
@@ -537,7 +537,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCountersAMD(uint group, int* numCounters, int* maxActiveCounters, int counterSize, ref uint counters)
+		public void GetPerfMonitorCountersAMD(uint group, int* numCounters, int* maxActiveCounters, uint counterSize, ref uint counters)
 		{
 			fixed (uint* pcounters0 = &counters)
 			{
@@ -549,7 +549,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCountersAMD(uint group, Span<int> numCounters, int* maxActiveCounters, int counterSize, Span<uint> counters)
+		public void GetPerfMonitorCountersAMD(uint group, Span<int> numCounters, int* maxActiveCounters, uint counterSize, Span<uint> counters)
 		{
 			fixed (int* pnumCounters0 = numCounters)
 			{
@@ -564,7 +564,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCountersAMD(uint group, ref int numCounters, int* maxActiveCounters, int counterSize, ref uint counters)
+		public void GetPerfMonitorCountersAMD(uint group, ref int numCounters, int* maxActiveCounters, uint counterSize, ref uint counters)
 		{
 			fixed (int* pnumCounters0 = &numCounters)
 			{
@@ -579,7 +579,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCountersAMD(uint group, int* numCounters, Span<int> maxActiveCounters, int counterSize, Span<uint> counters)
+		public void GetPerfMonitorCountersAMD(uint group, int* numCounters, Span<int> maxActiveCounters, uint counterSize, Span<uint> counters)
 		{
 			fixed (int* pmaxActiveCounters0 = maxActiveCounters)
 			{
@@ -594,7 +594,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCountersAMD(uint group, int* numCounters, ref int maxActiveCounters, int counterSize, ref uint counters)
+		public void GetPerfMonitorCountersAMD(uint group, int* numCounters, ref int maxActiveCounters, uint counterSize, ref uint counters)
 		{
 			fixed (int* pmaxActiveCounters0 = &maxActiveCounters)
 			{
@@ -609,7 +609,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCountersAMD(uint group, Span<int> numCounters, Span<int> maxActiveCounters, int counterSize, Span<uint> counters)
+		public void GetPerfMonitorCountersAMD(uint group, Span<int> numCounters, Span<int> maxActiveCounters, uint counterSize, Span<uint> counters)
 		{
 			fixed (int* pnumCounters0 = numCounters)
 			{
@@ -627,7 +627,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorCountersAMD(uint group, ref int numCounters, ref int maxActiveCounters, int counterSize, ref uint counters)
+		public void GetPerfMonitorCountersAMD(uint group, ref int numCounters, ref int maxActiveCounters, uint counterSize, ref uint counters)
 		{
 			fixed (int* pnumCounters0 = &numCounters)
 			{
@@ -642,12 +642,12 @@ namespace Hexa.NET.OpenGLES.AMD
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetPerfMonitorGroupStringAMDNative(uint group, int bufSize, int* length, byte* groupString)
+		internal void GetPerfMonitorGroupStringAMDNative(uint group, uint bufSize, uint* length, byte* groupString)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int*, byte*, void>)funcTable[8])(group, bufSize, length, groupString);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint*, byte*, void>)funcTable[8])(group, bufSize, length, groupString);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, nint, void>)funcTable[8])(group, bufSize, (nint)length, (nint)groupString);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, void>)funcTable[8])(group, bufSize, (nint)length, (nint)groupString);
 			#endif
 		}
 
@@ -655,7 +655,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorGroupStringAMD(uint group, int bufSize, int* length, byte* groupString)
+		public void GetPerfMonitorGroupStringAMD(uint group, uint bufSize, uint* length, byte* groupString)
 		{
 			GetPerfMonitorGroupStringAMDNative(group, bufSize, length, groupString);
 		}
@@ -664,9 +664,9 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorGroupStringAMD(uint group, int bufSize, Span<int> length, byte* groupString)
+		public void GetPerfMonitorGroupStringAMD(uint group, uint bufSize, Span<uint> length, byte* groupString)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetPerfMonitorGroupStringAMDNative(group, bufSize, plength0, groupString);
 			}
@@ -676,9 +676,9 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorGroupStringAMD(uint group, int bufSize, ref int length, byte* groupString)
+		public void GetPerfMonitorGroupStringAMD(uint group, uint bufSize, ref uint length, byte* groupString)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetPerfMonitorGroupStringAMDNative(group, bufSize, plength0, groupString);
 			}
@@ -688,7 +688,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorGroupStringAMD(uint group, int bufSize, int* length, string groupString)
+		public void GetPerfMonitorGroupStringAMD(uint group, uint bufSize, uint* length, string groupString)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -718,7 +718,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorGroupStringAMD(uint group, int bufSize, int* length, Span<byte> groupString)
+		public void GetPerfMonitorGroupStringAMD(uint group, uint bufSize, uint* length, Span<byte> groupString)
 		{
 			fixed (byte* pgroupString0 = groupString)
 			{
@@ -730,7 +730,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorGroupStringAMD(uint group, int bufSize, int* length, ref byte groupString)
+		public void GetPerfMonitorGroupStringAMD(uint group, uint bufSize, uint* length, ref byte groupString)
 		{
 			fixed (byte* pgroupString0 = &groupString)
 			{
@@ -742,9 +742,9 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorGroupStringAMD(uint group, int bufSize, Span<int> length, Span<byte> groupString)
+		public void GetPerfMonitorGroupStringAMD(uint group, uint bufSize, Span<uint> length, Span<byte> groupString)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* pgroupString1 = groupString)
 				{
@@ -757,9 +757,9 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorGroupStringAMD(uint group, int bufSize, ref int length, ref byte groupString)
+		public void GetPerfMonitorGroupStringAMD(uint group, uint bufSize, ref uint length, ref byte groupString)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* pgroupString1 = &groupString)
 				{
@@ -769,12 +769,12 @@ namespace Hexa.NET.OpenGLES.AMD
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetPerfMonitorGroupsAMDNative(int* numGroups, int groupsSize, uint* groups)
+		internal void GetPerfMonitorGroupsAMDNative(int* numGroups, uint groupsSize, uint* groups)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int*, int, uint*, void>)funcTable[9])(numGroups, groupsSize, groups);
+			((delegate* unmanaged[Cdecl]<int*, uint, uint*, void>)funcTable[9])(numGroups, groupsSize, groups);
 			#else
-			((delegate* unmanaged[Cdecl]<nint, int, nint, void>)funcTable[9])((nint)numGroups, groupsSize, (nint)groups);
+			((delegate* unmanaged[Cdecl]<nint, uint, nint, void>)funcTable[9])((nint)numGroups, groupsSize, (nint)groups);
 			#endif
 		}
 
@@ -782,7 +782,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorGroupsAMD(int* numGroups, int groupsSize, uint* groups)
+		public void GetPerfMonitorGroupsAMD(int* numGroups, uint groupsSize, uint* groups)
 		{
 			GetPerfMonitorGroupsAMDNative(numGroups, groupsSize, groups);
 		}
@@ -791,7 +791,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorGroupsAMD(Span<int> numGroups, int groupsSize, uint* groups)
+		public void GetPerfMonitorGroupsAMD(Span<int> numGroups, uint groupsSize, uint* groups)
 		{
 			fixed (int* pnumGroups0 = numGroups)
 			{
@@ -803,7 +803,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorGroupsAMD(ref int numGroups, int groupsSize, uint* groups)
+		public void GetPerfMonitorGroupsAMD(ref int numGroups, uint groupsSize, uint* groups)
 		{
 			fixed (int* pnumGroups0 = &numGroups)
 			{
@@ -815,7 +815,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorGroupsAMD(int* numGroups, int groupsSize, Span<uint> groups)
+		public void GetPerfMonitorGroupsAMD(int* numGroups, uint groupsSize, Span<uint> groups)
 		{
 			fixed (uint* pgroups0 = groups)
 			{
@@ -827,7 +827,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorGroupsAMD(int* numGroups, int groupsSize, ref uint groups)
+		public void GetPerfMonitorGroupsAMD(int* numGroups, uint groupsSize, ref uint groups)
 		{
 			fixed (uint* pgroups0 = &groups)
 			{
@@ -839,7 +839,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorGroupsAMD(Span<int> numGroups, int groupsSize, Span<uint> groups)
+		public void GetPerfMonitorGroupsAMD(Span<int> numGroups, uint groupsSize, Span<uint> groups)
 		{
 			fixed (int* pnumGroups0 = numGroups)
 			{
@@ -854,7 +854,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
-		public void GetPerfMonitorGroupsAMD(ref int numGroups, int groupsSize, ref uint groups)
+		public void GetPerfMonitorGroupsAMD(ref int numGroups, uint groupsSize, ref uint groups)
 		{
 			fixed (int* pnumGroups0 = &numGroups)
 			{

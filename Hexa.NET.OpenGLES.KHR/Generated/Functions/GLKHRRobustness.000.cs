@@ -57,12 +57,12 @@ namespace Hexa.NET.OpenGLES.KHR
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetnUniformfvNative(uint program, int location, int bufSize, float* @params)
+		internal void GetnUniformfvNative(uint program, int location, uint bufSize, float* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, float*, void>)funcTable[2])(program, location, bufSize, @params);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, float*, void>)funcTable[2])(program, location, bufSize, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[2])(program, location, bufSize, (nint)@params);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[2])(program, location, bufSize, (nint)@params);
 			#endif
 		}
 
@@ -70,7 +70,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void GetnUniformfv(uint program, int location, int bufSize, float* @params)
+		public void GetnUniformfv(uint program, int location, uint bufSize, float* @params)
 		{
 			GetnUniformfvNative(program, location, bufSize, @params);
 		}
@@ -79,7 +79,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void GetnUniformfv(uint program, int location, int bufSize, out float @params)
+		public void GetnUniformfv(uint program, int location, uint bufSize, out float @params)
 		{
 			float pparam;
 			GetnUniformfvNative(program, location, bufSize, &pparam);
@@ -90,7 +90,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void GetnUniformfv(uint program, int location, int bufSize, Span<float> @params)
+		public void GetnUniformfv(uint program, int location, uint bufSize, Span<float> @params)
 		{
 			fixed (float* pparams = @params)
 			{
@@ -99,12 +99,12 @@ namespace Hexa.NET.OpenGLES.KHR
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetnUniformfvKHRNative(uint program, int location, int bufSize, float* @params)
+		internal void GetnUniformfvKHRNative(uint program, int location, uint bufSize, float* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, float*, void>)funcTable[3])(program, location, bufSize, @params);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, float*, void>)funcTable[3])(program, location, bufSize, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[3])(program, location, bufSize, (nint)@params);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[3])(program, location, bufSize, (nint)@params);
 			#endif
 		}
 
@@ -112,7 +112,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void GetnUniformfvKHR(uint program, int location, int bufSize, float* @params)
+		public void GetnUniformfvKHR(uint program, int location, uint bufSize, float* @params)
 		{
 			GetnUniformfvKHRNative(program, location, bufSize, @params);
 		}
@@ -121,7 +121,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void GetnUniformfvKHR(uint program, int location, int bufSize, Span<float> @params)
+		public void GetnUniformfvKHR(uint program, int location, uint bufSize, Span<float> @params)
 		{
 			fixed (float* pparams0 = @params)
 			{
@@ -133,7 +133,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void GetnUniformfvKHR(uint program, int location, int bufSize, ref float @params)
+		public void GetnUniformfvKHR(uint program, int location, uint bufSize, ref float @params)
 		{
 			fixed (float* pparams0 = &@params)
 			{
@@ -142,12 +142,12 @@ namespace Hexa.NET.OpenGLES.KHR
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetnUniformivNative(uint program, int location, int bufSize, int* @params)
+		internal void GetnUniformivNative(uint program, int location, uint bufSize, int* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int*, void>)funcTable[4])(program, location, bufSize, @params);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, int*, void>)funcTable[4])(program, location, bufSize, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[4])(program, location, bufSize, (nint)@params);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[4])(program, location, bufSize, (nint)@params);
 			#endif
 		}
 
@@ -155,7 +155,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void GetnUniformiv(uint program, int location, int bufSize, int* @params)
+		public void GetnUniformiv(uint program, int location, uint bufSize, int* @params)
 		{
 			GetnUniformivNative(program, location, bufSize, @params);
 		}
@@ -164,7 +164,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void GetnUniformiv(uint program, int location, int bufSize, out int @params)
+		public void GetnUniformiv(uint program, int location, uint bufSize, out int @params)
 		{
 			int pparam;
 			GetnUniformivNative(program, location, bufSize, &pparam);
@@ -175,7 +175,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void GetnUniformiv(uint program, int location, int bufSize, Span<int> @params)
+		public void GetnUniformiv(uint program, int location, uint bufSize, Span<int> @params)
 		{
 			fixed (int* pparams = @params)
 			{
@@ -184,12 +184,12 @@ namespace Hexa.NET.OpenGLES.KHR
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetnUniformivKHRNative(uint program, int location, int bufSize, int* @params)
+		internal void GetnUniformivKHRNative(uint program, int location, uint bufSize, int* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int*, void>)funcTable[5])(program, location, bufSize, @params);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, int*, void>)funcTable[5])(program, location, bufSize, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[5])(program, location, bufSize, (nint)@params);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[5])(program, location, bufSize, (nint)@params);
 			#endif
 		}
 
@@ -197,7 +197,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void GetnUniformivKHR(uint program, int location, int bufSize, int* @params)
+		public void GetnUniformivKHR(uint program, int location, uint bufSize, int* @params)
 		{
 			GetnUniformivKHRNative(program, location, bufSize, @params);
 		}
@@ -206,7 +206,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void GetnUniformivKHR(uint program, int location, int bufSize, Span<int> @params)
+		public void GetnUniformivKHR(uint program, int location, uint bufSize, Span<int> @params)
 		{
 			fixed (int* pparams0 = @params)
 			{
@@ -218,7 +218,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void GetnUniformivKHR(uint program, int location, int bufSize, ref int @params)
+		public void GetnUniformivKHR(uint program, int location, uint bufSize, ref int @params)
 		{
 			fixed (int* pparams0 = &@params)
 			{
@@ -227,12 +227,12 @@ namespace Hexa.NET.OpenGLES.KHR
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetnUniformuivNative(uint program, int location, int bufSize, uint* @params)
+		internal void GetnUniformuivNative(uint program, int location, uint bufSize, uint* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, uint*, void>)funcTable[6])(program, location, bufSize, @params);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, uint*, void>)funcTable[6])(program, location, bufSize, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[6])(program, location, bufSize, (nint)@params);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[6])(program, location, bufSize, (nint)@params);
 			#endif
 		}
 
@@ -240,7 +240,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void GetnUniformuiv(uint program, int location, int bufSize, uint* @params)
+		public void GetnUniformuiv(uint program, int location, uint bufSize, uint* @params)
 		{
 			GetnUniformuivNative(program, location, bufSize, @params);
 		}
@@ -249,7 +249,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void GetnUniformuiv(uint program, int location, int bufSize, out uint @params)
+		public void GetnUniformuiv(uint program, int location, uint bufSize, out uint @params)
 		{
 			uint pparam;
 			GetnUniformuivNative(program, location, bufSize, &pparam);
@@ -260,7 +260,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void GetnUniformuiv(uint program, int location, int bufSize, Span<uint> @params)
+		public void GetnUniformuiv(uint program, int location, uint bufSize, Span<uint> @params)
 		{
 			fixed (uint* pparams = @params)
 			{
@@ -269,12 +269,12 @@ namespace Hexa.NET.OpenGLES.KHR
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetnUniformuivKHRNative(uint program, int location, int bufSize, uint* @params)
+		internal void GetnUniformuivKHRNative(uint program, int location, uint bufSize, uint* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, uint*, void>)funcTable[7])(program, location, bufSize, @params);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, uint*, void>)funcTable[7])(program, location, bufSize, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[7])(program, location, bufSize, (nint)@params);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[7])(program, location, bufSize, (nint)@params);
 			#endif
 		}
 
@@ -282,7 +282,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void GetnUniformuivKHR(uint program, int location, int bufSize, uint* @params)
+		public void GetnUniformuivKHR(uint program, int location, uint bufSize, uint* @params)
 		{
 			GetnUniformuivKHRNative(program, location, bufSize, @params);
 		}
@@ -291,7 +291,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void GetnUniformuivKHR(uint program, int location, int bufSize, Span<uint> @params)
+		public void GetnUniformuivKHR(uint program, int location, uint bufSize, Span<uint> @params)
 		{
 			fixed (uint* pparams0 = @params)
 			{
@@ -303,7 +303,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void GetnUniformuivKHR(uint program, int location, int bufSize, ref uint @params)
+		public void GetnUniformuivKHR(uint program, int location, uint bufSize, ref uint @params)
 		{
 			fixed (uint* pparams0 = &@params)
 			{
@@ -312,12 +312,12 @@ namespace Hexa.NET.OpenGLES.KHR
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ReadnPixelsNative(int x, int y, int width, int height, GLPixelFormat format, GLPixelType type, int bufSize, void* data)
+		internal void ReadnPixelsNative(int x, int y, uint width, uint height, GLPixelFormat format, GLPixelType type, uint bufSize, void* data)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, int, int, GLPixelFormat, GLPixelType, int, void*, void>)funcTable[8])(x, y, width, height, format, type, bufSize, data);
+			((delegate* unmanaged[Cdecl]<int, int, uint, uint, GLPixelFormat, GLPixelType, uint, void*, void>)funcTable[8])(x, y, width, height, format, type, bufSize, data);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, int, int, GLPixelFormat, GLPixelType, int, nint, void>)funcTable[8])(x, y, width, height, format, type, bufSize, (nint)data);
+			((delegate* unmanaged[Cdecl]<int, int, uint, uint, GLPixelFormat, GLPixelType, uint, nint, void>)funcTable[8])(x, y, width, height, format, type, bufSize, (nint)data);
 			#endif
 		}
 
@@ -325,7 +325,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void ReadnPixels(int x, int y, int width, int height, GLPixelFormat format, GLPixelType type, int bufSize, void* data)
+		public void ReadnPixels(int x, int y, uint width, uint height, GLPixelFormat format, GLPixelType type, uint bufSize, void* data)
 		{
 			ReadnPixelsNative(x, y, width, height, format, type, bufSize, data);
 		}
@@ -334,7 +334,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void ReadnPixels(int x, int y, int width, int height, GLPixelFormat format, GLPixelType type, int bufSize, nint data)
+		public void ReadnPixels(int x, int y, uint width, uint height, GLPixelFormat format, GLPixelType type, uint bufSize, nint data)
 		{
 			ReadnPixelsNative(x, y, width, height, format, type, bufSize, (void*)data);
 		}
@@ -343,7 +343,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void ReadnPixels<TData>(int x, int y, int width, int height, GLPixelFormat format, GLPixelType type, int bufSize, Span<TData> data) where TData : unmanaged
+		public void ReadnPixels<TData>(int x, int y, uint width, uint height, GLPixelFormat format, GLPixelType type, uint bufSize, Span<TData> data) where TData : unmanaged
 		{
 			fixed (TData* pdata0 = data)
 			{
@@ -352,12 +352,12 @@ namespace Hexa.NET.OpenGLES.KHR
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ReadnPixelsKHRNative(int x, int y, int width, int height, GLPixelFormat format, GLPixelType type, int bufSize, void* data)
+		internal void ReadnPixelsKHRNative(int x, int y, uint width, uint height, GLPixelFormat format, GLPixelType type, uint bufSize, void* data)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, int, int, GLPixelFormat, GLPixelType, int, void*, void>)funcTable[9])(x, y, width, height, format, type, bufSize, data);
+			((delegate* unmanaged[Cdecl]<int, int, uint, uint, GLPixelFormat, GLPixelType, uint, void*, void>)funcTable[9])(x, y, width, height, format, type, bufSize, data);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, int, int, GLPixelFormat, GLPixelType, int, nint, void>)funcTable[9])(x, y, width, height, format, type, bufSize, (nint)data);
+			((delegate* unmanaged[Cdecl]<int, int, uint, uint, GLPixelFormat, GLPixelType, uint, nint, void>)funcTable[9])(x, y, width, height, format, type, bufSize, (nint)data);
 			#endif
 		}
 
@@ -365,7 +365,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void ReadnPixelsKHR(int x, int y, int width, int height, GLPixelFormat format, GLPixelType type, int bufSize, void* data)
+		public void ReadnPixelsKHR(int x, int y, uint width, uint height, GLPixelFormat format, GLPixelType type, uint bufSize, void* data)
 		{
 			ReadnPixelsKHRNative(x, y, width, height, format, type, bufSize, data);
 		}
@@ -374,7 +374,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void ReadnPixelsKHR(int x, int y, int width, int height, GLPixelFormat format, GLPixelType type, int bufSize, nint data)
+		public void ReadnPixelsKHR(int x, int y, uint width, uint height, GLPixelFormat format, GLPixelType type, uint bufSize, nint data)
 		{
 			ReadnPixelsKHRNative(x, y, width, height, format, type, bufSize, (void*)data);
 		}
@@ -383,7 +383,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public void ReadnPixelsKHR<TData>(int x, int y, int width, int height, GLPixelFormat format, GLPixelType type, int bufSize, Span<TData> data) where TData : unmanaged
+		public void ReadnPixelsKHR<TData>(int x, int y, uint width, uint height, GLPixelFormat format, GLPixelType type, uint bufSize, Span<TData> data) where TData : unmanaged
 		{
 			fixed (TData* pdata0 = data)
 			{

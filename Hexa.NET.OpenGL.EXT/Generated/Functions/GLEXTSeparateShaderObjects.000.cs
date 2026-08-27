@@ -193,6 +193,15 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_separate_shader_objects</remarks>
+		public void DeleteProgramPipelinesEX(uint pipeline)
+		{
+			DeleteProgramPipelinesEXTNative(1, &pipeline);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_separate_shader_objects</remarks>
 		public void DeleteProgramPipelinesEXT(uint n, Span<uint> pipelines)
 		{
 			fixed (uint* ppipelines0 = pipelines)
@@ -230,6 +239,17 @@ namespace Hexa.NET.OpenGL.EXT
 		public void GenProgramPipelinesEXT(uint n, uint* pipelines)
 		{
 			GenProgramPipelinesEXTNative(n, pipelines);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_separate_shader_objects</remarks>
+		public uint GenProgramPipelinesEX()
+		{
+			uint result;
+			GenProgramPipelinesEXTNative(1, &result);
+			return result;
 		}
 
 		/// <summary>

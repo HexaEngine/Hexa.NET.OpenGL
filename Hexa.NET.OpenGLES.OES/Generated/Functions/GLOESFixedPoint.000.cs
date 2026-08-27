@@ -55,12 +55,12 @@ namespace Hexa.NET.OpenGLES.OES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void BitmapxOESNative(int width, int height, int xorig, int yorig, int xmove, int ymove, byte* bitmap)
+		internal void BitmapxOESNative(uint width, uint height, int xorig, int yorig, int xmove, int ymove, byte* bitmap)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, int, int, int, int, byte*, void>)funcTable[2])(width, height, xorig, yorig, xmove, ymove, bitmap);
+			((delegate* unmanaged[Cdecl]<uint, uint, int, int, int, int, byte*, void>)funcTable[2])(width, height, xorig, yorig, xmove, ymove, bitmap);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, int, int, int, int, nint, void>)funcTable[2])(width, height, xorig, yorig, xmove, ymove, (nint)bitmap);
+			((delegate* unmanaged[Cdecl]<uint, uint, int, int, int, int, nint, void>)funcTable[2])(width, height, xorig, yorig, xmove, ymove, (nint)bitmap);
 			#endif
 		}
 
@@ -68,7 +68,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_fixed_point</remarks>
-		public void BitmapxOES(int width, int height, int xorig, int yorig, int xmove, int ymove, byte* bitmap)
+		public void BitmapxOES(uint width, uint height, int xorig, int yorig, int xmove, int ymove, byte* bitmap)
 		{
 			BitmapxOESNative(width, height, xorig, yorig, xmove, ymove, bitmap);
 		}
@@ -77,7 +77,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_fixed_point</remarks>
-		public void BitmapxOES(int width, int height, int xorig, int yorig, int xmove, int ymove, string bitmap)
+		public void BitmapxOES(uint width, uint height, int xorig, int yorig, int xmove, int ymove, string bitmap)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -107,7 +107,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_fixed_point</remarks>
-		public void BitmapxOES(int width, int height, int xorig, int yorig, int xmove, int ymove, Span<byte> bitmap)
+		public void BitmapxOES(uint width, uint height, int xorig, int yorig, int xmove, int ymove, Span<byte> bitmap)
 		{
 			fixed (byte* pbitmap0 = bitmap)
 			{
@@ -119,7 +119,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_fixed_point</remarks>
-		public void BitmapxOES(int width, int height, int xorig, int yorig, int xmove, int ymove, ref byte bitmap)
+		public void BitmapxOES(uint width, uint height, int xorig, int yorig, int xmove, int ymove, ref byte bitmap)
 		{
 			fixed (byte* pbitmap0 = &bitmap)
 			{
@@ -576,12 +576,12 @@ namespace Hexa.NET.OpenGLES.OES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void FeedbackBufferxOESNative(int n, GLEnum type, int* buffer)
+		internal void FeedbackBufferxOESNative(uint n, GLEnum type, int* buffer)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLEnum, int*, void>)funcTable[19])(n, type, buffer);
+			((delegate* unmanaged[Cdecl]<uint, GLEnum, int*, void>)funcTable[19])(n, type, buffer);
 			#else
-			((delegate* unmanaged[Cdecl]<int, GLEnum, nint, void>)funcTable[19])(n, type, (nint)buffer);
+			((delegate* unmanaged[Cdecl]<uint, GLEnum, nint, void>)funcTable[19])(n, type, (nint)buffer);
 			#endif
 		}
 
@@ -589,7 +589,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_fixed_point</remarks>
-		public void FeedbackBufferxOES(int n, GLEnum type, int* buffer)
+		public void FeedbackBufferxOES(uint n, GLEnum type, int* buffer)
 		{
 			FeedbackBufferxOESNative(n, type, buffer);
 		}
@@ -598,7 +598,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_fixed_point</remarks>
-		public void FeedbackBufferxOES(int n, GLEnum type, Span<int> buffer)
+		public void FeedbackBufferxOES(uint n, GLEnum type, Span<int> buffer)
 		{
 			fixed (int* pbuffer0 = buffer)
 			{
@@ -610,7 +610,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_fixed_point</remarks>
-		public void FeedbackBufferxOES(int n, GLEnum type, ref int buffer)
+		public void FeedbackBufferxOES(uint n, GLEnum type, ref int buffer)
 		{
 			fixed (int* pbuffer0 = &buffer)
 			{
@@ -2340,12 +2340,12 @@ namespace Hexa.NET.OpenGLES.OES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PrioritizeTexturesxOESNative(int n, uint* textures, int* priorities)
+		internal void PrioritizeTexturesxOESNative(uint n, uint* textures, int* priorities)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, int*, void>)funcTable[74])(n, textures, priorities);
+			((delegate* unmanaged[Cdecl]<uint, uint*, int*, void>)funcTable[74])(n, textures, priorities);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, nint, void>)funcTable[74])(n, (nint)textures, (nint)priorities);
+			((delegate* unmanaged[Cdecl]<uint, nint, nint, void>)funcTable[74])(n, (nint)textures, (nint)priorities);
 			#endif
 		}
 
@@ -2353,7 +2353,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_fixed_point</remarks>
-		public void PrioritizeTexturesxOES(int n, uint* textures, int* priorities)
+		public void PrioritizeTexturesxOES(uint n, uint* textures, int* priorities)
 		{
 			PrioritizeTexturesxOESNative(n, textures, priorities);
 		}
@@ -2362,7 +2362,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_fixed_point</remarks>
-		public void PrioritizeTexturesxOES(int n, Span<uint> textures, int* priorities)
+		public void PrioritizeTexturesxOES(uint n, Span<uint> textures, int* priorities)
 		{
 			fixed (uint* ptextures0 = textures)
 			{
@@ -2374,7 +2374,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_fixed_point</remarks>
-		public void PrioritizeTexturesxOES(int n, ref uint textures, int* priorities)
+		public void PrioritizeTexturesxOES(uint n, ref uint textures, int* priorities)
 		{
 			fixed (uint* ptextures0 = &textures)
 			{
@@ -2386,7 +2386,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_fixed_point</remarks>
-		public void PrioritizeTexturesxOES(int n, uint* textures, Span<int> priorities)
+		public void PrioritizeTexturesxOES(uint n, uint* textures, Span<int> priorities)
 		{
 			fixed (int* ppriorities0 = priorities)
 			{
@@ -2398,7 +2398,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_fixed_point</remarks>
-		public void PrioritizeTexturesxOES(int n, uint* textures, ref int priorities)
+		public void PrioritizeTexturesxOES(uint n, uint* textures, ref int priorities)
 		{
 			fixed (int* ppriorities0 = &priorities)
 			{
@@ -2410,7 +2410,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_fixed_point</remarks>
-		public void PrioritizeTexturesxOES(int n, Span<uint> textures, Span<int> priorities)
+		public void PrioritizeTexturesxOES(uint n, Span<uint> textures, Span<int> priorities)
 		{
 			fixed (uint* ptextures0 = textures)
 			{
@@ -2425,7 +2425,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_fixed_point</remarks>
-		public void PrioritizeTexturesxOES(int n, ref uint textures, ref int priorities)
+		public void PrioritizeTexturesxOES(uint n, ref uint textures, ref int priorities)
 		{
 			fixed (uint* ptextures0 = &textures)
 			{

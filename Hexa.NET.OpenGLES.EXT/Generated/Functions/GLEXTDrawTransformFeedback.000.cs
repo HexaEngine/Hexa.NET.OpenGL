@@ -36,12 +36,12 @@ namespace Hexa.NET.OpenGLES.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawTransformFeedbackInstancedEXTNative(GLPrimitiveType mode, uint id, int instancecount)
+		internal void DrawTransformFeedbackInstancedEXTNative(GLPrimitiveType mode, uint id, uint instancecount)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, int, void>)funcTable[1])(mode, id, instancecount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, void>)funcTable[1])(mode, id, instancecount);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, int, void>)funcTable[1])(mode, id, instancecount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, void>)funcTable[1])(mode, id, instancecount);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_draw_transform_feedback</remarks>
-		public void DrawTransformFeedbackInstancedEXT(GLPrimitiveType mode, uint id, int instancecount)
+		public void DrawTransformFeedbackInstancedEXT(GLPrimitiveType mode, uint id, uint instancecount)
 		{
 			DrawTransformFeedbackInstancedEXTNative(mode, id, instancecount);
 		}

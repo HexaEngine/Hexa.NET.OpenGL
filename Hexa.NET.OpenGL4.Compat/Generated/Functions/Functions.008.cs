@@ -20,6 +20,354 @@ namespace Hexa.NET.OpenGL
 		/// <summary>
 		/// To be documented.
 		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 3.3 Compat<br/>GL 4.X Compat<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_type_2_10_10_10_rev</remarks>
+		public void VertexP2uiv(GLVertexPointerType type, ref uint value)
+		{
+			fixed (uint* pvalue0 = &value)
+			{
+				VertexP2uivNative(type, pvalue0);
+			}
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void VertexP3uiNative(GLVertexPointerType type, uint value)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<GLVertexPointerType, uint, void>)funcTable[1022])(type, value);
+			#else
+			((delegate* unmanaged[Cdecl]<GLVertexPointerType, uint, void>)funcTable[1022])(type, value);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 3.3 Compat<br/>GL 4.X Compat<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_type_2_10_10_10_rev</remarks>
+		public void VertexP3ui(GLVertexPointerType type, uint value)
+		{
+			VertexP3uiNative(type, value);
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void VertexP3uivNative(GLVertexPointerType type, uint* value)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<GLVertexPointerType, uint*, void>)funcTable[1023])(type, value);
+			#else
+			((delegate* unmanaged[Cdecl]<GLVertexPointerType, nint, void>)funcTable[1023])(type, (nint)value);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 3.3 Compat<br/>GL 4.X Compat<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_type_2_10_10_10_rev</remarks>
+		public void VertexP3uiv(GLVertexPointerType type, uint* value)
+		{
+			VertexP3uivNative(type, value);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 3.3 Compat<br/>GL 4.X Compat<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_type_2_10_10_10_rev</remarks>
+		public void VertexP3uiv(GLVertexPointerType type, Span<uint> value)
+		{
+			fixed (uint* pvalue0 = value)
+			{
+				VertexP3uivNative(type, pvalue0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 3.3 Compat<br/>GL 4.X Compat<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_type_2_10_10_10_rev</remarks>
+		public void VertexP3uiv(GLVertexPointerType type, ref uint value)
+		{
+			fixed (uint* pvalue0 = &value)
+			{
+				VertexP3uivNative(type, pvalue0);
+			}
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void VertexP4uiNative(GLVertexPointerType type, uint value)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<GLVertexPointerType, uint, void>)funcTable[1024])(type, value);
+			#else
+			((delegate* unmanaged[Cdecl]<GLVertexPointerType, uint, void>)funcTable[1024])(type, value);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 3.3 Compat<br/>GL 4.X Compat<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_type_2_10_10_10_rev</remarks>
+		public void VertexP4ui(GLVertexPointerType type, uint value)
+		{
+			VertexP4uiNative(type, value);
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void VertexP4uivNative(GLVertexPointerType type, uint* value)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<GLVertexPointerType, uint*, void>)funcTable[1025])(type, value);
+			#else
+			((delegate* unmanaged[Cdecl]<GLVertexPointerType, nint, void>)funcTable[1025])(type, (nint)value);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 3.3 Compat<br/>GL 4.X Compat<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_type_2_10_10_10_rev</remarks>
+		public void VertexP4uiv(GLVertexPointerType type, uint* value)
+		{
+			VertexP4uivNative(type, value);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 3.3 Compat<br/>GL 4.X Compat<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_type_2_10_10_10_rev</remarks>
+		public void VertexP4uiv(GLVertexPointerType type, Span<uint> value)
+		{
+			fixed (uint* pvalue0 = value)
+			{
+				VertexP4uivNative(type, pvalue0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 3.3 Compat<br/>GL 4.X Compat<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_type_2_10_10_10_rev</remarks>
+		public void VertexP4uiv(GLVertexPointerType type, ref uint value)
+		{
+			fixed (uint* pvalue0 = &value)
+			{
+				VertexP4uivNative(type, pvalue0);
+			}
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void VertexPointerNative(int size, GLVertexPointerType type, uint stride, void* pointer)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<int, GLVertexPointerType, uint, void*, void>)funcTable[1026])(size, type, stride, pointer);
+			#else
+			((delegate* unmanaged[Cdecl]<int, GLVertexPointerType, uint, nint, void>)funcTable[1026])(size, type, stride, (nint)pointer);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void VertexPointer(int size, GLVertexPointerType type, uint stride, void* pointer)
+		{
+			VertexPointerNative(size, type, stride, pointer);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void VertexPointer(int size, GLVertexPointerType type, uint stride, nint pointer)
+		{
+			VertexPointerNative(size, type, stride, (void*)pointer);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void VertexPointer<TPointer>(int size, GLVertexPointerType type, uint stride, Span<TPointer> pointer) where TPointer : unmanaged
+		{
+			fixed (TPointer* ppointer0 = pointer)
+			{
+				VertexPointerNative(size, type, stride, ppointer0);
+			}
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void ViewportNative(int x, int y, uint width, uint height)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<int, int, uint, uint, void>)funcTable[1027])(x, y, width, height);
+			#else
+			((delegate* unmanaged[Cdecl]<int, int, uint, uint, void>)funcTable[1027])(x, y, width, height);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void Viewport(int x, int y, uint width, uint height)
+		{
+			ViewportNative(x, y, width, height);
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void ViewportArrayvNative(uint first, uint count, float* v)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<uint, uint, float*, void>)funcTable[1028])(first, count, v);
+			#else
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[1028])(first, count, (nint)v);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_viewport_array</remarks>
+		public void ViewportArrayv(uint first, uint count, float* v)
+		{
+			ViewportArrayvNative(first, count, v);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_viewport_array</remarks>
+		public void ViewportArrayv(uint first, uint count, Span<float> v)
+		{
+			fixed (float* pv0 = v)
+			{
+				ViewportArrayvNative(first, count, pv0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_viewport_array</remarks>
+		public void ViewportArrayv(uint first, uint count, ref float v)
+		{
+			fixed (float* pv0 = &v)
+			{
+				ViewportArrayvNative(first, count, pv0);
+			}
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void ViewportIndexedfNative(uint index, float x, float y, float w, float h)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<uint, float, float, float, float, void>)funcTable[1029])(index, x, y, w, h);
+			#else
+			((delegate* unmanaged[Cdecl]<uint, float, float, float, float, void>)funcTable[1029])(index, x, y, w, h);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_viewport_array</remarks>
+		public void ViewportIndexedf(uint index, float x, float y, float w, float h)
+		{
+			ViewportIndexedfNative(index, x, y, w, h);
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void ViewportIndexedfvNative(uint index, float* v)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<uint, float*, void>)funcTable[1030])(index, v);
+			#else
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[1030])(index, (nint)v);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_viewport_array</remarks>
+		public void ViewportIndexedfv(uint index, float* v)
+		{
+			ViewportIndexedfvNative(index, v);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_viewport_array</remarks>
+		public void ViewportIndexedfv(uint index, Span<float> v)
+		{
+			fixed (float* pv0 = v)
+			{
+				ViewportIndexedfvNative(index, pv0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_viewport_array</remarks>
+		public void ViewportIndexedfv(uint index, ref float v)
+		{
+			fixed (float* pv0 = &v)
+			{
+				ViewportIndexedfvNative(index, pv0);
+			}
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void WaitSyncNative(GLSync sync, GLSyncBehaviorFlags flags, ulong timeout)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<GLSync, GLSyncBehaviorFlags, ulong, void>)funcTable[1031])(sync, flags, timeout);
+			#else
+			((delegate* unmanaged[Cdecl]<GLSync, GLSyncBehaviorFlags, ulong, void>)funcTable[1031])(sync, flags, timeout);
+			#endif
+		}
+
+		/// <summary>
+		/// Instruct the GL server to block until the specified sync object becomes signaled
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 3.2 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_sync</remarks>
+		public void WaitSync(GLSync sync, GLSyncBehaviorFlags flags, ulong timeout)
+		{
+			WaitSyncNative(sync, flags, timeout);
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void WindowPos2dNative(double x, double y)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<double, double, void>)funcTable[1032])(x, y);
+			#else
+			((delegate* unmanaged[Cdecl]<double, double, void>)funcTable[1032])(x, y);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.4 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
+		public void WindowPos2d(double x, double y)
+		{
+			WindowPos2dNative(x, y);
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void WindowPos2dvNative(double* v)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<double*, void>)funcTable[1033])(v);
+			#else
+			((delegate* unmanaged[Cdecl]<nint, void>)funcTable[1033])((nint)v);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.4 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.X Compat</remarks>
 		public void WindowPos2dv(double* v)
 		{

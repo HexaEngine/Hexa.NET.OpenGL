@@ -193,6 +193,15 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_object</remarks>
+		public void DeleteTexturesEX(uint texture)
+		{
+			DeleteTexturesEXTNative(1, &texture);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_object</remarks>
 		public void DeleteTexturesEXT(uint n, Span<uint> textures)
 		{
 			fixed (uint* ptextures0 = textures)
@@ -230,6 +239,17 @@ namespace Hexa.NET.OpenGL.EXT
 		public void GenTexturesEXT(uint n, uint* textures)
 		{
 			GenTexturesEXTNative(n, textures);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_object</remarks>
+		public uint GenTexturesEX()
+		{
+			uint result;
+			GenTexturesEXTNative(1, &result);
+			return result;
 		}
 
 		/// <summary>

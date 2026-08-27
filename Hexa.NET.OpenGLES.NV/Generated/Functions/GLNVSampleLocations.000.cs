@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGLES.NV
 	public unsafe partial class GLNVSampleLocations
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void FramebufferSampleLocationsfvNVNative(GLFramebufferTarget target, uint start, int count, float* v)
+		internal void FramebufferSampleLocationsfvNVNative(GLFramebufferTarget target, uint start, uint count, float* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, uint, int, float*, void>)funcTable[0])(target, start, count, v);
+			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, uint, uint, float*, void>)funcTable[0])(target, start, count, v);
 			#else
-			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, uint, int, nint, void>)funcTable[0])(target, start, count, (nint)v);
+			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, uint, uint, nint, void>)funcTable[0])(target, start, count, (nint)v);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_sample_locations</remarks>
-		public void FramebufferSampleLocationsfvNV(GLFramebufferTarget target, uint start, int count, float* v)
+		public void FramebufferSampleLocationsfvNV(GLFramebufferTarget target, uint start, uint count, float* v)
 		{
 			FramebufferSampleLocationsfvNVNative(target, start, count, v);
 		}
@@ -39,7 +39,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_sample_locations</remarks>
-		public void FramebufferSampleLocationsfvNV(GLFramebufferTarget target, uint start, int count, Span<float> v)
+		public void FramebufferSampleLocationsfvNV(GLFramebufferTarget target, uint start, uint count, Span<float> v)
 		{
 			fixed (float* pv0 = v)
 			{
@@ -51,7 +51,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_sample_locations</remarks>
-		public void FramebufferSampleLocationsfvNV(GLFramebufferTarget target, uint start, int count, ref float v)
+		public void FramebufferSampleLocationsfvNV(GLFramebufferTarget target, uint start, uint count, ref float v)
 		{
 			fixed (float* pv0 = &v)
 			{
@@ -60,12 +60,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedFramebufferSampleLocationsfvNVNative(uint framebuffer, uint start, int count, float* v)
+		internal void NamedFramebufferSampleLocationsfvNVNative(uint framebuffer, uint start, uint count, float* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, int, float*, void>)funcTable[1])(framebuffer, start, count, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, float*, void>)funcTable[1])(framebuffer, start, count, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, int, nint, void>)funcTable[1])(framebuffer, start, count, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, void>)funcTable[1])(framebuffer, start, count, (nint)v);
 			#endif
 		}
 
@@ -73,7 +73,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_sample_locations</remarks>
-		public void NamedFramebufferSampleLocationsfvNV(uint framebuffer, uint start, int count, float* v)
+		public void NamedFramebufferSampleLocationsfvNV(uint framebuffer, uint start, uint count, float* v)
 		{
 			NamedFramebufferSampleLocationsfvNVNative(framebuffer, start, count, v);
 		}
@@ -82,7 +82,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_sample_locations</remarks>
-		public void NamedFramebufferSampleLocationsfvNV(uint framebuffer, uint start, int count, Span<float> v)
+		public void NamedFramebufferSampleLocationsfvNV(uint framebuffer, uint start, uint count, Span<float> v)
 		{
 			fixed (float* pv0 = v)
 			{
@@ -94,7 +94,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_sample_locations</remarks>
-		public void NamedFramebufferSampleLocationsfvNV(uint framebuffer, uint start, int count, ref float v)
+		public void NamedFramebufferSampleLocationsfvNV(uint framebuffer, uint start, uint count, ref float v)
 		{
 			fixed (float* pv0 = &v)
 			{

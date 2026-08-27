@@ -36,12 +36,12 @@ namespace Hexa.NET.OpenGLES.OES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexBufferRangeOESNative(GLTextureTarget target, GLSizedInternalFormat internalformat, uint buffer, nint offset, nint size)
+		internal void TexBufferRangeOESNative(GLTextureTarget target, GLSizedInternalFormat internalformat, uint buffer, nint offset, nuint size)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, GLSizedInternalFormat, uint, nint, nint, void>)funcTable[1])(target, internalformat, buffer, offset, size);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, GLSizedInternalFormat, uint, nint, nuint, void>)funcTable[1])(target, internalformat, buffer, offset, size);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, GLSizedInternalFormat, uint, nint, nint, void>)funcTable[1])(target, internalformat, buffer, offset, size);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, GLSizedInternalFormat, uint, nint, nuint, void>)funcTable[1])(target, internalformat, buffer, offset, size);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_texture_buffer</remarks>
-		public void TexBufferRangeOES(GLTextureTarget target, GLSizedInternalFormat internalformat, uint buffer, nint offset, nint size)
+		public void TexBufferRangeOES(GLTextureTarget target, GLSizedInternalFormat internalformat, uint buffer, nint offset, nuint size)
 		{
 			TexBufferRangeOESNative(target, internalformat, buffer, offset, size);
 		}

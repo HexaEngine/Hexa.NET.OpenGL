@@ -182,6 +182,15 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
+		public void DeleteCommandListsN(uint list)
+		{
+			DeleteCommandListsNVNative(1, &list);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
 		public void DeleteCommandListsNV(uint n, Span<uint> lists)
 		{
 			fixed (uint* plists0 = lists)
@@ -219,6 +228,15 @@ namespace Hexa.NET.OpenGL.NV
 		public void DeleteStatesNV(uint n, uint* states)
 		{
 			DeleteStatesNVNative(n, states);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_NV_command_list</remarks>
+		public void DeleteStatesN(uint state)
+		{
+			DeleteStatesNVNative(1, &state);
 		}
 
 		/// <summary>

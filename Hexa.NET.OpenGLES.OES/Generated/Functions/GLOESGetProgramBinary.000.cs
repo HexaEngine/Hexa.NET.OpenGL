@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGLES.OES
 	public unsafe partial class GLOESGetProgramBinary
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetProgramBinaryOESNative(uint program, int bufSize, int* length, GLEnum* binaryFormat, void* binary)
+		internal void GetProgramBinaryOESNative(uint program, uint bufSize, uint* length, GLEnum* binaryFormat, void* binary)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int*, GLEnum*, void*, void>)funcTable[0])(program, bufSize, length, binaryFormat, binary);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint*, GLEnum*, void*, void>)funcTable[0])(program, bufSize, length, binaryFormat, binary);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, nint, nint, void>)funcTable[0])(program, bufSize, (nint)length, (nint)binaryFormat, (nint)binary);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, nint, void>)funcTable[0])(program, bufSize, (nint)length, (nint)binaryFormat, (nint)binary);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_get_program_binary</remarks>
-		public void GetProgramBinaryOES(uint program, int bufSize, int* length, GLEnum* binaryFormat, void* binary)
+		public void GetProgramBinaryOES(uint program, uint bufSize, uint* length, GLEnum* binaryFormat, void* binary)
 		{
 			GetProgramBinaryOESNative(program, bufSize, length, binaryFormat, binary);
 		}
@@ -39,9 +39,9 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_get_program_binary</remarks>
-		public void GetProgramBinaryOES(uint program, int bufSize, Span<int> length, GLEnum* binaryFormat, void* binary)
+		public void GetProgramBinaryOES(uint program, uint bufSize, Span<uint> length, GLEnum* binaryFormat, void* binary)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetProgramBinaryOESNative(program, bufSize, plength0, binaryFormat, binary);
 			}
@@ -51,9 +51,9 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_get_program_binary</remarks>
-		public void GetProgramBinaryOES(uint program, int bufSize, ref int length, GLEnum* binaryFormat, void* binary)
+		public void GetProgramBinaryOES(uint program, uint bufSize, ref uint length, GLEnum* binaryFormat, void* binary)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetProgramBinaryOESNative(program, bufSize, plength0, binaryFormat, binary);
 			}
@@ -63,7 +63,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_get_program_binary</remarks>
-		public void GetProgramBinaryOES(uint program, int bufSize, int* length, Span<GLEnum> binaryFormat, void* binary)
+		public void GetProgramBinaryOES(uint program, uint bufSize, uint* length, Span<GLEnum> binaryFormat, void* binary)
 		{
 			fixed (GLEnum* pbinaryFormat0 = binaryFormat)
 			{
@@ -75,7 +75,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_get_program_binary</remarks>
-		public void GetProgramBinaryOES(uint program, int bufSize, int* length, ref GLEnum binaryFormat, void* binary)
+		public void GetProgramBinaryOES(uint program, uint bufSize, uint* length, ref GLEnum binaryFormat, void* binary)
 		{
 			fixed (GLEnum* pbinaryFormat0 = &binaryFormat)
 			{
@@ -87,9 +87,9 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_get_program_binary</remarks>
-		public void GetProgramBinaryOES(uint program, int bufSize, Span<int> length, Span<GLEnum> binaryFormat, void* binary)
+		public void GetProgramBinaryOES(uint program, uint bufSize, Span<uint> length, Span<GLEnum> binaryFormat, void* binary)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (GLEnum* pbinaryFormat1 = binaryFormat)
 				{
@@ -102,9 +102,9 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_get_program_binary</remarks>
-		public void GetProgramBinaryOES(uint program, int bufSize, ref int length, ref GLEnum binaryFormat, void* binary)
+		public void GetProgramBinaryOES(uint program, uint bufSize, ref uint length, ref GLEnum binaryFormat, void* binary)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (GLEnum* pbinaryFormat1 = &binaryFormat)
 				{
@@ -117,7 +117,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_get_program_binary</remarks>
-		public void GetProgramBinaryOES(uint program, int bufSize, int* length, GLEnum* binaryFormat, nint binary)
+		public void GetProgramBinaryOES(uint program, uint bufSize, uint* length, GLEnum* binaryFormat, nint binary)
 		{
 			GetProgramBinaryOESNative(program, bufSize, length, binaryFormat, (void*)binary);
 		}
@@ -126,7 +126,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_get_program_binary</remarks>
-		public void GetProgramBinaryOES<TBinary>(uint program, int bufSize, int* length, GLEnum* binaryFormat, Span<TBinary> binary) where TBinary : unmanaged
+		public void GetProgramBinaryOES<TBinary>(uint program, uint bufSize, uint* length, GLEnum* binaryFormat, Span<TBinary> binary) where TBinary : unmanaged
 		{
 			fixed (TBinary* pbinary0 = binary)
 			{

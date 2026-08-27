@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGLES.EXT
 	public unsafe partial class GLEXTTextureStorageCompression
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexStorageAttribs2DEXTNative(GLTextureTarget target, int levels, GLSizedInternalFormat internalformat, int width, int height, GLTexStorageAttribs* attribList)
+		internal void TexStorageAttribs2DEXTNative(GLTextureTarget target, uint levels, GLSizedInternalFormat internalformat, uint width, uint height, GLTexStorageAttribs* attribList)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLSizedInternalFormat, int, int, GLTexStorageAttribs*, void>)funcTable[0])(target, levels, internalformat, width, height, attribList);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, uint, GLSizedInternalFormat, uint, uint, GLTexStorageAttribs*, void>)funcTable[0])(target, levels, internalformat, width, height, attribList);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLSizedInternalFormat, int, int, nint, void>)funcTable[0])(target, levels, internalformat, width, height, (nint)attribList);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, uint, GLSizedInternalFormat, uint, uint, nint, void>)funcTable[0])(target, levels, internalformat, width, height, (nint)attribList);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_storage_compression</remarks>
-		public void TexStorageAttribs2DEXT(GLTextureTarget target, int levels, GLSizedInternalFormat internalformat, int width, int height, GLTexStorageAttribs* attribList)
+		public void TexStorageAttribs2DEXT(GLTextureTarget target, uint levels, GLSizedInternalFormat internalformat, uint width, uint height, GLTexStorageAttribs* attribList)
 		{
 			TexStorageAttribs2DEXTNative(target, levels, internalformat, width, height, attribList);
 		}
@@ -39,7 +39,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_storage_compression</remarks>
-		public void TexStorageAttribs2DEXT(GLTextureTarget target, int levels, GLSizedInternalFormat internalformat, int width, int height, Span<GLTexStorageAttribs> attribList)
+		public void TexStorageAttribs2DEXT(GLTextureTarget target, uint levels, GLSizedInternalFormat internalformat, uint width, uint height, Span<GLTexStorageAttribs> attribList)
 		{
 			fixed (GLTexStorageAttribs* pattribList0 = attribList)
 			{
@@ -51,7 +51,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_storage_compression</remarks>
-		public void TexStorageAttribs2DEXT(GLTextureTarget target, int levels, GLSizedInternalFormat internalformat, int width, int height, ref GLTexStorageAttribs attribList)
+		public void TexStorageAttribs2DEXT(GLTextureTarget target, uint levels, GLSizedInternalFormat internalformat, uint width, uint height, ref GLTexStorageAttribs attribList)
 		{
 			fixed (GLTexStorageAttribs* pattribList0 = &attribList)
 			{
@@ -60,12 +60,12 @@ namespace Hexa.NET.OpenGLES.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexStorageAttribs3DEXTNative(GLTextureTarget target, int levels, GLSizedInternalFormat internalformat, int width, int height, int depth, GLTexStorageAttribs* attribList)
+		internal void TexStorageAttribs3DEXTNative(GLTextureTarget target, uint levels, GLSizedInternalFormat internalformat, uint width, uint height, uint depth, GLTexStorageAttribs* attribList)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLSizedInternalFormat, int, int, int, GLTexStorageAttribs*, void>)funcTable[1])(target, levels, internalformat, width, height, depth, attribList);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, uint, GLSizedInternalFormat, uint, uint, uint, GLTexStorageAttribs*, void>)funcTable[1])(target, levels, internalformat, width, height, depth, attribList);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLSizedInternalFormat, int, int, int, nint, void>)funcTable[1])(target, levels, internalformat, width, height, depth, (nint)attribList);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, uint, GLSizedInternalFormat, uint, uint, uint, nint, void>)funcTable[1])(target, levels, internalformat, width, height, depth, (nint)attribList);
 			#endif
 		}
 
@@ -73,7 +73,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_storage_compression</remarks>
-		public void TexStorageAttribs3DEXT(GLTextureTarget target, int levels, GLSizedInternalFormat internalformat, int width, int height, int depth, GLTexStorageAttribs* attribList)
+		public void TexStorageAttribs3DEXT(GLTextureTarget target, uint levels, GLSizedInternalFormat internalformat, uint width, uint height, uint depth, GLTexStorageAttribs* attribList)
 		{
 			TexStorageAttribs3DEXTNative(target, levels, internalformat, width, height, depth, attribList);
 		}
@@ -82,7 +82,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_storage_compression</remarks>
-		public void TexStorageAttribs3DEXT(GLTextureTarget target, int levels, GLSizedInternalFormat internalformat, int width, int height, int depth, Span<GLTexStorageAttribs> attribList)
+		public void TexStorageAttribs3DEXT(GLTextureTarget target, uint levels, GLSizedInternalFormat internalformat, uint width, uint height, uint depth, Span<GLTexStorageAttribs> attribList)
 		{
 			fixed (GLTexStorageAttribs* pattribList0 = attribList)
 			{
@@ -94,7 +94,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_storage_compression</remarks>
-		public void TexStorageAttribs3DEXT(GLTextureTarget target, int levels, GLSizedInternalFormat internalformat, int width, int height, int depth, ref GLTexStorageAttribs attribList)
+		public void TexStorageAttribs3DEXT(GLTextureTarget target, uint levels, GLSizedInternalFormat internalformat, uint width, uint height, uint depth, ref GLTexStorageAttribs attribList)
 		{
 			fixed (GLTexStorageAttribs* pattribList0 = &attribList)
 			{

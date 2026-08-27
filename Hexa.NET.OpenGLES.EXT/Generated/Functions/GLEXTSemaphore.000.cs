@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGLES.EXT
 	public unsafe partial class GLEXTSemaphore
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteSemaphoresEXTNative(int n, uint* semaphores)
+		internal void DeleteSemaphoresEXTNative(uint n, uint* semaphores)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[0])(n, semaphores);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[0])(n, semaphores);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[0])(n, (nint)semaphores);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[0])(n, (nint)semaphores);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
-		public void DeleteSemaphoresEXT(int n, uint* semaphores)
+		public void DeleteSemaphoresEXT(uint n, uint* semaphores)
 		{
 			DeleteSemaphoresEXTNative(n, semaphores);
 		}
@@ -48,7 +48,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
-		public void DeleteSemaphoresEXT(int n, Span<uint> semaphores)
+		public void DeleteSemaphoresEXT(uint n, Span<uint> semaphores)
 		{
 			fixed (uint* psemaphores0 = semaphores)
 			{
@@ -60,7 +60,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
-		public void DeleteSemaphoresEXT(int n, ref uint semaphores)
+		public void DeleteSemaphoresEXT(uint n, ref uint semaphores)
 		{
 			fixed (uint* psemaphores0 = &semaphores)
 			{
@@ -69,12 +69,12 @@ namespace Hexa.NET.OpenGLES.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenSemaphoresEXTNative(int n, uint* semaphores)
+		internal void GenSemaphoresEXTNative(uint n, uint* semaphores)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[1])(n, semaphores);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[1])(n, semaphores);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[1])(n, (nint)semaphores);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[1])(n, (nint)semaphores);
 			#endif
 		}
 
@@ -82,7 +82,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
-		public void GenSemaphoresEXT(int n, uint* semaphores)
+		public void GenSemaphoresEXT(uint n, uint* semaphores)
 		{
 			GenSemaphoresEXTNative(n, semaphores);
 		}
@@ -102,7 +102,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
-		public void GenSemaphoresEXT(int n, Span<uint> semaphores)
+		public void GenSemaphoresEXT(uint n, Span<uint> semaphores)
 		{
 			fixed (uint* psemaphores0 = semaphores)
 			{
@@ -114,7 +114,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
-		public void GenSemaphoresEXT(int n, ref uint semaphores)
+		public void GenSemaphoresEXT(uint n, ref uint semaphores)
 		{
 			fixed (uint* psemaphores0 = &semaphores)
 			{

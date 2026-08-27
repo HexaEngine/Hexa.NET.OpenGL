@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGLES.EXT
 	public unsafe partial class GLEXTSparseTexture
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexPageCommitmentEXTNative(GLEnum target, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, bool commit)
+		internal void TexPageCommitmentEXTNative(GLEnum target, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, bool commit)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLEnum, int, int, int, int, int, int, int, byte, void>)funcTable[0])(target, level, xoffset, yoffset, zoffset, width, height, depth, *((byte*)(&commit)));
+			((delegate* unmanaged[Cdecl]<GLEnum, int, int, int, int, uint, uint, uint, byte, void>)funcTable[0])(target, level, xoffset, yoffset, zoffset, width, height, depth, *((byte*)(&commit)));
 			#else
-			((delegate* unmanaged[Cdecl]<GLEnum, int, int, int, int, int, int, int, byte, void>)funcTable[0])(target, level, xoffset, yoffset, zoffset, width, height, depth, *((byte*)(&commit)));
+			((delegate* unmanaged[Cdecl]<GLEnum, int, int, int, int, uint, uint, uint, byte, void>)funcTable[0])(target, level, xoffset, yoffset, zoffset, width, height, depth, *((byte*)(&commit)));
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_sparse_texture</remarks>
-		public void TexPageCommitmentEXT(GLEnum target, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, bool commit)
+		public void TexPageCommitmentEXT(GLEnum target, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, bool commit)
 		{
 			TexPageCommitmentEXTNative(target, level, xoffset, yoffset, zoffset, width, height, depth, commit);
 		}

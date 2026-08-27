@@ -55,12 +55,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiDrawMeshTasksIndirectNVNative(nint indirect, int drawcount, int stride)
+		internal void MultiDrawMeshTasksIndirectNVNative(nint indirect, uint drawcount, uint stride)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<nint, int, int, void>)funcTable[2])(indirect, drawcount, stride);
+			((delegate* unmanaged[Cdecl]<nint, uint, uint, void>)funcTable[2])(indirect, drawcount, stride);
 			#else
-			((delegate* unmanaged[Cdecl]<nint, int, int, void>)funcTable[2])(indirect, drawcount, stride);
+			((delegate* unmanaged[Cdecl]<nint, uint, uint, void>)funcTable[2])(indirect, drawcount, stride);
 			#endif
 		}
 
@@ -68,18 +68,18 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_mesh_shader</remarks>
-		public void MultiDrawMeshTasksIndirectNV(nint indirect, int drawcount, int stride)
+		public void MultiDrawMeshTasksIndirectNV(nint indirect, uint drawcount, uint stride)
 		{
 			MultiDrawMeshTasksIndirectNVNative(indirect, drawcount, stride);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiDrawMeshTasksIndirectCountNVNative(nint indirect, nint drawcount, int maxdrawcount, int stride)
+		internal void MultiDrawMeshTasksIndirectCountNVNative(nint indirect, nint drawcount, uint maxdrawcount, uint stride)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<nint, nint, int, int, void>)funcTable[3])(indirect, drawcount, maxdrawcount, stride);
+			((delegate* unmanaged[Cdecl]<nint, nint, uint, uint, void>)funcTable[3])(indirect, drawcount, maxdrawcount, stride);
 			#else
-			((delegate* unmanaged[Cdecl]<nint, nint, int, int, void>)funcTable[3])(indirect, drawcount, maxdrawcount, stride);
+			((delegate* unmanaged[Cdecl]<nint, nint, uint, uint, void>)funcTable[3])(indirect, drawcount, maxdrawcount, stride);
 			#endif
 		}
 
@@ -87,7 +87,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_mesh_shader</remarks>
-		public void MultiDrawMeshTasksIndirectCountNV(nint indirect, nint drawcount, int maxdrawcount, int stride)
+		public void MultiDrawMeshTasksIndirectCountNV(nint indirect, nint drawcount, uint maxdrawcount, uint stride)
 		{
 			MultiDrawMeshTasksIndirectCountNVNative(indirect, drawcount, maxdrawcount, stride);
 		}

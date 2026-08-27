@@ -75,12 +75,12 @@ namespace Hexa.NET.OpenGLES.OES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteFramebuffersOESNative(int n, uint* framebuffers)
+		internal void DeleteFramebuffersOESNative(uint n, uint* framebuffers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[3])(n, framebuffers);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[3])(n, framebuffers);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[3])(n, (nint)framebuffers);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[3])(n, (nint)framebuffers);
 			#endif
 		}
 
@@ -88,7 +88,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_framebuffer_object</remarks>
-		public void DeleteFramebuffersOES(int n, uint* framebuffers)
+		public void DeleteFramebuffersOES(uint n, uint* framebuffers)
 		{
 			DeleteFramebuffersOESNative(n, framebuffers);
 		}
@@ -106,7 +106,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_framebuffer_object</remarks>
-		public void DeleteFramebuffersOES(int n, Span<uint> framebuffers)
+		public void DeleteFramebuffersOES(uint n, Span<uint> framebuffers)
 		{
 			fixed (uint* pframebuffers0 = framebuffers)
 			{
@@ -118,7 +118,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_framebuffer_object</remarks>
-		public void DeleteFramebuffersOES(int n, ref uint framebuffers)
+		public void DeleteFramebuffersOES(uint n, ref uint framebuffers)
 		{
 			fixed (uint* pframebuffers0 = &framebuffers)
 			{
@@ -127,12 +127,12 @@ namespace Hexa.NET.OpenGLES.OES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteRenderbuffersOESNative(int n, uint* renderbuffers)
+		internal void DeleteRenderbuffersOESNative(uint n, uint* renderbuffers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[4])(n, renderbuffers);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[4])(n, renderbuffers);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[4])(n, (nint)renderbuffers);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[4])(n, (nint)renderbuffers);
 			#endif
 		}
 
@@ -140,7 +140,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_framebuffer_object</remarks>
-		public void DeleteRenderbuffersOES(int n, uint* renderbuffers)
+		public void DeleteRenderbuffersOES(uint n, uint* renderbuffers)
 		{
 			DeleteRenderbuffersOESNative(n, renderbuffers);
 		}
@@ -158,7 +158,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_framebuffer_object</remarks>
-		public void DeleteRenderbuffersOES(int n, Span<uint> renderbuffers)
+		public void DeleteRenderbuffersOES(uint n, Span<uint> renderbuffers)
 		{
 			fixed (uint* prenderbuffers0 = renderbuffers)
 			{
@@ -170,7 +170,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_framebuffer_object</remarks>
-		public void DeleteRenderbuffersOES(int n, ref uint renderbuffers)
+		public void DeleteRenderbuffersOES(uint n, ref uint renderbuffers)
 		{
 			fixed (uint* prenderbuffers0 = &renderbuffers)
 			{
@@ -217,12 +217,12 @@ namespace Hexa.NET.OpenGLES.OES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenFramebuffersOESNative(int n, uint* framebuffers)
+		internal void GenFramebuffersOESNative(uint n, uint* framebuffers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[7])(n, framebuffers);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[7])(n, framebuffers);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[7])(n, (nint)framebuffers);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[7])(n, (nint)framebuffers);
 			#endif
 		}
 
@@ -230,7 +230,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_framebuffer_object</remarks>
-		public void GenFramebuffersOES(int n, uint* framebuffers)
+		public void GenFramebuffersOES(uint n, uint* framebuffers)
 		{
 			GenFramebuffersOESNative(n, framebuffers);
 		}
@@ -250,7 +250,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_framebuffer_object</remarks>
-		public void GenFramebuffersOES(int n, Span<uint> framebuffers)
+		public void GenFramebuffersOES(uint n, Span<uint> framebuffers)
 		{
 			fixed (uint* pframebuffers0 = framebuffers)
 			{
@@ -262,7 +262,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_framebuffer_object</remarks>
-		public void GenFramebuffersOES(int n, ref uint framebuffers)
+		public void GenFramebuffersOES(uint n, ref uint framebuffers)
 		{
 			fixed (uint* pframebuffers0 = &framebuffers)
 			{
@@ -271,12 +271,12 @@ namespace Hexa.NET.OpenGLES.OES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenRenderbuffersOESNative(int n, uint* renderbuffers)
+		internal void GenRenderbuffersOESNative(uint n, uint* renderbuffers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[8])(n, renderbuffers);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[8])(n, renderbuffers);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[8])(n, (nint)renderbuffers);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[8])(n, (nint)renderbuffers);
 			#endif
 		}
 
@@ -284,7 +284,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_framebuffer_object</remarks>
-		public void GenRenderbuffersOES(int n, uint* renderbuffers)
+		public void GenRenderbuffersOES(uint n, uint* renderbuffers)
 		{
 			GenRenderbuffersOESNative(n, renderbuffers);
 		}
@@ -304,7 +304,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_framebuffer_object</remarks>
-		public void GenRenderbuffersOES(int n, Span<uint> renderbuffers)
+		public void GenRenderbuffersOES(uint n, Span<uint> renderbuffers)
 		{
 			fixed (uint* prenderbuffers0 = renderbuffers)
 			{
@@ -316,7 +316,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_framebuffer_object</remarks>
-		public void GenRenderbuffersOES(int n, ref uint renderbuffers)
+		public void GenRenderbuffersOES(uint n, ref uint renderbuffers)
 		{
 			fixed (uint* prenderbuffers0 = &renderbuffers)
 			{
@@ -470,12 +470,12 @@ namespace Hexa.NET.OpenGLES.OES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void RenderbufferStorageOESNative(GLRenderbufferTarget target, GLInternalFormat internalformat, int width, int height)
+		internal void RenderbufferStorageOESNative(GLRenderbufferTarget target, GLInternalFormat internalformat, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLRenderbufferTarget, GLInternalFormat, int, int, void>)funcTable[14])(target, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<GLRenderbufferTarget, GLInternalFormat, uint, uint, void>)funcTable[14])(target, internalformat, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<GLRenderbufferTarget, GLInternalFormat, int, int, void>)funcTable[14])(target, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<GLRenderbufferTarget, GLInternalFormat, uint, uint, void>)funcTable[14])(target, internalformat, width, height);
 			#endif
 		}
 
@@ -483,7 +483,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_framebuffer_object</remarks>
-		public void RenderbufferStorageOES(GLRenderbufferTarget target, GLInternalFormat internalformat, int width, int height)
+		public void RenderbufferStorageOES(GLRenderbufferTarget target, GLInternalFormat internalformat, uint width, uint height)
 		{
 			RenderbufferStorageOESNative(target, internalformat, width, height);
 		}

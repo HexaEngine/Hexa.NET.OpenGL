@@ -288,12 +288,12 @@ namespace Hexa.NET.OpenGLES.INTEL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetPerfQueryDataINTELNative(uint queryHandle, GLPerfQueryDataFlags flags, int dataSize, void* data, uint* bytesWritten)
+		internal void GetPerfQueryDataINTELNative(uint queryHandle, GLPerfQueryDataFlags flags, uint dataSize, void* data, uint* bytesWritten)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLPerfQueryDataFlags, int, void*, uint*, void>)funcTable[7])(queryHandle, flags, dataSize, data, bytesWritten);
+			((delegate* unmanaged[Cdecl]<uint, GLPerfQueryDataFlags, uint, void*, uint*, void>)funcTable[7])(queryHandle, flags, dataSize, data, bytesWritten);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLPerfQueryDataFlags, int, nint, nint, void>)funcTable[7])(queryHandle, flags, dataSize, (nint)data, (nint)bytesWritten);
+			((delegate* unmanaged[Cdecl]<uint, GLPerfQueryDataFlags, uint, nint, nint, void>)funcTable[7])(queryHandle, flags, dataSize, (nint)data, (nint)bytesWritten);
 			#endif
 		}
 
@@ -301,7 +301,7 @@ namespace Hexa.NET.OpenGLES.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryDataINTEL(uint queryHandle, GLPerfQueryDataFlags flags, int dataSize, void* data, uint* bytesWritten)
+		public void GetPerfQueryDataINTEL(uint queryHandle, GLPerfQueryDataFlags flags, uint dataSize, void* data, uint* bytesWritten)
 		{
 			GetPerfQueryDataINTELNative(queryHandle, flags, dataSize, data, bytesWritten);
 		}
@@ -310,7 +310,7 @@ namespace Hexa.NET.OpenGLES.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryDataINTEL(uint queryHandle, GLPerfQueryDataFlags flags, int dataSize, nint data, uint* bytesWritten)
+		public void GetPerfQueryDataINTEL(uint queryHandle, GLPerfQueryDataFlags flags, uint dataSize, nint data, uint* bytesWritten)
 		{
 			GetPerfQueryDataINTELNative(queryHandle, flags, dataSize, (void*)data, bytesWritten);
 		}
@@ -319,7 +319,7 @@ namespace Hexa.NET.OpenGLES.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryDataINTEL<TData>(uint queryHandle, GLPerfQueryDataFlags flags, int dataSize, Span<TData> data, uint* bytesWritten) where TData : unmanaged
+		public void GetPerfQueryDataINTEL<TData>(uint queryHandle, GLPerfQueryDataFlags flags, uint dataSize, Span<TData> data, uint* bytesWritten) where TData : unmanaged
 		{
 			fixed (TData* pdata0 = data)
 			{
@@ -331,7 +331,7 @@ namespace Hexa.NET.OpenGLES.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryDataINTEL(uint queryHandle, GLPerfQueryDataFlags flags, int dataSize, void* data, Span<uint> bytesWritten)
+		public void GetPerfQueryDataINTEL(uint queryHandle, GLPerfQueryDataFlags flags, uint dataSize, void* data, Span<uint> bytesWritten)
 		{
 			fixed (uint* pbytesWritten0 = bytesWritten)
 			{
@@ -343,7 +343,7 @@ namespace Hexa.NET.OpenGLES.INTEL
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_INTEL_performance_query</remarks>
-		public void GetPerfQueryDataINTEL(uint queryHandle, GLPerfQueryDataFlags flags, int dataSize, void* data, ref uint bytesWritten)
+		public void GetPerfQueryDataINTEL(uint queryHandle, GLPerfQueryDataFlags flags, uint dataSize, void* data, ref uint bytesWritten)
 		{
 			fixed (uint* pbytesWritten0 = &bytesWritten)
 			{

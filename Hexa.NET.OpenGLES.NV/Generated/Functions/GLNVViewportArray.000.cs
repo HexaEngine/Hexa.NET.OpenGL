@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGLES.NV
 	public unsafe partial class GLNVViewportArray
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DepthRangeArrayfvNVNative(uint first, int count, float* v)
+		internal void DepthRangeArrayfvNVNative(uint first, uint count, float* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, float*, void>)funcTable[0])(first, count, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, float*, void>)funcTable[0])(first, count, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[0])(first, count, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[0])(first, count, (nint)v);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_viewport_array</remarks>
-		public void DepthRangeArrayfvNV(uint first, int count, float* v)
+		public void DepthRangeArrayfvNV(uint first, uint count, float* v)
 		{
 			DepthRangeArrayfvNVNative(first, count, v);
 		}
@@ -39,7 +39,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_viewport_array</remarks>
-		public void DepthRangeArrayfvNV(uint first, int count, Span<float> v)
+		public void DepthRangeArrayfvNV(uint first, uint count, Span<float> v)
 		{
 			fixed (float* pv0 = v)
 			{
@@ -51,7 +51,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_viewport_array</remarks>
-		public void DepthRangeArrayfvNV(uint first, int count, ref float v)
+		public void DepthRangeArrayfvNV(uint first, uint count, ref float v)
 		{
 			fixed (float* pv0 = &v)
 			{
@@ -180,12 +180,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ScissorArrayvNVNative(uint first, int count, int* v)
+		internal void ScissorArrayvNVNative(uint first, uint count, int* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int*, void>)funcTable[6])(first, count, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, int*, void>)funcTable[6])(first, count, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[6])(first, count, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[6])(first, count, (nint)v);
 			#endif
 		}
 
@@ -193,7 +193,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_viewport_array</remarks>
-		public void ScissorArrayvNV(uint first, int count, int* v)
+		public void ScissorArrayvNV(uint first, uint count, int* v)
 		{
 			ScissorArrayvNVNative(first, count, v);
 		}
@@ -202,7 +202,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_viewport_array</remarks>
-		public void ScissorArrayvNV(uint first, int count, Span<int> v)
+		public void ScissorArrayvNV(uint first, uint count, Span<int> v)
 		{
 			fixed (int* pv0 = v)
 			{
@@ -214,7 +214,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_viewport_array</remarks>
-		public void ScissorArrayvNV(uint first, int count, ref int v)
+		public void ScissorArrayvNV(uint first, uint count, ref int v)
 		{
 			fixed (int* pv0 = &v)
 			{
@@ -223,12 +223,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ScissorIndexedNVNative(uint index, int left, int bottom, int width, int height)
+		internal void ScissorIndexedNVNative(uint index, int left, int bottom, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, void>)funcTable[7])(index, left, bottom, width, height);
+			((delegate* unmanaged[Cdecl]<uint, int, int, uint, uint, void>)funcTable[7])(index, left, bottom, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, void>)funcTable[7])(index, left, bottom, width, height);
+			((delegate* unmanaged[Cdecl]<uint, int, int, uint, uint, void>)funcTable[7])(index, left, bottom, width, height);
 			#endif
 		}
 
@@ -236,7 +236,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_viewport_array</remarks>
-		public void ScissorIndexedNV(uint index, int left, int bottom, int width, int height)
+		public void ScissorIndexedNV(uint index, int left, int bottom, uint width, uint height)
 		{
 			ScissorIndexedNVNative(index, left, bottom, width, height);
 		}
@@ -285,12 +285,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ViewportArrayvNVNative(uint first, int count, float* v)
+		internal void ViewportArrayvNVNative(uint first, uint count, float* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, float*, void>)funcTable[9])(first, count, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, float*, void>)funcTable[9])(first, count, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[9])(first, count, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[9])(first, count, (nint)v);
 			#endif
 		}
 
@@ -298,7 +298,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_viewport_array</remarks>
-		public void ViewportArrayvNV(uint first, int count, float* v)
+		public void ViewportArrayvNV(uint first, uint count, float* v)
 		{
 			ViewportArrayvNVNative(first, count, v);
 		}
@@ -307,7 +307,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_viewport_array</remarks>
-		public void ViewportArrayvNV(uint first, int count, Span<float> v)
+		public void ViewportArrayvNV(uint first, uint count, Span<float> v)
 		{
 			fixed (float* pv0 = v)
 			{
@@ -319,7 +319,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_viewport_array</remarks>
-		public void ViewportArrayvNV(uint first, int count, ref float v)
+		public void ViewportArrayvNV(uint first, uint count, ref float v)
 		{
 			fixed (float* pv0 = &v)
 			{

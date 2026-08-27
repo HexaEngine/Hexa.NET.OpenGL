@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGLES.EXT
 	public unsafe partial class GLEXTMapBufferRange
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void FlushMappedBufferRangeEXTNative(GLBufferTargetARB target, nint offset, nint length)
+		internal void FlushMappedBufferRangeEXTNative(GLBufferTargetARB target, nint offset, nuint length)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nint, void>)funcTable[0])(target, offset, length);
+			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nuint, void>)funcTable[0])(target, offset, length);
 			#else
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nint, void>)funcTable[0])(target, offset, length);
+			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nuint, void>)funcTable[0])(target, offset, length);
 			#endif
 		}
 
@@ -30,18 +30,18 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_map_buffer_range</remarks>
-		public void FlushMappedBufferRangeEXT(GLBufferTargetARB target, nint offset, nint length)
+		public void FlushMappedBufferRangeEXT(GLBufferTargetARB target, nint offset, nuint length)
 		{
 			FlushMappedBufferRangeEXTNative(target, offset, length);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void* MapBufferRangeEXTNative(GLBufferTargetARB target, nint offset, nint length, GLMapBufferAccessMask access)
+		internal void* MapBufferRangeEXTNative(GLBufferTargetARB target, nint offset, nuint length, GLMapBufferAccessMask access)
 		{
 			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nint, GLMapBufferAccessMask, void*>)funcTable[1])(target, offset, length, access);
+			return ((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nuint, GLMapBufferAccessMask, void*>)funcTable[1])(target, offset, length, access);
 			#else
-			return (void*)((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nint, GLMapBufferAccessMask, nint>)funcTable[1])(target, offset, length, access);
+			return (void*)((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nuint, GLMapBufferAccessMask, nint>)funcTable[1])(target, offset, length, access);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_map_buffer_range</remarks>
-		public void* MapBufferRangeEXT(GLBufferTargetARB target, nint offset, nint length, GLMapBufferAccessMask access)
+		public void* MapBufferRangeEXT(GLBufferTargetARB target, nint offset, nuint length, GLMapBufferAccessMask access)
 		{
 			void* ret = MapBufferRangeEXTNative(target, offset, length, access);
 			return ret;

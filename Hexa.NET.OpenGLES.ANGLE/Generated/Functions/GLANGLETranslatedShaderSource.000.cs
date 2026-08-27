@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGLES.ANGLE
 	public unsafe partial class GLANGLETranslatedShaderSource
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetTranslatedShaderSourceANGLENative(uint shader, int bufSize, int* length, byte* source)
+		internal void GetTranslatedShaderSourceANGLENative(uint shader, uint bufSize, uint* length, byte* source)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int*, byte*, void>)funcTable[0])(shader, bufSize, length, source);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint*, byte*, void>)funcTable[0])(shader, bufSize, length, source);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, nint, void>)funcTable[0])(shader, bufSize, (nint)length, (nint)source);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, void>)funcTable[0])(shader, bufSize, (nint)length, (nint)source);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGLES.ANGLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ANGLE_translated_shader_source</remarks>
-		public void GetTranslatedShaderSourceANGLE(uint shader, int bufSize, int* length, byte* source)
+		public void GetTranslatedShaderSourceANGLE(uint shader, uint bufSize, uint* length, byte* source)
 		{
 			GetTranslatedShaderSourceANGLENative(shader, bufSize, length, source);
 		}
@@ -39,9 +39,9 @@ namespace Hexa.NET.OpenGLES.ANGLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ANGLE_translated_shader_source</remarks>
-		public void GetTranslatedShaderSourceANGLE(uint shader, int bufSize, Span<int> length, byte* source)
+		public void GetTranslatedShaderSourceANGLE(uint shader, uint bufSize, Span<uint> length, byte* source)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetTranslatedShaderSourceANGLENative(shader, bufSize, plength0, source);
 			}
@@ -51,9 +51,9 @@ namespace Hexa.NET.OpenGLES.ANGLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ANGLE_translated_shader_source</remarks>
-		public void GetTranslatedShaderSourceANGLE(uint shader, int bufSize, ref int length, byte* source)
+		public void GetTranslatedShaderSourceANGLE(uint shader, uint bufSize, ref uint length, byte* source)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetTranslatedShaderSourceANGLENative(shader, bufSize, plength0, source);
 			}
@@ -63,7 +63,7 @@ namespace Hexa.NET.OpenGLES.ANGLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ANGLE_translated_shader_source</remarks>
-		public void GetTranslatedShaderSourceANGLE(uint shader, int bufSize, int* length, string source)
+		public void GetTranslatedShaderSourceANGLE(uint shader, uint bufSize, uint* length, string source)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -93,7 +93,7 @@ namespace Hexa.NET.OpenGLES.ANGLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ANGLE_translated_shader_source</remarks>
-		public void GetTranslatedShaderSourceANGLE(uint shader, int bufSize, int* length, Span<byte> source)
+		public void GetTranslatedShaderSourceANGLE(uint shader, uint bufSize, uint* length, Span<byte> source)
 		{
 			fixed (byte* psource0 = source)
 			{
@@ -105,7 +105,7 @@ namespace Hexa.NET.OpenGLES.ANGLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ANGLE_translated_shader_source</remarks>
-		public void GetTranslatedShaderSourceANGLE(uint shader, int bufSize, int* length, ref byte source)
+		public void GetTranslatedShaderSourceANGLE(uint shader, uint bufSize, uint* length, ref byte source)
 		{
 			fixed (byte* psource0 = &source)
 			{
@@ -117,9 +117,9 @@ namespace Hexa.NET.OpenGLES.ANGLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ANGLE_translated_shader_source</remarks>
-		public void GetTranslatedShaderSourceANGLE(uint shader, int bufSize, Span<int> length, Span<byte> source)
+		public void GetTranslatedShaderSourceANGLE(uint shader, uint bufSize, Span<uint> length, Span<byte> source)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* psource1 = source)
 				{
@@ -132,9 +132,9 @@ namespace Hexa.NET.OpenGLES.ANGLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ANGLE_translated_shader_source</remarks>
-		public void GetTranslatedShaderSourceANGLE(uint shader, int bufSize, ref int length, ref byte source)
+		public void GetTranslatedShaderSourceANGLE(uint shader, uint bufSize, ref uint length, ref byte source)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* psource1 = &source)
 				{

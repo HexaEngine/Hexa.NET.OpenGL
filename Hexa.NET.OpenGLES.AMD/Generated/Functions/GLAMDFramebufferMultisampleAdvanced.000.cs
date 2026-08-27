@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGLES.AMD
 	public unsafe partial class GLAMDFramebufferMultisampleAdvanced
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedRenderbufferStorageMultisampleAdvancedAMDNative(uint renderbuffer, int samples, int storageSamples, GLInternalFormat internalformat, int width, int height)
+		internal void NamedRenderbufferStorageMultisampleAdvancedAMDNative(uint renderbuffer, uint samples, uint storageSamples, GLInternalFormat internalformat, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, GLInternalFormat, int, int, void>)funcTable[0])(renderbuffer, samples, storageSamples, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, GLInternalFormat, uint, uint, void>)funcTable[0])(renderbuffer, samples, storageSamples, internalformat, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, GLInternalFormat, int, int, void>)funcTable[0])(renderbuffer, samples, storageSamples, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, GLInternalFormat, uint, uint, void>)funcTable[0])(renderbuffer, samples, storageSamples, internalformat, width, height);
 			#endif
 		}
 
@@ -30,18 +30,18 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_framebuffer_multisample_advanced</remarks>
-		public void NamedRenderbufferStorageMultisampleAdvancedAMD(uint renderbuffer, int samples, int storageSamples, GLInternalFormat internalformat, int width, int height)
+		public void NamedRenderbufferStorageMultisampleAdvancedAMD(uint renderbuffer, uint samples, uint storageSamples, GLInternalFormat internalformat, uint width, uint height)
 		{
 			NamedRenderbufferStorageMultisampleAdvancedAMDNative(renderbuffer, samples, storageSamples, internalformat, width, height);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void RenderbufferStorageMultisampleAdvancedAMDNative(GLRenderbufferTarget target, int samples, int storageSamples, GLInternalFormat internalformat, int width, int height)
+		internal void RenderbufferStorageMultisampleAdvancedAMDNative(GLRenderbufferTarget target, uint samples, uint storageSamples, GLInternalFormat internalformat, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLRenderbufferTarget, int, int, GLInternalFormat, int, int, void>)funcTable[1])(target, samples, storageSamples, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<GLRenderbufferTarget, uint, uint, GLInternalFormat, uint, uint, void>)funcTable[1])(target, samples, storageSamples, internalformat, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<GLRenderbufferTarget, int, int, GLInternalFormat, int, int, void>)funcTable[1])(target, samples, storageSamples, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<GLRenderbufferTarget, uint, uint, GLInternalFormat, uint, uint, void>)funcTable[1])(target, samples, storageSamples, internalformat, width, height);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGLES.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_framebuffer_multisample_advanced</remarks>
-		public void RenderbufferStorageMultisampleAdvancedAMD(GLRenderbufferTarget target, int samples, int storageSamples, GLInternalFormat internalformat, int width, int height)
+		public void RenderbufferStorageMultisampleAdvancedAMD(GLRenderbufferTarget target, uint samples, uint storageSamples, GLInternalFormat internalformat, uint width, uint height)
 		{
 			RenderbufferStorageMultisampleAdvancedAMDNative(target, samples, storageSamples, internalformat, width, height);
 		}

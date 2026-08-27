@@ -3559,6 +3559,15 @@ namespace Hexa.NET.OpenGL
 		/// Delete named buffer objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
+		public void DeleteBuffer(uint buffer)
+		{
+			DeleteBuffersNative(1, &buffer);
+		}
+
+		/// <summary>
+		/// Delete named buffer objects
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
 		public void DeleteBuffers(uint n, Span<uint> buffers)
 		{
 			fixed (uint* pbuffers0 = buffers)
@@ -3596,6 +3605,15 @@ namespace Hexa.NET.OpenGL
 		public void DeleteFramebuffers(uint n, uint* framebuffers)
 		{
 			DeleteFramebuffersNative(n, framebuffers);
+		}
+
+		/// <summary>
+		/// Delete framebuffer objects
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
+		public void DeleteFramebuffer(uint framebuffer)
+		{
+			DeleteFramebuffersNative(1, &framebuffer);
 		}
 
 		/// <summary>
@@ -3664,6 +3682,15 @@ namespace Hexa.NET.OpenGL
 		/// Delete program pipeline objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
+		public void DeleteProgramPipeline(uint pipeline)
+		{
+			DeleteProgramPipelinesNative(1, &pipeline);
+		}
+
+		/// <summary>
+		/// Delete program pipeline objects
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
 		public void DeleteProgramPipelines(uint n, Span<uint> pipelines)
 		{
 			fixed (uint* ppipelines0 = pipelines)
@@ -3701,6 +3728,15 @@ namespace Hexa.NET.OpenGL
 		public void DeleteQueries(uint n, uint* ids)
 		{
 			DeleteQueriesNative(n, ids);
+		}
+
+		/// <summary>
+		/// Delete named query objects
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
+		public void DeleteQuerie(uint id)
+		{
+			DeleteQueriesNative(1, &id);
 		}
 
 		/// <summary>
@@ -3750,6 +3786,15 @@ namespace Hexa.NET.OpenGL
 		/// Delete renderbuffer objects
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
+		public void DeleteRenderbuffer(uint renderbuffer)
+		{
+			DeleteRenderbuffersNative(1, &renderbuffer);
+		}
+
+		/// <summary>
+		/// Delete renderbuffer objects
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
 		public void DeleteRenderbuffers(uint n, Span<uint> renderbuffers)
 		{
 			fixed (uint* prenderbuffers0 = renderbuffers)
@@ -3787,6 +3832,15 @@ namespace Hexa.NET.OpenGL
 		public void DeleteSamplers(uint count, uint* samplers)
 		{
 			DeleteSamplersNative(count, samplers);
+		}
+
+		/// <summary>
+		/// Delete named sampler objects
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_sampler_objects</remarks>
+		public void DeleteSampler(uint sampler)
+		{
+			DeleteSamplersNative(1, &sampler);
 		}
 
 		/// <summary>
@@ -3874,6 +3928,15 @@ namespace Hexa.NET.OpenGL
 		/// Delete named textures
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
+		public void DeleteTexture(uint texture)
+		{
+			DeleteTexturesNative(1, &texture);
+		}
+
+		/// <summary>
+		/// Delete named textures
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
 		public void DeleteTextures(uint n, Span<uint> textures)
 		{
 			fixed (uint* ptextures0 = textures)
@@ -3917,6 +3980,15 @@ namespace Hexa.NET.OpenGL
 		/// Delete transform feedback objects
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
+		public void DeleteTransformFeedback(uint id)
+		{
+			DeleteTransformFeedbacksNative(1, &id);
+		}
+
+		/// <summary>
+		/// Delete transform feedback objects
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
 		public void DeleteTransformFeedbacks(uint n, Span<uint> ids)
 		{
 			fixed (uint* pids0 = ids)
@@ -3954,6 +4026,15 @@ namespace Hexa.NET.OpenGL
 		public void DeleteVertexArrays(uint n, uint* arrays)
 		{
 			DeleteVertexArraysNative(n, arrays);
+		}
+
+		/// <summary>
+		/// Delete vertex array objects
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_array_object</remarks>
+		public void DeleteVertexArray(uint array)
+		{
+			DeleteVertexArraysNative(1, &array);
 		}
 
 		/// <summary>
@@ -4934,92 +5015,6 @@ namespace Hexa.NET.OpenGL
 			#else
 			((delegate* unmanaged[Cdecl]<void>)funcTable[154])();
 			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void EndConditionalRender()
-		{
-			EndConditionalRenderNative();
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void EndQueryNative(GLQueryTarget target)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLQueryTarget, void>)funcTable[155])(target);
-			#else
-			((delegate* unmanaged[Cdecl]<GLQueryTarget, void>)funcTable[155])(target);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void EndQuery(GLQueryTarget target)
-		{
-			EndQueryNative(target);
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void EndQueryIndexedNative(GLQueryTarget target, uint index)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLQueryTarget, uint, void>)funcTable[156])(target, index);
-			#else
-			((delegate* unmanaged[Cdecl]<GLQueryTarget, uint, void>)funcTable[156])(target, index);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback3</remarks>
-		public void EndQueryIndexed(GLQueryTarget target, uint index)
-		{
-			EndQueryIndexedNative(target, index);
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void EndTransformFeedbackNative()
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<void>)funcTable[157])();
-			#else
-			((delegate* unmanaged[Cdecl]<void>)funcTable[157])();
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void EndTransformFeedback()
-		{
-			EndTransformFeedbackNative();
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal GLSync FenceSyncNative(GLSyncCondition condition, GLSyncBehaviorFlags flags)
-		{
-			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<GLSyncCondition, GLSyncBehaviorFlags, GLSync>)funcTable[158])(condition, flags);
-			#else
-			return (GLSync)((delegate* unmanaged[Cdecl]<GLSyncCondition, GLSyncBehaviorFlags, GLSync>)funcTable[158])(condition, flags);
-			#endif
-		}
-
-		/// <summary>
-		/// Create a new sync object and insert it into the GL command stream
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 3.2 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_sync</remarks>
-		public GLSync FenceSync(GLSyncCondition condition, GLSyncBehaviorFlags flags)
-		{
-			GLSync ret = FenceSyncNative(condition, flags);
-			return ret;
 		}
 	}
 }

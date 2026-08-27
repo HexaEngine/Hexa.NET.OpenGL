@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGLES.EXT
 	public unsafe partial class GLEXTMultiDrawIndirect
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiDrawArraysIndirectEXTNative(GLPrimitiveType mode, void* indirect, int drawcount, int stride)
+		internal void MultiDrawArraysIndirectEXTNative(GLPrimitiveType mode, void* indirect, uint drawcount, uint stride)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, void*, int, int, void>)funcTable[0])(mode, indirect, drawcount, stride);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, void*, uint, uint, void>)funcTable[0])(mode, indirect, drawcount, stride);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, int, int, void>)funcTable[0])(mode, (nint)indirect, drawcount, stride);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, nint, uint, uint, void>)funcTable[0])(mode, (nint)indirect, drawcount, stride);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_multi_draw_indirect</remarks>
-		public void MultiDrawArraysIndirectEXT(GLPrimitiveType mode, void* indirect, int drawcount, int stride)
+		public void MultiDrawArraysIndirectEXT(GLPrimitiveType mode, void* indirect, uint drawcount, uint stride)
 		{
 			MultiDrawArraysIndirectEXTNative(mode, indirect, drawcount, stride);
 		}
@@ -39,7 +39,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_multi_draw_indirect</remarks>
-		public void MultiDrawArraysIndirectEXT(GLPrimitiveType mode, nint indirect, int drawcount, int stride)
+		public void MultiDrawArraysIndirectEXT(GLPrimitiveType mode, nint indirect, uint drawcount, uint stride)
 		{
 			MultiDrawArraysIndirectEXTNative(mode, (void*)indirect, drawcount, stride);
 		}
@@ -48,7 +48,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_multi_draw_indirect</remarks>
-		public void MultiDrawArraysIndirectEXT<TIndirect>(GLPrimitiveType mode, Span<TIndirect> indirect, int drawcount, int stride) where TIndirect : unmanaged
+		public void MultiDrawArraysIndirectEXT<TIndirect>(GLPrimitiveType mode, Span<TIndirect> indirect, uint drawcount, uint stride) where TIndirect : unmanaged
 		{
 			fixed (TIndirect* pindirect0 = indirect)
 			{
@@ -57,12 +57,12 @@ namespace Hexa.NET.OpenGLES.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void MultiDrawElementsIndirectEXTNative(GLPrimitiveType mode, GLDrawElementsType type, void* indirect, int drawcount, int stride)
+		internal void MultiDrawElementsIndirectEXTNative(GLPrimitiveType mode, GLDrawElementsType type, void* indirect, uint drawcount, uint stride)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, GLDrawElementsType, void*, int, int, void>)funcTable[1])(mode, type, indirect, drawcount, stride);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, GLDrawElementsType, void*, uint, uint, void>)funcTable[1])(mode, type, indirect, drawcount, stride);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, GLDrawElementsType, nint, int, int, void>)funcTable[1])(mode, type, (nint)indirect, drawcount, stride);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, GLDrawElementsType, nint, uint, uint, void>)funcTable[1])(mode, type, (nint)indirect, drawcount, stride);
 			#endif
 		}
 
@@ -70,7 +70,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_multi_draw_indirect</remarks>
-		public void MultiDrawElementsIndirectEXT(GLPrimitiveType mode, GLDrawElementsType type, void* indirect, int drawcount, int stride)
+		public void MultiDrawElementsIndirectEXT(GLPrimitiveType mode, GLDrawElementsType type, void* indirect, uint drawcount, uint stride)
 		{
 			MultiDrawElementsIndirectEXTNative(mode, type, indirect, drawcount, stride);
 		}
@@ -79,7 +79,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_multi_draw_indirect</remarks>
-		public void MultiDrawElementsIndirectEXT(GLPrimitiveType mode, GLDrawElementsType type, nint indirect, int drawcount, int stride)
+		public void MultiDrawElementsIndirectEXT(GLPrimitiveType mode, GLDrawElementsType type, nint indirect, uint drawcount, uint stride)
 		{
 			MultiDrawElementsIndirectEXTNative(mode, type, (void*)indirect, drawcount, stride);
 		}
@@ -88,7 +88,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_multi_draw_indirect</remarks>
-		public void MultiDrawElementsIndirectEXT<TIndirect>(GLPrimitiveType mode, GLDrawElementsType type, Span<TIndirect> indirect, int drawcount, int stride) where TIndirect : unmanaged
+		public void MultiDrawElementsIndirectEXT<TIndirect>(GLPrimitiveType mode, GLDrawElementsType type, Span<TIndirect> indirect, uint drawcount, uint stride) where TIndirect : unmanaged
 		{
 			fixed (TIndirect* pindirect0 = indirect)
 			{

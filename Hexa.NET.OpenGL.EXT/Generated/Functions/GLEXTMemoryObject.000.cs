@@ -101,6 +101,15 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_memory_object</remarks>
+		public void DeleteMemoryObjectsEX(uint memoryObject)
+		{
+			DeleteMemoryObjectsEXTNative(1, &memoryObject);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_memory_object</remarks>
 		public void DeleteMemoryObjectsEXT(uint n, Span<uint> memoryObjects)
 		{
 			fixed (uint* pmemoryObjects0 = memoryObjects)

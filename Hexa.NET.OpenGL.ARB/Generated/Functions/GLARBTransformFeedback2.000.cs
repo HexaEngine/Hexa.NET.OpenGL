@@ -58,6 +58,15 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Delete transform feedback objects
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
+		public void DeleteTransformFeedback(uint id)
+		{
+			DeleteTransformFeedbacksNative(1, &id);
+		}
+
+		/// <summary>
+		/// Delete transform feedback objects
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
 		public void DeleteTransformFeedbacks(uint n, Span<uint> ids)
 		{
 			fixed (uint* pids0 = ids)
@@ -114,6 +123,17 @@ namespace Hexa.NET.OpenGL.ARB
 		public void GenTransformFeedbacks(uint n, uint* ids)
 		{
 			GenTransformFeedbacksNative(n, ids);
+		}
+
+		/// <summary>
+		/// Reserve transform feedback object names
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
+		public uint GenTransformFeedback()
+		{
+			uint result;
+			GenTransformFeedbacksNative(1, &result);
+			return result;
 		}
 
 		/// <summary>

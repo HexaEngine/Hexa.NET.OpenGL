@@ -36,12 +36,12 @@ namespace Hexa.NET.OpenGLES.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteQueriesEXTNative(int n, uint* ids)
+		internal void DeleteQueriesEXTNative(uint n, uint* ids)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[1])(n, ids);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[1])(n, ids);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[1])(n, (nint)ids);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[1])(n, (nint)ids);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_disjoint_timer_query<br/>GL_EXT_occlusion_query_boolean</remarks>
-		public void DeleteQueriesEXT(int n, uint* ids)
+		public void DeleteQueriesEXT(uint n, uint* ids)
 		{
 			DeleteQueriesEXTNative(n, ids);
 		}
@@ -67,7 +67,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_disjoint_timer_query<br/>GL_EXT_occlusion_query_boolean</remarks>
-		public void DeleteQueriesEXT(int n, Span<uint> ids)
+		public void DeleteQueriesEXT(uint n, Span<uint> ids)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -79,7 +79,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_disjoint_timer_query<br/>GL_EXT_occlusion_query_boolean</remarks>
-		public void DeleteQueriesEXT(int n, ref uint ids)
+		public void DeleteQueriesEXT(uint n, ref uint ids)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -107,12 +107,12 @@ namespace Hexa.NET.OpenGLES.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenQueriesEXTNative(int n, uint* ids)
+		internal void GenQueriesEXTNative(uint n, uint* ids)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[3])(n, ids);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[3])(n, ids);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[3])(n, (nint)ids);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[3])(n, (nint)ids);
 			#endif
 		}
 
@@ -120,7 +120,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_disjoint_timer_query<br/>GL_EXT_occlusion_query_boolean</remarks>
-		public void GenQueriesEXT(int n, uint* ids)
+		public void GenQueriesEXT(uint n, uint* ids)
 		{
 			GenQueriesEXTNative(n, ids);
 		}
@@ -140,7 +140,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_disjoint_timer_query<br/>GL_EXT_occlusion_query_boolean</remarks>
-		public void GenQueriesEXT(int n, Span<uint> ids)
+		public void GenQueriesEXT(uint n, Span<uint> ids)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -152,7 +152,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_disjoint_timer_query<br/>GL_EXT_occlusion_query_boolean</remarks>
-		public void GenQueriesEXT(int n, ref uint ids)
+		public void GenQueriesEXT(uint n, ref uint ids)
 		{
 			fixed (uint* pids0 = &ids)
 			{

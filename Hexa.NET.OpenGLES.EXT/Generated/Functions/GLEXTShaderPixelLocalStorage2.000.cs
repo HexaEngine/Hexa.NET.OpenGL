@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGLES.EXT
 	public unsafe partial class GLEXTShaderPixelLocalStorage2
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ClearPixelLocalStorageuiEXTNative(int offset, int n, uint* values)
+		internal void ClearPixelLocalStorageuiEXTNative(uint offset, uint n, uint* values)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, uint*, void>)funcTable[0])(offset, n, values);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint*, void>)funcTable[0])(offset, n, values);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, void>)funcTable[0])(offset, n, (nint)values);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[0])(offset, n, (nint)values);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_shader_pixel_local_storage2</remarks>
-		public void ClearPixelLocalStorageuiEXT(int offset, int n, uint* values)
+		public void ClearPixelLocalStorageuiEXT(uint offset, uint n, uint* values)
 		{
 			ClearPixelLocalStorageuiEXTNative(offset, n, values);
 		}
@@ -39,7 +39,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_shader_pixel_local_storage2</remarks>
-		public void ClearPixelLocalStorageuiEXT(int offset, int n, Span<uint> values)
+		public void ClearPixelLocalStorageuiEXT(uint offset, uint n, Span<uint> values)
 		{
 			fixed (uint* pvalues0 = values)
 			{
@@ -51,7 +51,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_shader_pixel_local_storage2</remarks>
-		public void ClearPixelLocalStorageuiEXT(int offset, int n, ref uint values)
+		public void ClearPixelLocalStorageuiEXT(uint offset, uint n, ref uint values)
 		{
 			fixed (uint* pvalues0 = &values)
 			{
@@ -60,12 +60,12 @@ namespace Hexa.NET.OpenGLES.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void FramebufferPixelLocalStorageSizeEXTNative(uint target, int size)
+		internal void FramebufferPixelLocalStorageSizeEXTNative(uint target, uint size)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, void>)funcTable[1])(target, size);
+			((delegate* unmanaged[Cdecl]<uint, uint, void>)funcTable[1])(target, size);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, void>)funcTable[1])(target, size);
+			((delegate* unmanaged[Cdecl]<uint, uint, void>)funcTable[1])(target, size);
 			#endif
 		}
 
@@ -73,18 +73,18 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_shader_pixel_local_storage2</remarks>
-		public void FramebufferPixelLocalStorageSizeEXT(uint target, int size)
+		public void FramebufferPixelLocalStorageSizeEXT(uint target, uint size)
 		{
 			FramebufferPixelLocalStorageSizeEXTNative(target, size);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal int GetFramebufferPixelLocalStorageSizeEXTNative(GLFramebufferTarget target)
+		internal uint GetFramebufferPixelLocalStorageSizeEXTNative(GLFramebufferTarget target)
 		{
 			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<GLFramebufferTarget, int>)funcTable[2])(target);
+			return ((delegate* unmanaged[Cdecl]<GLFramebufferTarget, uint>)funcTable[2])(target);
 			#else
-			return (int)((delegate* unmanaged[Cdecl]<GLFramebufferTarget, int>)funcTable[2])(target);
+			return (uint)((delegate* unmanaged[Cdecl]<GLFramebufferTarget, uint>)funcTable[2])(target);
 			#endif
 		}
 
@@ -92,9 +92,9 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_shader_pixel_local_storage2</remarks>
-		public int GetFramebufferPixelLocalStorageSizeEXT(GLFramebufferTarget target)
+		public uint GetFramebufferPixelLocalStorageSizeEXT(GLFramebufferTarget target)
 		{
-			int ret = GetFramebufferPixelLocalStorageSizeEXTNative(target);
+			uint ret = GetFramebufferPixelLocalStorageSizeEXTNative(target);
 			return ret;
 		}
 

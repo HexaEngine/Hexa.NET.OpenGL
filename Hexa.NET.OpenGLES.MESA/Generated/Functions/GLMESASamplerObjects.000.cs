@@ -36,12 +36,12 @@ namespace Hexa.NET.OpenGLES.MESA
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteSamplersNative(int count, uint* samplers)
+		internal void DeleteSamplersNative(uint count, uint* samplers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[1])(count, samplers);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[1])(count, samplers);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[1])(count, (nint)samplers);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[1])(count, (nint)samplers);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGLES.MESA
 		/// Delete named sampler objects
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_sampler_objects<br/>GL_MESA_sampler_objects</remarks>
-		public void DeleteSamplers(int count, uint* samplers)
+		public void DeleteSamplers(uint count, uint* samplers)
 		{
 			DeleteSamplersNative(count, samplers);
 		}
@@ -67,7 +67,7 @@ namespace Hexa.NET.OpenGLES.MESA
 		/// Delete named sampler objects
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_sampler_objects<br/>GL_MESA_sampler_objects</remarks>
-		public void DeleteSamplers(int count, Span<uint> samplers)
+		public void DeleteSamplers(uint count, Span<uint> samplers)
 		{
 			fixed (uint* psamplers0 = samplers)
 			{
@@ -79,7 +79,7 @@ namespace Hexa.NET.OpenGLES.MESA
 		/// Delete named sampler objects
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_sampler_objects<br/>GL_MESA_sampler_objects</remarks>
-		public void DeleteSamplers(int count, ref uint samplers)
+		public void DeleteSamplers(uint count, ref uint samplers)
 		{
 			fixed (uint* psamplers0 = &samplers)
 			{
@@ -88,12 +88,12 @@ namespace Hexa.NET.OpenGLES.MESA
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenSamplersNative(int count, uint* samplers)
+		internal void GenSamplersNative(uint count, uint* samplers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[2])(count, samplers);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[2])(count, samplers);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[2])(count, (nint)samplers);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[2])(count, (nint)samplers);
 			#endif
 		}
 
@@ -101,7 +101,7 @@ namespace Hexa.NET.OpenGLES.MESA
 		/// Generate sampler object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_sampler_objects<br/>GL_MESA_sampler_objects</remarks>
-		public void GenSamplers(int count, uint* samplers)
+		public void GenSamplers(uint count, uint* samplers)
 		{
 			GenSamplersNative(count, samplers);
 		}
@@ -121,7 +121,7 @@ namespace Hexa.NET.OpenGLES.MESA
 		/// Generate sampler object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_sampler_objects<br/>GL_MESA_sampler_objects</remarks>
-		public void GenSamplers(int count, Span<uint> samplers)
+		public void GenSamplers(uint count, Span<uint> samplers)
 		{
 			fixed (uint* psamplers0 = samplers)
 			{
@@ -133,7 +133,7 @@ namespace Hexa.NET.OpenGLES.MESA
 		/// Generate sampler object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_sampler_objects<br/>GL_MESA_sampler_objects</remarks>
-		public void GenSamplers(int count, ref uint samplers)
+		public void GenSamplers(uint count, ref uint samplers)
 		{
 			fixed (uint* psamplers0 = &samplers)
 			{

@@ -258,6 +258,15 @@ namespace Hexa.NET.OpenGL
 		/// Delete named buffer objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
+		public void DeleteBuffer(uint buffer)
+		{
+			DeleteBuffersNative(1, &buffer);
+		}
+
+		/// <summary>
+		/// Delete named buffer objects
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
 		public void DeleteBuffers(uint n, Span<uint> buffers)
 		{
 			fixed (uint* pbuffers0 = buffers)
@@ -295,6 +304,15 @@ namespace Hexa.NET.OpenGL
 		public void DeleteFramebuffers(uint n, uint* framebuffers)
 		{
 			DeleteFramebuffersNative(n, framebuffers);
+		}
+
+		/// <summary>
+		/// Delete framebuffer objects
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
+		public void DeleteFramebuffer(uint framebuffer)
+		{
+			DeleteFramebuffersNative(1, &framebuffer);
 		}
 
 		/// <summary>
@@ -382,6 +400,15 @@ namespace Hexa.NET.OpenGL
 		/// Delete program pipeline objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
+		public void DeleteProgramPipeline(uint pipeline)
+		{
+			DeleteProgramPipelinesNative(1, &pipeline);
+		}
+
+		/// <summary>
+		/// Delete program pipeline objects
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
 		public void DeleteProgramPipelines(uint n, Span<uint> pipelines)
 		{
 			fixed (uint* ppipelines0 = pipelines)
@@ -419,6 +446,15 @@ namespace Hexa.NET.OpenGL
 		public void DeleteQueries(uint n, uint* ids)
 		{
 			DeleteQueriesNative(n, ids);
+		}
+
+		/// <summary>
+		/// Delete named query objects
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
+		public void DeleteQuerie(uint id)
+		{
+			DeleteQueriesNative(1, &id);
 		}
 
 		/// <summary>
@@ -468,6 +504,15 @@ namespace Hexa.NET.OpenGL
 		/// Delete renderbuffer objects
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
+		public void DeleteRenderbuffer(uint renderbuffer)
+		{
+			DeleteRenderbuffersNative(1, &renderbuffer);
+		}
+
+		/// <summary>
+		/// Delete renderbuffer objects
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
 		public void DeleteRenderbuffers(uint n, Span<uint> renderbuffers)
 		{
 			fixed (uint* prenderbuffers0 = renderbuffers)
@@ -505,6 +550,15 @@ namespace Hexa.NET.OpenGL
 		public void DeleteSamplers(uint count, uint* samplers)
 		{
 			DeleteSamplersNative(count, samplers);
+		}
+
+		/// <summary>
+		/// Delete named sampler objects
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_sampler_objects</remarks>
+		public void DeleteSampler(uint sampler)
+		{
+			DeleteSamplersNative(1, &sampler);
 		}
 
 		/// <summary>
@@ -592,6 +646,15 @@ namespace Hexa.NET.OpenGL
 		/// Delete named textures
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
+		public void DeleteTexture(uint texture)
+		{
+			DeleteTexturesNative(1, &texture);
+		}
+
+		/// <summary>
+		/// Delete named textures
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
 		public void DeleteTextures(uint n, Span<uint> textures)
 		{
 			fixed (uint* ptextures0 = textures)
@@ -635,6 +698,15 @@ namespace Hexa.NET.OpenGL
 		/// Delete transform feedback objects
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
+		public void DeleteTransformFeedback(uint id)
+		{
+			DeleteTransformFeedbacksNative(1, &id);
+		}
+
+		/// <summary>
+		/// Delete transform feedback objects
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
 		public void DeleteTransformFeedbacks(uint n, Span<uint> ids)
 		{
 			fixed (uint* pids0 = ids)
@@ -672,6 +744,15 @@ namespace Hexa.NET.OpenGL
 		public void DeleteVertexArrays(uint n, uint* arrays)
 		{
 			DeleteVertexArraysNative(n, arrays);
+		}
+
+		/// <summary>
+		/// Delete vertex array objects
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_array_object</remarks>
+		public void DeleteVertexArray(uint array)
+		{
+			DeleteVertexArraysNative(1, &array);
 		}
 
 		/// <summary>
@@ -2913,6 +2994,17 @@ namespace Hexa.NET.OpenGL
 		/// Generate buffer object names
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
+		public uint GenBuffer()
+		{
+			uint result;
+			GenBuffersNative(1, &result);
+			return result;
+		}
+
+		/// <summary>
+		/// Generate buffer object names
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
 		public void GenBuffers(uint n, Span<uint> buffers)
 		{
 			fixed (uint* pbuffers0 = buffers)
@@ -2950,6 +3042,17 @@ namespace Hexa.NET.OpenGL
 		public void GenFramebuffers(uint n, uint* framebuffers)
 		{
 			GenFramebuffersNative(n, framebuffers);
+		}
+
+		/// <summary>
+		/// Generate framebuffer object names
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
+		public uint GenFramebuffer()
+		{
+			uint result;
+			GenFramebuffersNative(1, &result);
+			return result;
 		}
 
 		/// <summary>
@@ -3019,6 +3122,17 @@ namespace Hexa.NET.OpenGL
 		/// Reserve program pipeline object names
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
+		public uint GenProgramPipeline()
+		{
+			uint result;
+			GenProgramPipelinesNative(1, &result);
+			return result;
+		}
+
+		/// <summary>
+		/// Reserve program pipeline object names
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.1 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
 		public void GenProgramPipelines(uint n, Span<uint> pipelines)
 		{
 			fixed (uint* ppipelines0 = pipelines)
@@ -3056,6 +3170,17 @@ namespace Hexa.NET.OpenGL
 		public void GenQueries(uint n, uint* ids)
 		{
 			GenQueriesNative(n, ids);
+		}
+
+		/// <summary>
+		/// Generate query object names
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
+		public uint GenQuerie()
+		{
+			uint result;
+			GenQueriesNative(1, &result);
+			return result;
 		}
 
 		/// <summary>
@@ -3105,6 +3230,17 @@ namespace Hexa.NET.OpenGL
 		/// Generate renderbuffer object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
+		public uint GenRenderbuffer()
+		{
+			uint result;
+			GenRenderbuffersNative(1, &result);
+			return result;
+		}
+
+		/// <summary>
+		/// Generate renderbuffer object names
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
 		public void GenRenderbuffers(uint n, Span<uint> renderbuffers)
 		{
 			fixed (uint* prenderbuffers0 = renderbuffers)
@@ -3142,6 +3278,17 @@ namespace Hexa.NET.OpenGL
 		public void GenSamplers(uint count, uint* samplers)
 		{
 			GenSamplersNative(count, samplers);
+		}
+
+		/// <summary>
+		/// Generate sampler object names
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_sampler_objects</remarks>
+		public uint GenSampler()
+		{
+			uint result;
+			GenSamplersNative(1, &result);
+			return result;
 		}
 
 		/// <summary>
@@ -3191,6 +3338,17 @@ namespace Hexa.NET.OpenGL
 		/// Generate texture names
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
+		public uint GenTexture()
+		{
+			uint result;
+			GenTexturesNative(1, &result);
+			return result;
+		}
+
+		/// <summary>
+		/// Generate texture names
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
 		public void GenTextures(uint n, Span<uint> textures)
 		{
 			fixed (uint* ptextures0 = textures)
@@ -3234,6 +3392,17 @@ namespace Hexa.NET.OpenGL
 		/// Reserve transform feedback object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
+		public uint GenTransformFeedback()
+		{
+			uint result;
+			GenTransformFeedbacksNative(1, &result);
+			return result;
+		}
+
+		/// <summary>
+		/// Reserve transform feedback object names
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
 		public void GenTransformFeedbacks(uint n, Span<uint> ids)
 		{
 			fixed (uint* pids0 = ids)
@@ -3271,6 +3440,17 @@ namespace Hexa.NET.OpenGL
 		public void GenVertexArrays(uint n, uint* arrays)
 		{
 			GenVertexArraysNative(n, arrays);
+		}
+
+		/// <summary>
+		/// Generate vertex array object names
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_array_object</remarks>
+		public uint GenVertexArray()
+		{
+			uint result;
+			GenVertexArraysNative(1, &result);
+			return result;
 		}
 
 		/// <summary>
@@ -4839,186 +5019,6 @@ namespace Hexa.NET.OpenGL
 		public void GetActiveUniformBlockiv(uint program, uint uniformBlockIndex, GLUniformBlockPName pname, int* @params)
 		{
 			GetActiveUniformBlockivNative(program, uniformBlockIndex, pname, @params);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformBlockiv(uint program, uint uniformBlockIndex, GLUniformBlockPName pname, out int @params)
-		{
-			int pparam;
-			GetActiveUniformBlockivNative(program, uniformBlockIndex, pname, &pparam);
-			@params = pparam;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformBlockiv(uint program, uint uniformBlockIndex, GLUniformBlockPName pname, Span<int> @params)
-		{
-			fixed (int* pparams = @params)
-			{
-				GetActiveUniformBlockivNative(program, uniformBlockIndex, pname, pparams);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetActiveUniformNameNative(uint program, uint uniformIndex, uint bufSize, uint* length, byte* uniformName)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, uint, uint*, byte*, void>)funcTable[274])(program, uniformIndex, bufSize, length, uniformName);
-			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, nint, void>)funcTable[274])(program, uniformIndex, bufSize, (nint)length, (nint)uniformName);
-			#endif
-		}
-
-		/// <summary>
-		/// Query the name of an active uniform
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, uint* length, byte* uniformName)
-		{
-			GetActiveUniformNameNative(program, uniformIndex, bufSize, length, uniformName);
-		}
-
-		/// <summary>
-		/// Query the name of an active uniform
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, Span<uint> length, byte* uniformName)
-		{
-			fixed (uint* plength0 = length)
-			{
-				GetActiveUniformNameNative(program, uniformIndex, bufSize, plength0, uniformName);
-			}
-		}
-
-		/// <summary>
-		/// Query the name of an active uniform
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, ref uint length, byte* uniformName)
-		{
-			fixed (uint* plength0 = &length)
-			{
-				GetActiveUniformNameNative(program, uniformIndex, bufSize, plength0, uniformName);
-			}
-		}
-
-		/// <summary>
-		/// Query the name of an active uniform
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, uint* length, string uniformName)
-		{
-			byte* pStr0 = null;
-			int pStrSize0 = 0;
-			if (uniformName != null)
-			{
-				pStrSize0 = Utils.GetByteCountUTF8(uniformName);
-				if (pStrSize0 >= Utils.MaxStackallocSize)
-				{
-					pStr0 = Utils.Alloc<byte>(pStrSize0 + 1);
-				}
-				else
-				{
-					byte* pStrStack0 = stackalloc byte[pStrSize0 + 1];
-					pStr0 = pStrStack0;
-				}
-				int pStrOffset0 = Utils.EncodeStringUTF8(uniformName, pStr0, pStrSize0);
-				pStr0[pStrOffset0] = 0;
-			}
-			GetActiveUniformNameNative(program, uniformIndex, bufSize, length, pStr0);
-			if (pStrSize0 >= Utils.MaxStackallocSize)
-			{
-				Utils.Free(pStr0);
-			}
-		}
-
-		/// <summary>
-		/// Query the name of an active uniform
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, uint* length, Span<byte> uniformName)
-		{
-			fixed (byte* puniformName0 = uniformName)
-			{
-				GetActiveUniformNameNative(program, uniformIndex, bufSize, length, puniformName0);
-			}
-		}
-
-		/// <summary>
-		/// Query the name of an active uniform
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, uint* length, ref byte uniformName)
-		{
-			fixed (byte* puniformName0 = &uniformName)
-			{
-				GetActiveUniformNameNative(program, uniformIndex, bufSize, length, puniformName0);
-			}
-		}
-
-		/// <summary>
-		/// Query the name of an active uniform
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, Span<uint> length, Span<byte> uniformName)
-		{
-			fixed (uint* plength0 = length)
-			{
-				fixed (byte* puniformName1 = uniformName)
-				{
-					GetActiveUniformNameNative(program, uniformIndex, bufSize, plength0, puniformName1);
-				}
-			}
-		}
-
-		/// <summary>
-		/// Query the name of an active uniform
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, ref uint length, ref byte uniformName)
-		{
-			fixed (uint* plength0 = &length)
-			{
-				fixed (byte* puniformName1 = &uniformName)
-				{
-					GetActiveUniformNameNative(program, uniformIndex, bufSize, plength0, puniformName1);
-				}
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetActiveUniformsivNative(uint program, uint uniformCount, uint* uniformIndices, GLUniformPName pname, int* @params)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, uint*, GLUniformPName, int*, void>)funcTable[275])(program, uniformCount, uniformIndices, pname, @params);
-			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, nint, GLUniformPName, nint, void>)funcTable[275])(program, uniformCount, (nint)uniformIndices, pname, (nint)@params);
-			#endif
-		}
-
-		/// <summary>
-		/// Returns information about several active uniform variables for the specified program object
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformsiv(uint program, uint uniformCount, uint* uniformIndices, GLUniformPName pname, int* @params)
-		{
-			GetActiveUniformsivNative(program, uniformCount, uniformIndices, pname, @params);
-		}
-
-		/// <summary>
-		/// Returns information about several active uniform variables for the specified program object
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 3.1 - GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformsiv(uint program, uint uniformCount, uint* uniformIndices, GLUniformPName pname, out int @params)
-		{
-			int pparam;
-			GetActiveUniformsivNative(program, uniformCount, uniformIndices, pname, &pparam);
-			@params = pparam;
 		}
 	}
 }

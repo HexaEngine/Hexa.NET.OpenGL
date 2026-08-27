@@ -20,6 +20,372 @@ namespace Hexa.NET.OpenGL
 		/// <summary>
 		/// To be documented.
 		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
+		public void VertexArrayVertexBuffers(uint vaobj, uint first, uint count, ref uint buffers, ref nint offsets, ref uint strides)
+		{
+			fixed (uint* pbuffers0 = &buffers)
+			{
+				fixed (nint* poffsets1 = &offsets)
+				{
+					fixed (uint* pstrides2 = &strides)
+					{
+						VertexArrayVertexBuffersNative(vaobj, first, count, pbuffers0, poffsets1, pstrides2);
+					}
+				}
+			}
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void VertexAttrib1dNative(uint index, double x)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<uint, double, void>)funcTable[571])(index, x);
+			#else
+			((delegate* unmanaged[Cdecl]<uint, double, void>)funcTable[571])(index, x);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void VertexAttrib1d(uint index, double x)
+		{
+			VertexAttrib1dNative(index, x);
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void VertexAttrib1dvNative(uint index, double* v)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<uint, double*, void>)funcTable[572])(index, v);
+			#else
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[572])(index, (nint)v);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void VertexAttrib1dv(uint index, double* v)
+		{
+			VertexAttrib1dvNative(index, v);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void VertexAttrib1dv(uint index, Span<double> v)
+		{
+			fixed (double* pv0 = v)
+			{
+				VertexAttrib1dvNative(index, pv0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void VertexAttrib1dv(uint index, ref double v)
+		{
+			fixed (double* pv0 = &v)
+			{
+				VertexAttrib1dvNative(index, pv0);
+			}
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void VertexAttrib1fNative(uint index, float x)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<uint, float, void>)funcTable[573])(index, x);
+			#else
+			((delegate* unmanaged[Cdecl]<uint, float, void>)funcTable[573])(index, x);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void VertexAttrib1f(uint index, float x)
+		{
+			VertexAttrib1fNative(index, x);
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void VertexAttrib1fvNative(uint index, float* v)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<uint, float*, void>)funcTable[574])(index, v);
+			#else
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[574])(index, (nint)v);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void VertexAttrib1fv(uint index, float* v)
+		{
+			VertexAttrib1fvNative(index, v);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void VertexAttrib1fv(uint index, Span<float> v)
+		{
+			fixed (float* pv0 = v)
+			{
+				VertexAttrib1fvNative(index, pv0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void VertexAttrib1fv(uint index, ref float v)
+		{
+			fixed (float* pv0 = &v)
+			{
+				VertexAttrib1fvNative(index, pv0);
+			}
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void VertexAttrib1sNative(uint index, short x)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<uint, short, void>)funcTable[575])(index, x);
+			#else
+			((delegate* unmanaged[Cdecl]<uint, short, void>)funcTable[575])(index, x);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void VertexAttrib1s(uint index, short x)
+		{
+			VertexAttrib1sNative(index, x);
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void VertexAttrib1svNative(uint index, short* v)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<uint, short*, void>)funcTable[576])(index, v);
+			#else
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[576])(index, (nint)v);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void VertexAttrib1sv(uint index, short* v)
+		{
+			VertexAttrib1svNative(index, v);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void VertexAttrib1sv(uint index, Span<short> v)
+		{
+			fixed (short* pv0 = v)
+			{
+				VertexAttrib1svNative(index, pv0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void VertexAttrib1sv(uint index, ref short v)
+		{
+			fixed (short* pv0 = &v)
+			{
+				VertexAttrib1svNative(index, pv0);
+			}
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void VertexAttrib2dNative(uint index, double x, double y)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<uint, double, double, void>)funcTable[577])(index, x, y);
+			#else
+			((delegate* unmanaged[Cdecl]<uint, double, double, void>)funcTable[577])(index, x, y);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void VertexAttrib2d(uint index, double x, double y)
+		{
+			VertexAttrib2dNative(index, x, y);
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void VertexAttrib2dvNative(uint index, double* v)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<uint, double*, void>)funcTable[578])(index, v);
+			#else
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[578])(index, (nint)v);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void VertexAttrib2dv(uint index, double* v)
+		{
+			VertexAttrib2dvNative(index, v);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void VertexAttrib2dv(uint index, Span<double> v)
+		{
+			fixed (double* pv0 = v)
+			{
+				VertexAttrib2dvNative(index, pv0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void VertexAttrib2dv(uint index, ref double v)
+		{
+			fixed (double* pv0 = &v)
+			{
+				VertexAttrib2dvNative(index, pv0);
+			}
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void VertexAttrib2fNative(uint index, float x, float y)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<uint, float, float, void>)funcTable[579])(index, x, y);
+			#else
+			((delegate* unmanaged[Cdecl]<uint, float, float, void>)funcTable[579])(index, x, y);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void VertexAttrib2f(uint index, float x, float y)
+		{
+			VertexAttrib2fNative(index, x, y);
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void VertexAttrib2fvNative(uint index, float* v)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<uint, float*, void>)funcTable[580])(index, v);
+			#else
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[580])(index, (nint)v);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void VertexAttrib2fv(uint index, float* v)
+		{
+			VertexAttrib2fvNative(index, v);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void VertexAttrib2fv(uint index, Span<float> v)
+		{
+			fixed (float* pv0 = v)
+			{
+				VertexAttrib2fvNative(index, pv0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void VertexAttrib2fv(uint index, ref float v)
+		{
+			fixed (float* pv0 = &v)
+			{
+				VertexAttrib2fvNative(index, pv0);
+			}
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void VertexAttrib2sNative(uint index, short x, short y)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<uint, short, short, void>)funcTable[581])(index, x, y);
+			#else
+			((delegate* unmanaged[Cdecl]<uint, short, short, void>)funcTable[581])(index, x, y);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void VertexAttrib2s(uint index, short x, short y)
+		{
+			VertexAttrib2sNative(index, x, y);
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		internal void VertexAttrib2svNative(uint index, short* v)
+		{
+			#if NET5_0_OR_GREATER
+			((delegate* unmanaged[Cdecl]<uint, short*, void>)funcTable[582])(index, v);
+			#else
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[582])(index, (nint)v);
+			#endif
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void VertexAttrib2sv(uint index, short* v)
+		{
+			VertexAttrib2svNative(index, v);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
 		public void VertexAttrib2sv(uint index, Span<short> v)
 		{

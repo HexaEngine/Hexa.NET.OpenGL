@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGLES.NV
 	public unsafe partial class GLNVFramebufferMultisample
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void RenderbufferStorageMultisampleNVNative(GLRenderbufferTarget target, int samples, GLInternalFormat internalformat, int width, int height)
+		internal void RenderbufferStorageMultisampleNVNative(GLRenderbufferTarget target, uint samples, GLInternalFormat internalformat, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLRenderbufferTarget, int, GLInternalFormat, int, int, void>)funcTable[0])(target, samples, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<GLRenderbufferTarget, uint, GLInternalFormat, uint, uint, void>)funcTable[0])(target, samples, internalformat, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<GLRenderbufferTarget, int, GLInternalFormat, int, int, void>)funcTable[0])(target, samples, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<GLRenderbufferTarget, uint, GLInternalFormat, uint, uint, void>)funcTable[0])(target, samples, internalformat, width, height);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_framebuffer_multisample</remarks>
-		public void RenderbufferStorageMultisampleNV(GLRenderbufferTarget target, int samples, GLInternalFormat internalformat, int width, int height)
+		public void RenderbufferStorageMultisampleNV(GLRenderbufferTarget target, uint samples, GLInternalFormat internalformat, uint width, uint height)
 		{
 			RenderbufferStorageMultisampleNVNative(target, samples, internalformat, width, height);
 		}

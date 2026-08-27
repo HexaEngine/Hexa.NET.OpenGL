@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGLES.EXT
 	public unsafe partial class GLEXTFragmentShadingRate
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void FramebufferShadingRateEXTNative(GLFramebufferTarget target, GLFramebufferAttachment attachment, uint texture, int baseLayer, int numLayers, int texelWidth, int texelHeight)
+		internal void FramebufferShadingRateEXTNative(GLFramebufferTarget target, GLFramebufferAttachment attachment, uint texture, int baseLayer, uint numLayers, uint texelWidth, uint texelHeight)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, GLFramebufferAttachment, uint, int, int, int, int, void>)funcTable[0])(target, attachment, texture, baseLayer, numLayers, texelWidth, texelHeight);
+			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, GLFramebufferAttachment, uint, int, uint, uint, uint, void>)funcTable[0])(target, attachment, texture, baseLayer, numLayers, texelWidth, texelHeight);
 			#else
-			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, GLFramebufferAttachment, uint, int, int, int, int, void>)funcTable[0])(target, attachment, texture, baseLayer, numLayers, texelWidth, texelHeight);
+			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, GLFramebufferAttachment, uint, int, uint, uint, uint, void>)funcTable[0])(target, attachment, texture, baseLayer, numLayers, texelWidth, texelHeight);
 			#endif
 		}
 
@@ -30,18 +30,18 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_fragment_shading_rate</remarks>
-		public void FramebufferShadingRateEXT(GLFramebufferTarget target, GLFramebufferAttachment attachment, uint texture, int baseLayer, int numLayers, int texelWidth, int texelHeight)
+		public void FramebufferShadingRateEXT(GLFramebufferTarget target, GLFramebufferAttachment attachment, uint texture, int baseLayer, uint numLayers, uint texelWidth, uint texelHeight)
 		{
 			FramebufferShadingRateEXTNative(target, attachment, texture, baseLayer, numLayers, texelWidth, texelHeight);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetFragmentShadingRatesEXTNative(int samples, int maxCount, int* count, GLShadingRate* shadingRates)
+		internal void GetFragmentShadingRatesEXTNative(uint samples, uint maxCount, uint* count, GLShadingRate* shadingRates)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, int*, GLShadingRate*, void>)funcTable[1])(samples, maxCount, count, shadingRates);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint*, GLShadingRate*, void>)funcTable[1])(samples, maxCount, count, shadingRates);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, nint, void>)funcTable[1])(samples, maxCount, (nint)count, (nint)shadingRates);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, void>)funcTable[1])(samples, maxCount, (nint)count, (nint)shadingRates);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_fragment_shading_rate</remarks>
-		public void GetFragmentShadingRatesEXT(int samples, int maxCount, int* count, GLShadingRate* shadingRates)
+		public void GetFragmentShadingRatesEXT(uint samples, uint maxCount, uint* count, GLShadingRate* shadingRates)
 		{
 			GetFragmentShadingRatesEXTNative(samples, maxCount, count, shadingRates);
 		}
@@ -58,9 +58,9 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_fragment_shading_rate</remarks>
-		public void GetFragmentShadingRatesEXT(int samples, int maxCount, Span<int> count, GLShadingRate* shadingRates)
+		public void GetFragmentShadingRatesEXT(uint samples, uint maxCount, Span<uint> count, GLShadingRate* shadingRates)
 		{
-			fixed (int* pcount0 = count)
+			fixed (uint* pcount0 = count)
 			{
 				GetFragmentShadingRatesEXTNative(samples, maxCount, pcount0, shadingRates);
 			}
@@ -70,9 +70,9 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_fragment_shading_rate</remarks>
-		public void GetFragmentShadingRatesEXT(int samples, int maxCount, ref int count, GLShadingRate* shadingRates)
+		public void GetFragmentShadingRatesEXT(uint samples, uint maxCount, ref uint count, GLShadingRate* shadingRates)
 		{
-			fixed (int* pcount0 = &count)
+			fixed (uint* pcount0 = &count)
 			{
 				GetFragmentShadingRatesEXTNative(samples, maxCount, pcount0, shadingRates);
 			}
@@ -82,7 +82,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_fragment_shading_rate</remarks>
-		public void GetFragmentShadingRatesEXT(int samples, int maxCount, int* count, Span<GLShadingRate> shadingRates)
+		public void GetFragmentShadingRatesEXT(uint samples, uint maxCount, uint* count, Span<GLShadingRate> shadingRates)
 		{
 			fixed (GLShadingRate* pshadingRates0 = shadingRates)
 			{
@@ -94,7 +94,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_fragment_shading_rate</remarks>
-		public void GetFragmentShadingRatesEXT(int samples, int maxCount, int* count, ref GLShadingRate shadingRates)
+		public void GetFragmentShadingRatesEXT(uint samples, uint maxCount, uint* count, ref GLShadingRate shadingRates)
 		{
 			fixed (GLShadingRate* pshadingRates0 = &shadingRates)
 			{
@@ -106,9 +106,9 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_fragment_shading_rate</remarks>
-		public void GetFragmentShadingRatesEXT(int samples, int maxCount, Span<int> count, Span<GLShadingRate> shadingRates)
+		public void GetFragmentShadingRatesEXT(uint samples, uint maxCount, Span<uint> count, Span<GLShadingRate> shadingRates)
 		{
-			fixed (int* pcount0 = count)
+			fixed (uint* pcount0 = count)
 			{
 				fixed (GLShadingRate* pshadingRates1 = shadingRates)
 				{
@@ -121,9 +121,9 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_fragment_shading_rate</remarks>
-		public void GetFragmentShadingRatesEXT(int samples, int maxCount, ref int count, ref GLShadingRate shadingRates)
+		public void GetFragmentShadingRatesEXT(uint samples, uint maxCount, ref uint count, ref GLShadingRate shadingRates)
 		{
-			fixed (int* pcount0 = &count)
+			fixed (uint* pcount0 = &count)
 			{
 				fixed (GLShadingRate* pshadingRates1 = &shadingRates)
 				{

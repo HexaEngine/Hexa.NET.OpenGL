@@ -58,6 +58,15 @@ namespace Hexa.NET.OpenGL.AMD
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
+		public void DeletePerfMonitorsAM(uint monitor)
+		{
+			DeletePerfMonitorsAMDNative(1, &monitor);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
 		public void DeletePerfMonitorsAMD(uint n, Span<uint> monitors)
 		{
 			fixed (uint* pmonitors0 = monitors)
@@ -114,6 +123,17 @@ namespace Hexa.NET.OpenGL.AMD
 		public void GenPerfMonitorsAMD(uint n, uint* monitors)
 		{
 			GenPerfMonitorsAMDNative(n, monitors);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_AMD_performance_monitor</remarks>
+		public uint GenPerfMonitorsAM()
+		{
+			uint result;
+			GenPerfMonitorsAMDNative(1, &result);
+			return result;
 		}
 
 		/// <summary>

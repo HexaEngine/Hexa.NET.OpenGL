@@ -97,12 +97,12 @@ namespace Hexa.NET.OpenGLES.KHR
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DebugMessageControlNative(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, int count, uint* ids, bool enabled)
+		internal void DebugMessageControlNative(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, uint count, uint* ids, bool enabled)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, GLDebugSeverity, int, uint*, byte, void>)funcTable[2])(source, type, severity, count, ids, *((byte*)(&enabled)));
+			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, GLDebugSeverity, uint, uint*, byte, void>)funcTable[2])(source, type, severity, count, ids, *((byte*)(&enabled)));
 			#else
-			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, GLDebugSeverity, int, nint, byte, void>)funcTable[2])(source, type, severity, count, (nint)ids, *((byte*)(&enabled)));
+			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, GLDebugSeverity, uint, nint, byte, void>)funcTable[2])(source, type, severity, count, (nint)ids, *((byte*)(&enabled)));
 			#endif
 		}
 
@@ -110,7 +110,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Control the reporting of debug messages in a debug context
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void DebugMessageControl(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, int count, uint* ids, bool enabled)
+		public void DebugMessageControl(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, uint count, uint* ids, bool enabled)
 		{
 			DebugMessageControlNative(source, type, severity, count, ids, enabled);
 		}
@@ -119,7 +119,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Control the reporting of debug messages in a debug context
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void DebugMessageControl(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, int count, Span<uint> ids, bool enabled)
+		public void DebugMessageControl(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, uint count, Span<uint> ids, bool enabled)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -131,7 +131,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Control the reporting of debug messages in a debug context
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void DebugMessageControl(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, int count, ref uint ids, bool enabled)
+		public void DebugMessageControl(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, uint count, ref uint ids, bool enabled)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -140,12 +140,12 @@ namespace Hexa.NET.OpenGLES.KHR
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DebugMessageControlKHRNative(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, int count, uint* ids, bool enabled)
+		internal void DebugMessageControlKHRNative(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, uint count, uint* ids, bool enabled)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, GLDebugSeverity, int, uint*, byte, void>)funcTable[3])(source, type, severity, count, ids, *((byte*)(&enabled)));
+			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, GLDebugSeverity, uint, uint*, byte, void>)funcTable[3])(source, type, severity, count, ids, *((byte*)(&enabled)));
 			#else
-			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, GLDebugSeverity, int, nint, byte, void>)funcTable[3])(source, type, severity, count, (nint)ids, *((byte*)(&enabled)));
+			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, GLDebugSeverity, uint, nint, byte, void>)funcTable[3])(source, type, severity, count, (nint)ids, *((byte*)(&enabled)));
 			#endif
 		}
 
@@ -153,7 +153,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void DebugMessageControlKHR(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, int count, uint* ids, bool enabled)
+		public void DebugMessageControlKHR(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, uint count, uint* ids, bool enabled)
 		{
 			DebugMessageControlKHRNative(source, type, severity, count, ids, enabled);
 		}
@@ -162,7 +162,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void DebugMessageControlKHR(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, int count, Span<uint> ids, bool enabled)
+		public void DebugMessageControlKHR(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, uint count, Span<uint> ids, bool enabled)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -174,7 +174,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void DebugMessageControlKHR(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, int count, ref uint ids, bool enabled)
+		public void DebugMessageControlKHR(GLDebugSource source, GLDebugType type, GLDebugSeverity severity, uint count, ref uint ids, bool enabled)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -183,12 +183,12 @@ namespace Hexa.NET.OpenGLES.KHR
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DebugMessageInsertNative(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, int length, byte* buf)
+		internal void DebugMessageInsertNative(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, uint length, byte* buf)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, uint, GLDebugSeverity, int, byte*, void>)funcTable[4])(source, type, id, severity, length, buf);
+			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, uint, GLDebugSeverity, uint, byte*, void>)funcTable[4])(source, type, id, severity, length, buf);
 			#else
-			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, uint, GLDebugSeverity, int, nint, void>)funcTable[4])(source, type, id, severity, length, (nint)buf);
+			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, uint, GLDebugSeverity, uint, nint, void>)funcTable[4])(source, type, id, severity, length, (nint)buf);
 			#endif
 		}
 
@@ -196,7 +196,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Inject an application-supplied message into the debug message queue
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void DebugMessageInsert(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, int length, byte* buf)
+		public void DebugMessageInsert(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, uint length, byte* buf)
 		{
 			DebugMessageInsertNative(source, type, id, severity, length, buf);
 		}
@@ -205,7 +205,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Inject an application-supplied message into the debug message queue
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void DebugMessageInsert(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, int length, string buf)
+		public void DebugMessageInsert(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, uint length, string buf)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -235,7 +235,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Inject an application-supplied message into the debug message queue
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void DebugMessageInsert(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, int length, Span<byte> buf)
+		public void DebugMessageInsert(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, uint length, Span<byte> buf)
 		{
 			fixed (byte* pbuf0 = buf)
 			{
@@ -247,7 +247,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Inject an application-supplied message into the debug message queue
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void DebugMessageInsert(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, int length, ref byte buf)
+		public void DebugMessageInsert(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, uint length, ref byte buf)
 		{
 			fixed (byte* pbuf0 = &buf)
 			{
@@ -256,12 +256,12 @@ namespace Hexa.NET.OpenGLES.KHR
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DebugMessageInsertKHRNative(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, int length, byte* buf)
+		internal void DebugMessageInsertKHRNative(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, uint length, byte* buf)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, uint, GLDebugSeverity, int, byte*, void>)funcTable[5])(source, type, id, severity, length, buf);
+			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, uint, GLDebugSeverity, uint, byte*, void>)funcTable[5])(source, type, id, severity, length, buf);
 			#else
-			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, uint, GLDebugSeverity, int, nint, void>)funcTable[5])(source, type, id, severity, length, (nint)buf);
+			((delegate* unmanaged[Cdecl]<GLDebugSource, GLDebugType, uint, GLDebugSeverity, uint, nint, void>)funcTable[5])(source, type, id, severity, length, (nint)buf);
 			#endif
 		}
 
@@ -269,7 +269,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void DebugMessageInsertKHR(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, int length, byte* buf)
+		public void DebugMessageInsertKHR(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, uint length, byte* buf)
 		{
 			DebugMessageInsertKHRNative(source, type, id, severity, length, buf);
 		}
@@ -278,7 +278,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void DebugMessageInsertKHR(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, int length, string buf)
+		public void DebugMessageInsertKHR(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, uint length, string buf)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -308,7 +308,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void DebugMessageInsertKHR(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, int length, Span<byte> buf)
+		public void DebugMessageInsertKHR(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, uint length, Span<byte> buf)
 		{
 			fixed (byte* pbuf0 = buf)
 			{
@@ -320,7 +320,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void DebugMessageInsertKHR(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, int length, ref byte buf)
+		public void DebugMessageInsertKHR(GLDebugSource source, GLDebugType type, uint id, GLDebugSeverity severity, uint length, ref byte buf)
 		{
 			fixed (byte* pbuf0 = &buf)
 			{
@@ -329,12 +329,12 @@ namespace Hexa.NET.OpenGLES.KHR
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal uint GetDebugMessageLogNative(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		internal uint GetDebugMessageLogNative(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<uint, int, GLDebugSource*, GLDebugType*, uint*, GLDebugSeverity*, int*, byte*, uint>)funcTable[6])(count, bufSize, sources, types, ids, severities, lengths, messageLog);
+			return ((delegate* unmanaged[Cdecl]<uint, uint, GLDebugSource*, GLDebugType*, uint*, GLDebugSeverity*, uint*, byte*, uint>)funcTable[6])(count, bufSize, sources, types, ids, severities, lengths, messageLog);
 			#else
-			return (uint)((delegate* unmanaged[Cdecl]<uint, int, nint, nint, nint, nint, nint, nint, uint>)funcTable[6])(count, bufSize, (nint)sources, (nint)types, (nint)ids, (nint)severities, (nint)lengths, (nint)messageLog);
+			return (uint)((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, nint, nint, nint, nint, uint>)funcTable[6])(count, bufSize, (nint)sources, (nint)types, (nint)ids, (nint)severities, (nint)lengths, (nint)messageLog);
 			#endif
 		}
 
@@ -342,7 +342,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, ids, severities, lengths, messageLog);
 			return ret;
@@ -352,7 +352,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -365,7 +365,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -378,7 +378,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
@@ -391,7 +391,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
@@ -404,7 +404,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -420,7 +420,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -436,7 +436,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -449,7 +449,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -462,7 +462,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -478,7 +478,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -494,7 +494,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
@@ -510,7 +510,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
@@ -526,7 +526,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -545,7 +545,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -564,7 +564,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSeverity* pseverities0 = severities)
 			{
@@ -577,7 +577,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSeverity* pseverities0 = &severities)
 			{
@@ -590,7 +590,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -606,7 +606,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -622,7 +622,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
@@ -638,7 +638,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
@@ -654,7 +654,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -673,7 +673,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -692,7 +692,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -708,7 +708,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -724,7 +724,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -743,7 +743,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -762,7 +762,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
@@ -781,7 +781,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
@@ -800,7 +800,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -822,7 +822,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -844,9 +844,9 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
 		{
-			fixed (int* plengths0 = lengths)
+			fixed (uint* plengths0 = lengths)
 			{
 				uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, ids, severities, plengths0, messageLog);
 				return ret;
@@ -857,9 +857,9 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
 		{
-			fixed (int* plengths0 = &lengths)
+			fixed (uint* plengths0 = &lengths)
 			{
 				uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, ids, severities, plengths0, messageLog);
 				return ret;
@@ -870,11 +870,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
-				fixed (int* plengths1 = lengths)
+				fixed (uint* plengths1 = lengths)
 				{
 					uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, severities, plengths1, messageLog);
 					return ret;
@@ -886,11 +886,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
-				fixed (int* plengths1 = &lengths)
+				fixed (uint* plengths1 = &lengths)
 				{
 					uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, severities, plengths1, messageLog);
 					return ret;
@@ -902,11 +902,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
-				fixed (int* plengths1 = lengths)
+				fixed (uint* plengths1 = lengths)
 				{
 					uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, severities, plengths1, messageLog);
 					return ret;
@@ -918,11 +918,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
-				fixed (int* plengths1 = &lengths)
+				fixed (uint* plengths1 = &lengths)
 				{
 					uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, severities, plengths1, messageLog);
 					return ret;
@@ -934,13 +934,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
 				fixed (GLDebugType* ptypes1 = types)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, severities, plengths2, messageLog);
 						return ret;
@@ -953,13 +953,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
 				fixed (GLDebugType* ptypes1 = &types)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, severities, plengths2, messageLog);
 						return ret;
@@ -972,11 +972,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
-				fixed (int* plengths1 = lengths)
+				fixed (uint* plengths1 = lengths)
 				{
 					uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, pids0, severities, plengths1, messageLog);
 					return ret;
@@ -988,11 +988,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
-				fixed (int* plengths1 = &lengths)
+				fixed (uint* plengths1 = &lengths)
 				{
 					uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, pids0, severities, plengths1, messageLog);
 					return ret;
@@ -1004,13 +1004,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
 				fixed (uint* pids1 = ids)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, severities, plengths2, messageLog);
 						return ret;
@@ -1023,13 +1023,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
 				fixed (uint* pids1 = &ids)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, severities, plengths2, messageLog);
 						return ret;
@@ -1042,13 +1042,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
 				fixed (uint* pids1 = ids)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, severities, plengths2, messageLog);
 						return ret;
@@ -1061,13 +1061,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
 				fixed (uint* pids1 = &ids)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, severities, plengths2, messageLog);
 						return ret;
@@ -1080,7 +1080,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -1088,7 +1088,7 @@ namespace Hexa.NET.OpenGLES.KHR
 				{
 					fixed (uint* pids2 = ids)
 					{
-						fixed (int* plengths3 = lengths)
+						fixed (uint* plengths3 = lengths)
 						{
 							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, severities, plengths3, messageLog);
 							return ret;
@@ -1102,7 +1102,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -1110,7 +1110,7 @@ namespace Hexa.NET.OpenGLES.KHR
 				{
 					fixed (uint* pids2 = &ids)
 					{
-						fixed (int* plengths3 = &lengths)
+						fixed (uint* plengths3 = &lengths)
 						{
 							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, severities, plengths3, messageLog);
 							return ret;
@@ -1124,11 +1124,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugSeverity* pseverities0 = severities)
 			{
-				fixed (int* plengths1 = lengths)
+				fixed (uint* plengths1 = lengths)
 				{
 					uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, ids, pseverities0, plengths1, messageLog);
 					return ret;
@@ -1140,11 +1140,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugSeverity* pseverities0 = &severities)
 			{
-				fixed (int* plengths1 = &lengths)
+				fixed (uint* plengths1 = &lengths)
 				{
 					uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, ids, pseverities0, plengths1, messageLog);
 					return ret;
@@ -1156,13 +1156,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
 				fixed (GLDebugSeverity* pseverities1 = severities)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, pseverities1, plengths2, messageLog);
 						return ret;
@@ -1175,13 +1175,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
 				fixed (GLDebugSeverity* pseverities1 = &severities)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, pseverities1, plengths2, messageLog);
 						return ret;
@@ -1194,13 +1194,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
 				fixed (GLDebugSeverity* pseverities1 = severities)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, pseverities1, plengths2, messageLog);
 						return ret;
@@ -1213,13 +1213,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
 				fixed (GLDebugSeverity* pseverities1 = &severities)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, pseverities1, plengths2, messageLog);
 						return ret;
@@ -1232,7 +1232,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -1240,7 +1240,7 @@ namespace Hexa.NET.OpenGLES.KHR
 				{
 					fixed (GLDebugSeverity* pseverities2 = severities)
 					{
-						fixed (int* plengths3 = lengths)
+						fixed (uint* plengths3 = lengths)
 						{
 							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, pseverities2, plengths3, messageLog);
 							return ret;
@@ -1254,7 +1254,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -1262,7 +1262,7 @@ namespace Hexa.NET.OpenGLES.KHR
 				{
 					fixed (GLDebugSeverity* pseverities2 = &severities)
 					{
-						fixed (int* plengths3 = &lengths)
+						fixed (uint* plengths3 = &lengths)
 						{
 							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, pseverities2, plengths3, messageLog);
 							return ret;
@@ -1276,13 +1276,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
 				fixed (GLDebugSeverity* pseverities1 = severities)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, pids0, pseverities1, plengths2, messageLog);
 						return ret;
@@ -1295,13 +1295,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
 				fixed (GLDebugSeverity* pseverities1 = &severities)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, pids0, pseverities1, plengths2, messageLog);
 						return ret;
@@ -1314,7 +1314,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -1322,7 +1322,7 @@ namespace Hexa.NET.OpenGLES.KHR
 				{
 					fixed (GLDebugSeverity* pseverities2 = severities)
 					{
-						fixed (int* plengths3 = lengths)
+						fixed (uint* plengths3 = lengths)
 						{
 							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, pseverities2, plengths3, messageLog);
 							return ret;
@@ -1336,7 +1336,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -1344,7 +1344,7 @@ namespace Hexa.NET.OpenGLES.KHR
 				{
 					fixed (GLDebugSeverity* pseverities2 = &severities)
 					{
-						fixed (int* plengths3 = &lengths)
+						fixed (uint* plengths3 = &lengths)
 						{
 							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, pseverities2, plengths3, messageLog);
 							return ret;
@@ -1358,7 +1358,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
@@ -1366,7 +1366,7 @@ namespace Hexa.NET.OpenGLES.KHR
 				{
 					fixed (GLDebugSeverity* pseverities2 = severities)
 					{
-						fixed (int* plengths3 = lengths)
+						fixed (uint* plengths3 = lengths)
 						{
 							uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, pseverities2, plengths3, messageLog);
 							return ret;
@@ -1380,7 +1380,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
@@ -1388,7 +1388,7 @@ namespace Hexa.NET.OpenGLES.KHR
 				{
 					fixed (GLDebugSeverity* pseverities2 = &severities)
 					{
-						fixed (int* plengths3 = &lengths)
+						fixed (uint* plengths3 = &lengths)
 						{
 							uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, pseverities2, plengths3, messageLog);
 							return ret;
@@ -1402,7 +1402,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -1412,7 +1412,7 @@ namespace Hexa.NET.OpenGLES.KHR
 					{
 						fixed (GLDebugSeverity* pseverities3 = severities)
 						{
-							fixed (int* plengths4 = lengths)
+							fixed (uint* plengths4 = lengths)
 							{
 								uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, plengths4, messageLog);
 								return ret;
@@ -1427,7 +1427,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -1437,7 +1437,7 @@ namespace Hexa.NET.OpenGLES.KHR
 					{
 						fixed (GLDebugSeverity* pseverities3 = &severities)
 						{
-							fixed (int* plengths4 = &lengths)
+							fixed (uint* plengths4 = &lengths)
 							{
 								uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, plengths4, messageLog);
 								return ret;
@@ -1452,7 +1452,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, string messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, string messageLog)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -1483,7 +1483,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (byte* pmessageLog0 = messageLog)
 			{
@@ -1496,7 +1496,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (byte* pmessageLog0 = &messageLog)
 			{
@@ -1509,7 +1509,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -1525,7 +1525,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -1541,7 +1541,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
@@ -1557,7 +1557,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
@@ -1573,7 +1573,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -1592,7 +1592,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -1611,7 +1611,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -1627,7 +1627,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -1643,7 +1643,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -1662,7 +1662,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -1681,7 +1681,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
@@ -1700,7 +1700,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
@@ -1719,7 +1719,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -1741,7 +1741,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -1763,7 +1763,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSeverity* pseverities0 = severities)
 			{
@@ -1779,7 +1779,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSeverity* pseverities0 = &severities)
 			{
@@ -1795,7 +1795,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -1814,7 +1814,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -1833,7 +1833,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
@@ -1852,7 +1852,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
@@ -1871,7 +1871,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -1893,7 +1893,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -1915,7 +1915,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -1934,7 +1934,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -1953,7 +1953,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -1975,7 +1975,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -1997,7 +1997,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
@@ -2019,7 +2019,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
@@ -2041,7 +2041,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -2066,7 +2066,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -2091,9 +2091,9 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<uint> lengths, Span<byte> messageLog)
 		{
-			fixed (int* plengths0 = lengths)
+			fixed (uint* plengths0 = lengths)
 			{
 				fixed (byte* pmessageLog1 = messageLog)
 				{
@@ -2107,9 +2107,9 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref uint lengths, ref byte messageLog)
 		{
-			fixed (int* plengths0 = &lengths)
+			fixed (uint* plengths0 = &lengths)
 			{
 				fixed (byte* pmessageLog1 = &messageLog)
 				{
@@ -2123,11 +2123,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
-				fixed (int* plengths1 = lengths)
+				fixed (uint* plengths1 = lengths)
 				{
 					fixed (byte* pmessageLog2 = messageLog)
 					{
@@ -2142,11 +2142,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
-				fixed (int* plengths1 = &lengths)
+				fixed (uint* plengths1 = &lengths)
 				{
 					fixed (byte* pmessageLog2 = &messageLog)
 					{
@@ -2161,11 +2161,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
-				fixed (int* plengths1 = lengths)
+				fixed (uint* plengths1 = lengths)
 				{
 					fixed (byte* pmessageLog2 = messageLog)
 					{
@@ -2180,11 +2180,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
-				fixed (int* plengths1 = &lengths)
+				fixed (uint* plengths1 = &lengths)
 				{
 					fixed (byte* pmessageLog2 = &messageLog)
 					{
@@ -2199,13 +2199,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
 				fixed (GLDebugType* ptypes1 = types)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						fixed (byte* pmessageLog3 = messageLog)
 						{
@@ -2221,13 +2221,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
 				fixed (GLDebugType* ptypes1 = &types)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						fixed (byte* pmessageLog3 = &messageLog)
 						{
@@ -2243,11 +2243,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
-				fixed (int* plengths1 = lengths)
+				fixed (uint* plengths1 = lengths)
 				{
 					fixed (byte* pmessageLog2 = messageLog)
 					{
@@ -2262,11 +2262,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
-				fixed (int* plengths1 = &lengths)
+				fixed (uint* plengths1 = &lengths)
 				{
 					fixed (byte* pmessageLog2 = &messageLog)
 					{
@@ -2281,13 +2281,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
 				fixed (uint* pids1 = ids)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						fixed (byte* pmessageLog3 = messageLog)
 						{
@@ -2303,13 +2303,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
 				fixed (uint* pids1 = &ids)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						fixed (byte* pmessageLog3 = &messageLog)
 						{
@@ -2325,13 +2325,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
 				fixed (uint* pids1 = ids)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						fixed (byte* pmessageLog3 = messageLog)
 						{
@@ -2347,13 +2347,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
 				fixed (uint* pids1 = &ids)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						fixed (byte* pmessageLog3 = &messageLog)
 						{
@@ -2369,7 +2369,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -2377,7 +2377,7 @@ namespace Hexa.NET.OpenGLES.KHR
 				{
 					fixed (uint* pids2 = ids)
 					{
-						fixed (int* plengths3 = lengths)
+						fixed (uint* plengths3 = lengths)
 						{
 							fixed (byte* pmessageLog4 = messageLog)
 							{
@@ -2394,7 +2394,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -2402,7 +2402,7 @@ namespace Hexa.NET.OpenGLES.KHR
 				{
 					fixed (uint* pids2 = &ids)
 					{
-						fixed (int* plengths3 = &lengths)
+						fixed (uint* plengths3 = &lengths)
 						{
 							fixed (byte* pmessageLog4 = &messageLog)
 							{
@@ -2419,11 +2419,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSeverity* pseverities0 = severities)
 			{
-				fixed (int* plengths1 = lengths)
+				fixed (uint* plengths1 = lengths)
 				{
 					fixed (byte* pmessageLog2 = messageLog)
 					{
@@ -2438,11 +2438,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSeverity* pseverities0 = &severities)
 			{
-				fixed (int* plengths1 = &lengths)
+				fixed (uint* plengths1 = &lengths)
 				{
 					fixed (byte* pmessageLog2 = &messageLog)
 					{
@@ -2457,13 +2457,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
 				fixed (GLDebugSeverity* pseverities1 = severities)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						fixed (byte* pmessageLog3 = messageLog)
 						{
@@ -2479,13 +2479,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
 				fixed (GLDebugSeverity* pseverities1 = &severities)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						fixed (byte* pmessageLog3 = &messageLog)
 						{
@@ -2501,13 +2501,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
 				fixed (GLDebugSeverity* pseverities1 = severities)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						fixed (byte* pmessageLog3 = messageLog)
 						{
@@ -2523,13 +2523,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
 				fixed (GLDebugSeverity* pseverities1 = &severities)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						fixed (byte* pmessageLog3 = &messageLog)
 						{
@@ -2545,7 +2545,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -2553,7 +2553,7 @@ namespace Hexa.NET.OpenGLES.KHR
 				{
 					fixed (GLDebugSeverity* pseverities2 = severities)
 					{
-						fixed (int* plengths3 = lengths)
+						fixed (uint* plengths3 = lengths)
 						{
 							fixed (byte* pmessageLog4 = messageLog)
 							{
@@ -2570,7 +2570,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -2578,7 +2578,7 @@ namespace Hexa.NET.OpenGLES.KHR
 				{
 					fixed (GLDebugSeverity* pseverities2 = &severities)
 					{
-						fixed (int* plengths3 = &lengths)
+						fixed (uint* plengths3 = &lengths)
 						{
 							fixed (byte* pmessageLog4 = &messageLog)
 							{
@@ -2595,13 +2595,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
 				fixed (GLDebugSeverity* pseverities1 = severities)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						fixed (byte* pmessageLog3 = messageLog)
 						{
@@ -2617,13 +2617,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
 				fixed (GLDebugSeverity* pseverities1 = &severities)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						fixed (byte* pmessageLog3 = &messageLog)
 						{
@@ -2639,7 +2639,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -2647,7 +2647,7 @@ namespace Hexa.NET.OpenGLES.KHR
 				{
 					fixed (GLDebugSeverity* pseverities2 = severities)
 					{
-						fixed (int* plengths3 = lengths)
+						fixed (uint* plengths3 = lengths)
 						{
 							fixed (byte* pmessageLog4 = messageLog)
 							{
@@ -2664,7 +2664,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -2672,7 +2672,7 @@ namespace Hexa.NET.OpenGLES.KHR
 				{
 					fixed (GLDebugSeverity* pseverities2 = &severities)
 					{
-						fixed (int* plengths3 = &lengths)
+						fixed (uint* plengths3 = &lengths)
 						{
 							fixed (byte* pmessageLog4 = &messageLog)
 							{
@@ -2689,7 +2689,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
@@ -2697,7 +2697,7 @@ namespace Hexa.NET.OpenGLES.KHR
 				{
 					fixed (GLDebugSeverity* pseverities2 = severities)
 					{
-						fixed (int* plengths3 = lengths)
+						fixed (uint* plengths3 = lengths)
 						{
 							fixed (byte* pmessageLog4 = messageLog)
 							{
@@ -2714,7 +2714,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
@@ -2722,7 +2722,7 @@ namespace Hexa.NET.OpenGLES.KHR
 				{
 					fixed (GLDebugSeverity* pseverities2 = &severities)
 					{
-						fixed (int* plengths3 = &lengths)
+						fixed (uint* plengths3 = &lengths)
 						{
 							fixed (byte* pmessageLog4 = &messageLog)
 							{
@@ -2739,7 +2739,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -2749,7 +2749,7 @@ namespace Hexa.NET.OpenGLES.KHR
 					{
 						fixed (GLDebugSeverity* pseverities3 = severities)
 						{
-							fixed (int* plengths4 = lengths)
+							fixed (uint* plengths4 = lengths)
 							{
 								fixed (byte* pmessageLog5 = messageLog)
 								{
@@ -2767,7 +2767,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -2777,7 +2777,7 @@ namespace Hexa.NET.OpenGLES.KHR
 					{
 						fixed (GLDebugSeverity* pseverities3 = &severities)
 						{
-							fixed (int* plengths4 = &lengths)
+							fixed (uint* plengths4 = &lengths)
 							{
 								fixed (byte* pmessageLog5 = &messageLog)
 								{
@@ -2792,12 +2792,12 @@ namespace Hexa.NET.OpenGLES.KHR
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal uint GetDebugMessageLogKHRNative(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		internal uint GetDebugMessageLogKHRNative(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<uint, int, GLDebugSource*, GLDebugType*, uint*, GLDebugSeverity*, int*, byte*, uint>)funcTable[7])(count, bufSize, sources, types, ids, severities, lengths, messageLog);
+			return ((delegate* unmanaged[Cdecl]<uint, uint, GLDebugSource*, GLDebugType*, uint*, GLDebugSeverity*, uint*, byte*, uint>)funcTable[7])(count, bufSize, sources, types, ids, severities, lengths, messageLog);
 			#else
-			return (uint)((delegate* unmanaged[Cdecl]<uint, int, nint, nint, nint, nint, nint, nint, uint>)funcTable[7])(count, bufSize, (nint)sources, (nint)types, (nint)ids, (nint)severities, (nint)lengths, (nint)messageLog);
+			return (uint)((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, nint, nint, nint, nint, uint>)funcTable[7])(count, bufSize, (nint)sources, (nint)types, (nint)ids, (nint)severities, (nint)lengths, (nint)messageLog);
 			#endif
 		}
 
@@ -2805,7 +2805,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, types, ids, severities, lengths, messageLog);
 			return ret;
@@ -2815,7 +2815,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -2828,7 +2828,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -2841,7 +2841,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
@@ -2854,7 +2854,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
@@ -2867,7 +2867,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -2883,7 +2883,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -2899,7 +2899,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -2912,7 +2912,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -2925,7 +2925,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -2941,7 +2941,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -2957,7 +2957,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
@@ -2973,7 +2973,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
@@ -2989,7 +2989,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -3008,7 +3008,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -3027,7 +3027,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSeverity* pseverities0 = severities)
 			{
@@ -3040,7 +3040,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSeverity* pseverities0 = &severities)
 			{
@@ -3053,7 +3053,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -3069,7 +3069,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -3085,7 +3085,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
@@ -3101,7 +3101,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
@@ -3117,7 +3117,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -3136,7 +3136,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -3155,7 +3155,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -3171,7 +3171,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -3187,7 +3187,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -3206,7 +3206,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -3225,7 +3225,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
@@ -3244,7 +3244,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
@@ -3263,7 +3263,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -3285,7 +3285,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -3307,9 +3307,9 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
 		{
-			fixed (int* plengths0 = lengths)
+			fixed (uint* plengths0 = lengths)
 			{
 				uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, types, ids, severities, plengths0, messageLog);
 				return ret;
@@ -3320,9 +3320,9 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
 		{
-			fixed (int* plengths0 = &lengths)
+			fixed (uint* plengths0 = &lengths)
 			{
 				uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, types, ids, severities, plengths0, messageLog);
 				return ret;
@@ -3333,11 +3333,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
-				fixed (int* plengths1 = lengths)
+				fixed (uint* plengths1 = lengths)
 				{
 					uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, ids, severities, plengths1, messageLog);
 					return ret;
@@ -3349,11 +3349,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
-				fixed (int* plengths1 = &lengths)
+				fixed (uint* plengths1 = &lengths)
 				{
 					uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, ids, severities, plengths1, messageLog);
 					return ret;
@@ -3365,11 +3365,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
-				fixed (int* plengths1 = lengths)
+				fixed (uint* plengths1 = lengths)
 				{
 					uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, ids, severities, plengths1, messageLog);
 					return ret;
@@ -3381,11 +3381,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
-				fixed (int* plengths1 = &lengths)
+				fixed (uint* plengths1 = &lengths)
 				{
 					uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, ids, severities, plengths1, messageLog);
 					return ret;
@@ -3397,13 +3397,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
 				fixed (GLDebugType* ptypes1 = types)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, ids, severities, plengths2, messageLog);
 						return ret;
@@ -3416,13 +3416,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
 				fixed (GLDebugType* ptypes1 = &types)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, ids, severities, plengths2, messageLog);
 						return ret;
@@ -3435,11 +3435,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
-				fixed (int* plengths1 = lengths)
+				fixed (uint* plengths1 = lengths)
 				{
 					uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, types, pids0, severities, plengths1, messageLog);
 					return ret;
@@ -3451,11 +3451,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
-				fixed (int* plengths1 = &lengths)
+				fixed (uint* plengths1 = &lengths)
 				{
 					uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, types, pids0, severities, plengths1, messageLog);
 					return ret;
@@ -3467,13 +3467,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
 				fixed (uint* pids1 = ids)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, pids1, severities, plengths2, messageLog);
 						return ret;
@@ -3486,13 +3486,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
 				fixed (uint* pids1 = &ids)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, pids1, severities, plengths2, messageLog);
 						return ret;
@@ -3505,13 +3505,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
 				fixed (uint* pids1 = ids)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, pids1, severities, plengths2, messageLog);
 						return ret;
@@ -3524,13 +3524,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
 				fixed (uint* pids1 = &ids)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, pids1, severities, plengths2, messageLog);
 						return ret;
@@ -3543,7 +3543,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -3551,7 +3551,7 @@ namespace Hexa.NET.OpenGLES.KHR
 				{
 					fixed (uint* pids2 = ids)
 					{
-						fixed (int* plengths3 = lengths)
+						fixed (uint* plengths3 = lengths)
 						{
 							uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, pids2, severities, plengths3, messageLog);
 							return ret;
@@ -3565,7 +3565,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -3573,7 +3573,7 @@ namespace Hexa.NET.OpenGLES.KHR
 				{
 					fixed (uint* pids2 = &ids)
 					{
-						fixed (int* plengths3 = &lengths)
+						fixed (uint* plengths3 = &lengths)
 						{
 							uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, pids2, severities, plengths3, messageLog);
 							return ret;
@@ -3587,11 +3587,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugSeverity* pseverities0 = severities)
 			{
-				fixed (int* plengths1 = lengths)
+				fixed (uint* plengths1 = lengths)
 				{
 					uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, types, ids, pseverities0, plengths1, messageLog);
 					return ret;
@@ -3603,11 +3603,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugSeverity* pseverities0 = &severities)
 			{
-				fixed (int* plengths1 = &lengths)
+				fixed (uint* plengths1 = &lengths)
 				{
 					uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, types, ids, pseverities0, plengths1, messageLog);
 					return ret;
@@ -3619,13 +3619,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
 				fixed (GLDebugSeverity* pseverities1 = severities)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, ids, pseverities1, plengths2, messageLog);
 						return ret;
@@ -3638,13 +3638,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
 				fixed (GLDebugSeverity* pseverities1 = &severities)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, ids, pseverities1, plengths2, messageLog);
 						return ret;
@@ -3657,13 +3657,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
 				fixed (GLDebugSeverity* pseverities1 = severities)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, ids, pseverities1, plengths2, messageLog);
 						return ret;
@@ -3676,13 +3676,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
 				fixed (GLDebugSeverity* pseverities1 = &severities)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, ids, pseverities1, plengths2, messageLog);
 						return ret;
@@ -3695,7 +3695,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -3703,7 +3703,7 @@ namespace Hexa.NET.OpenGLES.KHR
 				{
 					fixed (GLDebugSeverity* pseverities2 = severities)
 					{
-						fixed (int* plengths3 = lengths)
+						fixed (uint* plengths3 = lengths)
 						{
 							uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, ids, pseverities2, plengths3, messageLog);
 							return ret;
@@ -3717,7 +3717,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -3725,7 +3725,7 @@ namespace Hexa.NET.OpenGLES.KHR
 				{
 					fixed (GLDebugSeverity* pseverities2 = &severities)
 					{
-						fixed (int* plengths3 = &lengths)
+						fixed (uint* plengths3 = &lengths)
 						{
 							uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, ids, pseverities2, plengths3, messageLog);
 							return ret;
@@ -3739,13 +3739,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
 				fixed (GLDebugSeverity* pseverities1 = severities)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, types, pids0, pseverities1, plengths2, messageLog);
 						return ret;
@@ -3758,13 +3758,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
 				fixed (GLDebugSeverity* pseverities1 = &severities)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, types, pids0, pseverities1, plengths2, messageLog);
 						return ret;
@@ -3777,7 +3777,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -3785,7 +3785,7 @@ namespace Hexa.NET.OpenGLES.KHR
 				{
 					fixed (GLDebugSeverity* pseverities2 = severities)
 					{
-						fixed (int* plengths3 = lengths)
+						fixed (uint* plengths3 = lengths)
 						{
 							uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, pids1, pseverities2, plengths3, messageLog);
 							return ret;
@@ -3799,7 +3799,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -3807,7 +3807,7 @@ namespace Hexa.NET.OpenGLES.KHR
 				{
 					fixed (GLDebugSeverity* pseverities2 = &severities)
 					{
-						fixed (int* plengths3 = &lengths)
+						fixed (uint* plengths3 = &lengths)
 						{
 							uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, pids1, pseverities2, plengths3, messageLog);
 							return ret;
@@ -3821,7 +3821,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
@@ -3829,7 +3829,7 @@ namespace Hexa.NET.OpenGLES.KHR
 				{
 					fixed (GLDebugSeverity* pseverities2 = severities)
 					{
-						fixed (int* plengths3 = lengths)
+						fixed (uint* plengths3 = lengths)
 						{
 							uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, pids1, pseverities2, plengths3, messageLog);
 							return ret;
@@ -3843,7 +3843,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
@@ -3851,7 +3851,7 @@ namespace Hexa.NET.OpenGLES.KHR
 				{
 					fixed (GLDebugSeverity* pseverities2 = &severities)
 					{
-						fixed (int* plengths3 = &lengths)
+						fixed (uint* plengths3 = &lengths)
 						{
 							uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, pids1, pseverities2, plengths3, messageLog);
 							return ret;
@@ -3865,7 +3865,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -3875,7 +3875,7 @@ namespace Hexa.NET.OpenGLES.KHR
 					{
 						fixed (GLDebugSeverity* pseverities3 = severities)
 						{
-							fixed (int* plengths4 = lengths)
+							fixed (uint* plengths4 = lengths)
 							{
 								uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, plengths4, messageLog);
 								return ret;
@@ -3890,7 +3890,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -3900,7 +3900,7 @@ namespace Hexa.NET.OpenGLES.KHR
 					{
 						fixed (GLDebugSeverity* pseverities3 = &severities)
 						{
-							fixed (int* plengths4 = &lengths)
+							fixed (uint* plengths4 = &lengths)
 							{
 								uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, plengths4, messageLog);
 								return ret;
@@ -3915,7 +3915,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, string messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, string messageLog)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -3946,7 +3946,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (byte* pmessageLog0 = messageLog)
 			{
@@ -3959,7 +3959,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (byte* pmessageLog0 = &messageLog)
 			{
@@ -3972,7 +3972,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -3988,7 +3988,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -4004,7 +4004,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
@@ -4020,7 +4020,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
@@ -4036,7 +4036,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -4055,7 +4055,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -4074,7 +4074,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -4090,7 +4090,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -4106,7 +4106,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -4125,7 +4125,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -4144,7 +4144,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
@@ -4163,7 +4163,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
@@ -4182,7 +4182,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -4204,7 +4204,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -4226,7 +4226,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSeverity* pseverities0 = severities)
 			{
@@ -4242,7 +4242,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSeverity* pseverities0 = &severities)
 			{
@@ -4258,7 +4258,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -4277,7 +4277,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -4296,7 +4296,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
@@ -4315,7 +4315,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
@@ -4334,7 +4334,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -4356,7 +4356,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -4378,7 +4378,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -4397,7 +4397,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -4416,7 +4416,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -4438,7 +4438,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -4460,7 +4460,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
@@ -4482,7 +4482,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
@@ -4504,7 +4504,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -4529,7 +4529,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -4554,9 +4554,9 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<uint> lengths, Span<byte> messageLog)
 		{
-			fixed (int* plengths0 = lengths)
+			fixed (uint* plengths0 = lengths)
 			{
 				fixed (byte* pmessageLog1 = messageLog)
 				{
@@ -4570,9 +4570,9 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref uint lengths, ref byte messageLog)
 		{
-			fixed (int* plengths0 = &lengths)
+			fixed (uint* plengths0 = &lengths)
 			{
 				fixed (byte* pmessageLog1 = &messageLog)
 				{
@@ -4586,11 +4586,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
-				fixed (int* plengths1 = lengths)
+				fixed (uint* plengths1 = lengths)
 				{
 					fixed (byte* pmessageLog2 = messageLog)
 					{
@@ -4605,11 +4605,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
-				fixed (int* plengths1 = &lengths)
+				fixed (uint* plengths1 = &lengths)
 				{
 					fixed (byte* pmessageLog2 = &messageLog)
 					{
@@ -4624,11 +4624,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
-				fixed (int* plengths1 = lengths)
+				fixed (uint* plengths1 = lengths)
 				{
 					fixed (byte* pmessageLog2 = messageLog)
 					{
@@ -4643,11 +4643,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
-				fixed (int* plengths1 = &lengths)
+				fixed (uint* plengths1 = &lengths)
 				{
 					fixed (byte* pmessageLog2 = &messageLog)
 					{
@@ -4662,13 +4662,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
 				fixed (GLDebugType* ptypes1 = types)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						fixed (byte* pmessageLog3 = messageLog)
 						{
@@ -4684,13 +4684,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
 				fixed (GLDebugType* ptypes1 = &types)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						fixed (byte* pmessageLog3 = &messageLog)
 						{
@@ -4706,11 +4706,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
-				fixed (int* plengths1 = lengths)
+				fixed (uint* plengths1 = lengths)
 				{
 					fixed (byte* pmessageLog2 = messageLog)
 					{
@@ -4725,11 +4725,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
-				fixed (int* plengths1 = &lengths)
+				fixed (uint* plengths1 = &lengths)
 				{
 					fixed (byte* pmessageLog2 = &messageLog)
 					{
@@ -4744,13 +4744,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
 				fixed (uint* pids1 = ids)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						fixed (byte* pmessageLog3 = messageLog)
 						{
@@ -4766,13 +4766,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
 				fixed (uint* pids1 = &ids)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						fixed (byte* pmessageLog3 = &messageLog)
 						{
@@ -4788,13 +4788,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
 				fixed (uint* pids1 = ids)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						fixed (byte* pmessageLog3 = messageLog)
 						{
@@ -4810,13 +4810,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
 				fixed (uint* pids1 = &ids)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						fixed (byte* pmessageLog3 = &messageLog)
 						{
@@ -4832,7 +4832,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -4840,7 +4840,7 @@ namespace Hexa.NET.OpenGLES.KHR
 				{
 					fixed (uint* pids2 = ids)
 					{
-						fixed (int* plengths3 = lengths)
+						fixed (uint* plengths3 = lengths)
 						{
 							fixed (byte* pmessageLog4 = messageLog)
 							{
@@ -4857,7 +4857,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -4865,7 +4865,7 @@ namespace Hexa.NET.OpenGLES.KHR
 				{
 					fixed (uint* pids2 = &ids)
 					{
-						fixed (int* plengths3 = &lengths)
+						fixed (uint* plengths3 = &lengths)
 						{
 							fixed (byte* pmessageLog4 = &messageLog)
 							{
@@ -4882,11 +4882,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSeverity* pseverities0 = severities)
 			{
-				fixed (int* plengths1 = lengths)
+				fixed (uint* plengths1 = lengths)
 				{
 					fixed (byte* pmessageLog2 = messageLog)
 					{
@@ -4901,11 +4901,11 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSeverity* pseverities0 = &severities)
 			{
-				fixed (int* plengths1 = &lengths)
+				fixed (uint* plengths1 = &lengths)
 				{
 					fixed (byte* pmessageLog2 = &messageLog)
 					{
@@ -4920,13 +4920,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
 				fixed (GLDebugSeverity* pseverities1 = severities)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						fixed (byte* pmessageLog3 = messageLog)
 						{
@@ -4942,13 +4942,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
 				fixed (GLDebugSeverity* pseverities1 = &severities)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						fixed (byte* pmessageLog3 = &messageLog)
 						{
@@ -4964,13 +4964,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
 				fixed (GLDebugSeverity* pseverities1 = severities)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						fixed (byte* pmessageLog3 = messageLog)
 						{
@@ -4986,13 +4986,13 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref uint lengths, ref byte messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
 				fixed (GLDebugSeverity* pseverities1 = &severities)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						fixed (byte* pmessageLog3 = &messageLog)
 						{
@@ -5008,7 +5008,7 @@ namespace Hexa.NET.OpenGLES.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<uint> lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -5016,7 +5016,7 @@ namespace Hexa.NET.OpenGLES.KHR
 				{
 					fixed (GLDebugSeverity* pseverities2 = severities)
 					{
-						fixed (int* plengths3 = lengths)
+						fixed (uint* plengths3 = lengths)
 						{
 							fixed (byte* pmessageLog4 = messageLog)
 							{

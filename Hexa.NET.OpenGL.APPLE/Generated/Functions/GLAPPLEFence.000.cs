@@ -39,6 +39,15 @@ namespace Hexa.NET.OpenGL.APPLE
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_APPLE_fence</remarks>
+		public void DeleteFencesAPPL(uint fence)
+		{
+			DeleteFencesAPPLENative(1, &fence);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_APPLE_fence</remarks>
 		public void DeleteFencesAPPLE(uint n, Span<uint> fences)
 		{
 			fixed (uint* pfences0 = fences)
@@ -114,6 +123,17 @@ namespace Hexa.NET.OpenGL.APPLE
 		public void GenFencesAPPLE(uint n, uint* fences)
 		{
 			GenFencesAPPLENative(n, fences);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_APPLE_fence</remarks>
+		public uint GenFencesAPPL()
+		{
+			uint result;
+			GenFencesAPPLENative(1, &result);
+			return result;
 		}
 
 		/// <summary>

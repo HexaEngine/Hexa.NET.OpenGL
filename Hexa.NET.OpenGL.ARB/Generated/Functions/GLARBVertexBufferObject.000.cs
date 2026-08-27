@@ -138,6 +138,15 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_buffer_object</remarks>
+		public void DeleteBuffersAR(uint buffer)
+		{
+			DeleteBuffersARBNative(1, &buffer);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_buffer_object</remarks>
 		public void DeleteBuffersARB(uint n, Span<uint> buffers)
 		{
 			fixed (uint* pbuffers0 = buffers)
@@ -175,6 +184,17 @@ namespace Hexa.NET.OpenGL.ARB
 		public void GenBuffersARB(uint n, uint* buffers)
 		{
 			GenBuffersARBNative(n, buffers);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_vertex_buffer_object</remarks>
+		public uint GenBuffersAR()
+		{
+			uint result;
+			GenBuffersARBNative(1, &result);
+			return result;
 		}
 
 		/// <summary>

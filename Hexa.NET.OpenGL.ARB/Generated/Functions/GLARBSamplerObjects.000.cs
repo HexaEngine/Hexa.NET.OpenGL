@@ -58,6 +58,15 @@ namespace Hexa.NET.OpenGL.ARB
 		/// Delete named sampler objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_sampler_objects<br/>GL_MESA_sampler_objects</remarks>
+		public void DeleteSampler(uint sampler)
+		{
+			DeleteSamplersNative(1, &sampler);
+		}
+
+		/// <summary>
+		/// Delete named sampler objects
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_sampler_objects<br/>GL_MESA_sampler_objects</remarks>
 		public void DeleteSamplers(uint count, Span<uint> samplers)
 		{
 			fixed (uint* psamplers0 = samplers)
@@ -95,6 +104,17 @@ namespace Hexa.NET.OpenGL.ARB
 		public void GenSamplers(uint count, uint* samplers)
 		{
 			GenSamplersNative(count, samplers);
+		}
+
+		/// <summary>
+		/// Generate sampler object names
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 3.3<br/>GL 4.X<br/><br/>Used by Extensions:<br/>GL_ARB_sampler_objects<br/>GL_MESA_sampler_objects</remarks>
+		public uint GenSampler()
+		{
+			uint result;
+			GenSamplersNative(1, &result);
+			return result;
 		}
 
 		/// <summary>

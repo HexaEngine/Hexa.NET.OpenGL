@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGLES.ANDROID
 	public unsafe partial class GLOESTextureStorageMultisample2dArray
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexStorage3DMultisampleOESNative(GLTextureTarget target, int samples, GLSizedInternalFormat internalformat, int width, int height, int depth, bool fixedsamplelocations)
+		internal void TexStorage3DMultisampleOESNative(GLTextureTarget target, uint samples, GLSizedInternalFormat internalformat, uint width, uint height, uint depth, bool fixedsamplelocations)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLSizedInternalFormat, int, int, int, byte, void>)funcTable[0])(target, samples, internalformat, width, height, depth, *((byte*)(&fixedsamplelocations)));
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, uint, GLSizedInternalFormat, uint, uint, uint, byte, void>)funcTable[0])(target, samples, internalformat, width, height, depth, *((byte*)(&fixedsamplelocations)));
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLSizedInternalFormat, int, int, int, byte, void>)funcTable[0])(target, samples, internalformat, width, height, depth, *((byte*)(&fixedsamplelocations)));
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, uint, GLSizedInternalFormat, uint, uint, uint, byte, void>)funcTable[0])(target, samples, internalformat, width, height, depth, *((byte*)(&fixedsamplelocations)));
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_texture_storage_multisample_2d_array</remarks>
-		public void TexStorage3DMultisampleOES(GLTextureTarget target, int samples, GLSizedInternalFormat internalformat, int width, int height, int depth, bool fixedsamplelocations)
+		public void TexStorage3DMultisampleOES(GLTextureTarget target, uint samples, GLSizedInternalFormat internalformat, uint width, uint height, uint depth, bool fixedsamplelocations)
 		{
 			TexStorage3DMultisampleOESNative(target, samples, internalformat, width, height, depth, fixedsamplelocations);
 		}

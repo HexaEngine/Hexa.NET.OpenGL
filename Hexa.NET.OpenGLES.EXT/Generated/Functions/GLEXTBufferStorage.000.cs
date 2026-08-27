@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGLES.EXT
 	public unsafe partial class GLEXTBufferStorage
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void BufferStorageEXTNative(GLBufferStorageTarget target, nint size, void* data, GLBufferStorageMask flags)
+		internal void BufferStorageEXTNative(GLBufferStorageTarget target, nuint size, void* data, GLBufferStorageMask flags)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLBufferStorageTarget, nint, void*, GLBufferStorageMask, void>)funcTable[0])(target, size, data, flags);
+			((delegate* unmanaged[Cdecl]<GLBufferStorageTarget, nuint, void*, GLBufferStorageMask, void>)funcTable[0])(target, size, data, flags);
 			#else
-			((delegate* unmanaged[Cdecl]<GLBufferStorageTarget, nint, nint, GLBufferStorageMask, void>)funcTable[0])(target, size, (nint)data, flags);
+			((delegate* unmanaged[Cdecl]<GLBufferStorageTarget, nuint, nint, GLBufferStorageMask, void>)funcTable[0])(target, size, (nint)data, flags);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_buffer_storage</remarks>
-		public void BufferStorageEXT(GLBufferStorageTarget target, nint size, void* data, GLBufferStorageMask flags)
+		public void BufferStorageEXT(GLBufferStorageTarget target, nuint size, void* data, GLBufferStorageMask flags)
 		{
 			BufferStorageEXTNative(target, size, data, flags);
 		}
@@ -39,7 +39,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_buffer_storage</remarks>
-		public void BufferStorageEXT(GLBufferStorageTarget target, nint size, nint data, GLBufferStorageMask flags)
+		public void BufferStorageEXT(GLBufferStorageTarget target, nuint size, nint data, GLBufferStorageMask flags)
 		{
 			BufferStorageEXTNative(target, size, (void*)data, flags);
 		}
@@ -48,7 +48,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_buffer_storage</remarks>
-		public void BufferStorageEXT<TData>(GLBufferStorageTarget target, nint size, Span<TData> data, GLBufferStorageMask flags) where TData : unmanaged
+		public void BufferStorageEXT<TData>(GLBufferStorageTarget target, nuint size, Span<TData> data, GLBufferStorageMask flags) where TData : unmanaged
 		{
 			fixed (TData* pdata0 = data)
 			{

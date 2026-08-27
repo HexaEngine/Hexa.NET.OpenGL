@@ -36,12 +36,12 @@ namespace Hexa.NET.OpenGLES.OES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeleteVertexArraysOESNative(int n, uint* arrays)
+		internal void DeleteVertexArraysOESNative(uint n, uint* arrays)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[1])(n, arrays);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[1])(n, arrays);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[1])(n, (nint)arrays);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[1])(n, (nint)arrays);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_vertex_array_object</remarks>
-		public void DeleteVertexArraysOES(int n, uint* arrays)
+		public void DeleteVertexArraysOES(uint n, uint* arrays)
 		{
 			DeleteVertexArraysOESNative(n, arrays);
 		}
@@ -67,7 +67,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_vertex_array_object</remarks>
-		public void DeleteVertexArraysOES(int n, Span<uint> arrays)
+		public void DeleteVertexArraysOES(uint n, Span<uint> arrays)
 		{
 			fixed (uint* parrays0 = arrays)
 			{
@@ -79,7 +79,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_vertex_array_object</remarks>
-		public void DeleteVertexArraysOES(int n, ref uint arrays)
+		public void DeleteVertexArraysOES(uint n, ref uint arrays)
 		{
 			fixed (uint* parrays0 = &arrays)
 			{
@@ -88,12 +88,12 @@ namespace Hexa.NET.OpenGLES.OES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenVertexArraysOESNative(int n, uint* arrays)
+		internal void GenVertexArraysOESNative(uint n, uint* arrays)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[2])(n, arrays);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[2])(n, arrays);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[2])(n, (nint)arrays);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[2])(n, (nint)arrays);
 			#endif
 		}
 
@@ -101,7 +101,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_vertex_array_object</remarks>
-		public void GenVertexArraysOES(int n, uint* arrays)
+		public void GenVertexArraysOES(uint n, uint* arrays)
 		{
 			GenVertexArraysOESNative(n, arrays);
 		}
@@ -121,7 +121,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_vertex_array_object</remarks>
-		public void GenVertexArraysOES(int n, Span<uint> arrays)
+		public void GenVertexArraysOES(uint n, Span<uint> arrays)
 		{
 			fixed (uint* parrays0 = arrays)
 			{
@@ -133,7 +133,7 @@ namespace Hexa.NET.OpenGLES.OES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_OES_vertex_array_object</remarks>
-		public void GenVertexArraysOES(int n, ref uint arrays)
+		public void GenVertexArraysOES(uint n, ref uint arrays)
 		{
 			fixed (uint* parrays0 = &arrays)
 			{

@@ -58,6 +58,15 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_fragment_program<br/>GL_ARB_vertex_program</remarks>
+		public void DeleteProgramsAR(uint program)
+		{
+			DeleteProgramsARBNative(1, &program);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_fragment_program<br/>GL_ARB_vertex_program</remarks>
 		public void DeleteProgramsARB(uint n, Span<uint> programs)
 		{
 			fixed (uint* pprograms0 = programs)
@@ -133,6 +142,17 @@ namespace Hexa.NET.OpenGL.ARB
 		public void GenProgramsARB(uint n, uint* programs)
 		{
 			GenProgramsARBNative(n, programs);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_fragment_program<br/>GL_ARB_vertex_program</remarks>
+		public uint GenProgramsAR()
+		{
+			uint result;
+			GenProgramsARBNative(1, &result);
+			return result;
 		}
 
 		/// <summary>

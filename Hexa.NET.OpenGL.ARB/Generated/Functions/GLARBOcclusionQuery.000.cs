@@ -58,6 +58,15 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_occlusion_query</remarks>
+		public void DeleteQueriesAR(uint id)
+		{
+			DeleteQueriesARBNative(1, &id);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_occlusion_query</remarks>
 		public void DeleteQueriesARB(uint n, Span<uint> ids)
 		{
 			fixed (uint* pids0 = ids)
@@ -114,6 +123,17 @@ namespace Hexa.NET.OpenGL.ARB
 		public void GenQueriesARB(uint n, uint* ids)
 		{
 			GenQueriesARBNative(n, ids);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_occlusion_query</remarks>
+		public uint GenQueriesAR()
+		{
+			uint result;
+			GenQueriesARBNative(1, &result);
+			return result;
 		}
 
 		/// <summary>

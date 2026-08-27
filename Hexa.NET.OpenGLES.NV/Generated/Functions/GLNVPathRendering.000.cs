@@ -36,12 +36,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CoverFillPathInstancedNVNative(int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues)
+		internal void CoverFillPathInstancedNVNative(uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLPathElementType, void*, uint, GLInstancedPathCoverMode, GLPathTransformType, float*, void>)funcTable[1])(numPaths, pathNameType, paths, pathBase, coverMode, transformType, transformValues);
+			((delegate* unmanaged[Cdecl]<uint, GLPathElementType, void*, uint, GLInstancedPathCoverMode, GLPathTransformType, float*, void>)funcTable[1])(numPaths, pathNameType, paths, pathBase, coverMode, transformType, transformValues);
 			#else
-			((delegate* unmanaged[Cdecl]<int, GLPathElementType, nint, uint, GLInstancedPathCoverMode, GLPathTransformType, nint, void>)funcTable[1])(numPaths, pathNameType, (nint)paths, pathBase, coverMode, transformType, (nint)transformValues);
+			((delegate* unmanaged[Cdecl]<uint, GLPathElementType, nint, uint, GLInstancedPathCoverMode, GLPathTransformType, nint, void>)funcTable[1])(numPaths, pathNameType, (nint)paths, pathBase, coverMode, transformType, (nint)transformValues);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void CoverFillPathInstancedNV(int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues)
+		public void CoverFillPathInstancedNV(uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues)
 		{
 			CoverFillPathInstancedNVNative(numPaths, pathNameType, paths, pathBase, coverMode, transformType, transformValues);
 		}
@@ -58,7 +58,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void CoverFillPathInstancedNV(int numPaths, GLPathElementType pathNameType, nint paths, uint pathBase, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues)
+		public void CoverFillPathInstancedNV(uint numPaths, GLPathElementType pathNameType, nint paths, uint pathBase, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues)
 		{
 			CoverFillPathInstancedNVNative(numPaths, pathNameType, (void*)paths, pathBase, coverMode, transformType, transformValues);
 		}
@@ -67,7 +67,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void CoverFillPathInstancedNV<TPaths>(int numPaths, GLPathElementType pathNameType, Span<TPaths> paths, uint pathBase, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues) where TPaths : unmanaged
+		public void CoverFillPathInstancedNV<TPaths>(uint numPaths, GLPathElementType pathNameType, Span<TPaths> paths, uint pathBase, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues) where TPaths : unmanaged
 		{
 			fixed (TPaths* ppaths0 = paths)
 			{
@@ -79,7 +79,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void CoverFillPathInstancedNV(int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, Span<float> transformValues)
+		public void CoverFillPathInstancedNV(uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, Span<float> transformValues)
 		{
 			fixed (float* ptransformValues0 = transformValues)
 			{
@@ -91,7 +91,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void CoverFillPathInstancedNV(int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, ref float transformValues)
+		public void CoverFillPathInstancedNV(uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, ref float transformValues)
 		{
 			fixed (float* ptransformValues0 = &transformValues)
 			{
@@ -119,12 +119,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CoverStrokePathInstancedNVNative(int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues)
+		internal void CoverStrokePathInstancedNVNative(uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLPathElementType, void*, uint, GLInstancedPathCoverMode, GLPathTransformType, float*, void>)funcTable[3])(numPaths, pathNameType, paths, pathBase, coverMode, transformType, transformValues);
+			((delegate* unmanaged[Cdecl]<uint, GLPathElementType, void*, uint, GLInstancedPathCoverMode, GLPathTransformType, float*, void>)funcTable[3])(numPaths, pathNameType, paths, pathBase, coverMode, transformType, transformValues);
 			#else
-			((delegate* unmanaged[Cdecl]<int, GLPathElementType, nint, uint, GLInstancedPathCoverMode, GLPathTransformType, nint, void>)funcTable[3])(numPaths, pathNameType, (nint)paths, pathBase, coverMode, transformType, (nint)transformValues);
+			((delegate* unmanaged[Cdecl]<uint, GLPathElementType, nint, uint, GLInstancedPathCoverMode, GLPathTransformType, nint, void>)funcTable[3])(numPaths, pathNameType, (nint)paths, pathBase, coverMode, transformType, (nint)transformValues);
 			#endif
 		}
 
@@ -132,7 +132,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void CoverStrokePathInstancedNV(int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues)
+		public void CoverStrokePathInstancedNV(uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues)
 		{
 			CoverStrokePathInstancedNVNative(numPaths, pathNameType, paths, pathBase, coverMode, transformType, transformValues);
 		}
@@ -141,7 +141,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void CoverStrokePathInstancedNV(int numPaths, GLPathElementType pathNameType, nint paths, uint pathBase, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues)
+		public void CoverStrokePathInstancedNV(uint numPaths, GLPathElementType pathNameType, nint paths, uint pathBase, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues)
 		{
 			CoverStrokePathInstancedNVNative(numPaths, pathNameType, (void*)paths, pathBase, coverMode, transformType, transformValues);
 		}
@@ -150,7 +150,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void CoverStrokePathInstancedNV<TPaths>(int numPaths, GLPathElementType pathNameType, Span<TPaths> paths, uint pathBase, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues) where TPaths : unmanaged
+		public void CoverStrokePathInstancedNV<TPaths>(uint numPaths, GLPathElementType pathNameType, Span<TPaths> paths, uint pathBase, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues) where TPaths : unmanaged
 		{
 			fixed (TPaths* ppaths0 = paths)
 			{
@@ -162,7 +162,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void CoverStrokePathInstancedNV(int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, Span<float> transformValues)
+		public void CoverStrokePathInstancedNV(uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, Span<float> transformValues)
 		{
 			fixed (float* ptransformValues0 = transformValues)
 			{
@@ -174,7 +174,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void CoverStrokePathInstancedNV(int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, ref float transformValues)
+		public void CoverStrokePathInstancedNV(uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, ref float transformValues)
 		{
 			fixed (float* ptransformValues0 = &transformValues)
 			{
@@ -202,12 +202,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DeletePathsNVNative(uint path, int range)
+		internal void DeletePathsNVNative(uint path, uint range)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, void>)funcTable[5])(path, range);
+			((delegate* unmanaged[Cdecl]<uint, uint, void>)funcTable[5])(path, range);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, void>)funcTable[5])(path, range);
+			((delegate* unmanaged[Cdecl]<uint, uint, void>)funcTable[5])(path, range);
 			#endif
 		}
 
@@ -215,18 +215,18 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void DeletePathsNV(uint path, int range)
+		public void DeletePathsNV(uint path, uint range)
 		{
 			DeletePathsNVNative(path, range);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal uint GenPathsNVNative(int range)
+		internal uint GenPathsNVNative(uint range)
 		{
 			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<int, uint>)funcTable[6])(range);
+			return ((delegate* unmanaged[Cdecl]<uint, uint>)funcTable[6])(range);
 			#else
-			return (uint)((delegate* unmanaged[Cdecl]<int, uint>)funcTable[6])(range);
+			return (uint)((delegate* unmanaged[Cdecl]<uint, uint>)funcTable[6])(range);
 			#endif
 		}
 
@@ -234,7 +234,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public uint GenPathsNV(int range)
+		public uint GenPathsNV(uint range)
 		{
 			uint ret = GenPathsNVNative(range);
 			return ret;
@@ -456,12 +456,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal float GetPathLengthNVNative(uint path, int startSegment, int numSegments)
+		internal float GetPathLengthNVNative(uint path, uint startSegment, uint numSegments)
 		{
 			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<uint, int, int, float>)funcTable[12])(path, startSegment, numSegments);
+			return ((delegate* unmanaged[Cdecl]<uint, uint, uint, float>)funcTable[12])(path, startSegment, numSegments);
 			#else
-			return (float)((delegate* unmanaged[Cdecl]<uint, int, int, float>)funcTable[12])(path, startSegment, numSegments);
+			return (float)((delegate* unmanaged[Cdecl]<uint, uint, uint, float>)funcTable[12])(path, startSegment, numSegments);
 			#endif
 		}
 
@@ -469,19 +469,19 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public float GetPathLengthNV(uint path, int startSegment, int numSegments)
+		public float GetPathLengthNV(uint path, uint startSegment, uint numSegments)
 		{
 			float ret = GetPathLengthNVNative(path, startSegment, numSegments);
 			return ret;
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetPathMetricRangeNVNative(GLPathMetricMask metricQueryMask, uint firstPathName, int numPaths, int stride, float* metrics)
+		internal void GetPathMetricRangeNVNative(GLPathMetricMask metricQueryMask, uint firstPathName, uint numPaths, uint stride, float* metrics)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPathMetricMask, uint, int, int, float*, void>)funcTable[13])(metricQueryMask, firstPathName, numPaths, stride, metrics);
+			((delegate* unmanaged[Cdecl]<GLPathMetricMask, uint, uint, uint, float*, void>)funcTable[13])(metricQueryMask, firstPathName, numPaths, stride, metrics);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPathMetricMask, uint, int, int, nint, void>)funcTable[13])(metricQueryMask, firstPathName, numPaths, stride, (nint)metrics);
+			((delegate* unmanaged[Cdecl]<GLPathMetricMask, uint, uint, uint, nint, void>)funcTable[13])(metricQueryMask, firstPathName, numPaths, stride, (nint)metrics);
 			#endif
 		}
 
@@ -489,7 +489,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void GetPathMetricRangeNV(GLPathMetricMask metricQueryMask, uint firstPathName, int numPaths, int stride, float* metrics)
+		public void GetPathMetricRangeNV(GLPathMetricMask metricQueryMask, uint firstPathName, uint numPaths, uint stride, float* metrics)
 		{
 			GetPathMetricRangeNVNative(metricQueryMask, firstPathName, numPaths, stride, metrics);
 		}
@@ -498,7 +498,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void GetPathMetricRangeNV(GLPathMetricMask metricQueryMask, uint firstPathName, int numPaths, int stride, Span<float> metrics)
+		public void GetPathMetricRangeNV(GLPathMetricMask metricQueryMask, uint firstPathName, uint numPaths, uint stride, Span<float> metrics)
 		{
 			fixed (float* pmetrics0 = metrics)
 			{
@@ -510,7 +510,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void GetPathMetricRangeNV(GLPathMetricMask metricQueryMask, uint firstPathName, int numPaths, int stride, ref float metrics)
+		public void GetPathMetricRangeNV(GLPathMetricMask metricQueryMask, uint firstPathName, uint numPaths, uint stride, ref float metrics)
 		{
 			fixed (float* pmetrics0 = &metrics)
 			{
@@ -519,12 +519,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetPathMetricsNVNative(GLPathMetricMask metricQueryMask, int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, int stride, float* metrics)
+		internal void GetPathMetricsNVNative(GLPathMetricMask metricQueryMask, uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, uint stride, float* metrics)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPathMetricMask, int, GLPathElementType, void*, uint, int, float*, void>)funcTable[14])(metricQueryMask, numPaths, pathNameType, paths, pathBase, stride, metrics);
+			((delegate* unmanaged[Cdecl]<GLPathMetricMask, uint, GLPathElementType, void*, uint, uint, float*, void>)funcTable[14])(metricQueryMask, numPaths, pathNameType, paths, pathBase, stride, metrics);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPathMetricMask, int, GLPathElementType, nint, uint, int, nint, void>)funcTable[14])(metricQueryMask, numPaths, pathNameType, (nint)paths, pathBase, stride, (nint)metrics);
+			((delegate* unmanaged[Cdecl]<GLPathMetricMask, uint, GLPathElementType, nint, uint, uint, nint, void>)funcTable[14])(metricQueryMask, numPaths, pathNameType, (nint)paths, pathBase, stride, (nint)metrics);
 			#endif
 		}
 
@@ -532,7 +532,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void GetPathMetricsNV(GLPathMetricMask metricQueryMask, int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, int stride, float* metrics)
+		public void GetPathMetricsNV(GLPathMetricMask metricQueryMask, uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, uint stride, float* metrics)
 		{
 			GetPathMetricsNVNative(metricQueryMask, numPaths, pathNameType, paths, pathBase, stride, metrics);
 		}
@@ -541,7 +541,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void GetPathMetricsNV(GLPathMetricMask metricQueryMask, int numPaths, GLPathElementType pathNameType, nint paths, uint pathBase, int stride, float* metrics)
+		public void GetPathMetricsNV(GLPathMetricMask metricQueryMask, uint numPaths, GLPathElementType pathNameType, nint paths, uint pathBase, uint stride, float* metrics)
 		{
 			GetPathMetricsNVNative(metricQueryMask, numPaths, pathNameType, (void*)paths, pathBase, stride, metrics);
 		}
@@ -550,7 +550,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void GetPathMetricsNV<TPaths>(GLPathMetricMask metricQueryMask, int numPaths, GLPathElementType pathNameType, Span<TPaths> paths, uint pathBase, int stride, float* metrics) where TPaths : unmanaged
+		public void GetPathMetricsNV<TPaths>(GLPathMetricMask metricQueryMask, uint numPaths, GLPathElementType pathNameType, Span<TPaths> paths, uint pathBase, uint stride, float* metrics) where TPaths : unmanaged
 		{
 			fixed (TPaths* ppaths0 = paths)
 			{
@@ -562,7 +562,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void GetPathMetricsNV(GLPathMetricMask metricQueryMask, int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, int stride, Span<float> metrics)
+		public void GetPathMetricsNV(GLPathMetricMask metricQueryMask, uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, uint stride, Span<float> metrics)
 		{
 			fixed (float* pmetrics0 = metrics)
 			{
@@ -574,7 +574,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void GetPathMetricsNV(GLPathMetricMask metricQueryMask, int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, int stride, ref float metrics)
+		public void GetPathMetricsNV(GLPathMetricMask metricQueryMask, uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, uint stride, ref float metrics)
 		{
 			fixed (float* pmetrics0 = &metrics)
 			{
@@ -669,12 +669,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetPathSpacingNVNative(GLPathListMode pathListMode, int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, float advanceScale, float kerningScale, GLPathTransformType transformType, float* returnedSpacing)
+		internal void GetPathSpacingNVNative(GLPathListMode pathListMode, uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, float advanceScale, float kerningScale, GLPathTransformType transformType, float* returnedSpacing)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPathListMode, int, GLPathElementType, void*, uint, float, float, GLPathTransformType, float*, void>)funcTable[17])(pathListMode, numPaths, pathNameType, paths, pathBase, advanceScale, kerningScale, transformType, returnedSpacing);
+			((delegate* unmanaged[Cdecl]<GLPathListMode, uint, GLPathElementType, void*, uint, float, float, GLPathTransformType, float*, void>)funcTable[17])(pathListMode, numPaths, pathNameType, paths, pathBase, advanceScale, kerningScale, transformType, returnedSpacing);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPathListMode, int, GLPathElementType, nint, uint, float, float, GLPathTransformType, nint, void>)funcTable[17])(pathListMode, numPaths, pathNameType, (nint)paths, pathBase, advanceScale, kerningScale, transformType, (nint)returnedSpacing);
+			((delegate* unmanaged[Cdecl]<GLPathListMode, uint, GLPathElementType, nint, uint, float, float, GLPathTransformType, nint, void>)funcTable[17])(pathListMode, numPaths, pathNameType, (nint)paths, pathBase, advanceScale, kerningScale, transformType, (nint)returnedSpacing);
 			#endif
 		}
 
@@ -682,7 +682,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void GetPathSpacingNV(GLPathListMode pathListMode, int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, float advanceScale, float kerningScale, GLPathTransformType transformType, float* returnedSpacing)
+		public void GetPathSpacingNV(GLPathListMode pathListMode, uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, float advanceScale, float kerningScale, GLPathTransformType transformType, float* returnedSpacing)
 		{
 			GetPathSpacingNVNative(pathListMode, numPaths, pathNameType, paths, pathBase, advanceScale, kerningScale, transformType, returnedSpacing);
 		}
@@ -691,7 +691,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void GetPathSpacingNV(GLPathListMode pathListMode, int numPaths, GLPathElementType pathNameType, nint paths, uint pathBase, float advanceScale, float kerningScale, GLPathTransformType transformType, float* returnedSpacing)
+		public void GetPathSpacingNV(GLPathListMode pathListMode, uint numPaths, GLPathElementType pathNameType, nint paths, uint pathBase, float advanceScale, float kerningScale, GLPathTransformType transformType, float* returnedSpacing)
 		{
 			GetPathSpacingNVNative(pathListMode, numPaths, pathNameType, (void*)paths, pathBase, advanceScale, kerningScale, transformType, returnedSpacing);
 		}
@@ -700,7 +700,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void GetPathSpacingNV<TPaths>(GLPathListMode pathListMode, int numPaths, GLPathElementType pathNameType, Span<TPaths> paths, uint pathBase, float advanceScale, float kerningScale, GLPathTransformType transformType, float* returnedSpacing) where TPaths : unmanaged
+		public void GetPathSpacingNV<TPaths>(GLPathListMode pathListMode, uint numPaths, GLPathElementType pathNameType, Span<TPaths> paths, uint pathBase, float advanceScale, float kerningScale, GLPathTransformType transformType, float* returnedSpacing) where TPaths : unmanaged
 		{
 			fixed (TPaths* ppaths0 = paths)
 			{
@@ -712,7 +712,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void GetPathSpacingNV(GLPathListMode pathListMode, int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, float advanceScale, float kerningScale, GLPathTransformType transformType, Span<float> returnedSpacing)
+		public void GetPathSpacingNV(GLPathListMode pathListMode, uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, float advanceScale, float kerningScale, GLPathTransformType transformType, Span<float> returnedSpacing)
 		{
 			fixed (float* preturnedSpacing0 = returnedSpacing)
 			{
@@ -724,7 +724,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void GetPathSpacingNV(GLPathListMode pathListMode, int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, float advanceScale, float kerningScale, GLPathTransformType transformType, ref float returnedSpacing)
+		public void GetPathSpacingNV(GLPathListMode pathListMode, uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, float advanceScale, float kerningScale, GLPathTransformType transformType, ref float returnedSpacing)
 		{
 			fixed (float* preturnedSpacing0 = &returnedSpacing)
 			{
@@ -819,12 +819,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetProgramResourcefvNVNative(uint program, GLProgramInterface programInterface, uint index, int propCount, GLEnum* props, int count, int* length, float* @params)
+		internal void GetProgramResourcefvNVNative(uint program, GLProgramInterface programInterface, uint index, uint propCount, GLEnum* props, uint count, uint* length, float* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLProgramInterface, uint, int, GLEnum*, int, int*, float*, void>)funcTable[20])(program, programInterface, index, propCount, props, count, length, @params);
+			((delegate* unmanaged[Cdecl]<uint, GLProgramInterface, uint, uint, GLEnum*, uint, uint*, float*, void>)funcTable[20])(program, programInterface, index, propCount, props, count, length, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLProgramInterface, uint, int, nint, int, nint, nint, void>)funcTable[20])(program, programInterface, index, propCount, (nint)props, count, (nint)length, (nint)@params);
+			((delegate* unmanaged[Cdecl]<uint, GLProgramInterface, uint, uint, nint, uint, nint, nint, void>)funcTable[20])(program, programInterface, index, propCount, (nint)props, count, (nint)length, (nint)@params);
 			#endif
 		}
 
@@ -832,7 +832,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, int propCount, GLEnum* props, int count, int* length, float* @params)
+		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, uint propCount, GLEnum* props, uint count, uint* length, float* @params)
 		{
 			GetProgramResourcefvNVNative(program, programInterface, index, propCount, props, count, length, @params);
 		}
@@ -841,7 +841,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, int propCount, Span<GLEnum> props, int count, int* length, float* @params)
+		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, uint propCount, Span<GLEnum> props, uint count, uint* length, float* @params)
 		{
 			fixed (GLEnum* pprops0 = props)
 			{
@@ -853,7 +853,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, int propCount, ref GLEnum props, int count, int* length, float* @params)
+		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, uint propCount, ref GLEnum props, uint count, uint* length, float* @params)
 		{
 			fixed (GLEnum* pprops0 = &props)
 			{
@@ -865,9 +865,9 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, int propCount, GLEnum* props, int count, Span<int> length, float* @params)
+		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, uint propCount, GLEnum* props, uint count, Span<uint> length, float* @params)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetProgramResourcefvNVNative(program, programInterface, index, propCount, props, count, plength0, @params);
 			}
@@ -877,9 +877,9 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, int propCount, GLEnum* props, int count, ref int length, float* @params)
+		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, uint propCount, GLEnum* props, uint count, ref uint length, float* @params)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetProgramResourcefvNVNative(program, programInterface, index, propCount, props, count, plength0, @params);
 			}
@@ -889,11 +889,11 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, int propCount, Span<GLEnum> props, int count, Span<int> length, float* @params)
+		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, uint propCount, Span<GLEnum> props, uint count, Span<uint> length, float* @params)
 		{
 			fixed (GLEnum* pprops0 = props)
 			{
-				fixed (int* plength1 = length)
+				fixed (uint* plength1 = length)
 				{
 					GetProgramResourcefvNVNative(program, programInterface, index, propCount, pprops0, count, plength1, @params);
 				}
@@ -904,11 +904,11 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, int propCount, ref GLEnum props, int count, ref int length, float* @params)
+		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, uint propCount, ref GLEnum props, uint count, ref uint length, float* @params)
 		{
 			fixed (GLEnum* pprops0 = &props)
 			{
-				fixed (int* plength1 = &length)
+				fixed (uint* plength1 = &length)
 				{
 					GetProgramResourcefvNVNative(program, programInterface, index, propCount, pprops0, count, plength1, @params);
 				}
@@ -919,7 +919,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, int propCount, GLEnum* props, int count, int* length, Span<float> @params)
+		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, uint propCount, GLEnum* props, uint count, uint* length, Span<float> @params)
 		{
 			fixed (float* pparams0 = @params)
 			{
@@ -931,7 +931,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, int propCount, GLEnum* props, int count, int* length, ref float @params)
+		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, uint propCount, GLEnum* props, uint count, uint* length, ref float @params)
 		{
 			fixed (float* pparams0 = &@params)
 			{
@@ -943,7 +943,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, int propCount, Span<GLEnum> props, int count, int* length, Span<float> @params)
+		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, uint propCount, Span<GLEnum> props, uint count, uint* length, Span<float> @params)
 		{
 			fixed (GLEnum* pprops0 = props)
 			{
@@ -958,7 +958,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, int propCount, ref GLEnum props, int count, int* length, ref float @params)
+		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, uint propCount, ref GLEnum props, uint count, uint* length, ref float @params)
 		{
 			fixed (GLEnum* pprops0 = &props)
 			{
@@ -973,9 +973,9 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, int propCount, GLEnum* props, int count, Span<int> length, Span<float> @params)
+		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, uint propCount, GLEnum* props, uint count, Span<uint> length, Span<float> @params)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (float* pparams1 = @params)
 				{
@@ -988,9 +988,9 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, int propCount, GLEnum* props, int count, ref int length, ref float @params)
+		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, uint propCount, GLEnum* props, uint count, ref uint length, ref float @params)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (float* pparams1 = &@params)
 				{
@@ -1003,11 +1003,11 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, int propCount, Span<GLEnum> props, int count, Span<int> length, Span<float> @params)
+		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, uint propCount, Span<GLEnum> props, uint count, Span<uint> length, Span<float> @params)
 		{
 			fixed (GLEnum* pprops0 = props)
 			{
-				fixed (int* plength1 = length)
+				fixed (uint* plength1 = length)
 				{
 					fixed (float* pparams2 = @params)
 					{
@@ -1021,11 +1021,11 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, int propCount, ref GLEnum props, int count, ref int length, ref float @params)
+		public void GetProgramResourcefvNV(uint program, GLProgramInterface programInterface, uint index, uint propCount, ref GLEnum props, uint count, ref uint length, ref float @params)
 		{
 			fixed (GLEnum* pprops0 = &props)
 			{
-				fixed (int* plength1 = &length)
+				fixed (uint* plength1 = &length)
 				{
 					fixed (float* pparams2 = &@params)
 					{
@@ -1969,12 +1969,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PathCommandsNVNative(uint path, int numCommands, GLPathCoordType* commands, int numCoords, GLPathCoordType coordType, void* coords)
+		internal void PathCommandsNVNative(uint path, uint numCommands, GLPathCoordType* commands, uint numCoords, GLPathCoordType coordType, void* coords)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLPathCoordType*, int, GLPathCoordType, void*, void>)funcTable[51])(path, numCommands, commands, numCoords, coordType, coords);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLPathCoordType*, uint, GLPathCoordType, void*, void>)funcTable[51])(path, numCommands, commands, numCoords, coordType, coords);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, int, GLPathCoordType, nint, void>)funcTable[51])(path, numCommands, (nint)commands, numCoords, coordType, (nint)coords);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, uint, GLPathCoordType, nint, void>)funcTable[51])(path, numCommands, (nint)commands, numCoords, coordType, (nint)coords);
 			#endif
 		}
 
@@ -1982,7 +1982,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathCommandsNV(uint path, int numCommands, GLPathCoordType* commands, int numCoords, GLPathCoordType coordType, void* coords)
+		public void PathCommandsNV(uint path, uint numCommands, GLPathCoordType* commands, uint numCoords, GLPathCoordType coordType, void* coords)
 		{
 			PathCommandsNVNative(path, numCommands, commands, numCoords, coordType, coords);
 		}
@@ -1991,7 +1991,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathCommandsNV(uint path, int numCommands, Span<GLPathCoordType> commands, int numCoords, GLPathCoordType coordType, void* coords)
+		public void PathCommandsNV(uint path, uint numCommands, Span<GLPathCoordType> commands, uint numCoords, GLPathCoordType coordType, void* coords)
 		{
 			fixed (GLPathCoordType* pcommands0 = commands)
 			{
@@ -2003,7 +2003,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathCommandsNV(uint path, int numCommands, ref GLPathCoordType commands, int numCoords, GLPathCoordType coordType, void* coords)
+		public void PathCommandsNV(uint path, uint numCommands, ref GLPathCoordType commands, uint numCoords, GLPathCoordType coordType, void* coords)
 		{
 			fixed (GLPathCoordType* pcommands0 = &commands)
 			{
@@ -2015,7 +2015,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathCommandsNV(uint path, int numCommands, GLPathCoordType* commands, int numCoords, GLPathCoordType coordType, nint coords)
+		public void PathCommandsNV(uint path, uint numCommands, GLPathCoordType* commands, uint numCoords, GLPathCoordType coordType, nint coords)
 		{
 			PathCommandsNVNative(path, numCommands, commands, numCoords, coordType, (void*)coords);
 		}
@@ -2024,7 +2024,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathCommandsNV<TCoords>(uint path, int numCommands, GLPathCoordType* commands, int numCoords, GLPathCoordType coordType, Span<TCoords> coords) where TCoords : unmanaged
+		public void PathCommandsNV<TCoords>(uint path, uint numCommands, GLPathCoordType* commands, uint numCoords, GLPathCoordType coordType, Span<TCoords> coords) where TCoords : unmanaged
 		{
 			fixed (TCoords* pcoords0 = coords)
 			{
@@ -2033,12 +2033,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PathCoordsNVNative(uint path, int numCoords, GLPathCoordType coordType, void* coords)
+		internal void PathCoordsNVNative(uint path, uint numCoords, GLPathCoordType coordType, void* coords)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLPathCoordType, void*, void>)funcTable[52])(path, numCoords, coordType, coords);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLPathCoordType, void*, void>)funcTable[52])(path, numCoords, coordType, coords);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLPathCoordType, nint, void>)funcTable[52])(path, numCoords, coordType, (nint)coords);
+			((delegate* unmanaged[Cdecl]<uint, uint, GLPathCoordType, nint, void>)funcTable[52])(path, numCoords, coordType, (nint)coords);
 			#endif
 		}
 
@@ -2046,7 +2046,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathCoordsNV(uint path, int numCoords, GLPathCoordType coordType, void* coords)
+		public void PathCoordsNV(uint path, uint numCoords, GLPathCoordType coordType, void* coords)
 		{
 			PathCoordsNVNative(path, numCoords, coordType, coords);
 		}
@@ -2055,7 +2055,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathCoordsNV(uint path, int numCoords, GLPathCoordType coordType, nint coords)
+		public void PathCoordsNV(uint path, uint numCoords, GLPathCoordType coordType, nint coords)
 		{
 			PathCoordsNVNative(path, numCoords, coordType, (void*)coords);
 		}
@@ -2064,7 +2064,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathCoordsNV<TCoords>(uint path, int numCoords, GLPathCoordType coordType, Span<TCoords> coords) where TCoords : unmanaged
+		public void PathCoordsNV<TCoords>(uint path, uint numCoords, GLPathCoordType coordType, Span<TCoords> coords) where TCoords : unmanaged
 		{
 			fixed (TCoords* pcoords0 = coords)
 			{
@@ -2092,12 +2092,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PathDashArrayNVNative(uint path, int dashCount, float* dashArray)
+		internal void PathDashArrayNVNative(uint path, uint dashCount, float* dashArray)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, float*, void>)funcTable[54])(path, dashCount, dashArray);
+			((delegate* unmanaged[Cdecl]<uint, uint, float*, void>)funcTable[54])(path, dashCount, dashArray);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[54])(path, dashCount, (nint)dashArray);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[54])(path, dashCount, (nint)dashArray);
 			#endif
 		}
 
@@ -2105,7 +2105,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathDashArrayNV(uint path, int dashCount, float* dashArray)
+		public void PathDashArrayNV(uint path, uint dashCount, float* dashArray)
 		{
 			PathDashArrayNVNative(path, dashCount, dashArray);
 		}
@@ -2114,7 +2114,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathDashArrayNV(uint path, int dashCount, Span<float> dashArray)
+		public void PathDashArrayNV(uint path, uint dashCount, Span<float> dashArray)
 		{
 			fixed (float* pdashArray0 = dashArray)
 			{
@@ -2126,7 +2126,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathDashArrayNV(uint path, int dashCount, ref float dashArray)
+		public void PathDashArrayNV(uint path, uint dashCount, ref float dashArray)
 		{
 			fixed (float* pdashArray0 = &dashArray)
 			{
@@ -2154,12 +2154,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal GLEnum PathGlyphIndexArrayNVNative(uint firstPathName, GLEnum fontTarget, void* fontName, GLPathFontStyle fontStyle, uint firstGlyphIndex, int numGlyphs, uint pathParameterTemplate, float emScale)
+		internal GLEnum PathGlyphIndexArrayNVNative(uint firstPathName, GLEnum fontTarget, void* fontName, GLPathFontStyle fontStyle, uint firstGlyphIndex, uint numGlyphs, uint pathParameterTemplate, float emScale)
 		{
 			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<uint, GLEnum, void*, GLPathFontStyle, uint, int, uint, float, GLEnum>)funcTable[56])(firstPathName, fontTarget, fontName, fontStyle, firstGlyphIndex, numGlyphs, pathParameterTemplate, emScale);
+			return ((delegate* unmanaged[Cdecl]<uint, GLEnum, void*, GLPathFontStyle, uint, uint, uint, float, GLEnum>)funcTable[56])(firstPathName, fontTarget, fontName, fontStyle, firstGlyphIndex, numGlyphs, pathParameterTemplate, emScale);
 			#else
-			return (GLEnum)((delegate* unmanaged[Cdecl]<uint, GLEnum, nint, GLPathFontStyle, uint, int, uint, float, GLEnum>)funcTable[56])(firstPathName, fontTarget, (nint)fontName, fontStyle, firstGlyphIndex, numGlyphs, pathParameterTemplate, emScale);
+			return (GLEnum)((delegate* unmanaged[Cdecl]<uint, GLEnum, nint, GLPathFontStyle, uint, uint, uint, float, GLEnum>)funcTable[56])(firstPathName, fontTarget, (nint)fontName, fontStyle, firstGlyphIndex, numGlyphs, pathParameterTemplate, emScale);
 			#endif
 		}
 
@@ -2167,7 +2167,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public GLEnum PathGlyphIndexArrayNV(uint firstPathName, GLEnum fontTarget, void* fontName, GLPathFontStyle fontStyle, uint firstGlyphIndex, int numGlyphs, uint pathParameterTemplate, float emScale)
+		public GLEnum PathGlyphIndexArrayNV(uint firstPathName, GLEnum fontTarget, void* fontName, GLPathFontStyle fontStyle, uint firstGlyphIndex, uint numGlyphs, uint pathParameterTemplate, float emScale)
 		{
 			GLEnum ret = PathGlyphIndexArrayNVNative(firstPathName, fontTarget, fontName, fontStyle, firstGlyphIndex, numGlyphs, pathParameterTemplate, emScale);
 			return ret;
@@ -2177,7 +2177,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public GLEnum PathGlyphIndexArrayNV(uint firstPathName, GLEnum fontTarget, nint fontName, GLPathFontStyle fontStyle, uint firstGlyphIndex, int numGlyphs, uint pathParameterTemplate, float emScale)
+		public GLEnum PathGlyphIndexArrayNV(uint firstPathName, GLEnum fontTarget, nint fontName, GLPathFontStyle fontStyle, uint firstGlyphIndex, uint numGlyphs, uint pathParameterTemplate, float emScale)
 		{
 			GLEnum ret = PathGlyphIndexArrayNVNative(firstPathName, fontTarget, (void*)fontName, fontStyle, firstGlyphIndex, numGlyphs, pathParameterTemplate, emScale);
 			return ret;
@@ -2187,7 +2187,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public GLEnum PathGlyphIndexArrayNV<TFontName>(uint firstPathName, GLEnum fontTarget, Span<TFontName> fontName, GLPathFontStyle fontStyle, uint firstGlyphIndex, int numGlyphs, uint pathParameterTemplate, float emScale) where TFontName : unmanaged
+		public GLEnum PathGlyphIndexArrayNV<TFontName>(uint firstPathName, GLEnum fontTarget, Span<TFontName> fontName, GLPathFontStyle fontStyle, uint firstGlyphIndex, uint numGlyphs, uint pathParameterTemplate, float emScale) where TFontName : unmanaged
 		{
 			fixed (TFontName* pfontName0 = fontName)
 			{
@@ -2266,12 +2266,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PathGlyphRangeNVNative(uint firstPathName, GLPathFontTarget fontTarget, void* fontName, GLPathFontStyle fontStyle, uint firstGlyph, int numGlyphs, GLPathHandleMissingGlyphs handleMissingGlyphs, uint pathParameterTemplate, float emScale)
+		internal void PathGlyphRangeNVNative(uint firstPathName, GLPathFontTarget fontTarget, void* fontName, GLPathFontStyle fontStyle, uint firstGlyph, uint numGlyphs, GLPathHandleMissingGlyphs handleMissingGlyphs, uint pathParameterTemplate, float emScale)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLPathFontTarget, void*, GLPathFontStyle, uint, int, GLPathHandleMissingGlyphs, uint, float, void>)funcTable[58])(firstPathName, fontTarget, fontName, fontStyle, firstGlyph, numGlyphs, handleMissingGlyphs, pathParameterTemplate, emScale);
+			((delegate* unmanaged[Cdecl]<uint, GLPathFontTarget, void*, GLPathFontStyle, uint, uint, GLPathHandleMissingGlyphs, uint, float, void>)funcTable[58])(firstPathName, fontTarget, fontName, fontStyle, firstGlyph, numGlyphs, handleMissingGlyphs, pathParameterTemplate, emScale);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLPathFontTarget, nint, GLPathFontStyle, uint, int, GLPathHandleMissingGlyphs, uint, float, void>)funcTable[58])(firstPathName, fontTarget, (nint)fontName, fontStyle, firstGlyph, numGlyphs, handleMissingGlyphs, pathParameterTemplate, emScale);
+			((delegate* unmanaged[Cdecl]<uint, GLPathFontTarget, nint, GLPathFontStyle, uint, uint, GLPathHandleMissingGlyphs, uint, float, void>)funcTable[58])(firstPathName, fontTarget, (nint)fontName, fontStyle, firstGlyph, numGlyphs, handleMissingGlyphs, pathParameterTemplate, emScale);
 			#endif
 		}
 
@@ -2279,7 +2279,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathGlyphRangeNV(uint firstPathName, GLPathFontTarget fontTarget, void* fontName, GLPathFontStyle fontStyle, uint firstGlyph, int numGlyphs, GLPathHandleMissingGlyphs handleMissingGlyphs, uint pathParameterTemplate, float emScale)
+		public void PathGlyphRangeNV(uint firstPathName, GLPathFontTarget fontTarget, void* fontName, GLPathFontStyle fontStyle, uint firstGlyph, uint numGlyphs, GLPathHandleMissingGlyphs handleMissingGlyphs, uint pathParameterTemplate, float emScale)
 		{
 			PathGlyphRangeNVNative(firstPathName, fontTarget, fontName, fontStyle, firstGlyph, numGlyphs, handleMissingGlyphs, pathParameterTemplate, emScale);
 		}
@@ -2288,7 +2288,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathGlyphRangeNV(uint firstPathName, GLPathFontTarget fontTarget, nint fontName, GLPathFontStyle fontStyle, uint firstGlyph, int numGlyphs, GLPathHandleMissingGlyphs handleMissingGlyphs, uint pathParameterTemplate, float emScale)
+		public void PathGlyphRangeNV(uint firstPathName, GLPathFontTarget fontTarget, nint fontName, GLPathFontStyle fontStyle, uint firstGlyph, uint numGlyphs, GLPathHandleMissingGlyphs handleMissingGlyphs, uint pathParameterTemplate, float emScale)
 		{
 			PathGlyphRangeNVNative(firstPathName, fontTarget, (void*)fontName, fontStyle, firstGlyph, numGlyphs, handleMissingGlyphs, pathParameterTemplate, emScale);
 		}
@@ -2297,7 +2297,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathGlyphRangeNV<TFontName>(uint firstPathName, GLPathFontTarget fontTarget, Span<TFontName> fontName, GLPathFontStyle fontStyle, uint firstGlyph, int numGlyphs, GLPathHandleMissingGlyphs handleMissingGlyphs, uint pathParameterTemplate, float emScale) where TFontName : unmanaged
+		public void PathGlyphRangeNV<TFontName>(uint firstPathName, GLPathFontTarget fontTarget, Span<TFontName> fontName, GLPathFontStyle fontStyle, uint firstGlyph, uint numGlyphs, GLPathHandleMissingGlyphs handleMissingGlyphs, uint pathParameterTemplate, float emScale) where TFontName : unmanaged
 		{
 			fixed (TFontName* pfontName0 = fontName)
 			{
@@ -2306,12 +2306,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PathGlyphsNVNative(uint firstPathName, GLPathFontTarget fontTarget, void* fontName, GLPathFontStyle fontStyle, int numGlyphs, GLPathElementType type, void* charcodes, GLPathHandleMissingGlyphs handleMissingGlyphs, uint pathParameterTemplate, float emScale)
+		internal void PathGlyphsNVNative(uint firstPathName, GLPathFontTarget fontTarget, void* fontName, GLPathFontStyle fontStyle, uint numGlyphs, GLPathElementType type, void* charcodes, GLPathHandleMissingGlyphs handleMissingGlyphs, uint pathParameterTemplate, float emScale)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLPathFontTarget, void*, GLPathFontStyle, int, GLPathElementType, void*, GLPathHandleMissingGlyphs, uint, float, void>)funcTable[59])(firstPathName, fontTarget, fontName, fontStyle, numGlyphs, type, charcodes, handleMissingGlyphs, pathParameterTemplate, emScale);
+			((delegate* unmanaged[Cdecl]<uint, GLPathFontTarget, void*, GLPathFontStyle, uint, GLPathElementType, void*, GLPathHandleMissingGlyphs, uint, float, void>)funcTable[59])(firstPathName, fontTarget, fontName, fontStyle, numGlyphs, type, charcodes, handleMissingGlyphs, pathParameterTemplate, emScale);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLPathFontTarget, nint, GLPathFontStyle, int, GLPathElementType, nint, GLPathHandleMissingGlyphs, uint, float, void>)funcTable[59])(firstPathName, fontTarget, (nint)fontName, fontStyle, numGlyphs, type, (nint)charcodes, handleMissingGlyphs, pathParameterTemplate, emScale);
+			((delegate* unmanaged[Cdecl]<uint, GLPathFontTarget, nint, GLPathFontStyle, uint, GLPathElementType, nint, GLPathHandleMissingGlyphs, uint, float, void>)funcTable[59])(firstPathName, fontTarget, (nint)fontName, fontStyle, numGlyphs, type, (nint)charcodes, handleMissingGlyphs, pathParameterTemplate, emScale);
 			#endif
 		}
 
@@ -2319,7 +2319,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathGlyphsNV(uint firstPathName, GLPathFontTarget fontTarget, void* fontName, GLPathFontStyle fontStyle, int numGlyphs, GLPathElementType type, void* charcodes, GLPathHandleMissingGlyphs handleMissingGlyphs, uint pathParameterTemplate, float emScale)
+		public void PathGlyphsNV(uint firstPathName, GLPathFontTarget fontTarget, void* fontName, GLPathFontStyle fontStyle, uint numGlyphs, GLPathElementType type, void* charcodes, GLPathHandleMissingGlyphs handleMissingGlyphs, uint pathParameterTemplate, float emScale)
 		{
 			PathGlyphsNVNative(firstPathName, fontTarget, fontName, fontStyle, numGlyphs, type, charcodes, handleMissingGlyphs, pathParameterTemplate, emScale);
 		}
@@ -2328,7 +2328,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathGlyphsNV(uint firstPathName, GLPathFontTarget fontTarget, nint fontName, GLPathFontStyle fontStyle, int numGlyphs, GLPathElementType type, void* charcodes, GLPathHandleMissingGlyphs handleMissingGlyphs, uint pathParameterTemplate, float emScale)
+		public void PathGlyphsNV(uint firstPathName, GLPathFontTarget fontTarget, nint fontName, GLPathFontStyle fontStyle, uint numGlyphs, GLPathElementType type, void* charcodes, GLPathHandleMissingGlyphs handleMissingGlyphs, uint pathParameterTemplate, float emScale)
 		{
 			PathGlyphsNVNative(firstPathName, fontTarget, (void*)fontName, fontStyle, numGlyphs, type, charcodes, handleMissingGlyphs, pathParameterTemplate, emScale);
 		}
@@ -2337,7 +2337,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathGlyphsNV<TFontName>(uint firstPathName, GLPathFontTarget fontTarget, Span<TFontName> fontName, GLPathFontStyle fontStyle, int numGlyphs, GLPathElementType type, void* charcodes, GLPathHandleMissingGlyphs handleMissingGlyphs, uint pathParameterTemplate, float emScale) where TFontName : unmanaged
+		public void PathGlyphsNV<TFontName>(uint firstPathName, GLPathFontTarget fontTarget, Span<TFontName> fontName, GLPathFontStyle fontStyle, uint numGlyphs, GLPathElementType type, void* charcodes, GLPathHandleMissingGlyphs handleMissingGlyphs, uint pathParameterTemplate, float emScale) where TFontName : unmanaged
 		{
 			fixed (TFontName* pfontName0 = fontName)
 			{
@@ -2349,7 +2349,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathGlyphsNV(uint firstPathName, GLPathFontTarget fontTarget, void* fontName, GLPathFontStyle fontStyle, int numGlyphs, GLPathElementType type, nint charcodes, GLPathHandleMissingGlyphs handleMissingGlyphs, uint pathParameterTemplate, float emScale)
+		public void PathGlyphsNV(uint firstPathName, GLPathFontTarget fontTarget, void* fontName, GLPathFontStyle fontStyle, uint numGlyphs, GLPathElementType type, nint charcodes, GLPathHandleMissingGlyphs handleMissingGlyphs, uint pathParameterTemplate, float emScale)
 		{
 			PathGlyphsNVNative(firstPathName, fontTarget, fontName, fontStyle, numGlyphs, type, (void*)charcodes, handleMissingGlyphs, pathParameterTemplate, emScale);
 		}
@@ -2358,7 +2358,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathGlyphsNV<TCharcodes>(uint firstPathName, GLPathFontTarget fontTarget, void* fontName, GLPathFontStyle fontStyle, int numGlyphs, GLPathElementType type, Span<TCharcodes> charcodes, GLPathHandleMissingGlyphs handleMissingGlyphs, uint pathParameterTemplate, float emScale) where TCharcodes : unmanaged
+		public void PathGlyphsNV<TCharcodes>(uint firstPathName, GLPathFontTarget fontTarget, void* fontName, GLPathFontStyle fontStyle, uint numGlyphs, GLPathElementType type, Span<TCharcodes> charcodes, GLPathHandleMissingGlyphs handleMissingGlyphs, uint pathParameterTemplate, float emScale) where TCharcodes : unmanaged
 		{
 			fixed (TCharcodes* pcharcodes0 = charcodes)
 			{
@@ -2370,7 +2370,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathGlyphsNV(uint firstPathName, GLPathFontTarget fontTarget, nint fontName, GLPathFontStyle fontStyle, int numGlyphs, GLPathElementType type, nint charcodes, GLPathHandleMissingGlyphs handleMissingGlyphs, uint pathParameterTemplate, float emScale)
+		public void PathGlyphsNV(uint firstPathName, GLPathFontTarget fontTarget, nint fontName, GLPathFontStyle fontStyle, uint numGlyphs, GLPathElementType type, nint charcodes, GLPathHandleMissingGlyphs handleMissingGlyphs, uint pathParameterTemplate, float emScale)
 		{
 			PathGlyphsNVNative(firstPathName, fontTarget, (void*)fontName, fontStyle, numGlyphs, type, (void*)charcodes, handleMissingGlyphs, pathParameterTemplate, emScale);
 		}
@@ -2379,7 +2379,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathGlyphsNV<TFontName, TCharcodes>(uint firstPathName, GLPathFontTarget fontTarget, Span<TFontName> fontName, GLPathFontStyle fontStyle, int numGlyphs, GLPathElementType type, Span<TCharcodes> charcodes, GLPathHandleMissingGlyphs handleMissingGlyphs, uint pathParameterTemplate, float emScale) where TFontName : unmanaged where TCharcodes : unmanaged
+		public void PathGlyphsNV<TFontName, TCharcodes>(uint firstPathName, GLPathFontTarget fontTarget, Span<TFontName> fontName, GLPathFontStyle fontStyle, uint numGlyphs, GLPathElementType type, Span<TCharcodes> charcodes, GLPathHandleMissingGlyphs handleMissingGlyphs, uint pathParameterTemplate, float emScale) where TFontName : unmanaged where TCharcodes : unmanaged
 		{
 			fixed (TFontName* pfontName0 = fontName)
 			{
@@ -2391,12 +2391,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal GLEnum PathMemoryGlyphIndexArrayNVNative(uint firstPathName, GLEnum fontTarget, nint fontSize, void* fontData, int faceIndex, uint firstGlyphIndex, int numGlyphs, uint pathParameterTemplate, float emScale)
+		internal GLEnum PathMemoryGlyphIndexArrayNVNative(uint firstPathName, GLEnum fontTarget, nuint fontSize, void* fontData, uint faceIndex, uint firstGlyphIndex, uint numGlyphs, uint pathParameterTemplate, float emScale)
 		{
 			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<uint, GLEnum, nint, void*, int, uint, int, uint, float, GLEnum>)funcTable[60])(firstPathName, fontTarget, fontSize, fontData, faceIndex, firstGlyphIndex, numGlyphs, pathParameterTemplate, emScale);
+			return ((delegate* unmanaged[Cdecl]<uint, GLEnum, nuint, void*, uint, uint, uint, uint, float, GLEnum>)funcTable[60])(firstPathName, fontTarget, fontSize, fontData, faceIndex, firstGlyphIndex, numGlyphs, pathParameterTemplate, emScale);
 			#else
-			return (GLEnum)((delegate* unmanaged[Cdecl]<uint, GLEnum, nint, nint, int, uint, int, uint, float, GLEnum>)funcTable[60])(firstPathName, fontTarget, fontSize, (nint)fontData, faceIndex, firstGlyphIndex, numGlyphs, pathParameterTemplate, emScale);
+			return (GLEnum)((delegate* unmanaged[Cdecl]<uint, GLEnum, nuint, nint, uint, uint, uint, uint, float, GLEnum>)funcTable[60])(firstPathName, fontTarget, fontSize, (nint)fontData, faceIndex, firstGlyphIndex, numGlyphs, pathParameterTemplate, emScale);
 			#endif
 		}
 
@@ -2404,7 +2404,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public GLEnum PathMemoryGlyphIndexArrayNV(uint firstPathName, GLEnum fontTarget, nint fontSize, void* fontData, int faceIndex, uint firstGlyphIndex, int numGlyphs, uint pathParameterTemplate, float emScale)
+		public GLEnum PathMemoryGlyphIndexArrayNV(uint firstPathName, GLEnum fontTarget, nuint fontSize, void* fontData, uint faceIndex, uint firstGlyphIndex, uint numGlyphs, uint pathParameterTemplate, float emScale)
 		{
 			GLEnum ret = PathMemoryGlyphIndexArrayNVNative(firstPathName, fontTarget, fontSize, fontData, faceIndex, firstGlyphIndex, numGlyphs, pathParameterTemplate, emScale);
 			return ret;
@@ -2414,7 +2414,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public GLEnum PathMemoryGlyphIndexArrayNV(uint firstPathName, GLEnum fontTarget, nint fontSize, nint fontData, int faceIndex, uint firstGlyphIndex, int numGlyphs, uint pathParameterTemplate, float emScale)
+		public GLEnum PathMemoryGlyphIndexArrayNV(uint firstPathName, GLEnum fontTarget, nuint fontSize, nint fontData, uint faceIndex, uint firstGlyphIndex, uint numGlyphs, uint pathParameterTemplate, float emScale)
 		{
 			GLEnum ret = PathMemoryGlyphIndexArrayNVNative(firstPathName, fontTarget, fontSize, (void*)fontData, faceIndex, firstGlyphIndex, numGlyphs, pathParameterTemplate, emScale);
 			return ret;
@@ -2424,7 +2424,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public GLEnum PathMemoryGlyphIndexArrayNV<TFontData>(uint firstPathName, GLEnum fontTarget, nint fontSize, Span<TFontData> fontData, int faceIndex, uint firstGlyphIndex, int numGlyphs, uint pathParameterTemplate, float emScale) where TFontData : unmanaged
+		public GLEnum PathMemoryGlyphIndexArrayNV<TFontData>(uint firstPathName, GLEnum fontTarget, nuint fontSize, Span<TFontData> fontData, uint faceIndex, uint firstGlyphIndex, uint numGlyphs, uint pathParameterTemplate, float emScale) where TFontData : unmanaged
 		{
 			fixed (TFontData* pfontData0 = fontData)
 			{
@@ -2596,12 +2596,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PathStringNVNative(uint path, GLPathStringFormat format, int length, void* pathString)
+		internal void PathStringNVNative(uint path, GLPathStringFormat format, uint length, void* pathString)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLPathStringFormat, int, void*, void>)funcTable[67])(path, format, length, pathString);
+			((delegate* unmanaged[Cdecl]<uint, GLPathStringFormat, uint, void*, void>)funcTable[67])(path, format, length, pathString);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLPathStringFormat, int, nint, void>)funcTable[67])(path, format, length, (nint)pathString);
+			((delegate* unmanaged[Cdecl]<uint, GLPathStringFormat, uint, nint, void>)funcTable[67])(path, format, length, (nint)pathString);
 			#endif
 		}
 
@@ -2609,7 +2609,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathStringNV(uint path, GLPathStringFormat format, int length, void* pathString)
+		public void PathStringNV(uint path, GLPathStringFormat format, uint length, void* pathString)
 		{
 			PathStringNVNative(path, format, length, pathString);
 		}
@@ -2618,7 +2618,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathStringNV(uint path, GLPathStringFormat format, int length, nint pathString)
+		public void PathStringNV(uint path, GLPathStringFormat format, uint length, nint pathString)
 		{
 			PathStringNVNative(path, format, length, (void*)pathString);
 		}
@@ -2627,7 +2627,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathStringNV<TPathString>(uint path, GLPathStringFormat format, int length, Span<TPathString> pathString) where TPathString : unmanaged
+		public void PathStringNV<TPathString>(uint path, GLPathStringFormat format, uint length, Span<TPathString> pathString) where TPathString : unmanaged
 		{
 			fixed (TPathString* ppathString0 = pathString)
 			{
@@ -2636,12 +2636,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PathSubCommandsNVNative(uint path, int commandStart, int commandsToDelete, int numCommands, GLPathCoordType* commands, int numCoords, GLPathCoordType coordType, void* coords)
+		internal void PathSubCommandsNVNative(uint path, uint commandStart, uint commandsToDelete, uint numCommands, GLPathCoordType* commands, uint numCoords, GLPathCoordType coordType, void* coords)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, GLPathCoordType*, int, GLPathCoordType, void*, void>)funcTable[68])(path, commandStart, commandsToDelete, numCommands, commands, numCoords, coordType, coords);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, uint, GLPathCoordType*, uint, GLPathCoordType, void*, void>)funcTable[68])(path, commandStart, commandsToDelete, numCommands, commands, numCoords, coordType, coords);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, nint, int, GLPathCoordType, nint, void>)funcTable[68])(path, commandStart, commandsToDelete, numCommands, (nint)commands, numCoords, coordType, (nint)coords);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, uint, nint, uint, GLPathCoordType, nint, void>)funcTable[68])(path, commandStart, commandsToDelete, numCommands, (nint)commands, numCoords, coordType, (nint)coords);
 			#endif
 		}
 
@@ -2649,7 +2649,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathSubCommandsNV(uint path, int commandStart, int commandsToDelete, int numCommands, GLPathCoordType* commands, int numCoords, GLPathCoordType coordType, void* coords)
+		public void PathSubCommandsNV(uint path, uint commandStart, uint commandsToDelete, uint numCommands, GLPathCoordType* commands, uint numCoords, GLPathCoordType coordType, void* coords)
 		{
 			PathSubCommandsNVNative(path, commandStart, commandsToDelete, numCommands, commands, numCoords, coordType, coords);
 		}
@@ -2658,7 +2658,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathSubCommandsNV(uint path, int commandStart, int commandsToDelete, int numCommands, Span<GLPathCoordType> commands, int numCoords, GLPathCoordType coordType, void* coords)
+		public void PathSubCommandsNV(uint path, uint commandStart, uint commandsToDelete, uint numCommands, Span<GLPathCoordType> commands, uint numCoords, GLPathCoordType coordType, void* coords)
 		{
 			fixed (GLPathCoordType* pcommands0 = commands)
 			{
@@ -2670,7 +2670,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathSubCommandsNV(uint path, int commandStart, int commandsToDelete, int numCommands, ref GLPathCoordType commands, int numCoords, GLPathCoordType coordType, void* coords)
+		public void PathSubCommandsNV(uint path, uint commandStart, uint commandsToDelete, uint numCommands, ref GLPathCoordType commands, uint numCoords, GLPathCoordType coordType, void* coords)
 		{
 			fixed (GLPathCoordType* pcommands0 = &commands)
 			{
@@ -2682,7 +2682,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathSubCommandsNV(uint path, int commandStart, int commandsToDelete, int numCommands, GLPathCoordType* commands, int numCoords, GLPathCoordType coordType, nint coords)
+		public void PathSubCommandsNV(uint path, uint commandStart, uint commandsToDelete, uint numCommands, GLPathCoordType* commands, uint numCoords, GLPathCoordType coordType, nint coords)
 		{
 			PathSubCommandsNVNative(path, commandStart, commandsToDelete, numCommands, commands, numCoords, coordType, (void*)coords);
 		}
@@ -2691,7 +2691,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathSubCommandsNV<TCoords>(uint path, int commandStart, int commandsToDelete, int numCommands, GLPathCoordType* commands, int numCoords, GLPathCoordType coordType, Span<TCoords> coords) where TCoords : unmanaged
+		public void PathSubCommandsNV<TCoords>(uint path, uint commandStart, uint commandsToDelete, uint numCommands, GLPathCoordType* commands, uint numCoords, GLPathCoordType coordType, Span<TCoords> coords) where TCoords : unmanaged
 		{
 			fixed (TCoords* pcoords0 = coords)
 			{
@@ -2700,12 +2700,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PathSubCoordsNVNative(uint path, int coordStart, int numCoords, GLPathCoordType coordType, void* coords)
+		internal void PathSubCoordsNVNative(uint path, uint coordStart, uint numCoords, GLPathCoordType coordType, void* coords)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, GLPathCoordType, void*, void>)funcTable[69])(path, coordStart, numCoords, coordType, coords);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, GLPathCoordType, void*, void>)funcTable[69])(path, coordStart, numCoords, coordType, coords);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, GLPathCoordType, nint, void>)funcTable[69])(path, coordStart, numCoords, coordType, (nint)coords);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, GLPathCoordType, nint, void>)funcTable[69])(path, coordStart, numCoords, coordType, (nint)coords);
 			#endif
 		}
 
@@ -2713,7 +2713,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathSubCoordsNV(uint path, int coordStart, int numCoords, GLPathCoordType coordType, void* coords)
+		public void PathSubCoordsNV(uint path, uint coordStart, uint numCoords, GLPathCoordType coordType, void* coords)
 		{
 			PathSubCoordsNVNative(path, coordStart, numCoords, coordType, coords);
 		}
@@ -2722,7 +2722,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathSubCoordsNV(uint path, int coordStart, int numCoords, GLPathCoordType coordType, nint coords)
+		public void PathSubCoordsNV(uint path, uint coordStart, uint numCoords, GLPathCoordType coordType, nint coords)
 		{
 			PathSubCoordsNVNative(path, coordStart, numCoords, coordType, (void*)coords);
 		}
@@ -2731,7 +2731,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathSubCoordsNV<TCoords>(uint path, int coordStart, int numCoords, GLPathCoordType coordType, Span<TCoords> coords) where TCoords : unmanaged
+		public void PathSubCoordsNV<TCoords>(uint path, uint coordStart, uint numCoords, GLPathCoordType coordType, Span<TCoords> coords) where TCoords : unmanaged
 		{
 			fixed (TCoords* pcoords0 = coords)
 			{
@@ -2783,12 +2783,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal byte PointAlongPathNVNative(uint path, int startSegment, int numSegments, float distance, float* x, float* y, float* tangentX, float* tangentY)
+		internal byte PointAlongPathNVNative(uint path, uint startSegment, uint numSegments, float distance, float* x, float* y, float* tangentX, float* tangentY)
 		{
 			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<uint, int, int, float, float*, float*, float*, float*, byte>)funcTable[71])(path, startSegment, numSegments, distance, x, y, tangentX, tangentY);
+			return ((delegate* unmanaged[Cdecl]<uint, uint, uint, float, float*, float*, float*, float*, byte>)funcTable[71])(path, startSegment, numSegments, distance, x, y, tangentX, tangentY);
 			#else
-			return (byte)((delegate* unmanaged[Cdecl]<uint, int, int, float, nint, nint, nint, nint, byte>)funcTable[71])(path, startSegment, numSegments, distance, (nint)x, (nint)y, (nint)tangentX, (nint)tangentY);
+			return (byte)((delegate* unmanaged[Cdecl]<uint, uint, uint, float, nint, nint, nint, nint, byte>)funcTable[71])(path, startSegment, numSegments, distance, (nint)x, (nint)y, (nint)tangentX, (nint)tangentY);
 			#endif
 		}
 
@@ -2796,7 +2796,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, float* x, float* y, float* tangentX, float* tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, float* x, float* y, float* tangentX, float* tangentY)
 		{
 			byte ret = PointAlongPathNVNative(path, startSegment, numSegments, distance, x, y, tangentX, tangentY);
 			return ret != 0;
@@ -2806,7 +2806,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, Span<float> x, float* y, float* tangentX, float* tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, Span<float> x, float* y, float* tangentX, float* tangentY)
 		{
 			fixed (float* px0 = x)
 			{
@@ -2819,7 +2819,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, ref float x, float* y, float* tangentX, float* tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, ref float x, float* y, float* tangentX, float* tangentY)
 		{
 			fixed (float* px0 = &x)
 			{
@@ -2832,7 +2832,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, float* x, Span<float> y, float* tangentX, float* tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, float* x, Span<float> y, float* tangentX, float* tangentY)
 		{
 			fixed (float* py0 = y)
 			{
@@ -2845,7 +2845,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, float* x, ref float y, float* tangentX, float* tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, float* x, ref float y, float* tangentX, float* tangentY)
 		{
 			fixed (float* py0 = &y)
 			{
@@ -2858,7 +2858,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, Span<float> x, Span<float> y, float* tangentX, float* tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, Span<float> x, Span<float> y, float* tangentX, float* tangentY)
 		{
 			fixed (float* px0 = x)
 			{
@@ -2874,7 +2874,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, ref float x, ref float y, float* tangentX, float* tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, ref float x, ref float y, float* tangentX, float* tangentY)
 		{
 			fixed (float* px0 = &x)
 			{
@@ -2890,7 +2890,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, float* x, float* y, Span<float> tangentX, float* tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, float* x, float* y, Span<float> tangentX, float* tangentY)
 		{
 			fixed (float* ptangentX0 = tangentX)
 			{
@@ -2903,7 +2903,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, float* x, float* y, ref float tangentX, float* tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, float* x, float* y, ref float tangentX, float* tangentY)
 		{
 			fixed (float* ptangentX0 = &tangentX)
 			{
@@ -2916,7 +2916,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, Span<float> x, float* y, Span<float> tangentX, float* tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, Span<float> x, float* y, Span<float> tangentX, float* tangentY)
 		{
 			fixed (float* px0 = x)
 			{
@@ -2932,7 +2932,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, ref float x, float* y, ref float tangentX, float* tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, ref float x, float* y, ref float tangentX, float* tangentY)
 		{
 			fixed (float* px0 = &x)
 			{
@@ -2948,7 +2948,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, float* x, Span<float> y, Span<float> tangentX, float* tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, float* x, Span<float> y, Span<float> tangentX, float* tangentY)
 		{
 			fixed (float* py0 = y)
 			{
@@ -2964,7 +2964,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, float* x, ref float y, ref float tangentX, float* tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, float* x, ref float y, ref float tangentX, float* tangentY)
 		{
 			fixed (float* py0 = &y)
 			{
@@ -2980,7 +2980,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, Span<float> x, Span<float> y, Span<float> tangentX, float* tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, Span<float> x, Span<float> y, Span<float> tangentX, float* tangentY)
 		{
 			fixed (float* px0 = x)
 			{
@@ -2999,7 +2999,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, ref float x, ref float y, ref float tangentX, float* tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, ref float x, ref float y, ref float tangentX, float* tangentY)
 		{
 			fixed (float* px0 = &x)
 			{
@@ -3018,7 +3018,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, float* x, float* y, float* tangentX, Span<float> tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, float* x, float* y, float* tangentX, Span<float> tangentY)
 		{
 			fixed (float* ptangentY0 = tangentY)
 			{
@@ -3031,7 +3031,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, float* x, float* y, float* tangentX, ref float tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, float* x, float* y, float* tangentX, ref float tangentY)
 		{
 			fixed (float* ptangentY0 = &tangentY)
 			{
@@ -3044,7 +3044,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, Span<float> x, float* y, float* tangentX, Span<float> tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, Span<float> x, float* y, float* tangentX, Span<float> tangentY)
 		{
 			fixed (float* px0 = x)
 			{
@@ -3060,7 +3060,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, ref float x, float* y, float* tangentX, ref float tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, ref float x, float* y, float* tangentX, ref float tangentY)
 		{
 			fixed (float* px0 = &x)
 			{
@@ -3076,7 +3076,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, float* x, Span<float> y, float* tangentX, Span<float> tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, float* x, Span<float> y, float* tangentX, Span<float> tangentY)
 		{
 			fixed (float* py0 = y)
 			{
@@ -3092,7 +3092,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, float* x, ref float y, float* tangentX, ref float tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, float* x, ref float y, float* tangentX, ref float tangentY)
 		{
 			fixed (float* py0 = &y)
 			{
@@ -3108,7 +3108,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, Span<float> x, Span<float> y, float* tangentX, Span<float> tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, Span<float> x, Span<float> y, float* tangentX, Span<float> tangentY)
 		{
 			fixed (float* px0 = x)
 			{
@@ -3127,7 +3127,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, ref float x, ref float y, float* tangentX, ref float tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, ref float x, ref float y, float* tangentX, ref float tangentY)
 		{
 			fixed (float* px0 = &x)
 			{
@@ -3146,7 +3146,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, float* x, float* y, Span<float> tangentX, Span<float> tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, float* x, float* y, Span<float> tangentX, Span<float> tangentY)
 		{
 			fixed (float* ptangentX0 = tangentX)
 			{
@@ -3162,7 +3162,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, float* x, float* y, ref float tangentX, ref float tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, float* x, float* y, ref float tangentX, ref float tangentY)
 		{
 			fixed (float* ptangentX0 = &tangentX)
 			{
@@ -3178,7 +3178,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, Span<float> x, float* y, Span<float> tangentX, Span<float> tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, Span<float> x, float* y, Span<float> tangentX, Span<float> tangentY)
 		{
 			fixed (float* px0 = x)
 			{
@@ -3197,7 +3197,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, ref float x, float* y, ref float tangentX, ref float tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, ref float x, float* y, ref float tangentX, ref float tangentY)
 		{
 			fixed (float* px0 = &x)
 			{
@@ -3216,7 +3216,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, float* x, Span<float> y, Span<float> tangentX, Span<float> tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, float* x, Span<float> y, Span<float> tangentX, Span<float> tangentY)
 		{
 			fixed (float* py0 = y)
 			{
@@ -3235,7 +3235,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, float* x, ref float y, ref float tangentX, ref float tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, float* x, ref float y, ref float tangentX, ref float tangentY)
 		{
 			fixed (float* py0 = &y)
 			{
@@ -3254,7 +3254,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, Span<float> x, Span<float> y, Span<float> tangentX, Span<float> tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, Span<float> x, Span<float> y, Span<float> tangentX, Span<float> tangentY)
 		{
 			fixed (float* px0 = x)
 			{
@@ -3276,7 +3276,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public bool PointAlongPathNV(uint path, int startSegment, int numSegments, float distance, ref float x, ref float y, ref float tangentX, ref float tangentY)
+		public bool PointAlongPathNV(uint path, uint startSegment, uint numSegments, float distance, ref float x, ref float y, ref float tangentX, ref float tangentY)
 		{
 			fixed (float* px0 = &x)
 			{
@@ -3338,12 +3338,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void StencilFillPathInstancedNVNative(int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLPathFillMode fillMode, uint mask, GLPathTransformType transformType, float* transformValues)
+		internal void StencilFillPathInstancedNVNative(uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLPathFillMode fillMode, uint mask, GLPathTransformType transformType, float* transformValues)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLPathElementType, void*, uint, GLPathFillMode, uint, GLPathTransformType, float*, void>)funcTable[73])(numPaths, pathNameType, paths, pathBase, fillMode, mask, transformType, transformValues);
+			((delegate* unmanaged[Cdecl]<uint, GLPathElementType, void*, uint, GLPathFillMode, uint, GLPathTransformType, float*, void>)funcTable[73])(numPaths, pathNameType, paths, pathBase, fillMode, mask, transformType, transformValues);
 			#else
-			((delegate* unmanaged[Cdecl]<int, GLPathElementType, nint, uint, GLPathFillMode, uint, GLPathTransformType, nint, void>)funcTable[73])(numPaths, pathNameType, (nint)paths, pathBase, fillMode, mask, transformType, (nint)transformValues);
+			((delegate* unmanaged[Cdecl]<uint, GLPathElementType, nint, uint, GLPathFillMode, uint, GLPathTransformType, nint, void>)funcTable[73])(numPaths, pathNameType, (nint)paths, pathBase, fillMode, mask, transformType, (nint)transformValues);
 			#endif
 		}
 
@@ -3351,7 +3351,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void StencilFillPathInstancedNV(int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLPathFillMode fillMode, uint mask, GLPathTransformType transformType, float* transformValues)
+		public void StencilFillPathInstancedNV(uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLPathFillMode fillMode, uint mask, GLPathTransformType transformType, float* transformValues)
 		{
 			StencilFillPathInstancedNVNative(numPaths, pathNameType, paths, pathBase, fillMode, mask, transformType, transformValues);
 		}
@@ -3360,7 +3360,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void StencilFillPathInstancedNV(int numPaths, GLPathElementType pathNameType, nint paths, uint pathBase, GLPathFillMode fillMode, uint mask, GLPathTransformType transformType, float* transformValues)
+		public void StencilFillPathInstancedNV(uint numPaths, GLPathElementType pathNameType, nint paths, uint pathBase, GLPathFillMode fillMode, uint mask, GLPathTransformType transformType, float* transformValues)
 		{
 			StencilFillPathInstancedNVNative(numPaths, pathNameType, (void*)paths, pathBase, fillMode, mask, transformType, transformValues);
 		}
@@ -3369,7 +3369,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void StencilFillPathInstancedNV<TPaths>(int numPaths, GLPathElementType pathNameType, Span<TPaths> paths, uint pathBase, GLPathFillMode fillMode, uint mask, GLPathTransformType transformType, float* transformValues) where TPaths : unmanaged
+		public void StencilFillPathInstancedNV<TPaths>(uint numPaths, GLPathElementType pathNameType, Span<TPaths> paths, uint pathBase, GLPathFillMode fillMode, uint mask, GLPathTransformType transformType, float* transformValues) where TPaths : unmanaged
 		{
 			fixed (TPaths* ppaths0 = paths)
 			{
@@ -3381,7 +3381,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void StencilFillPathInstancedNV(int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLPathFillMode fillMode, uint mask, GLPathTransformType transformType, Span<float> transformValues)
+		public void StencilFillPathInstancedNV(uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLPathFillMode fillMode, uint mask, GLPathTransformType transformType, Span<float> transformValues)
 		{
 			fixed (float* ptransformValues0 = transformValues)
 			{
@@ -3393,7 +3393,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void StencilFillPathInstancedNV(int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLPathFillMode fillMode, uint mask, GLPathTransformType transformType, ref float transformValues)
+		public void StencilFillPathInstancedNV(uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLPathFillMode fillMode, uint mask, GLPathTransformType transformType, ref float transformValues)
 		{
 			fixed (float* ptransformValues0 = &transformValues)
 			{
@@ -3421,12 +3421,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void StencilStrokePathInstancedNVNative(int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, int reference, uint mask, GLPathTransformType transformType, float* transformValues)
+		internal void StencilStrokePathInstancedNVNative(uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, int reference, uint mask, GLPathTransformType transformType, float* transformValues)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLPathElementType, void*, uint, int, uint, GLPathTransformType, float*, void>)funcTable[75])(numPaths, pathNameType, paths, pathBase, reference, mask, transformType, transformValues);
+			((delegate* unmanaged[Cdecl]<uint, GLPathElementType, void*, uint, int, uint, GLPathTransformType, float*, void>)funcTable[75])(numPaths, pathNameType, paths, pathBase, reference, mask, transformType, transformValues);
 			#else
-			((delegate* unmanaged[Cdecl]<int, GLPathElementType, nint, uint, int, uint, GLPathTransformType, nint, void>)funcTable[75])(numPaths, pathNameType, (nint)paths, pathBase, reference, mask, transformType, (nint)transformValues);
+			((delegate* unmanaged[Cdecl]<uint, GLPathElementType, nint, uint, int, uint, GLPathTransformType, nint, void>)funcTable[75])(numPaths, pathNameType, (nint)paths, pathBase, reference, mask, transformType, (nint)transformValues);
 			#endif
 		}
 
@@ -3434,7 +3434,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void StencilStrokePathInstancedNV(int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, int reference, uint mask, GLPathTransformType transformType, float* transformValues)
+		public void StencilStrokePathInstancedNV(uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, int reference, uint mask, GLPathTransformType transformType, float* transformValues)
 		{
 			StencilStrokePathInstancedNVNative(numPaths, pathNameType, paths, pathBase, reference, mask, transformType, transformValues);
 		}
@@ -3443,7 +3443,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void StencilStrokePathInstancedNV(int numPaths, GLPathElementType pathNameType, nint paths, uint pathBase, int reference, uint mask, GLPathTransformType transformType, float* transformValues)
+		public void StencilStrokePathInstancedNV(uint numPaths, GLPathElementType pathNameType, nint paths, uint pathBase, int reference, uint mask, GLPathTransformType transformType, float* transformValues)
 		{
 			StencilStrokePathInstancedNVNative(numPaths, pathNameType, (void*)paths, pathBase, reference, mask, transformType, transformValues);
 		}
@@ -3452,7 +3452,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void StencilStrokePathInstancedNV<TPaths>(int numPaths, GLPathElementType pathNameType, Span<TPaths> paths, uint pathBase, int reference, uint mask, GLPathTransformType transformType, float* transformValues) where TPaths : unmanaged
+		public void StencilStrokePathInstancedNV<TPaths>(uint numPaths, GLPathElementType pathNameType, Span<TPaths> paths, uint pathBase, int reference, uint mask, GLPathTransformType transformType, float* transformValues) where TPaths : unmanaged
 		{
 			fixed (TPaths* ppaths0 = paths)
 			{
@@ -3464,7 +3464,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void StencilStrokePathInstancedNV(int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, int reference, uint mask, GLPathTransformType transformType, Span<float> transformValues)
+		public void StencilStrokePathInstancedNV(uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, int reference, uint mask, GLPathTransformType transformType, Span<float> transformValues)
 		{
 			fixed (float* ptransformValues0 = transformValues)
 			{
@@ -3476,7 +3476,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void StencilStrokePathInstancedNV(int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, int reference, uint mask, GLPathTransformType transformType, ref float transformValues)
+		public void StencilStrokePathInstancedNV(uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, int reference, uint mask, GLPathTransformType transformType, ref float transformValues)
 		{
 			fixed (float* ptransformValues0 = &transformValues)
 			{
@@ -3504,12 +3504,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void StencilThenCoverFillPathInstancedNVNative(int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLPathFillMode fillMode, uint mask, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues)
+		internal void StencilThenCoverFillPathInstancedNVNative(uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLPathFillMode fillMode, uint mask, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLPathElementType, void*, uint, GLPathFillMode, uint, GLInstancedPathCoverMode, GLPathTransformType, float*, void>)funcTable[77])(numPaths, pathNameType, paths, pathBase, fillMode, mask, coverMode, transformType, transformValues);
+			((delegate* unmanaged[Cdecl]<uint, GLPathElementType, void*, uint, GLPathFillMode, uint, GLInstancedPathCoverMode, GLPathTransformType, float*, void>)funcTable[77])(numPaths, pathNameType, paths, pathBase, fillMode, mask, coverMode, transformType, transformValues);
 			#else
-			((delegate* unmanaged[Cdecl]<int, GLPathElementType, nint, uint, GLPathFillMode, uint, GLInstancedPathCoverMode, GLPathTransformType, nint, void>)funcTable[77])(numPaths, pathNameType, (nint)paths, pathBase, fillMode, mask, coverMode, transformType, (nint)transformValues);
+			((delegate* unmanaged[Cdecl]<uint, GLPathElementType, nint, uint, GLPathFillMode, uint, GLInstancedPathCoverMode, GLPathTransformType, nint, void>)funcTable[77])(numPaths, pathNameType, (nint)paths, pathBase, fillMode, mask, coverMode, transformType, (nint)transformValues);
 			#endif
 		}
 
@@ -3517,7 +3517,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void StencilThenCoverFillPathInstancedNV(int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLPathFillMode fillMode, uint mask, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues)
+		public void StencilThenCoverFillPathInstancedNV(uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLPathFillMode fillMode, uint mask, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues)
 		{
 			StencilThenCoverFillPathInstancedNVNative(numPaths, pathNameType, paths, pathBase, fillMode, mask, coverMode, transformType, transformValues);
 		}
@@ -3526,7 +3526,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void StencilThenCoverFillPathInstancedNV(int numPaths, GLPathElementType pathNameType, nint paths, uint pathBase, GLPathFillMode fillMode, uint mask, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues)
+		public void StencilThenCoverFillPathInstancedNV(uint numPaths, GLPathElementType pathNameType, nint paths, uint pathBase, GLPathFillMode fillMode, uint mask, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues)
 		{
 			StencilThenCoverFillPathInstancedNVNative(numPaths, pathNameType, (void*)paths, pathBase, fillMode, mask, coverMode, transformType, transformValues);
 		}
@@ -3535,7 +3535,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void StencilThenCoverFillPathInstancedNV<TPaths>(int numPaths, GLPathElementType pathNameType, Span<TPaths> paths, uint pathBase, GLPathFillMode fillMode, uint mask, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues) where TPaths : unmanaged
+		public void StencilThenCoverFillPathInstancedNV<TPaths>(uint numPaths, GLPathElementType pathNameType, Span<TPaths> paths, uint pathBase, GLPathFillMode fillMode, uint mask, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues) where TPaths : unmanaged
 		{
 			fixed (TPaths* ppaths0 = paths)
 			{
@@ -3547,7 +3547,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void StencilThenCoverFillPathInstancedNV(int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLPathFillMode fillMode, uint mask, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, Span<float> transformValues)
+		public void StencilThenCoverFillPathInstancedNV(uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLPathFillMode fillMode, uint mask, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, Span<float> transformValues)
 		{
 			fixed (float* ptransformValues0 = transformValues)
 			{
@@ -3559,7 +3559,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void StencilThenCoverFillPathInstancedNV(int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLPathFillMode fillMode, uint mask, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, ref float transformValues)
+		public void StencilThenCoverFillPathInstancedNV(uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, GLPathFillMode fillMode, uint mask, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, ref float transformValues)
 		{
 			fixed (float* ptransformValues0 = &transformValues)
 			{
@@ -3587,12 +3587,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void StencilThenCoverStrokePathInstancedNVNative(int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, int reference, uint mask, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues)
+		internal void StencilThenCoverStrokePathInstancedNVNative(uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, int reference, uint mask, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLPathElementType, void*, uint, int, uint, GLInstancedPathCoverMode, GLPathTransformType, float*, void>)funcTable[79])(numPaths, pathNameType, paths, pathBase, reference, mask, coverMode, transformType, transformValues);
+			((delegate* unmanaged[Cdecl]<uint, GLPathElementType, void*, uint, int, uint, GLInstancedPathCoverMode, GLPathTransformType, float*, void>)funcTable[79])(numPaths, pathNameType, paths, pathBase, reference, mask, coverMode, transformType, transformValues);
 			#else
-			((delegate* unmanaged[Cdecl]<int, GLPathElementType, nint, uint, int, uint, GLInstancedPathCoverMode, GLPathTransformType, nint, void>)funcTable[79])(numPaths, pathNameType, (nint)paths, pathBase, reference, mask, coverMode, transformType, (nint)transformValues);
+			((delegate* unmanaged[Cdecl]<uint, GLPathElementType, nint, uint, int, uint, GLInstancedPathCoverMode, GLPathTransformType, nint, void>)funcTable[79])(numPaths, pathNameType, (nint)paths, pathBase, reference, mask, coverMode, transformType, (nint)transformValues);
 			#endif
 		}
 
@@ -3600,7 +3600,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void StencilThenCoverStrokePathInstancedNV(int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, int reference, uint mask, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues)
+		public void StencilThenCoverStrokePathInstancedNV(uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, int reference, uint mask, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues)
 		{
 			StencilThenCoverStrokePathInstancedNVNative(numPaths, pathNameType, paths, pathBase, reference, mask, coverMode, transformType, transformValues);
 		}
@@ -3609,7 +3609,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void StencilThenCoverStrokePathInstancedNV(int numPaths, GLPathElementType pathNameType, nint paths, uint pathBase, int reference, uint mask, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues)
+		public void StencilThenCoverStrokePathInstancedNV(uint numPaths, GLPathElementType pathNameType, nint paths, uint pathBase, int reference, uint mask, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues)
 		{
 			StencilThenCoverStrokePathInstancedNVNative(numPaths, pathNameType, (void*)paths, pathBase, reference, mask, coverMode, transformType, transformValues);
 		}
@@ -3618,7 +3618,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void StencilThenCoverStrokePathInstancedNV<TPaths>(int numPaths, GLPathElementType pathNameType, Span<TPaths> paths, uint pathBase, int reference, uint mask, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues) where TPaths : unmanaged
+		public void StencilThenCoverStrokePathInstancedNV<TPaths>(uint numPaths, GLPathElementType pathNameType, Span<TPaths> paths, uint pathBase, int reference, uint mask, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, float* transformValues) where TPaths : unmanaged
 		{
 			fixed (TPaths* ppaths0 = paths)
 			{
@@ -3630,7 +3630,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void StencilThenCoverStrokePathInstancedNV(int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, int reference, uint mask, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, Span<float> transformValues)
+		public void StencilThenCoverStrokePathInstancedNV(uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, int reference, uint mask, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, Span<float> transformValues)
 		{
 			fixed (float* ptransformValues0 = transformValues)
 			{
@@ -3642,7 +3642,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void StencilThenCoverStrokePathInstancedNV(int numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, int reference, uint mask, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, ref float transformValues)
+		public void StencilThenCoverStrokePathInstancedNV(uint numPaths, GLPathElementType pathNameType, void* paths, uint pathBase, int reference, uint mask, GLInstancedPathCoverMode coverMode, GLPathTransformType transformType, ref float transformValues)
 		{
 			fixed (float* ptransformValues0 = &transformValues)
 			{
@@ -3713,12 +3713,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void WeightPathsNVNative(uint resultPath, int numPaths, uint* paths, float* weights)
+		internal void WeightPathsNVNative(uint resultPath, uint numPaths, uint* paths, float* weights)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, uint*, float*, void>)funcTable[82])(resultPath, numPaths, paths, weights);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint*, float*, void>)funcTable[82])(resultPath, numPaths, paths, weights);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, nint, void>)funcTable[82])(resultPath, numPaths, (nint)paths, (nint)weights);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, void>)funcTable[82])(resultPath, numPaths, (nint)paths, (nint)weights);
 			#endif
 		}
 
@@ -3726,7 +3726,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void WeightPathsNV(uint resultPath, int numPaths, uint* paths, float* weights)
+		public void WeightPathsNV(uint resultPath, uint numPaths, uint* paths, float* weights)
 		{
 			WeightPathsNVNative(resultPath, numPaths, paths, weights);
 		}
@@ -3735,7 +3735,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void WeightPathsNV(uint resultPath, int numPaths, Span<uint> paths, float* weights)
+		public void WeightPathsNV(uint resultPath, uint numPaths, Span<uint> paths, float* weights)
 		{
 			fixed (uint* ppaths0 = paths)
 			{
@@ -3747,7 +3747,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void WeightPathsNV(uint resultPath, int numPaths, ref uint paths, float* weights)
+		public void WeightPathsNV(uint resultPath, uint numPaths, ref uint paths, float* weights)
 		{
 			fixed (uint* ppaths0 = &paths)
 			{
@@ -3759,7 +3759,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void WeightPathsNV(uint resultPath, int numPaths, uint* paths, Span<float> weights)
+		public void WeightPathsNV(uint resultPath, uint numPaths, uint* paths, Span<float> weights)
 		{
 			fixed (float* pweights0 = weights)
 			{
@@ -3771,7 +3771,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void WeightPathsNV(uint resultPath, int numPaths, uint* paths, ref float weights)
+		public void WeightPathsNV(uint resultPath, uint numPaths, uint* paths, ref float weights)
 		{
 			fixed (float* pweights0 = &weights)
 			{
@@ -3783,7 +3783,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void WeightPathsNV(uint resultPath, int numPaths, Span<uint> paths, Span<float> weights)
+		public void WeightPathsNV(uint resultPath, uint numPaths, Span<uint> paths, Span<float> weights)
 		{
 			fixed (uint* ppaths0 = paths)
 			{
@@ -3798,7 +3798,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void WeightPathsNV(uint resultPath, int numPaths, ref uint paths, ref float weights)
+		public void WeightPathsNV(uint resultPath, uint numPaths, ref uint paths, ref float weights)
 		{
 			fixed (uint* ppaths0 = &paths)
 			{

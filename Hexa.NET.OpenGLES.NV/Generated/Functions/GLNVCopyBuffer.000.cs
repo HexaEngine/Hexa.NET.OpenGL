@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGLES.NV
 	public unsafe partial class GLNVCopyBuffer
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void CopyBufferSubDataNVNative(GLCopyBufferSubDataTarget readTarget, GLCopyBufferSubDataTarget writeTarget, nint readOffset, nint writeOffset, nint size)
+		internal void CopyBufferSubDataNVNative(GLCopyBufferSubDataTarget readTarget, GLCopyBufferSubDataTarget writeTarget, nint readOffset, nint writeOffset, nuint size)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLCopyBufferSubDataTarget, GLCopyBufferSubDataTarget, nint, nint, nint, void>)funcTable[0])(readTarget, writeTarget, readOffset, writeOffset, size);
+			((delegate* unmanaged[Cdecl]<GLCopyBufferSubDataTarget, GLCopyBufferSubDataTarget, nint, nint, nuint, void>)funcTable[0])(readTarget, writeTarget, readOffset, writeOffset, size);
 			#else
-			((delegate* unmanaged[Cdecl]<GLCopyBufferSubDataTarget, GLCopyBufferSubDataTarget, nint, nint, nint, void>)funcTable[0])(readTarget, writeTarget, readOffset, writeOffset, size);
+			((delegate* unmanaged[Cdecl]<GLCopyBufferSubDataTarget, GLCopyBufferSubDataTarget, nint, nint, nuint, void>)funcTable[0])(readTarget, writeTarget, readOffset, writeOffset, size);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_copy_buffer</remarks>
-		public void CopyBufferSubDataNV(GLCopyBufferSubDataTarget readTarget, GLCopyBufferSubDataTarget writeTarget, nint readOffset, nint writeOffset, nint size)
+		public void CopyBufferSubDataNV(GLCopyBufferSubDataTarget readTarget, GLCopyBufferSubDataTarget writeTarget, nint readOffset, nint writeOffset, nuint size)
 		{
 			CopyBufferSubDataNVNative(readTarget, writeTarget, readOffset, writeOffset, size);
 		}

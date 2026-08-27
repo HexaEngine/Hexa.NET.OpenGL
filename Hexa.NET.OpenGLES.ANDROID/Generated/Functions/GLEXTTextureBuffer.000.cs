@@ -36,12 +36,12 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexBufferRangeEXTNative(GLTextureTarget target, GLSizedInternalFormat internalformat, uint buffer, nint offset, nint size)
+		internal void TexBufferRangeEXTNative(GLTextureTarget target, GLSizedInternalFormat internalformat, uint buffer, nint offset, nuint size)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, GLSizedInternalFormat, uint, nint, nint, void>)funcTable[1])(target, internalformat, buffer, offset, size);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, GLSizedInternalFormat, uint, nint, nuint, void>)funcTable[1])(target, internalformat, buffer, offset, size);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, GLSizedInternalFormat, uint, nint, nint, void>)funcTable[1])(target, internalformat, buffer, offset, size);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, GLSizedInternalFormat, uint, nint, nuint, void>)funcTable[1])(target, internalformat, buffer, offset, size);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGLES.ANDROID
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_buffer</remarks>
-		public void TexBufferRangeEXT(GLTextureTarget target, GLSizedInternalFormat internalformat, uint buffer, nint offset, nint size)
+		public void TexBufferRangeEXT(GLTextureTarget target, GLSizedInternalFormat internalformat, uint buffer, nint offset, nuint size)
 		{
 			TexBufferRangeEXTNative(target, internalformat, buffer, offset, size);
 		}

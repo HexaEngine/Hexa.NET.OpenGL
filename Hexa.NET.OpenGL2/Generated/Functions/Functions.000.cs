@@ -2469,6 +2469,15 @@ namespace Hexa.NET.OpenGL
 		/// Delete named buffer objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
+		public void DeleteBuffer(uint buffer)
+		{
+			DeleteBuffersNative(1, &buffer);
+		}
+
+		/// <summary>
+		/// Delete named buffer objects
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
 		public void DeleteBuffers(uint n, Span<uint> buffers)
 		{
 			fixed (uint* pbuffers0 = buffers)
@@ -2550,6 +2559,15 @@ namespace Hexa.NET.OpenGL
 		/// Delete named query objects
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
+		public void DeleteQuerie(uint id)
+		{
+			DeleteQueriesNative(1, &id);
+		}
+
+		/// <summary>
+		/// Delete named query objects
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
 		public void DeleteQueries(uint n, Span<uint> ids)
 		{
 			fixed (uint* pids0 = ids)
@@ -2606,6 +2624,15 @@ namespace Hexa.NET.OpenGL
 		public void DeleteTextures(uint n, uint* textures)
 		{
 			DeleteTexturesNative(n, textures);
+		}
+
+		/// <summary>
+		/// Delete named textures
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
+		public void DeleteTexture(uint texture)
+		{
+			DeleteTexturesNative(1, &texture);
 		}
 
 		/// <summary>
@@ -3970,6 +3997,17 @@ namespace Hexa.NET.OpenGL
 		/// Generate buffer object names
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
+		public uint GenBuffer()
+		{
+			uint result;
+			GenBuffersNative(1, &result);
+			return result;
+		}
+
+		/// <summary>
+		/// Generate buffer object names
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
 		public void GenBuffers(uint n, Span<uint> buffers)
 		{
 			fixed (uint* pbuffers0 = buffers)
@@ -4033,6 +4071,17 @@ namespace Hexa.NET.OpenGL
 		/// Generate query object names
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
+		public uint GenQuerie()
+		{
+			uint result;
+			GenQueriesNative(1, &result);
+			return result;
+		}
+
+		/// <summary>
+		/// Generate query object names
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
 		public void GenQueries(uint n, Span<uint> ids)
 		{
 			fixed (uint* pids0 = ids)
@@ -4070,6 +4119,17 @@ namespace Hexa.NET.OpenGL
 		public void GenTextures(uint n, uint* textures)
 		{
 			GenTexturesNative(n, textures);
+		}
+
+		/// <summary>
+		/// Generate texture names
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
+		public uint GenTexture()
+		{
+			uint result;
+			GenTexturesNative(1, &result);
+			return result;
 		}
 
 		/// <summary>
@@ -4951,72 +5011,6 @@ namespace Hexa.NET.OpenGL
 					fixed (byte* pname2 = name)
 					{
 						GetActiveUniformNative(program, index, bufSize, plength0, psize1, type, pname2);
-					}
-				}
-			}
-		}
-
-		/// <summary>
-		/// Returns information about an active uniform variable for the specified program object
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, uint bufSize, ref uint length, ref int size, GLUniformType* type, ref byte name)
-		{
-			fixed (uint* plength0 = &length)
-			{
-				fixed (int* psize1 = &size)
-				{
-					fixed (byte* pname2 = &name)
-					{
-						GetActiveUniformNative(program, index, bufSize, plength0, psize1, type, pname2);
-					}
-				}
-			}
-		}
-
-		/// <summary>
-		/// Returns information about an active uniform variable for the specified program object
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, int* size, Span<GLUniformType> type, Span<byte> name)
-		{
-			fixed (GLUniformType* ptype0 = type)
-			{
-				fixed (byte* pname1 = name)
-				{
-					GetActiveUniformNative(program, index, bufSize, length, size, ptype0, pname1);
-				}
-			}
-		}
-
-		/// <summary>
-		/// Returns information about an active uniform variable for the specified program object
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, int* size, ref GLUniformType type, ref byte name)
-		{
-			fixed (GLUniformType* ptype0 = &type)
-			{
-				fixed (byte* pname1 = &name)
-				{
-					GetActiveUniformNative(program, index, bufSize, length, size, ptype0, pname1);
-				}
-			}
-		}
-
-		/// <summary>
-		/// Returns information about an active uniform variable for the specified program object
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, uint bufSize, Span<uint> length, int* size, Span<GLUniformType> type, Span<byte> name)
-		{
-			fixed (uint* plength0 = length)
-			{
-				fixed (GLUniformType* ptype1 = type)
-				{
-					fixed (byte* pname2 = name)
-					{
-						GetActiveUniformNative(program, index, bufSize, plength0, size, ptype1, pname2);
 					}
 				}
 			}

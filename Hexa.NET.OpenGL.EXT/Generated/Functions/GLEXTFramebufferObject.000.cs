@@ -97,6 +97,15 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_framebuffer_object</remarks>
+		public void DeleteFramebuffersEX(uint framebuffer)
+		{
+			DeleteFramebuffersEXTNative(1, &framebuffer);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_framebuffer_object</remarks>
 		public void DeleteFramebuffersEXT(uint n, Span<uint> framebuffers)
 		{
 			fixed (uint* pframebuffers0 = framebuffers)
@@ -134,6 +143,15 @@ namespace Hexa.NET.OpenGL.EXT
 		public void DeleteRenderbuffersEXT(uint n, uint* renderbuffers)
 		{
 			DeleteRenderbuffersEXTNative(n, renderbuffers);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_framebuffer_object</remarks>
+		public void DeleteRenderbuffersEX(uint renderbuffer)
+		{
+			DeleteRenderbuffersEXTNative(1, &renderbuffer);
 		}
 
 		/// <summary>
@@ -259,6 +277,17 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_framebuffer_object</remarks>
+		public uint GenFramebuffersEX()
+		{
+			uint result;
+			GenFramebuffersEXTNative(1, &result);
+			return result;
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_framebuffer_object</remarks>
 		public void GenFramebuffersEXT(uint n, Span<uint> framebuffers)
 		{
 			fixed (uint* pframebuffers0 = framebuffers)
@@ -296,6 +325,17 @@ namespace Hexa.NET.OpenGL.EXT
 		public void GenRenderbuffersEXT(uint n, uint* renderbuffers)
 		{
 			GenRenderbuffersEXTNative(n, renderbuffers);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_framebuffer_object</remarks>
+		public uint GenRenderbuffersEX()
+		{
+			uint result;
+			GenRenderbuffersEXTNative(1, &result);
+			return result;
 		}
 
 		/// <summary>

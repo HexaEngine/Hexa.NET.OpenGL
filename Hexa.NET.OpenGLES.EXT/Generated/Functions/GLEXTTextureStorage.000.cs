@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGLES.EXT
 	public unsafe partial class GLEXTTextureStorage
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexStorage1DEXTNative(GLTextureTarget target, int levels, GLSizedInternalFormat internalformat, int width)
+		internal void TexStorage1DEXTNative(GLTextureTarget target, uint levels, GLSizedInternalFormat internalformat, uint width)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLSizedInternalFormat, int, void>)funcTable[0])(target, levels, internalformat, width);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, uint, GLSizedInternalFormat, uint, void>)funcTable[0])(target, levels, internalformat, width);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLSizedInternalFormat, int, void>)funcTable[0])(target, levels, internalformat, width);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, uint, GLSizedInternalFormat, uint, void>)funcTable[0])(target, levels, internalformat, width);
 			#endif
 		}
 
@@ -30,18 +30,18 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_storage</remarks>
-		public void TexStorage1DEXT(GLTextureTarget target, int levels, GLSizedInternalFormat internalformat, int width)
+		public void TexStorage1DEXT(GLTextureTarget target, uint levels, GLSizedInternalFormat internalformat, uint width)
 		{
 			TexStorage1DEXTNative(target, levels, internalformat, width);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexStorage2DEXTNative(GLTextureTarget target, int levels, GLSizedInternalFormat internalformat, int width, int height)
+		internal void TexStorage2DEXTNative(GLTextureTarget target, uint levels, GLSizedInternalFormat internalformat, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLSizedInternalFormat, int, int, void>)funcTable[1])(target, levels, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, uint, GLSizedInternalFormat, uint, uint, void>)funcTable[1])(target, levels, internalformat, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLSizedInternalFormat, int, int, void>)funcTable[1])(target, levels, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, uint, GLSizedInternalFormat, uint, uint, void>)funcTable[1])(target, levels, internalformat, width, height);
 			#endif
 		}
 
@@ -49,18 +49,18 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_storage</remarks>
-		public void TexStorage2DEXT(GLTextureTarget target, int levels, GLSizedInternalFormat internalformat, int width, int height)
+		public void TexStorage2DEXT(GLTextureTarget target, uint levels, GLSizedInternalFormat internalformat, uint width, uint height)
 		{
 			TexStorage2DEXTNative(target, levels, internalformat, width, height);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TexStorage3DEXTNative(GLTextureTarget target, int levels, GLSizedInternalFormat internalformat, int width, int height, int depth)
+		internal void TexStorage3DEXTNative(GLTextureTarget target, uint levels, GLSizedInternalFormat internalformat, uint width, uint height, uint depth)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLSizedInternalFormat, int, int, int, void>)funcTable[2])(target, levels, internalformat, width, height, depth);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, uint, GLSizedInternalFormat, uint, uint, uint, void>)funcTable[2])(target, levels, internalformat, width, height, depth);
 			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, int, GLSizedInternalFormat, int, int, int, void>)funcTable[2])(target, levels, internalformat, width, height, depth);
+			((delegate* unmanaged[Cdecl]<GLTextureTarget, uint, GLSizedInternalFormat, uint, uint, uint, void>)funcTable[2])(target, levels, internalformat, width, height, depth);
 			#endif
 		}
 
@@ -68,18 +68,18 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_texture_storage</remarks>
-		public void TexStorage3DEXT(GLTextureTarget target, int levels, GLSizedInternalFormat internalformat, int width, int height, int depth)
+		public void TexStorage3DEXT(GLTextureTarget target, uint levels, GLSizedInternalFormat internalformat, uint width, uint height, uint depth)
 		{
 			TexStorage3DEXTNative(target, levels, internalformat, width, height, depth);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureStorage1DEXTNative(uint texture, GLEnum target, int levels, GLSizedInternalFormat internalformat, int width)
+		internal void TextureStorage1DEXTNative(uint texture, GLEnum target, uint levels, GLSizedInternalFormat internalformat, uint width)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLEnum, int, GLSizedInternalFormat, int, void>)funcTable[3])(texture, target, levels, internalformat, width);
+			((delegate* unmanaged[Cdecl]<uint, GLEnum, uint, GLSizedInternalFormat, uint, void>)funcTable[3])(texture, target, levels, internalformat, width);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLEnum, int, GLSizedInternalFormat, int, void>)funcTable[3])(texture, target, levels, internalformat, width);
+			((delegate* unmanaged[Cdecl]<uint, GLEnum, uint, GLSizedInternalFormat, uint, void>)funcTable[3])(texture, target, levels, internalformat, width);
 			#endif
 		}
 
@@ -87,18 +87,18 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_texture_storage</remarks>
-		public void TextureStorage1DEXT(uint texture, GLEnum target, int levels, GLSizedInternalFormat internalformat, int width)
+		public void TextureStorage1DEXT(uint texture, GLEnum target, uint levels, GLSizedInternalFormat internalformat, uint width)
 		{
 			TextureStorage1DEXTNative(texture, target, levels, internalformat, width);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureStorage2DEXTNative(uint texture, GLEnum target, int levels, GLSizedInternalFormat internalformat, int width, int height)
+		internal void TextureStorage2DEXTNative(uint texture, GLEnum target, uint levels, GLSizedInternalFormat internalformat, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLEnum, int, GLSizedInternalFormat, int, int, void>)funcTable[4])(texture, target, levels, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<uint, GLEnum, uint, GLSizedInternalFormat, uint, uint, void>)funcTable[4])(texture, target, levels, internalformat, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLEnum, int, GLSizedInternalFormat, int, int, void>)funcTable[4])(texture, target, levels, internalformat, width, height);
+			((delegate* unmanaged[Cdecl]<uint, GLEnum, uint, GLSizedInternalFormat, uint, uint, void>)funcTable[4])(texture, target, levels, internalformat, width, height);
 			#endif
 		}
 
@@ -106,18 +106,18 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_texture_storage</remarks>
-		public void TextureStorage2DEXT(uint texture, GLEnum target, int levels, GLSizedInternalFormat internalformat, int width, int height)
+		public void TextureStorage2DEXT(uint texture, GLEnum target, uint levels, GLSizedInternalFormat internalformat, uint width, uint height)
 		{
 			TextureStorage2DEXTNative(texture, target, levels, internalformat, width, height);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TextureStorage3DEXTNative(uint texture, GLEnum target, int levels, GLSizedInternalFormat internalformat, int width, int height, int depth)
+		internal void TextureStorage3DEXTNative(uint texture, GLEnum target, uint levels, GLSizedInternalFormat internalformat, uint width, uint height, uint depth)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLEnum, int, GLSizedInternalFormat, int, int, int, void>)funcTable[5])(texture, target, levels, internalformat, width, height, depth);
+			((delegate* unmanaged[Cdecl]<uint, GLEnum, uint, GLSizedInternalFormat, uint, uint, uint, void>)funcTable[5])(texture, target, levels, internalformat, width, height, depth);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLEnum, int, GLSizedInternalFormat, int, int, int, void>)funcTable[5])(texture, target, levels, internalformat, width, height, depth);
+			((delegate* unmanaged[Cdecl]<uint, GLEnum, uint, GLSizedInternalFormat, uint, uint, uint, void>)funcTable[5])(texture, target, levels, internalformat, width, height, depth);
 			#endif
 		}
 
@@ -125,7 +125,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access<br/>GL_EXT_texture_storage</remarks>
-		public void TextureStorage3DEXT(uint texture, GLEnum target, int levels, GLSizedInternalFormat internalformat, int width, int height, int depth)
+		public void TextureStorage3DEXT(uint texture, GLEnum target, uint levels, GLSizedInternalFormat internalformat, uint width, uint height, uint depth)
 		{
 			TextureStorage3DEXTNative(texture, target, levels, internalformat, width, height, depth);
 		}

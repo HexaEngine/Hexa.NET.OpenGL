@@ -18,12 +18,12 @@ namespace Hexa.NET.OpenGLES
 	{
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawElementsInstancedBaseVertexNative(GLPrimitiveType mode, int count, GLDrawElementsType type, void* indices, int instancecount, int basevertex)
+		internal void DrawElementsInstancedBaseVertexNative(GLPrimitiveType mode, uint count, GLDrawElementsType type, void* indices, uint instancecount, int basevertex)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, GLDrawElementsType, void*, int, int, void>)funcTable[156])(mode, count, type, indices, instancecount, basevertex);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, GLDrawElementsType, void*, uint, int, void>)funcTable[156])(mode, count, type, indices, instancecount, basevertex);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, GLDrawElementsType, nint, int, int, void>)funcTable[156])(mode, count, type, (nint)indices, instancecount, basevertex);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, GLDrawElementsType, nint, uint, int, void>)funcTable[156])(mode, count, type, (nint)indices, instancecount, basevertex);
 			#endif
 		}
 
@@ -31,7 +31,7 @@ namespace Hexa.NET.OpenGLES
 		/// Render multiple instances of a set of primitives from array data with a per-element offset
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void DrawElementsInstancedBaseVertex(GLPrimitiveType mode, int count, GLDrawElementsType type, void* indices, int instancecount, int basevertex)
+		public void DrawElementsInstancedBaseVertex(GLPrimitiveType mode, uint count, GLDrawElementsType type, void* indices, uint instancecount, int basevertex)
 		{
 			DrawElementsInstancedBaseVertexNative(mode, count, type, indices, instancecount, basevertex);
 		}
@@ -40,7 +40,7 @@ namespace Hexa.NET.OpenGLES
 		/// Render multiple instances of a set of primitives from array data with a per-element offset
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void DrawElementsInstancedBaseVertex(GLPrimitiveType mode, int count, GLDrawElementsType type, nint indices, int instancecount, int basevertex)
+		public void DrawElementsInstancedBaseVertex(GLPrimitiveType mode, uint count, GLDrawElementsType type, nint indices, uint instancecount, int basevertex)
 		{
 			DrawElementsInstancedBaseVertexNative(mode, count, type, (void*)indices, instancecount, basevertex);
 		}
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGLES
 		/// Render multiple instances of a set of primitives from array data with a per-element offset
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void DrawElementsInstancedBaseVertex<TIndices>(GLPrimitiveType mode, int count, GLDrawElementsType type, Span<TIndices> indices, int instancecount, int basevertex) where TIndices : unmanaged
+		public void DrawElementsInstancedBaseVertex<TIndices>(GLPrimitiveType mode, uint count, GLDrawElementsType type, Span<TIndices> indices, uint instancecount, int basevertex) where TIndices : unmanaged
 		{
 			fixed (TIndices* pindices0 = indices)
 			{
@@ -58,12 +58,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawElementsInstancedBaseVertexBaseInstanceNative(GLPrimitiveType mode, int count, GLDrawElementsType type, void* indices, int instancecount, int basevertex, uint baseinstance)
+		internal void DrawElementsInstancedBaseVertexBaseInstanceNative(GLPrimitiveType mode, uint count, GLDrawElementsType type, void* indices, uint instancecount, int basevertex, uint baseinstance)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, GLDrawElementsType, void*, int, int, uint, void>)funcTable[157])(mode, count, type, indices, instancecount, basevertex, baseinstance);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, GLDrawElementsType, void*, uint, int, uint, void>)funcTable[157])(mode, count, type, indices, instancecount, basevertex, baseinstance);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, GLDrawElementsType, nint, int, int, uint, void>)funcTable[157])(mode, count, type, (nint)indices, instancecount, basevertex, baseinstance);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, GLDrawElementsType, nint, uint, int, uint, void>)funcTable[157])(mode, count, type, (nint)indices, instancecount, basevertex, baseinstance);
 			#endif
 		}
 
@@ -71,7 +71,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_base_instance</remarks>
-		public void DrawElementsInstancedBaseVertexBaseInstance(GLPrimitiveType mode, int count, GLDrawElementsType type, void* indices, int instancecount, int basevertex, uint baseinstance)
+		public void DrawElementsInstancedBaseVertexBaseInstance(GLPrimitiveType mode, uint count, GLDrawElementsType type, void* indices, uint instancecount, int basevertex, uint baseinstance)
 		{
 			DrawElementsInstancedBaseVertexBaseInstanceNative(mode, count, type, indices, instancecount, basevertex, baseinstance);
 		}
@@ -80,7 +80,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_base_instance</remarks>
-		public void DrawElementsInstancedBaseVertexBaseInstance(GLPrimitiveType mode, int count, GLDrawElementsType type, nint indices, int instancecount, int basevertex, uint baseinstance)
+		public void DrawElementsInstancedBaseVertexBaseInstance(GLPrimitiveType mode, uint count, GLDrawElementsType type, nint indices, uint instancecount, int basevertex, uint baseinstance)
 		{
 			DrawElementsInstancedBaseVertexBaseInstanceNative(mode, count, type, (void*)indices, instancecount, basevertex, baseinstance);
 		}
@@ -89,7 +89,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_base_instance</remarks>
-		public void DrawElementsInstancedBaseVertexBaseInstance<TIndices>(GLPrimitiveType mode, int count, GLDrawElementsType type, Span<TIndices> indices, int instancecount, int basevertex, uint baseinstance) where TIndices : unmanaged
+		public void DrawElementsInstancedBaseVertexBaseInstance<TIndices>(GLPrimitiveType mode, uint count, GLDrawElementsType type, Span<TIndices> indices, uint instancecount, int basevertex, uint baseinstance) where TIndices : unmanaged
 		{
 			fixed (TIndices* pindices0 = indices)
 			{
@@ -98,12 +98,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawRangeElementsNative(GLPrimitiveType mode, uint start, uint end, int count, GLDrawElementsType type, void* indices)
+		internal void DrawRangeElementsNative(GLPrimitiveType mode, uint start, uint end, uint count, GLDrawElementsType type, void* indices)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, int, GLDrawElementsType, void*, void>)funcTable[158])(mode, start, end, count, type, indices);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, uint, GLDrawElementsType, void*, void>)funcTable[158])(mode, start, end, count, type, indices);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, int, GLDrawElementsType, nint, void>)funcTable[158])(mode, start, end, count, type, (nint)indices);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, uint, GLDrawElementsType, nint, void>)funcTable[158])(mode, start, end, count, type, (nint)indices);
 			#endif
 		}
 
@@ -111,7 +111,7 @@ namespace Hexa.NET.OpenGLES
 		/// Render primitives from array data
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void DrawRangeElements(GLPrimitiveType mode, uint start, uint end, int count, GLDrawElementsType type, void* indices)
+		public void DrawRangeElements(GLPrimitiveType mode, uint start, uint end, uint count, GLDrawElementsType type, void* indices)
 		{
 			DrawRangeElementsNative(mode, start, end, count, type, indices);
 		}
@@ -120,7 +120,7 @@ namespace Hexa.NET.OpenGLES
 		/// Render primitives from array data
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void DrawRangeElements(GLPrimitiveType mode, uint start, uint end, int count, GLDrawElementsType type, nint indices)
+		public void DrawRangeElements(GLPrimitiveType mode, uint start, uint end, uint count, GLDrawElementsType type, nint indices)
 		{
 			DrawRangeElementsNative(mode, start, end, count, type, (void*)indices);
 		}
@@ -129,7 +129,7 @@ namespace Hexa.NET.OpenGLES
 		/// Render primitives from array data
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void DrawRangeElements<TIndices>(GLPrimitiveType mode, uint start, uint end, int count, GLDrawElementsType type, Span<TIndices> indices) where TIndices : unmanaged
+		public void DrawRangeElements<TIndices>(GLPrimitiveType mode, uint start, uint end, uint count, GLDrawElementsType type, Span<TIndices> indices) where TIndices : unmanaged
 		{
 			fixed (TIndices* pindices0 = indices)
 			{
@@ -138,12 +138,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawRangeElementsBaseVertexNative(GLPrimitiveType mode, uint start, uint end, int count, GLDrawElementsType type, void* indices, int basevertex)
+		internal void DrawRangeElementsBaseVertexNative(GLPrimitiveType mode, uint start, uint end, uint count, GLDrawElementsType type, void* indices, int basevertex)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, int, GLDrawElementsType, void*, int, void>)funcTable[159])(mode, start, end, count, type, indices, basevertex);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, uint, GLDrawElementsType, void*, int, void>)funcTable[159])(mode, start, end, count, type, indices, basevertex);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, int, GLDrawElementsType, nint, int, void>)funcTable[159])(mode, start, end, count, type, (nint)indices, basevertex);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, uint, GLDrawElementsType, nint, int, void>)funcTable[159])(mode, start, end, count, type, (nint)indices, basevertex);
 			#endif
 		}
 
@@ -151,7 +151,7 @@ namespace Hexa.NET.OpenGLES
 		/// Render primitives from array data with a per-element offset
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void DrawRangeElementsBaseVertex(GLPrimitiveType mode, uint start, uint end, int count, GLDrawElementsType type, void* indices, int basevertex)
+		public void DrawRangeElementsBaseVertex(GLPrimitiveType mode, uint start, uint end, uint count, GLDrawElementsType type, void* indices, int basevertex)
 		{
 			DrawRangeElementsBaseVertexNative(mode, start, end, count, type, indices, basevertex);
 		}
@@ -160,7 +160,7 @@ namespace Hexa.NET.OpenGLES
 		/// Render primitives from array data with a per-element offset
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void DrawRangeElementsBaseVertex(GLPrimitiveType mode, uint start, uint end, int count, GLDrawElementsType type, nint indices, int basevertex)
+		public void DrawRangeElementsBaseVertex(GLPrimitiveType mode, uint start, uint end, uint count, GLDrawElementsType type, nint indices, int basevertex)
 		{
 			DrawRangeElementsBaseVertexNative(mode, start, end, count, type, (void*)indices, basevertex);
 		}
@@ -169,7 +169,7 @@ namespace Hexa.NET.OpenGLES
 		/// Render primitives from array data with a per-element offset
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void DrawRangeElementsBaseVertex<TIndices>(GLPrimitiveType mode, uint start, uint end, int count, GLDrawElementsType type, Span<TIndices> indices, int basevertex) where TIndices : unmanaged
+		public void DrawRangeElementsBaseVertex<TIndices>(GLPrimitiveType mode, uint start, uint end, uint count, GLDrawElementsType type, Span<TIndices> indices, int basevertex) where TIndices : unmanaged
 		{
 			fixed (TIndices* pindices0 = indices)
 			{
@@ -197,12 +197,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawTransformFeedbackInstancedNative(GLPrimitiveType mode, uint id, int instancecount)
+		internal void DrawTransformFeedbackInstancedNative(GLPrimitiveType mode, uint id, uint instancecount)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, int, void>)funcTable[161])(mode, id, instancecount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, void>)funcTable[161])(mode, id, instancecount);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, int, void>)funcTable[161])(mode, id, instancecount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, void>)funcTable[161])(mode, id, instancecount);
 			#endif
 		}
 
@@ -210,7 +210,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback_instanced</remarks>
-		public void DrawTransformFeedbackInstanced(GLPrimitiveType mode, uint id, int instancecount)
+		public void DrawTransformFeedbackInstanced(GLPrimitiveType mode, uint id, uint instancecount)
 		{
 			DrawTransformFeedbackInstancedNative(mode, id, instancecount);
 		}
@@ -235,12 +235,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawTransformFeedbackStreamInstancedNative(GLPrimitiveType mode, uint id, uint stream, int instancecount)
+		internal void DrawTransformFeedbackStreamInstancedNative(GLPrimitiveType mode, uint id, uint stream, uint instancecount)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, int, void>)funcTable[163])(mode, id, stream, instancecount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, uint, void>)funcTable[163])(mode, id, stream, instancecount);
 			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, int, void>)funcTable[163])(mode, id, stream, instancecount);
+			((delegate* unmanaged[Cdecl]<GLPrimitiveType, uint, uint, uint, void>)funcTable[163])(mode, id, stream, instancecount);
 			#endif
 		}
 
@@ -248,7 +248,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback_instanced</remarks>
-		public void DrawTransformFeedbackStreamInstanced(GLPrimitiveType mode, uint id, uint stream, int instancecount)
+		public void DrawTransformFeedbackStreamInstanced(GLPrimitiveType mode, uint id, uint stream, uint instancecount)
 		{
 			DrawTransformFeedbackStreamInstancedNative(mode, id, stream, instancecount);
 		}
@@ -484,12 +484,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void FlushMappedBufferRangeNative(GLBufferTargetARB target, nint offset, nint length)
+		internal void FlushMappedBufferRangeNative(GLBufferTargetARB target, nint offset, nuint length)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nint, void>)funcTable[176])(target, offset, length);
+			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nuint, void>)funcTable[176])(target, offset, length);
 			#else
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nint, void>)funcTable[176])(target, offset, length);
+			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nuint, void>)funcTable[176])(target, offset, length);
 			#endif
 		}
 
@@ -497,18 +497,18 @@ namespace Hexa.NET.OpenGLES
 		/// Indicate modifications to a range of a mapped buffer
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_map_buffer_range</remarks>
-		public void FlushMappedBufferRange(GLBufferTargetARB target, nint offset, nint length)
+		public void FlushMappedBufferRange(GLBufferTargetARB target, nint offset, nuint length)
 		{
 			FlushMappedBufferRangeNative(target, offset, length);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void FlushMappedNamedBufferRangeNative(uint buffer, nint offset, nint length)
+		internal void FlushMappedNamedBufferRangeNative(uint buffer, nint offset, nuint length)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, void>)funcTable[177])(buffer, offset, length);
+			((delegate* unmanaged[Cdecl]<uint, nint, nuint, void>)funcTable[177])(buffer, offset, length);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, void>)funcTable[177])(buffer, offset, length);
+			((delegate* unmanaged[Cdecl]<uint, nint, nuint, void>)funcTable[177])(buffer, offset, length);
 			#endif
 		}
 
@@ -516,7 +516,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void FlushMappedNamedBufferRange(uint buffer, nint offset, nint length)
+		public void FlushMappedNamedBufferRange(uint buffer, nint offset, nuint length)
 		{
 			FlushMappedNamedBufferRangeNative(buffer, offset, length);
 		}
@@ -836,12 +836,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenBuffersNative(int n, uint* buffers)
+		internal void GenBuffersNative(uint n, uint* buffers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[192])(n, buffers);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[192])(n, buffers);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[192])(n, (nint)buffers);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[192])(n, (nint)buffers);
 			#endif
 		}
 
@@ -849,7 +849,7 @@ namespace Hexa.NET.OpenGLES
 		/// Generate buffer object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GenBuffers(int n, uint* buffers)
+		public void GenBuffers(uint n, uint* buffers)
 		{
 			GenBuffersNative(n, buffers);
 		}
@@ -869,7 +869,7 @@ namespace Hexa.NET.OpenGLES
 		/// Generate buffer object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GenBuffers(int n, Span<uint> buffers)
+		public void GenBuffers(uint n, Span<uint> buffers)
 		{
 			fixed (uint* pbuffers0 = buffers)
 			{
@@ -881,7 +881,7 @@ namespace Hexa.NET.OpenGLES
 		/// Generate buffer object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GenBuffers(int n, ref uint buffers)
+		public void GenBuffers(uint n, ref uint buffers)
 		{
 			fixed (uint* pbuffers0 = &buffers)
 			{
@@ -890,12 +890,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenFramebuffersNative(int n, uint* framebuffers)
+		internal void GenFramebuffersNative(uint n, uint* framebuffers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[193])(n, framebuffers);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[193])(n, framebuffers);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[193])(n, (nint)framebuffers);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[193])(n, (nint)framebuffers);
 			#endif
 		}
 
@@ -903,7 +903,7 @@ namespace Hexa.NET.OpenGLES
 		/// Generate framebuffer object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
-		public void GenFramebuffers(int n, uint* framebuffers)
+		public void GenFramebuffers(uint n, uint* framebuffers)
 		{
 			GenFramebuffersNative(n, framebuffers);
 		}
@@ -923,7 +923,7 @@ namespace Hexa.NET.OpenGLES
 		/// Generate framebuffer object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
-		public void GenFramebuffers(int n, Span<uint> framebuffers)
+		public void GenFramebuffers(uint n, Span<uint> framebuffers)
 		{
 			fixed (uint* pframebuffers0 = framebuffers)
 			{
@@ -935,7 +935,7 @@ namespace Hexa.NET.OpenGLES
 		/// Generate framebuffer object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
-		public void GenFramebuffers(int n, ref uint framebuffers)
+		public void GenFramebuffers(uint n, ref uint framebuffers)
 		{
 			fixed (uint* pframebuffers0 = &framebuffers)
 			{
@@ -944,12 +944,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenProgramPipelinesNative(int n, uint* pipelines)
+		internal void GenProgramPipelinesNative(uint n, uint* pipelines)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[194])(n, pipelines);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[194])(n, pipelines);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[194])(n, (nint)pipelines);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[194])(n, (nint)pipelines);
 			#endif
 		}
 
@@ -957,7 +957,7 @@ namespace Hexa.NET.OpenGLES
 		/// Reserve program pipeline object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void GenProgramPipelines(int n, uint* pipelines)
+		public void GenProgramPipelines(uint n, uint* pipelines)
 		{
 			GenProgramPipelinesNative(n, pipelines);
 		}
@@ -977,7 +977,7 @@ namespace Hexa.NET.OpenGLES
 		/// Reserve program pipeline object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void GenProgramPipelines(int n, Span<uint> pipelines)
+		public void GenProgramPipelines(uint n, Span<uint> pipelines)
 		{
 			fixed (uint* ppipelines0 = pipelines)
 			{
@@ -989,7 +989,7 @@ namespace Hexa.NET.OpenGLES
 		/// Reserve program pipeline object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_separate_shader_objects</remarks>
-		public void GenProgramPipelines(int n, ref uint pipelines)
+		public void GenProgramPipelines(uint n, ref uint pipelines)
 		{
 			fixed (uint* ppipelines0 = &pipelines)
 			{
@@ -998,12 +998,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenQueriesNative(int n, uint* ids)
+		internal void GenQueriesNative(uint n, uint* ids)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[195])(n, ids);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[195])(n, ids);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[195])(n, (nint)ids);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[195])(n, (nint)ids);
 			#endif
 		}
 
@@ -1011,7 +1011,7 @@ namespace Hexa.NET.OpenGLES
 		/// Generate query object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GenQueries(int n, uint* ids)
+		public void GenQueries(uint n, uint* ids)
 		{
 			GenQueriesNative(n, ids);
 		}
@@ -1031,7 +1031,7 @@ namespace Hexa.NET.OpenGLES
 		/// Generate query object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GenQueries(int n, Span<uint> ids)
+		public void GenQueries(uint n, Span<uint> ids)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -1043,7 +1043,7 @@ namespace Hexa.NET.OpenGLES
 		/// Generate query object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GenQueries(int n, ref uint ids)
+		public void GenQueries(uint n, ref uint ids)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -1052,12 +1052,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenRenderbuffersNative(int n, uint* renderbuffers)
+		internal void GenRenderbuffersNative(uint n, uint* renderbuffers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[196])(n, renderbuffers);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[196])(n, renderbuffers);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[196])(n, (nint)renderbuffers);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[196])(n, (nint)renderbuffers);
 			#endif
 		}
 
@@ -1065,7 +1065,7 @@ namespace Hexa.NET.OpenGLES
 		/// Generate renderbuffer object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
-		public void GenRenderbuffers(int n, uint* renderbuffers)
+		public void GenRenderbuffers(uint n, uint* renderbuffers)
 		{
 			GenRenderbuffersNative(n, renderbuffers);
 		}
@@ -1085,7 +1085,7 @@ namespace Hexa.NET.OpenGLES
 		/// Generate renderbuffer object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
-		public void GenRenderbuffers(int n, Span<uint> renderbuffers)
+		public void GenRenderbuffers(uint n, Span<uint> renderbuffers)
 		{
 			fixed (uint* prenderbuffers0 = renderbuffers)
 			{
@@ -1097,7 +1097,7 @@ namespace Hexa.NET.OpenGLES
 		/// Generate renderbuffer object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
-		public void GenRenderbuffers(int n, ref uint renderbuffers)
+		public void GenRenderbuffers(uint n, ref uint renderbuffers)
 		{
 			fixed (uint* prenderbuffers0 = &renderbuffers)
 			{
@@ -1106,12 +1106,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenSamplersNative(int count, uint* samplers)
+		internal void GenSamplersNative(uint count, uint* samplers)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[197])(count, samplers);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[197])(count, samplers);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[197])(count, (nint)samplers);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[197])(count, (nint)samplers);
 			#endif
 		}
 
@@ -1119,7 +1119,7 @@ namespace Hexa.NET.OpenGLES
 		/// Generate sampler object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_sampler_objects<br/>GL_MESA_sampler_objects</remarks>
-		public void GenSamplers(int count, uint* samplers)
+		public void GenSamplers(uint count, uint* samplers)
 		{
 			GenSamplersNative(count, samplers);
 		}
@@ -1139,7 +1139,7 @@ namespace Hexa.NET.OpenGLES
 		/// Generate sampler object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_sampler_objects<br/>GL_MESA_sampler_objects</remarks>
-		public void GenSamplers(int count, Span<uint> samplers)
+		public void GenSamplers(uint count, Span<uint> samplers)
 		{
 			fixed (uint* psamplers0 = samplers)
 			{
@@ -1151,7 +1151,7 @@ namespace Hexa.NET.OpenGLES
 		/// Generate sampler object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_sampler_objects<br/>GL_MESA_sampler_objects</remarks>
-		public void GenSamplers(int count, ref uint samplers)
+		public void GenSamplers(uint count, ref uint samplers)
 		{
 			fixed (uint* psamplers0 = &samplers)
 			{
@@ -1160,12 +1160,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenTexturesNative(int n, uint* textures)
+		internal void GenTexturesNative(uint n, uint* textures)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[198])(n, textures);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[198])(n, textures);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[198])(n, (nint)textures);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[198])(n, (nint)textures);
 			#endif
 		}
 
@@ -1173,7 +1173,7 @@ namespace Hexa.NET.OpenGLES
 		/// Generate texture names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GenTextures(int n, uint* textures)
+		public void GenTextures(uint n, uint* textures)
 		{
 			GenTexturesNative(n, textures);
 		}
@@ -1193,7 +1193,7 @@ namespace Hexa.NET.OpenGLES
 		/// Generate texture names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GenTextures(int n, Span<uint> textures)
+		public void GenTextures(uint n, Span<uint> textures)
 		{
 			fixed (uint* ptextures0 = textures)
 			{
@@ -1205,7 +1205,7 @@ namespace Hexa.NET.OpenGLES
 		/// Generate texture names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GenTextures(int n, ref uint textures)
+		public void GenTextures(uint n, ref uint textures)
 		{
 			fixed (uint* ptextures0 = &textures)
 			{
@@ -1214,12 +1214,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenTransformFeedbacksNative(int n, uint* ids)
+		internal void GenTransformFeedbacksNative(uint n, uint* ids)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[199])(n, ids);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[199])(n, ids);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[199])(n, (nint)ids);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[199])(n, (nint)ids);
 			#endif
 		}
 
@@ -1227,7 +1227,7 @@ namespace Hexa.NET.OpenGLES
 		/// Reserve transform feedback object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
-		public void GenTransformFeedbacks(int n, uint* ids)
+		public void GenTransformFeedbacks(uint n, uint* ids)
 		{
 			GenTransformFeedbacksNative(n, ids);
 		}
@@ -1247,7 +1247,7 @@ namespace Hexa.NET.OpenGLES
 		/// Reserve transform feedback object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
-		public void GenTransformFeedbacks(int n, Span<uint> ids)
+		public void GenTransformFeedbacks(uint n, Span<uint> ids)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -1259,7 +1259,7 @@ namespace Hexa.NET.OpenGLES
 		/// Reserve transform feedback object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_transform_feedback2</remarks>
-		public void GenTransformFeedbacks(int n, ref uint ids)
+		public void GenTransformFeedbacks(uint n, ref uint ids)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -1268,12 +1268,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GenVertexArraysNative(int n, uint* arrays)
+		internal void GenVertexArraysNative(uint n, uint* arrays)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, uint*, void>)funcTable[200])(n, arrays);
+			((delegate* unmanaged[Cdecl]<uint, uint*, void>)funcTable[200])(n, arrays);
 			#else
-			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[200])(n, (nint)arrays);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[200])(n, (nint)arrays);
 			#endif
 		}
 
@@ -1281,7 +1281,7 @@ namespace Hexa.NET.OpenGLES
 		/// Generate vertex array object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_array_object</remarks>
-		public void GenVertexArrays(int n, uint* arrays)
+		public void GenVertexArrays(uint n, uint* arrays)
 		{
 			GenVertexArraysNative(n, arrays);
 		}
@@ -1301,7 +1301,7 @@ namespace Hexa.NET.OpenGLES
 		/// Generate vertex array object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_array_object</remarks>
-		public void GenVertexArrays(int n, Span<uint> arrays)
+		public void GenVertexArrays(uint n, Span<uint> arrays)
 		{
 			fixed (uint* parrays0 = arrays)
 			{
@@ -1313,7 +1313,7 @@ namespace Hexa.NET.OpenGLES
 		/// Generate vertex array object names
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_vertex_array_object</remarks>
-		public void GenVertexArrays(int n, ref uint arrays)
+		public void GenVertexArrays(uint n, ref uint arrays)
 		{
 			fixed (uint* parrays0 = &arrays)
 			{
@@ -1402,12 +1402,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetActiveAttribNative(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType* type, byte* name)
+		internal void GetActiveAttribNative(uint program, uint index, uint bufSize, uint* length, int* size, GLAttributeType* type, byte* name)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, int, int*, int*, GLAttributeType*, byte*, void>)funcTable[204])(program, index, bufSize, length, size, type, name);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, uint*, int*, GLAttributeType*, byte*, void>)funcTable[204])(program, index, bufSize, length, size, type, name);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, int, nint, nint, nint, nint, void>)funcTable[204])(program, index, bufSize, (nint)length, (nint)size, (nint)type, (nint)name);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, nint, nint, nint, void>)funcTable[204])(program, index, bufSize, (nint)length, (nint)size, (nint)type, (nint)name);
 			#endif
 		}
 
@@ -1415,7 +1415,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType* type, byte* name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, int* size, GLAttributeType* type, byte* name)
 		{
 			GetActiveAttribNative(program, index, bufSize, length, size, type, name);
 		}
@@ -1424,9 +1424,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, Span<int> length, int* size, GLAttributeType* type, byte* name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, Span<uint> length, int* size, GLAttributeType* type, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetActiveAttribNative(program, index, bufSize, plength0, size, type, name);
 			}
@@ -1436,9 +1436,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, ref int length, int* size, GLAttributeType* type, byte* name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, ref uint length, int* size, GLAttributeType* type, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetActiveAttribNative(program, index, bufSize, plength0, size, type, name);
 			}
@@ -1448,7 +1448,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, Span<int> size, GLAttributeType* type, byte* name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, Span<int> size, GLAttributeType* type, byte* name)
 		{
 			fixed (int* psize0 = size)
 			{
@@ -1460,7 +1460,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, ref int size, GLAttributeType* type, byte* name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, ref int size, GLAttributeType* type, byte* name)
 		{
 			fixed (int* psize0 = &size)
 			{
@@ -1472,9 +1472,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, Span<int> length, Span<int> size, GLAttributeType* type, byte* name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, Span<uint> length, Span<int> size, GLAttributeType* type, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (int* psize1 = size)
 				{
@@ -1487,9 +1487,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, ref int length, ref int size, GLAttributeType* type, byte* name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, ref uint length, ref int size, GLAttributeType* type, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (int* psize1 = &size)
 				{
@@ -1502,7 +1502,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, int* size, Span<GLAttributeType> type, byte* name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, int* size, Span<GLAttributeType> type, byte* name)
 		{
 			fixed (GLAttributeType* ptype0 = type)
 			{
@@ -1514,7 +1514,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, int* size, ref GLAttributeType type, byte* name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, int* size, ref GLAttributeType type, byte* name)
 		{
 			fixed (GLAttributeType* ptype0 = &type)
 			{
@@ -1526,9 +1526,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, Span<int> length, int* size, Span<GLAttributeType> type, byte* name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, Span<uint> length, int* size, Span<GLAttributeType> type, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (GLAttributeType* ptype1 = type)
 				{
@@ -1541,9 +1541,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, ref int length, int* size, ref GLAttributeType type, byte* name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, ref uint length, int* size, ref GLAttributeType type, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (GLAttributeType* ptype1 = &type)
 				{
@@ -1556,7 +1556,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, Span<int> size, Span<GLAttributeType> type, byte* name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, Span<int> size, Span<GLAttributeType> type, byte* name)
 		{
 			fixed (int* psize0 = size)
 			{
@@ -1571,7 +1571,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, ref int size, ref GLAttributeType type, byte* name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, ref int size, ref GLAttributeType type, byte* name)
 		{
 			fixed (int* psize0 = &size)
 			{
@@ -1586,9 +1586,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, Span<int> length, Span<int> size, Span<GLAttributeType> type, byte* name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, Span<uint> length, Span<int> size, Span<GLAttributeType> type, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (int* psize1 = size)
 				{
@@ -1604,9 +1604,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, ref int length, ref int size, ref GLAttributeType type, byte* name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, ref uint length, ref int size, ref GLAttributeType type, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (int* psize1 = &size)
 				{
@@ -1622,7 +1622,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType* type, string name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, int* size, GLAttributeType* type, string name)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -1652,7 +1652,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType* type, Span<byte> name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, int* size, GLAttributeType* type, Span<byte> name)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -1664,7 +1664,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType* type, ref byte name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, int* size, GLAttributeType* type, ref byte name)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -1676,9 +1676,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, Span<int> length, int* size, GLAttributeType* type, Span<byte> name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, Span<uint> length, int* size, GLAttributeType* type, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* pname1 = name)
 				{
@@ -1691,9 +1691,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, ref int length, int* size, GLAttributeType* type, ref byte name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, ref uint length, int* size, GLAttributeType* type, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* pname1 = &name)
 				{
@@ -1706,7 +1706,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, Span<int> size, GLAttributeType* type, Span<byte> name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, Span<int> size, GLAttributeType* type, Span<byte> name)
 		{
 			fixed (int* psize0 = size)
 			{
@@ -1721,7 +1721,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, ref int size, GLAttributeType* type, ref byte name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, ref int size, GLAttributeType* type, ref byte name)
 		{
 			fixed (int* psize0 = &size)
 			{
@@ -1736,9 +1736,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, Span<int> length, Span<int> size, GLAttributeType* type, Span<byte> name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, Span<uint> length, Span<int> size, GLAttributeType* type, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (int* psize1 = size)
 				{
@@ -1754,9 +1754,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, ref int length, ref int size, GLAttributeType* type, ref byte name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, ref uint length, ref int size, GLAttributeType* type, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (int* psize1 = &size)
 				{
@@ -1772,7 +1772,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, int* size, Span<GLAttributeType> type, Span<byte> name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, int* size, Span<GLAttributeType> type, Span<byte> name)
 		{
 			fixed (GLAttributeType* ptype0 = type)
 			{
@@ -1787,7 +1787,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, int* size, ref GLAttributeType type, ref byte name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, int* size, ref GLAttributeType type, ref byte name)
 		{
 			fixed (GLAttributeType* ptype0 = &type)
 			{
@@ -1802,9 +1802,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, Span<int> length, int* size, Span<GLAttributeType> type, Span<byte> name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, Span<uint> length, int* size, Span<GLAttributeType> type, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (GLAttributeType* ptype1 = type)
 				{
@@ -1820,9 +1820,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, ref int length, int* size, ref GLAttributeType type, ref byte name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, ref uint length, int* size, ref GLAttributeType type, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (GLAttributeType* ptype1 = &type)
 				{
@@ -1838,7 +1838,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, Span<int> size, Span<GLAttributeType> type, Span<byte> name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, Span<int> size, Span<GLAttributeType> type, Span<byte> name)
 		{
 			fixed (int* psize0 = size)
 			{
@@ -1856,7 +1856,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, ref int size, ref GLAttributeType type, ref byte name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, uint* length, ref int size, ref GLAttributeType type, ref byte name)
 		{
 			fixed (int* psize0 = &size)
 			{
@@ -1874,9 +1874,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, Span<int> length, Span<int> size, Span<GLAttributeType> type, Span<byte> name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, Span<uint> length, Span<int> size, Span<GLAttributeType> type, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (int* psize1 = size)
 				{
@@ -1895,9 +1895,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, ref int length, ref int size, ref GLAttributeType type, ref byte name)
+		public void GetActiveAttrib(uint program, uint index, uint bufSize, ref uint length, ref int size, ref GLAttributeType type, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (int* psize1 = &size)
 				{
@@ -1913,12 +1913,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetActiveSubroutineNameNative(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, byte* name)
+		internal void GetActiveSubroutineNameNative(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, byte* name)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLShaderType, uint, int, int*, byte*, void>)funcTable[205])(program, shadertype, index, bufSize, length, name);
+			((delegate* unmanaged[Cdecl]<uint, GLShaderType, uint, uint, uint*, byte*, void>)funcTable[205])(program, shadertype, index, bufSize, length, name);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLShaderType, uint, int, nint, nint, void>)funcTable[205])(program, shadertype, index, bufSize, (nint)length, (nint)name);
+			((delegate* unmanaged[Cdecl]<uint, GLShaderType, uint, uint, nint, nint, void>)funcTable[205])(program, shadertype, index, bufSize, (nint)length, (nint)name);
 			#endif
 		}
 
@@ -1926,7 +1926,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, byte* name)
+		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, byte* name)
 		{
 			GetActiveSubroutineNameNative(program, shadertype, index, bufSize, length, name);
 		}
@@ -1935,9 +1935,9 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, int bufSize, Span<int> length, byte* name)
+		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, uint bufSize, Span<uint> length, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetActiveSubroutineNameNative(program, shadertype, index, bufSize, plength0, name);
 			}
@@ -1947,9 +1947,9 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, int bufSize, ref int length, byte* name)
+		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, uint bufSize, ref uint length, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetActiveSubroutineNameNative(program, shadertype, index, bufSize, plength0, name);
 			}
@@ -1959,7 +1959,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, string name)
+		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, string name)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -1989,7 +1989,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, Span<byte> name)
+		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, Span<byte> name)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -2001,7 +2001,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, ref byte name)
+		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, ref byte name)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -2013,9 +2013,9 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, int bufSize, Span<int> length, Span<byte> name)
+		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, uint bufSize, Span<uint> length, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* pname1 = name)
 				{
@@ -2028,9 +2028,9 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, int bufSize, ref int length, ref byte name)
+		public void GetActiveSubroutineName(uint program, GLShaderType shadertype, uint index, uint bufSize, ref uint length, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* pname1 = &name)
 				{
@@ -2040,12 +2040,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetActiveSubroutineUniformNameNative(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, byte* name)
+		internal void GetActiveSubroutineUniformNameNative(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, byte* name)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLShaderType, uint, int, int*, byte*, void>)funcTable[206])(program, shadertype, index, bufSize, length, name);
+			((delegate* unmanaged[Cdecl]<uint, GLShaderType, uint, uint, uint*, byte*, void>)funcTable[206])(program, shadertype, index, bufSize, length, name);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLShaderType, uint, int, nint, nint, void>)funcTable[206])(program, shadertype, index, bufSize, (nint)length, (nint)name);
+			((delegate* unmanaged[Cdecl]<uint, GLShaderType, uint, uint, nint, nint, void>)funcTable[206])(program, shadertype, index, bufSize, (nint)length, (nint)name);
 			#endif
 		}
 
@@ -2053,7 +2053,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, byte* name)
+		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, byte* name)
 		{
 			GetActiveSubroutineUniformNameNative(program, shadertype, index, bufSize, length, name);
 		}
@@ -2062,9 +2062,9 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, int bufSize, Span<int> length, byte* name)
+		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, uint bufSize, Span<uint> length, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetActiveSubroutineUniformNameNative(program, shadertype, index, bufSize, plength0, name);
 			}
@@ -2074,9 +2074,9 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, int bufSize, ref int length, byte* name)
+		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, uint bufSize, ref uint length, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetActiveSubroutineUniformNameNative(program, shadertype, index, bufSize, plength0, name);
 			}
@@ -2086,7 +2086,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, string name)
+		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, string name)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -2116,7 +2116,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, Span<byte> name)
+		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, Span<byte> name)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -2128,7 +2128,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, int bufSize, int* length, ref byte name)
+		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, uint bufSize, uint* length, ref byte name)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -2140,9 +2140,9 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, int bufSize, Span<int> length, Span<byte> name)
+		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, uint bufSize, Span<uint> length, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* pname1 = name)
 				{
@@ -2155,9 +2155,9 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_shader_subroutine</remarks>
-		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, int bufSize, ref int length, ref byte name)
+		public void GetActiveSubroutineUniformName(uint program, GLShaderType shadertype, uint index, uint bufSize, ref uint length, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* pname1 = &name)
 				{
@@ -2209,12 +2209,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetActiveUniformNative(uint program, uint index, int bufSize, int* length, int* size, GLUniformType* type, byte* name)
+		internal void GetActiveUniformNative(uint program, uint index, uint bufSize, uint* length, int* size, GLUniformType* type, byte* name)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, int, int*, int*, GLUniformType*, byte*, void>)funcTable[208])(program, index, bufSize, length, size, type, name);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, uint*, int*, GLUniformType*, byte*, void>)funcTable[208])(program, index, bufSize, length, size, type, name);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, int, nint, nint, nint, nint, void>)funcTable[208])(program, index, bufSize, (nint)length, (nint)size, (nint)type, (nint)name);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, nint, nint, nint, void>)funcTable[208])(program, index, bufSize, (nint)length, (nint)size, (nint)type, (nint)name);
 			#endif
 		}
 
@@ -2222,7 +2222,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, int* size, GLUniformType* type, byte* name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, int* size, GLUniformType* type, byte* name)
 		{
 			GetActiveUniformNative(program, index, bufSize, length, size, type, name);
 		}
@@ -2231,9 +2231,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, Span<int> length, int* size, GLUniformType* type, byte* name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, Span<uint> length, int* size, GLUniformType* type, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetActiveUniformNative(program, index, bufSize, plength0, size, type, name);
 			}
@@ -2243,9 +2243,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, ref int length, int* size, GLUniformType* type, byte* name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, ref uint length, int* size, GLUniformType* type, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetActiveUniformNative(program, index, bufSize, plength0, size, type, name);
 			}
@@ -2255,7 +2255,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, Span<int> size, GLUniformType* type, byte* name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, Span<int> size, GLUniformType* type, byte* name)
 		{
 			fixed (int* psize0 = size)
 			{
@@ -2267,7 +2267,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, ref int size, GLUniformType* type, byte* name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, ref int size, GLUniformType* type, byte* name)
 		{
 			fixed (int* psize0 = &size)
 			{
@@ -2279,9 +2279,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, Span<int> length, Span<int> size, GLUniformType* type, byte* name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, Span<uint> length, Span<int> size, GLUniformType* type, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (int* psize1 = size)
 				{
@@ -2294,9 +2294,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, ref int length, ref int size, GLUniformType* type, byte* name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, ref uint length, ref int size, GLUniformType* type, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (int* psize1 = &size)
 				{
@@ -2309,7 +2309,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, int* size, Span<GLUniformType> type, byte* name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, int* size, Span<GLUniformType> type, byte* name)
 		{
 			fixed (GLUniformType* ptype0 = type)
 			{
@@ -2321,7 +2321,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, int* size, ref GLUniformType type, byte* name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, int* size, ref GLUniformType type, byte* name)
 		{
 			fixed (GLUniformType* ptype0 = &type)
 			{
@@ -2333,9 +2333,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, Span<int> length, int* size, Span<GLUniformType> type, byte* name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, Span<uint> length, int* size, Span<GLUniformType> type, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (GLUniformType* ptype1 = type)
 				{
@@ -2348,9 +2348,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, ref int length, int* size, ref GLUniformType type, byte* name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, ref uint length, int* size, ref GLUniformType type, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (GLUniformType* ptype1 = &type)
 				{
@@ -2363,7 +2363,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, Span<int> size, Span<GLUniformType> type, byte* name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, Span<int> size, Span<GLUniformType> type, byte* name)
 		{
 			fixed (int* psize0 = size)
 			{
@@ -2378,7 +2378,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, ref int size, ref GLUniformType type, byte* name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, ref int size, ref GLUniformType type, byte* name)
 		{
 			fixed (int* psize0 = &size)
 			{
@@ -2393,9 +2393,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, Span<int> length, Span<int> size, Span<GLUniformType> type, byte* name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, Span<uint> length, Span<int> size, Span<GLUniformType> type, byte* name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (int* psize1 = size)
 				{
@@ -2411,9 +2411,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, ref int length, ref int size, ref GLUniformType type, byte* name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, ref uint length, ref int size, ref GLUniformType type, byte* name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (int* psize1 = &size)
 				{
@@ -2429,7 +2429,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, int* size, GLUniformType* type, string name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, int* size, GLUniformType* type, string name)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -2459,7 +2459,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, int* size, GLUniformType* type, Span<byte> name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, int* size, GLUniformType* type, Span<byte> name)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -2471,7 +2471,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, int* size, GLUniformType* type, ref byte name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, int* size, GLUniformType* type, ref byte name)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -2483,9 +2483,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, Span<int> length, int* size, GLUniformType* type, Span<byte> name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, Span<uint> length, int* size, GLUniformType* type, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* pname1 = name)
 				{
@@ -2498,9 +2498,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, ref int length, int* size, GLUniformType* type, ref byte name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, ref uint length, int* size, GLUniformType* type, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* pname1 = &name)
 				{
@@ -2513,7 +2513,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, Span<int> size, GLUniformType* type, Span<byte> name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, Span<int> size, GLUniformType* type, Span<byte> name)
 		{
 			fixed (int* psize0 = size)
 			{
@@ -2528,7 +2528,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, ref int size, GLUniformType* type, ref byte name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, ref int size, GLUniformType* type, ref byte name)
 		{
 			fixed (int* psize0 = &size)
 			{
@@ -2543,9 +2543,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, Span<int> length, Span<int> size, GLUniformType* type, Span<byte> name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, Span<uint> length, Span<int> size, GLUniformType* type, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (int* psize1 = size)
 				{
@@ -2561,9 +2561,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, ref int length, ref int size, GLUniformType* type, ref byte name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, ref uint length, ref int size, GLUniformType* type, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (int* psize1 = &size)
 				{
@@ -2579,7 +2579,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, int* size, Span<GLUniformType> type, Span<byte> name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, int* size, Span<GLUniformType> type, Span<byte> name)
 		{
 			fixed (GLUniformType* ptype0 = type)
 			{
@@ -2594,7 +2594,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, int* size, ref GLUniformType type, ref byte name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, int* size, ref GLUniformType type, ref byte name)
 		{
 			fixed (GLUniformType* ptype0 = &type)
 			{
@@ -2609,9 +2609,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, Span<int> length, int* size, Span<GLUniformType> type, Span<byte> name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, Span<uint> length, int* size, Span<GLUniformType> type, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (GLUniformType* ptype1 = type)
 				{
@@ -2627,9 +2627,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, ref int length, int* size, ref GLUniformType type, ref byte name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, ref uint length, int* size, ref GLUniformType type, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (GLUniformType* ptype1 = &type)
 				{
@@ -2645,7 +2645,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, Span<int> size, Span<GLUniformType> type, Span<byte> name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, Span<int> size, Span<GLUniformType> type, Span<byte> name)
 		{
 			fixed (int* psize0 = size)
 			{
@@ -2663,7 +2663,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, ref int size, ref GLUniformType type, ref byte name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, uint* length, ref int size, ref GLUniformType type, ref byte name)
 		{
 			fixed (int* psize0 = &size)
 			{
@@ -2681,9 +2681,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, Span<int> length, Span<int> size, Span<GLUniformType> type, Span<byte> name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, Span<uint> length, Span<int> size, Span<GLUniformType> type, Span<byte> name)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (int* psize1 = size)
 				{
@@ -2702,9 +2702,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, ref int length, ref int size, ref GLUniformType type, ref byte name)
+		public void GetActiveUniform(uint program, uint index, uint bufSize, ref uint length, ref int size, ref GLUniformType type, ref byte name)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (int* psize1 = &size)
 				{
@@ -2720,12 +2720,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetActiveUniformBlockNameNative(uint program, uint uniformBlockIndex, int bufSize, int* length, byte* uniformBlockName)
+		internal void GetActiveUniformBlockNameNative(uint program, uint uniformBlockIndex, uint bufSize, uint* length, byte* uniformBlockName)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, int, int*, byte*, void>)funcTable[209])(program, uniformBlockIndex, bufSize, length, uniformBlockName);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, uint*, byte*, void>)funcTable[209])(program, uniformBlockIndex, bufSize, length, uniformBlockName);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, int, nint, nint, void>)funcTable[209])(program, uniformBlockIndex, bufSize, (nint)length, (nint)uniformBlockName);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, nint, void>)funcTable[209])(program, uniformBlockIndex, bufSize, (nint)length, (nint)uniformBlockName);
 			#endif
 		}
 
@@ -2733,7 +2733,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve the name of an active uniform block
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, int bufSize, int* length, byte* uniformBlockName)
+		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, uint bufSize, uint* length, byte* uniformBlockName)
 		{
 			GetActiveUniformBlockNameNative(program, uniformBlockIndex, bufSize, length, uniformBlockName);
 		}
@@ -2742,9 +2742,9 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve the name of an active uniform block
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, int bufSize, Span<int> length, byte* uniformBlockName)
+		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, uint bufSize, Span<uint> length, byte* uniformBlockName)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetActiveUniformBlockNameNative(program, uniformBlockIndex, bufSize, plength0, uniformBlockName);
 			}
@@ -2754,9 +2754,9 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve the name of an active uniform block
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, int bufSize, ref int length, byte* uniformBlockName)
+		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, uint bufSize, ref uint length, byte* uniformBlockName)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetActiveUniformBlockNameNative(program, uniformBlockIndex, bufSize, plength0, uniformBlockName);
 			}
@@ -2766,7 +2766,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve the name of an active uniform block
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, int bufSize, int* length, string uniformBlockName)
+		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, uint bufSize, uint* length, string uniformBlockName)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -2796,7 +2796,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve the name of an active uniform block
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, int bufSize, int* length, Span<byte> uniformBlockName)
+		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, uint bufSize, uint* length, Span<byte> uniformBlockName)
 		{
 			fixed (byte* puniformBlockName0 = uniformBlockName)
 			{
@@ -2808,7 +2808,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve the name of an active uniform block
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, int bufSize, int* length, ref byte uniformBlockName)
+		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, uint bufSize, uint* length, ref byte uniformBlockName)
 		{
 			fixed (byte* puniformBlockName0 = &uniformBlockName)
 			{
@@ -2820,9 +2820,9 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve the name of an active uniform block
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, int bufSize, Span<int> length, Span<byte> uniformBlockName)
+		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, uint bufSize, Span<uint> length, Span<byte> uniformBlockName)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* puniformBlockName1 = uniformBlockName)
 				{
@@ -2835,9 +2835,9 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve the name of an active uniform block
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, int bufSize, ref int length, ref byte uniformBlockName)
+		public void GetActiveUniformBlockName(uint program, uint uniformBlockIndex, uint bufSize, ref uint length, ref byte uniformBlockName)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* puniformBlockName1 = &uniformBlockName)
 				{
@@ -2889,12 +2889,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetActiveUniformNameNative(uint program, uint uniformIndex, int bufSize, int* length, byte* uniformName)
+		internal void GetActiveUniformNameNative(uint program, uint uniformIndex, uint bufSize, uint* length, byte* uniformName)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, int, int*, byte*, void>)funcTable[211])(program, uniformIndex, bufSize, length, uniformName);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, uint*, byte*, void>)funcTable[211])(program, uniformIndex, bufSize, length, uniformName);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, int, nint, nint, void>)funcTable[211])(program, uniformIndex, bufSize, (nint)length, (nint)uniformName);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, nint, void>)funcTable[211])(program, uniformIndex, bufSize, (nint)length, (nint)uniformName);
 			#endif
 		}
 
@@ -2902,7 +2902,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, int bufSize, int* length, byte* uniformName)
+		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, uint* length, byte* uniformName)
 		{
 			GetActiveUniformNameNative(program, uniformIndex, bufSize, length, uniformName);
 		}
@@ -2911,9 +2911,9 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, int bufSize, Span<int> length, byte* uniformName)
+		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, Span<uint> length, byte* uniformName)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				GetActiveUniformNameNative(program, uniformIndex, bufSize, plength0, uniformName);
 			}
@@ -2923,9 +2923,9 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, int bufSize, ref int length, byte* uniformName)
+		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, ref uint length, byte* uniformName)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				GetActiveUniformNameNative(program, uniformIndex, bufSize, plength0, uniformName);
 			}
@@ -2935,7 +2935,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, int bufSize, int* length, string uniformName)
+		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, uint* length, string uniformName)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -2965,7 +2965,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, int bufSize, int* length, Span<byte> uniformName)
+		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, uint* length, Span<byte> uniformName)
 		{
 			fixed (byte* puniformName0 = uniformName)
 			{
@@ -2977,7 +2977,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, int bufSize, int* length, ref byte uniformName)
+		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, uint* length, ref byte uniformName)
 		{
 			fixed (byte* puniformName0 = &uniformName)
 			{
@@ -2989,9 +2989,9 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, int bufSize, Span<int> length, Span<byte> uniformName)
+		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, Span<uint> length, Span<byte> uniformName)
 		{
-			fixed (int* plength0 = length)
+			fixed (uint* plength0 = length)
 			{
 				fixed (byte* puniformName1 = uniformName)
 				{
@@ -3004,9 +3004,9 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformName(uint program, uint uniformIndex, int bufSize, ref int length, ref byte uniformName)
+		public void GetActiveUniformName(uint program, uint uniformIndex, uint bufSize, ref uint length, ref byte uniformName)
 		{
-			fixed (int* plength0 = &length)
+			fixed (uint* plength0 = &length)
 			{
 				fixed (byte* puniformName1 = &uniformName)
 				{
@@ -3016,12 +3016,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetActiveUniformsivNative(uint program, int uniformCount, uint* uniformIndices, GLUniformPName pname, int* @params)
+		internal void GetActiveUniformsivNative(uint program, uint uniformCount, uint* uniformIndices, GLUniformPName pname, int* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, uint*, GLUniformPName, int*, void>)funcTable[212])(program, uniformCount, uniformIndices, pname, @params);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint*, GLUniformPName, int*, void>)funcTable[212])(program, uniformCount, uniformIndices, pname, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, GLUniformPName, nint, void>)funcTable[212])(program, uniformCount, (nint)uniformIndices, pname, (nint)@params);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, GLUniformPName, nint, void>)funcTable[212])(program, uniformCount, (nint)uniformIndices, pname, (nint)@params);
 			#endif
 		}
 
@@ -3029,7 +3029,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about several active uniform variables for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformsiv(uint program, int uniformCount, uint* uniformIndices, GLUniformPName pname, int* @params)
+		public void GetActiveUniformsiv(uint program, uint uniformCount, uint* uniformIndices, GLUniformPName pname, int* @params)
 		{
 			GetActiveUniformsivNative(program, uniformCount, uniformIndices, pname, @params);
 		}
@@ -3038,7 +3038,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about several active uniform variables for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformsiv(uint program, int uniformCount, uint* uniformIndices, GLUniformPName pname, out int @params)
+		public void GetActiveUniformsiv(uint program, uint uniformCount, uint* uniformIndices, GLUniformPName pname, out int @params)
 		{
 			int pparam;
 			GetActiveUniformsivNative(program, uniformCount, uniformIndices, pname, &pparam);
@@ -3049,7 +3049,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about several active uniform variables for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformsiv(uint program, int uniformCount, uint* uniformIndices, GLUniformPName pname, Span<int> @params)
+		public void GetActiveUniformsiv(uint program, uint uniformCount, uint* uniformIndices, GLUniformPName pname, Span<int> @params)
 		{
 			fixed (int* pparams = @params)
 			{
@@ -3061,7 +3061,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about several active uniform variables for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformsiv(uint program, int uniformCount, Span<uint> uniformIndices, GLUniformPName pname, int* @params)
+		public void GetActiveUniformsiv(uint program, uint uniformCount, Span<uint> uniformIndices, GLUniformPName pname, int* @params)
 		{
 			fixed (uint* puniformIndices0 = uniformIndices)
 			{
@@ -3073,7 +3073,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about several active uniform variables for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetActiveUniformsiv(uint program, int uniformCount, ref uint uniformIndices, GLUniformPName pname, int* @params)
+		public void GetActiveUniformsiv(uint program, uint uniformCount, ref uint uniformIndices, GLUniformPName pname, int* @params)
 		{
 			fixed (uint* puniformIndices0 = &uniformIndices)
 			{
@@ -3082,12 +3082,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetAttachedShadersNative(uint program, int maxCount, int* count, uint* shaders)
+		internal void GetAttachedShadersNative(uint program, uint maxCount, uint* count, uint* shaders)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int*, uint*, void>)funcTable[213])(program, maxCount, count, shaders);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint*, uint*, void>)funcTable[213])(program, maxCount, count, shaders);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, nint, void>)funcTable[213])(program, maxCount, (nint)count, (nint)shaders);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, void>)funcTable[213])(program, maxCount, (nint)count, (nint)shaders);
 			#endif
 		}
 
@@ -3095,7 +3095,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns the handles of the shader objects attached to a program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetAttachedShaders(uint program, int maxCount, int* count, uint* shaders)
+		public void GetAttachedShaders(uint program, uint maxCount, uint* count, uint* shaders)
 		{
 			GetAttachedShadersNative(program, maxCount, count, shaders);
 		}
@@ -3104,9 +3104,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns the handles of the shader objects attached to a program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetAttachedShaders(uint program, int maxCount, Span<int> count, uint* shaders)
+		public void GetAttachedShaders(uint program, uint maxCount, Span<uint> count, uint* shaders)
 		{
-			fixed (int* pcount0 = count)
+			fixed (uint* pcount0 = count)
 			{
 				GetAttachedShadersNative(program, maxCount, pcount0, shaders);
 			}
@@ -3116,9 +3116,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns the handles of the shader objects attached to a program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetAttachedShaders(uint program, int maxCount, ref int count, uint* shaders)
+		public void GetAttachedShaders(uint program, uint maxCount, ref uint count, uint* shaders)
 		{
-			fixed (int* pcount0 = &count)
+			fixed (uint* pcount0 = &count)
 			{
 				GetAttachedShadersNative(program, maxCount, pcount0, shaders);
 			}
@@ -3128,7 +3128,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns the handles of the shader objects attached to a program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetAttachedShaders(uint program, int maxCount, int* count, Span<uint> shaders)
+		public void GetAttachedShaders(uint program, uint maxCount, uint* count, Span<uint> shaders)
 		{
 			fixed (uint* pshaders0 = shaders)
 			{
@@ -3140,7 +3140,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns the handles of the shader objects attached to a program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetAttachedShaders(uint program, int maxCount, int* count, ref uint shaders)
+		public void GetAttachedShaders(uint program, uint maxCount, uint* count, ref uint shaders)
 		{
 			fixed (uint* pshaders0 = &shaders)
 			{
@@ -3152,9 +3152,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns the handles of the shader objects attached to a program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetAttachedShaders(uint program, int maxCount, Span<int> count, Span<uint> shaders)
+		public void GetAttachedShaders(uint program, uint maxCount, Span<uint> count, Span<uint> shaders)
 		{
-			fixed (int* pcount0 = count)
+			fixed (uint* pcount0 = count)
 			{
 				fixed (uint* pshaders1 = shaders)
 				{
@@ -3167,9 +3167,9 @@ namespace Hexa.NET.OpenGLES
 		/// Returns the handles of the shader objects attached to a program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetAttachedShaders(uint program, int maxCount, ref int count, ref uint shaders)
+		public void GetAttachedShaders(uint program, uint maxCount, ref uint count, ref uint shaders)
 		{
-			fixed (int* pcount0 = &count)
+			fixed (uint* pcount0 = &count)
 			{
 				fixed (uint* pshaders1 = &shaders)
 				{
@@ -3527,12 +3527,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetBufferSubDataNative(GLBufferTargetARB target, nint offset, nint size, void* data)
+		internal void GetBufferSubDataNative(GLBufferTargetARB target, nint offset, nuint size, void* data)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nint, void*, void>)funcTable[220])(target, offset, size, data);
+			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nuint, void*, void>)funcTable[220])(target, offset, size, data);
 			#else
-			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nint, nint, void>)funcTable[220])(target, offset, size, (nint)data);
+			((delegate* unmanaged[Cdecl]<GLBufferTargetARB, nint, nuint, nint, void>)funcTable[220])(target, offset, size, (nint)data);
 			#endif
 		}
 
@@ -3540,7 +3540,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetBufferSubData(GLBufferTargetARB target, nint offset, nint size, void* data)
+		public void GetBufferSubData(GLBufferTargetARB target, nint offset, nuint size, void* data)
 		{
 			GetBufferSubDataNative(target, offset, size, data);
 		}
@@ -3549,7 +3549,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetBufferSubData(GLBufferTargetARB target, nint offset, nint size, nint data)
+		public void GetBufferSubData(GLBufferTargetARB target, nint offset, nuint size, nint data)
 		{
 			GetBufferSubDataNative(target, offset, size, (void*)data);
 		}
@@ -3558,7 +3558,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetBufferSubData<TData>(GLBufferTargetARB target, nint offset, nint size, Span<TData> data) where TData : unmanaged
+		public void GetBufferSubData<TData>(GLBufferTargetARB target, nint offset, nuint size, Span<TData> data) where TData : unmanaged
 		{
 			fixed (TData* pdata0 = data)
 			{
@@ -3693,12 +3693,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetCompressedTextureImageNative(uint texture, int level, int bufSize, void* pixels)
+		internal void GetCompressedTextureImageNative(uint texture, int level, uint bufSize, void* pixels)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, void*, void>)funcTable[224])(texture, level, bufSize, pixels);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, void*, void>)funcTable[224])(texture, level, bufSize, pixels);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[224])(texture, level, bufSize, (nint)pixels);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[224])(texture, level, bufSize, (nint)pixels);
 			#endif
 		}
 
@@ -3706,7 +3706,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetCompressedTextureImage(uint texture, int level, int bufSize, void* pixels)
+		public void GetCompressedTextureImage(uint texture, int level, uint bufSize, void* pixels)
 		{
 			GetCompressedTextureImageNative(texture, level, bufSize, pixels);
 		}
@@ -3715,7 +3715,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetCompressedTextureImage(uint texture, int level, int bufSize, nint pixels)
+		public void GetCompressedTextureImage(uint texture, int level, uint bufSize, nint pixels)
 		{
 			GetCompressedTextureImageNative(texture, level, bufSize, (void*)pixels);
 		}
@@ -3724,7 +3724,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetCompressedTextureImage<TPixels>(uint texture, int level, int bufSize, Span<TPixels> pixels) where TPixels : unmanaged
+		public void GetCompressedTextureImage<TPixels>(uint texture, int level, uint bufSize, Span<TPixels> pixels) where TPixels : unmanaged
 		{
 			fixed (TPixels* ppixels0 = pixels)
 			{
@@ -3733,12 +3733,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetCompressedTextureSubImageNative(uint texture, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, int bufSize, void* pixels)
+		internal void GetCompressedTextureSubImageNative(uint texture, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, uint bufSize, void* pixels)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, int, int, int, int, void*, void>)funcTable[225])(texture, level, xoffset, yoffset, zoffset, width, height, depth, bufSize, pixels);
+			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, uint, uint, uint, uint, void*, void>)funcTable[225])(texture, level, xoffset, yoffset, zoffset, width, height, depth, bufSize, pixels);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, int, int, int, int, nint, void>)funcTable[225])(texture, level, xoffset, yoffset, zoffset, width, height, depth, bufSize, (nint)pixels);
+			((delegate* unmanaged[Cdecl]<uint, int, int, int, int, uint, uint, uint, uint, nint, void>)funcTable[225])(texture, level, xoffset, yoffset, zoffset, width, height, depth, bufSize, (nint)pixels);
 			#endif
 		}
 
@@ -3746,7 +3746,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_get_texture_sub_image</remarks>
-		public void GetCompressedTextureSubImage(uint texture, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, int bufSize, void* pixels)
+		public void GetCompressedTextureSubImage(uint texture, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, uint bufSize, void* pixels)
 		{
 			GetCompressedTextureSubImageNative(texture, level, xoffset, yoffset, zoffset, width, height, depth, bufSize, pixels);
 		}
@@ -3755,7 +3755,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_get_texture_sub_image</remarks>
-		public void GetCompressedTextureSubImage(uint texture, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, int bufSize, nint pixels)
+		public void GetCompressedTextureSubImage(uint texture, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, uint bufSize, nint pixels)
 		{
 			GetCompressedTextureSubImageNative(texture, level, xoffset, yoffset, zoffset, width, height, depth, bufSize, (void*)pixels);
 		}
@@ -3764,7 +3764,7 @@ namespace Hexa.NET.OpenGLES
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_get_texture_sub_image</remarks>
-		public void GetCompressedTextureSubImage<TPixels>(uint texture, int level, int xoffset, int yoffset, int zoffset, int width, int height, int depth, int bufSize, Span<TPixels> pixels) where TPixels : unmanaged
+		public void GetCompressedTextureSubImage<TPixels>(uint texture, int level, int xoffset, int yoffset, int zoffset, uint width, uint height, uint depth, uint bufSize, Span<TPixels> pixels) where TPixels : unmanaged
 		{
 			fixed (TPixels* ppixels0 = pixels)
 			{
@@ -3773,12 +3773,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal uint GetDebugMessageLogNative(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		internal uint GetDebugMessageLogNative(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<uint, int, GLDebugSource*, GLDebugType*, uint*, GLDebugSeverity*, int*, byte*, uint>)funcTable[226])(count, bufSize, sources, types, ids, severities, lengths, messageLog);
+			return ((delegate* unmanaged[Cdecl]<uint, uint, GLDebugSource*, GLDebugType*, uint*, GLDebugSeverity*, uint*, byte*, uint>)funcTable[226])(count, bufSize, sources, types, ids, severities, lengths, messageLog);
 			#else
-			return (uint)((delegate* unmanaged[Cdecl]<uint, int, nint, nint, nint, nint, nint, nint, uint>)funcTable[226])(count, bufSize, (nint)sources, (nint)types, (nint)ids, (nint)severities, (nint)lengths, (nint)messageLog);
+			return (uint)((delegate* unmanaged[Cdecl]<uint, uint, nint, nint, nint, nint, nint, nint, uint>)funcTable[226])(count, bufSize, (nint)sources, (nint)types, (nint)ids, (nint)severities, (nint)lengths, (nint)messageLog);
 			#endif
 		}
 
@@ -3786,7 +3786,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, ids, severities, lengths, messageLog);
 			return ret;
@@ -3796,7 +3796,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -3809,7 +3809,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -3822,7 +3822,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
@@ -3835,7 +3835,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
@@ -3848,7 +3848,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -3864,7 +3864,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -3880,7 +3880,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -3893,7 +3893,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -3906,7 +3906,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -3922,7 +3922,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -3938,7 +3938,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
@@ -3954,7 +3954,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
@@ -3970,7 +3970,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -3989,7 +3989,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -4008,7 +4008,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSeverity* pseverities0 = severities)
 			{
@@ -4021,7 +4021,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSeverity* pseverities0 = &severities)
 			{
@@ -4034,7 +4034,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -4050,7 +4050,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -4066,7 +4066,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
@@ -4082,7 +4082,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
@@ -4098,7 +4098,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -4117,7 +4117,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -4136,7 +4136,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -4152,7 +4152,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -4168,7 +4168,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -4187,7 +4187,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -4206,7 +4206,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
@@ -4225,7 +4225,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
@@ -4244,7 +4244,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -4266,7 +4266,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, uint* lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -4288,9 +4288,9 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
 		{
-			fixed (int* plengths0 = lengths)
+			fixed (uint* plengths0 = lengths)
 			{
 				uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, ids, severities, plengths0, messageLog);
 				return ret;
@@ -4301,9 +4301,9 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
 		{
-			fixed (int* plengths0 = &lengths)
+			fixed (uint* plengths0 = &lengths)
 			{
 				uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, ids, severities, plengths0, messageLog);
 				return ret;
@@ -4314,11 +4314,11 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
-				fixed (int* plengths1 = lengths)
+				fixed (uint* plengths1 = lengths)
 				{
 					uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, severities, plengths1, messageLog);
 					return ret;
@@ -4330,11 +4330,11 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
-				fixed (int* plengths1 = &lengths)
+				fixed (uint* plengths1 = &lengths)
 				{
 					uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, severities, plengths1, messageLog);
 					return ret;
@@ -4346,11 +4346,11 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
-				fixed (int* plengths1 = lengths)
+				fixed (uint* plengths1 = lengths)
 				{
 					uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, severities, plengths1, messageLog);
 					return ret;
@@ -4362,11 +4362,11 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
-				fixed (int* plengths1 = &lengths)
+				fixed (uint* plengths1 = &lengths)
 				{
 					uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, severities, plengths1, messageLog);
 					return ret;
@@ -4378,13 +4378,13 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
 				fixed (GLDebugType* ptypes1 = types)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, severities, plengths2, messageLog);
 						return ret;
@@ -4397,13 +4397,13 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
 				fixed (GLDebugType* ptypes1 = &types)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, severities, plengths2, messageLog);
 						return ret;
@@ -4416,11 +4416,11 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
-				fixed (int* plengths1 = lengths)
+				fixed (uint* plengths1 = lengths)
 				{
 					uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, pids0, severities, plengths1, messageLog);
 					return ret;
@@ -4432,11 +4432,11 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
-				fixed (int* plengths1 = &lengths)
+				fixed (uint* plengths1 = &lengths)
 				{
 					uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, pids0, severities, plengths1, messageLog);
 					return ret;
@@ -4448,13 +4448,13 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
 				fixed (uint* pids1 = ids)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, severities, plengths2, messageLog);
 						return ret;
@@ -4467,13 +4467,13 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
 				fixed (uint* pids1 = &ids)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, severities, plengths2, messageLog);
 						return ret;
@@ -4486,13 +4486,13 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
 				fixed (uint* pids1 = ids)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, severities, plengths2, messageLog);
 						return ret;
@@ -4505,13 +4505,13 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
 				fixed (uint* pids1 = &ids)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, severities, plengths2, messageLog);
 						return ret;
@@ -4524,7 +4524,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -4532,7 +4532,7 @@ namespace Hexa.NET.OpenGLES
 				{
 					fixed (uint* pids2 = ids)
 					{
-						fixed (int* plengths3 = lengths)
+						fixed (uint* plengths3 = lengths)
 						{
 							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, severities, plengths3, messageLog);
 							return ret;
@@ -4546,7 +4546,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -4554,7 +4554,7 @@ namespace Hexa.NET.OpenGLES
 				{
 					fixed (uint* pids2 = &ids)
 					{
-						fixed (int* plengths3 = &lengths)
+						fixed (uint* plengths3 = &lengths)
 						{
 							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, severities, plengths3, messageLog);
 							return ret;
@@ -4568,11 +4568,11 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugSeverity* pseverities0 = severities)
 			{
-				fixed (int* plengths1 = lengths)
+				fixed (uint* plengths1 = lengths)
 				{
 					uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, ids, pseverities0, plengths1, messageLog);
 					return ret;
@@ -4584,11 +4584,11 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugSeverity* pseverities0 = &severities)
 			{
-				fixed (int* plengths1 = &lengths)
+				fixed (uint* plengths1 = &lengths)
 				{
 					uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, ids, pseverities0, plengths1, messageLog);
 					return ret;
@@ -4600,13 +4600,13 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
 				fixed (GLDebugSeverity* pseverities1 = severities)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, pseverities1, plengths2, messageLog);
 						return ret;
@@ -4619,13 +4619,13 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
 				fixed (GLDebugSeverity* pseverities1 = &severities)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, pseverities1, plengths2, messageLog);
 						return ret;
@@ -4638,13 +4638,13 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
 				fixed (GLDebugSeverity* pseverities1 = severities)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, pseverities1, plengths2, messageLog);
 						return ret;
@@ -4657,13 +4657,13 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
 				fixed (GLDebugSeverity* pseverities1 = &severities)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, pseverities1, plengths2, messageLog);
 						return ret;
@@ -4676,7 +4676,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -4684,7 +4684,7 @@ namespace Hexa.NET.OpenGLES
 				{
 					fixed (GLDebugSeverity* pseverities2 = severities)
 					{
-						fixed (int* plengths3 = lengths)
+						fixed (uint* plengths3 = lengths)
 						{
 							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, pseverities2, plengths3, messageLog);
 							return ret;
@@ -4698,7 +4698,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -4706,7 +4706,7 @@ namespace Hexa.NET.OpenGLES
 				{
 					fixed (GLDebugSeverity* pseverities2 = &severities)
 					{
-						fixed (int* plengths3 = &lengths)
+						fixed (uint* plengths3 = &lengths)
 						{
 							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, pseverities2, plengths3, messageLog);
 							return ret;
@@ -4720,13 +4720,13 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
 				fixed (GLDebugSeverity* pseverities1 = severities)
 				{
-					fixed (int* plengths2 = lengths)
+					fixed (uint* plengths2 = lengths)
 					{
 						uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, pids0, pseverities1, plengths2, messageLog);
 						return ret;
@@ -4739,13 +4739,13 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
 				fixed (GLDebugSeverity* pseverities1 = &severities)
 				{
-					fixed (int* plengths2 = &lengths)
+					fixed (uint* plengths2 = &lengths)
 					{
 						uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, pids0, pseverities1, plengths2, messageLog);
 						return ret;
@@ -4758,7 +4758,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -4766,7 +4766,7 @@ namespace Hexa.NET.OpenGLES
 				{
 					fixed (GLDebugSeverity* pseverities2 = severities)
 					{
-						fixed (int* plengths3 = lengths)
+						fixed (uint* plengths3 = lengths)
 						{
 							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, pseverities2, plengths3, messageLog);
 							return ret;
@@ -4780,7 +4780,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -4788,7 +4788,7 @@ namespace Hexa.NET.OpenGLES
 				{
 					fixed (GLDebugSeverity* pseverities2 = &severities)
 					{
-						fixed (int* plengths3 = &lengths)
+						fixed (uint* plengths3 = &lengths)
 						{
 							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, pseverities2, plengths3, messageLog);
 							return ret;
@@ -4802,7 +4802,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
@@ -4810,7 +4810,7 @@ namespace Hexa.NET.OpenGLES
 				{
 					fixed (GLDebugSeverity* pseverities2 = severities)
 					{
-						fixed (int* plengths3 = lengths)
+						fixed (uint* plengths3 = lengths)
 						{
 							uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, pseverities2, plengths3, messageLog);
 							return ret;
@@ -4824,7 +4824,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
@@ -4832,7 +4832,7 @@ namespace Hexa.NET.OpenGLES
 				{
 					fixed (GLDebugSeverity* pseverities2 = &severities)
 					{
-						fixed (int* plengths3 = &lengths)
+						fixed (uint* plengths3 = &lengths)
 						{
 							uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, pseverities2, plengths3, messageLog);
 							return ret;
@@ -4846,7 +4846,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<uint> lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -4856,7 +4856,7 @@ namespace Hexa.NET.OpenGLES
 					{
 						fixed (GLDebugSeverity* pseverities3 = severities)
 						{
-							fixed (int* plengths4 = lengths)
+							fixed (uint* plengths4 = lengths)
 							{
 								uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, plengths4, messageLog);
 								return ret;
@@ -4871,7 +4871,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref uint lengths, byte* messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -4881,7 +4881,7 @@ namespace Hexa.NET.OpenGLES
 					{
 						fixed (GLDebugSeverity* pseverities3 = &severities)
 						{
-							fixed (int* plengths4 = &lengths)
+							fixed (uint* plengths4 = &lengths)
 							{
 								uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, plengths4, messageLog);
 								return ret;
@@ -4896,7 +4896,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, string messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, string messageLog)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -4927,7 +4927,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (byte* pmessageLog0 = messageLog)
 			{
@@ -4940,7 +4940,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (byte* pmessageLog0 = &messageLog)
 			{
@@ -4953,7 +4953,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{
@@ -4969,7 +4969,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (GLDebugSource* psources0 = &sources)
 			{
@@ -4985,7 +4985,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = types)
 			{
@@ -5001,7 +5001,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, uint* lengths, ref byte messageLog)
 		{
 			fixed (GLDebugType* ptypes0 = &types)
 			{
@@ -5017,7 +5017,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, uint bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, uint* lengths, Span<byte> messageLog)
 		{
 			fixed (GLDebugSource* psources0 = sources)
 			{

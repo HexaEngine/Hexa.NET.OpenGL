@@ -141,12 +141,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ShadingRateImagePaletteNVNative(uint viewport, uint first, int count, GLEnum* rates)
+		internal void ShadingRateImagePaletteNVNative(uint viewport, uint first, uint count, GLEnum* rates)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, int, GLEnum*, void>)funcTable[4])(viewport, first, count, rates);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, GLEnum*, void>)funcTable[4])(viewport, first, count, rates);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, int, nint, void>)funcTable[4])(viewport, first, count, (nint)rates);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint, nint, void>)funcTable[4])(viewport, first, count, (nint)rates);
 			#endif
 		}
 
@@ -154,7 +154,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_shading_rate_image</remarks>
-		public void ShadingRateImagePaletteNV(uint viewport, uint first, int count, GLEnum* rates)
+		public void ShadingRateImagePaletteNV(uint viewport, uint first, uint count, GLEnum* rates)
 		{
 			ShadingRateImagePaletteNVNative(viewport, first, count, rates);
 		}
@@ -163,7 +163,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_shading_rate_image</remarks>
-		public void ShadingRateImagePaletteNV(uint viewport, uint first, int count, Span<GLEnum> rates)
+		public void ShadingRateImagePaletteNV(uint viewport, uint first, uint count, Span<GLEnum> rates)
 		{
 			fixed (GLEnum* prates0 = rates)
 			{
@@ -175,7 +175,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_shading_rate_image</remarks>
-		public void ShadingRateImagePaletteNV(uint viewport, uint first, int count, ref GLEnum rates)
+		public void ShadingRateImagePaletteNV(uint viewport, uint first, uint count, ref GLEnum rates)
 		{
 			fixed (GLEnum* prates0 = &rates)
 			{

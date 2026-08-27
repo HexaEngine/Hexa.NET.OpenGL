@@ -37,12 +37,12 @@ namespace Hexa.NET.OpenGLES.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetnUniformfvEXTNative(uint program, int location, int bufSize, float* @params)
+		internal void GetnUniformfvEXTNative(uint program, int location, uint bufSize, float* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, float*, void>)funcTable[1])(program, location, bufSize, @params);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, float*, void>)funcTable[1])(program, location, bufSize, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[1])(program, location, bufSize, (nint)@params);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[1])(program, location, bufSize, (nint)@params);
 			#endif
 		}
 
@@ -50,7 +50,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_robustness</remarks>
-		public void GetnUniformfvEXT(uint program, int location, int bufSize, float* @params)
+		public void GetnUniformfvEXT(uint program, int location, uint bufSize, float* @params)
 		{
 			GetnUniformfvEXTNative(program, location, bufSize, @params);
 		}
@@ -59,7 +59,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_robustness</remarks>
-		public void GetnUniformfvEXT(uint program, int location, int bufSize, Span<float> @params)
+		public void GetnUniformfvEXT(uint program, int location, uint bufSize, Span<float> @params)
 		{
 			fixed (float* pparams0 = @params)
 			{
@@ -71,7 +71,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_robustness</remarks>
-		public void GetnUniformfvEXT(uint program, int location, int bufSize, ref float @params)
+		public void GetnUniformfvEXT(uint program, int location, uint bufSize, ref float @params)
 		{
 			fixed (float* pparams0 = &@params)
 			{
@@ -80,12 +80,12 @@ namespace Hexa.NET.OpenGLES.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetnUniformivEXTNative(uint program, int location, int bufSize, int* @params)
+		internal void GetnUniformivEXTNative(uint program, int location, uint bufSize, int* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int*, void>)funcTable[2])(program, location, bufSize, @params);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, int*, void>)funcTable[2])(program, location, bufSize, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, nint, void>)funcTable[2])(program, location, bufSize, (nint)@params);
+			((delegate* unmanaged[Cdecl]<uint, int, uint, nint, void>)funcTable[2])(program, location, bufSize, (nint)@params);
 			#endif
 		}
 
@@ -93,7 +93,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_robustness</remarks>
-		public void GetnUniformivEXT(uint program, int location, int bufSize, int* @params)
+		public void GetnUniformivEXT(uint program, int location, uint bufSize, int* @params)
 		{
 			GetnUniformivEXTNative(program, location, bufSize, @params);
 		}
@@ -102,7 +102,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_robustness</remarks>
-		public void GetnUniformivEXT(uint program, int location, int bufSize, Span<int> @params)
+		public void GetnUniformivEXT(uint program, int location, uint bufSize, Span<int> @params)
 		{
 			fixed (int* pparams0 = @params)
 			{
@@ -114,7 +114,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_robustness</remarks>
-		public void GetnUniformivEXT(uint program, int location, int bufSize, ref int @params)
+		public void GetnUniformivEXT(uint program, int location, uint bufSize, ref int @params)
 		{
 			fixed (int* pparams0 = &@params)
 			{
@@ -123,12 +123,12 @@ namespace Hexa.NET.OpenGLES.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ReadnPixelsEXTNative(int x, int y, int width, int height, GLPixelFormat format, GLPixelType type, int bufSize, void* data)
+		internal void ReadnPixelsEXTNative(int x, int y, uint width, uint height, GLPixelFormat format, GLPixelType type, uint bufSize, void* data)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, int, int, GLPixelFormat, GLPixelType, int, void*, void>)funcTable[3])(x, y, width, height, format, type, bufSize, data);
+			((delegate* unmanaged[Cdecl]<int, int, uint, uint, GLPixelFormat, GLPixelType, uint, void*, void>)funcTable[3])(x, y, width, height, format, type, bufSize, data);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, int, int, GLPixelFormat, GLPixelType, int, nint, void>)funcTable[3])(x, y, width, height, format, type, bufSize, (nint)data);
+			((delegate* unmanaged[Cdecl]<int, int, uint, uint, GLPixelFormat, GLPixelType, uint, nint, void>)funcTable[3])(x, y, width, height, format, type, bufSize, (nint)data);
 			#endif
 		}
 
@@ -136,7 +136,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_robustness</remarks>
-		public void ReadnPixelsEXT(int x, int y, int width, int height, GLPixelFormat format, GLPixelType type, int bufSize, void* data)
+		public void ReadnPixelsEXT(int x, int y, uint width, uint height, GLPixelFormat format, GLPixelType type, uint bufSize, void* data)
 		{
 			ReadnPixelsEXTNative(x, y, width, height, format, type, bufSize, data);
 		}
@@ -145,7 +145,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_robustness</remarks>
-		public void ReadnPixelsEXT(int x, int y, int width, int height, GLPixelFormat format, GLPixelType type, int bufSize, nint data)
+		public void ReadnPixelsEXT(int x, int y, uint width, uint height, GLPixelFormat format, GLPixelType type, uint bufSize, nint data)
 		{
 			ReadnPixelsEXTNative(x, y, width, height, format, type, bufSize, (void*)data);
 		}
@@ -154,7 +154,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_robustness</remarks>
-		public void ReadnPixelsEXT<TData>(int x, int y, int width, int height, GLPixelFormat format, GLPixelType type, int bufSize, Span<TData> data) where TData : unmanaged
+		public void ReadnPixelsEXT<TData>(int x, int y, uint width, uint height, GLPixelFormat format, GLPixelType type, uint bufSize, Span<TData> data) where TData : unmanaged
 		{
 			fixed (TData* pdata0 = data)
 			{

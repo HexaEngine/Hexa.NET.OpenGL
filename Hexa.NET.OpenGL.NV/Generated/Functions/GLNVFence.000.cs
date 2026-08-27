@@ -39,6 +39,15 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_fence</remarks>
+		public void DeleteFencesN(uint fence)
+		{
+			DeleteFencesNVNative(1, &fence);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_NV_fence</remarks>
 		public void DeleteFencesNV(uint n, Span<uint> fences)
 		{
 			fixed (uint* pfences0 = fences)
@@ -95,6 +104,17 @@ namespace Hexa.NET.OpenGL.NV
 		public void GenFencesNV(uint n, uint* fences)
 		{
 			GenFencesNVNative(n, fences);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_NV_fence</remarks>
+		public uint GenFencesN()
+		{
+			uint result;
+			GenFencesNVNative(1, &result);
+			return result;
 		}
 
 		/// <summary>

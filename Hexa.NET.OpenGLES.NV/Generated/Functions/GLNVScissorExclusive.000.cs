@@ -17,12 +17,12 @@ namespace Hexa.NET.OpenGLES.NV
 	public unsafe partial class GLNVScissorExclusive
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ScissorExclusiveArrayvNVNative(uint first, int count, int* v)
+		internal void ScissorExclusiveArrayvNVNative(uint first, uint count, int* v)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int*, void>)funcTable[0])(first, count, v);
+			((delegate* unmanaged[Cdecl]<uint, uint, int*, void>)funcTable[0])(first, count, v);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[0])(first, count, (nint)v);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, void>)funcTable[0])(first, count, (nint)v);
 			#endif
 		}
 
@@ -30,7 +30,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_scissor_exclusive</remarks>
-		public void ScissorExclusiveArrayvNV(uint first, int count, int* v)
+		public void ScissorExclusiveArrayvNV(uint first, uint count, int* v)
 		{
 			ScissorExclusiveArrayvNVNative(first, count, v);
 		}
@@ -39,7 +39,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_scissor_exclusive</remarks>
-		public void ScissorExclusiveArrayvNV(uint first, int count, Span<int> v)
+		public void ScissorExclusiveArrayvNV(uint first, uint count, Span<int> v)
 		{
 			fixed (int* pv0 = v)
 			{
@@ -51,7 +51,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_scissor_exclusive</remarks>
-		public void ScissorExclusiveArrayvNV(uint first, int count, ref int v)
+		public void ScissorExclusiveArrayvNV(uint first, uint count, ref int v)
 		{
 			fixed (int* pv0 = &v)
 			{
@@ -60,12 +60,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ScissorExclusiveNVNative(int x, int y, int width, int height)
+		internal void ScissorExclusiveNVNative(int x, int y, uint width, uint height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, int, int, void>)funcTable[1])(x, y, width, height);
+			((delegate* unmanaged[Cdecl]<int, int, uint, uint, void>)funcTable[1])(x, y, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, int, int, void>)funcTable[1])(x, y, width, height);
+			((delegate* unmanaged[Cdecl]<int, int, uint, uint, void>)funcTable[1])(x, y, width, height);
 			#endif
 		}
 
@@ -73,7 +73,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_scissor_exclusive</remarks>
-		public void ScissorExclusiveNV(int x, int y, int width, int height)
+		public void ScissorExclusiveNV(int x, int y, uint width, uint height)
 		{
 			ScissorExclusiveNVNative(x, y, width, height);
 		}

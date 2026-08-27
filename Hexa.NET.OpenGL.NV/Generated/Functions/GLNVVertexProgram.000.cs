@@ -193,6 +193,15 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
+		public void DeleteProgramsN(uint program)
+		{
+			DeleteProgramsNVNative(1, &program);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
 		public void DeleteProgramsNV(uint n, Span<uint> programs)
 		{
 			fixed (uint* pprograms0 = programs)
@@ -273,6 +282,17 @@ namespace Hexa.NET.OpenGL.NV
 		public void GenProgramsNV(uint n, uint* programs)
 		{
 			GenProgramsNVNative(n, programs);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_NV_vertex_program</remarks>
+		public uint GenProgramsN()
+		{
+			uint result;
+			GenProgramsNVNative(1, &result);
+			return result;
 		}
 
 		/// <summary>

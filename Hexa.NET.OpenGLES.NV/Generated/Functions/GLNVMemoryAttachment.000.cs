@@ -36,12 +36,12 @@ namespace Hexa.NET.OpenGLES.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetMemoryObjectDetachedResourcesuivNVNative(uint memory, GLEnum pname, int first, int count, uint* @params)
+		internal void GetMemoryObjectDetachedResourcesuivNVNative(uint memory, GLEnum pname, int first, uint count, uint* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLEnum, int, int, uint*, void>)funcTable[1])(memory, pname, first, count, @params);
+			((delegate* unmanaged[Cdecl]<uint, GLEnum, int, uint, uint*, void>)funcTable[1])(memory, pname, first, count, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLEnum, int, int, nint, void>)funcTable[1])(memory, pname, first, count, (nint)@params);
+			((delegate* unmanaged[Cdecl]<uint, GLEnum, int, uint, nint, void>)funcTable[1])(memory, pname, first, count, (nint)@params);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_memory_attachment</remarks>
-		public void GetMemoryObjectDetachedResourcesuivNV(uint memory, GLEnum pname, int first, int count, uint* @params)
+		public void GetMemoryObjectDetachedResourcesuivNV(uint memory, GLEnum pname, int first, uint count, uint* @params)
 		{
 			GetMemoryObjectDetachedResourcesuivNVNative(memory, pname, first, count, @params);
 		}
@@ -58,7 +58,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_memory_attachment</remarks>
-		public void GetMemoryObjectDetachedResourcesuivNV(uint memory, GLEnum pname, int first, int count, Span<uint> @params)
+		public void GetMemoryObjectDetachedResourcesuivNV(uint memory, GLEnum pname, int first, uint count, Span<uint> @params)
 		{
 			fixed (uint* pparams0 = @params)
 			{
@@ -70,7 +70,7 @@ namespace Hexa.NET.OpenGLES.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_memory_attachment</remarks>
-		public void GetMemoryObjectDetachedResourcesuivNV(uint memory, GLEnum pname, int first, int count, ref uint @params)
+		public void GetMemoryObjectDetachedResourcesuivNV(uint memory, GLEnum pname, int first, uint count, ref uint @params)
 		{
 			fixed (uint* pparams0 = &@params)
 			{
