@@ -40,7 +40,7 @@ GL.BindVertexArray(vertexArrayObject);
 vertexBufferObject = GL.GenBuffer();
 GL.BindBuffer(GLBufferTargetARB.ArrayBuffer, vertexBufferObject);
 
-GL.BufferData<Vertex>(GLBufferTargetARB.ArrayBuffer, _vertices.Length * Vertex.Size, _vertices, GLBufferUsageARB.StaticDraw);
+GL.BufferData<Vertex>(GLBufferTargetARB.ArrayBuffer, (nuint)(_vertices.Length * Vertex.Size), _vertices, GLBufferUsageARB.StaticDraw);
 
 // Link the vertex data with the shader attributes
 GL.VertexAttribPointer(0, 3, GLVertexAttribPointerType.Float, false, Vertex.Size, 0);
