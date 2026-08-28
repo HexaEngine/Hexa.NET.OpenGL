@@ -4778,12 +4778,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawBuffersNative(int n, GLDrawBufferMode bufs)
+		internal void DrawBuffersNative(int n, GLDrawBufferMode* bufs)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLDrawBufferMode, void>)funcTable[150])(n, bufs);
+			((delegate* unmanaged[Cdecl]<int, GLDrawBufferMode*, void>)funcTable[150])(n, bufs);
 			#else
-			((delegate* unmanaged[Cdecl]<int, GLDrawBufferMode, void>)funcTable[150])(n, bufs);
+			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[150])(n, (nint)bufs);
 			#endif
 		}
 
@@ -4792,9 +4792,35 @@ namespace Hexa.NET.OpenGLES
 		///     into
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void DrawBuffers(int n, GLDrawBufferMode bufs)
+		public void DrawBuffers(int n, GLDrawBufferMode* bufs)
 		{
 			DrawBuffersNative(n, bufs);
+		}
+
+		/// <summary>
+		/// Specifies a list of color buffers to be drawn
+		///     into
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void DrawBuffers(int n, Span<GLDrawBufferMode> bufs)
+		{
+			fixed (GLDrawBufferMode* pbufs0 = bufs)
+			{
+				DrawBuffersNative(n, pbufs0);
+			}
+		}
+
+		/// <summary>
+		/// Specifies a list of color buffers to be drawn
+		///     into
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void DrawBuffers(int n, ref GLDrawBufferMode bufs)
+		{
+			fixed (GLDrawBufferMode* pbufs0 = &bufs)
+			{
+				DrawBuffersNative(n, pbufs0);
+			}
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -4995,25 +5021,6 @@ namespace Hexa.NET.OpenGLES
 			{
 				DrawElementsInstancedBaseInstanceNative(mode, count, type, pindices0, instancecount, baseinstance);
 			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawElementsInstancedBaseVertexNative(GLPrimitiveType mode, int count, GLDrawElementsType type, void* indices, int instancecount, int basevertex)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, GLDrawElementsType, void*, int, int, void>)funcTable[156])(mode, count, type, indices, instancecount, basevertex);
-			#else
-			((delegate* unmanaged[Cdecl]<GLPrimitiveType, int, GLDrawElementsType, nint, int, int, void>)funcTable[156])(mode, count, type, (nint)indices, instancecount, basevertex);
-			#endif
-		}
-
-		/// <summary>
-		/// Render multiple instances of a set of primitives from array data with a per-element offset
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
-		public void DrawElementsInstancedBaseVertex(GLPrimitiveType mode, int count, GLDrawElementsType type, void* indices, int instancecount, int basevertex)
-		{
-			DrawElementsInstancedBaseVertexNative(mode, count, type, indices, instancecount, basevertex);
 		}
 	}
 }

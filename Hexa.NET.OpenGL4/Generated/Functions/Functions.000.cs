@@ -4449,12 +4449,12 @@ namespace Hexa.NET.OpenGL
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void DrawBuffersNative(int n, GLDrawBufferMode bufs)
+		internal void DrawBuffersNative(int n, GLDrawBufferMode* bufs)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, GLDrawBufferMode, void>)funcTable[136])(n, bufs);
+			((delegate* unmanaged[Cdecl]<int, GLDrawBufferMode*, void>)funcTable[136])(n, bufs);
 			#else
-			((delegate* unmanaged[Cdecl]<int, GLDrawBufferMode, void>)funcTable[136])(n, bufs);
+			((delegate* unmanaged[Cdecl]<int, nint, void>)funcTable[136])(n, (nint)bufs);
 			#endif
 		}
 
@@ -4463,9 +4463,35 @@ namespace Hexa.NET.OpenGL
 		///     into
 		/// </summary>
 		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void DrawBuffers(int n, GLDrawBufferMode bufs)
+		public void DrawBuffers(int n, GLDrawBufferMode* bufs)
 		{
 			DrawBuffersNative(n, bufs);
+		}
+
+		/// <summary>
+		/// Specifies a list of color buffers to be drawn
+		///     into
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void DrawBuffers(int n, Span<GLDrawBufferMode> bufs)
+		{
+			fixed (GLDrawBufferMode* pbufs0 = bufs)
+			{
+				DrawBuffersNative(n, pbufs0);
+			}
+		}
+
+		/// <summary>
+		/// Specifies a list of color buffers to be drawn
+		///     into
+		/// </summary>
+		/// <remarks>Supported Versions: All GL versions.</remarks>
+		public void DrawBuffers(int n, ref GLDrawBufferMode bufs)
+		{
+			fixed (GLDrawBufferMode* pbufs0 = &bufs)
+			{
+				DrawBuffersNative(n, pbufs0);
+			}
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -4989,34 +5015,6 @@ namespace Hexa.NET.OpenGL
 			#else
 			((delegate* unmanaged[Cdecl]<void>)funcTable[154])();
 			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL versions.</remarks>
-		public void EndConditionalRender()
-		{
-			EndConditionalRenderNative();
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void EndQueryNative(GLQueryTarget target)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLQueryTarget, void>)funcTable[155])(target);
-			#else
-			((delegate* unmanaged[Cdecl]<GLQueryTarget, void>)funcTable[155])(target);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.5<br/>GL 2.X<br/>GL 3.X<br/>GL 4.X</remarks>
-		public void EndQuery(GLQueryTarget target)
-		{
-			EndQueryNative(target);
 		}
 	}
 }

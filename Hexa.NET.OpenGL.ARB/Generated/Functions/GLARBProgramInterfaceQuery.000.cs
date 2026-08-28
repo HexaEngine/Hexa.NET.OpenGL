@@ -417,12 +417,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetProgramResourceivNative(uint program, GLProgramInterface programInterface, uint index, int propCount, GLProgramResourceProperty props, int count, int* length, int* @params)
+		internal void GetProgramResourceivNative(uint program, GLProgramInterface programInterface, uint index, int propCount, GLProgramResourceProperty* props, int count, int* length, int* @params)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLProgramInterface, uint, int, GLProgramResourceProperty, int, int*, int*, void>)funcTable[5])(program, programInterface, index, propCount, props, count, length, @params);
+			((delegate* unmanaged[Cdecl]<uint, GLProgramInterface, uint, int, GLProgramResourceProperty*, int, int*, int*, void>)funcTable[5])(program, programInterface, index, propCount, props, count, length, @params);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLProgramInterface, uint, int, GLProgramResourceProperty, int, nint, nint, void>)funcTable[5])(program, programInterface, index, propCount, props, count, (nint)length, (nint)@params);
+			((delegate* unmanaged[Cdecl]<uint, GLProgramInterface, uint, int, nint, int, nint, nint, void>)funcTable[5])(program, programInterface, index, propCount, (nint)props, count, (nint)length, (nint)@params);
 			#endif
 		}
 
@@ -430,7 +430,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_program_interface_query</remarks>
-		public void GetProgramResourceiv(uint program, GLProgramInterface programInterface, uint index, int propCount, GLProgramResourceProperty props, int count, int* length, int* @params)
+		public void GetProgramResourceiv(uint program, GLProgramInterface programInterface, uint index, int propCount, GLProgramResourceProperty* props, int count, int* length, int* @params)
 		{
 			GetProgramResourceivNative(program, programInterface, index, propCount, props, count, length, @params);
 		}
@@ -439,7 +439,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_program_interface_query</remarks>
-		public void GetProgramResourceiv(uint program, GLProgramInterface programInterface, uint index, int propCount, GLProgramResourceProperty props, int count, int* length, out int @params)
+		public void GetProgramResourceiv(uint program, GLProgramInterface programInterface, uint index, int propCount, GLProgramResourceProperty* props, int count, int* length, out int @params)
 		{
 			int pparam;
 			GetProgramResourceivNative(program, programInterface, index, propCount, props, count, length, &pparam);
@@ -450,7 +450,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_program_interface_query</remarks>
-		public void GetProgramResourceiv(uint program, GLProgramInterface programInterface, uint index, int propCount, GLProgramResourceProperty props, int count, int* length, Span<int> @params)
+		public void GetProgramResourceiv(uint program, GLProgramInterface programInterface, uint index, int propCount, GLProgramResourceProperty* props, int count, int* length, Span<int> @params)
 		{
 			fixed (int* pparams = @params)
 			{
@@ -462,7 +462,31 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_program_interface_query</remarks>
-		public void GetProgramResourceiv(uint program, GLProgramInterface programInterface, uint index, int propCount, GLProgramResourceProperty props, int count, Span<int> length, int* @params)
+		public void GetProgramResourceiv(uint program, GLProgramInterface programInterface, uint index, int propCount, Span<GLProgramResourceProperty> props, int count, int* length, int* @params)
+		{
+			fixed (GLProgramResourceProperty* pprops0 = props)
+			{
+				GetProgramResourceivNative(program, programInterface, index, propCount, pprops0, count, length, @params);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_program_interface_query</remarks>
+		public void GetProgramResourceiv(uint program, GLProgramInterface programInterface, uint index, int propCount, ref GLProgramResourceProperty props, int count, int* length, int* @params)
+		{
+			fixed (GLProgramResourceProperty* pprops0 = &props)
+			{
+				GetProgramResourceivNative(program, programInterface, index, propCount, pprops0, count, length, @params);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_program_interface_query</remarks>
+		public void GetProgramResourceiv(uint program, GLProgramInterface programInterface, uint index, int propCount, GLProgramResourceProperty* props, int count, Span<int> length, int* @params)
 		{
 			fixed (int* plength0 = length)
 			{
@@ -474,11 +498,41 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_program_interface_query</remarks>
-		public void GetProgramResourceiv(uint program, GLProgramInterface programInterface, uint index, int propCount, GLProgramResourceProperty props, int count, ref int length, int* @params)
+		public void GetProgramResourceiv(uint program, GLProgramInterface programInterface, uint index, int propCount, GLProgramResourceProperty* props, int count, ref int length, int* @params)
 		{
 			fixed (int* plength0 = &length)
 			{
 				GetProgramResourceivNative(program, programInterface, index, propCount, props, count, plength0, @params);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_program_interface_query</remarks>
+		public void GetProgramResourceiv(uint program, GLProgramInterface programInterface, uint index, int propCount, Span<GLProgramResourceProperty> props, int count, Span<int> length, int* @params)
+		{
+			fixed (GLProgramResourceProperty* pprops0 = props)
+			{
+				fixed (int* plength1 = length)
+				{
+					GetProgramResourceivNative(program, programInterface, index, propCount, pprops0, count, plength1, @params);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_program_interface_query</remarks>
+		public void GetProgramResourceiv(uint program, GLProgramInterface programInterface, uint index, int propCount, ref GLProgramResourceProperty props, int count, ref int length, int* @params)
+		{
+			fixed (GLProgramResourceProperty* pprops0 = &props)
+			{
+				fixed (int* plength1 = &length)
+				{
+					GetProgramResourceivNative(program, programInterface, index, propCount, pprops0, count, plength1, @params);
+				}
 			}
 		}
 

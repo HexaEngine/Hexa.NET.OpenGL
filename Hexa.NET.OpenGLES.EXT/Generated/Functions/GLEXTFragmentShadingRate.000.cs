@@ -36,12 +36,12 @@ namespace Hexa.NET.OpenGLES.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetFragmentShadingRatesEXTNative(int samples, int maxCount, int* count, GLShadingRate shadingRates)
+		internal void GetFragmentShadingRatesEXTNative(int samples, int maxCount, int* count, GLShadingRate* shadingRates)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<int, int, int*, GLShadingRate, void>)funcTable[1])(samples, maxCount, count, shadingRates);
+			((delegate* unmanaged[Cdecl]<int, int, int*, GLShadingRate*, void>)funcTable[1])(samples, maxCount, count, shadingRates);
 			#else
-			((delegate* unmanaged[Cdecl]<int, int, nint, GLShadingRate, void>)funcTable[1])(samples, maxCount, (nint)count, shadingRates);
+			((delegate* unmanaged[Cdecl]<int, int, nint, nint, void>)funcTable[1])(samples, maxCount, (nint)count, (nint)shadingRates);
 			#endif
 		}
 
@@ -49,7 +49,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_fragment_shading_rate</remarks>
-		public void GetFragmentShadingRatesEXT(int samples, int maxCount, int* count, GLShadingRate shadingRates)
+		public void GetFragmentShadingRatesEXT(int samples, int maxCount, int* count, GLShadingRate* shadingRates)
 		{
 			GetFragmentShadingRatesEXTNative(samples, maxCount, count, shadingRates);
 		}
@@ -58,7 +58,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_fragment_shading_rate</remarks>
-		public void GetFragmentShadingRatesEXT(int samples, int maxCount, Span<int> count, GLShadingRate shadingRates)
+		public void GetFragmentShadingRatesEXT(int samples, int maxCount, Span<int> count, GLShadingRate* shadingRates)
 		{
 			fixed (int* pcount0 = count)
 			{
@@ -70,11 +70,65 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_fragment_shading_rate</remarks>
-		public void GetFragmentShadingRatesEXT(int samples, int maxCount, ref int count, GLShadingRate shadingRates)
+		public void GetFragmentShadingRatesEXT(int samples, int maxCount, ref int count, GLShadingRate* shadingRates)
 		{
 			fixed (int* pcount0 = &count)
 			{
 				GetFragmentShadingRatesEXTNative(samples, maxCount, pcount0, shadingRates);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_fragment_shading_rate</remarks>
+		public void GetFragmentShadingRatesEXT(int samples, int maxCount, int* count, Span<GLShadingRate> shadingRates)
+		{
+			fixed (GLShadingRate* pshadingRates0 = shadingRates)
+			{
+				GetFragmentShadingRatesEXTNative(samples, maxCount, count, pshadingRates0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_fragment_shading_rate</remarks>
+		public void GetFragmentShadingRatesEXT(int samples, int maxCount, int* count, ref GLShadingRate shadingRates)
+		{
+			fixed (GLShadingRate* pshadingRates0 = &shadingRates)
+			{
+				GetFragmentShadingRatesEXTNative(samples, maxCount, count, pshadingRates0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_fragment_shading_rate</remarks>
+		public void GetFragmentShadingRatesEXT(int samples, int maxCount, Span<int> count, Span<GLShadingRate> shadingRates)
+		{
+			fixed (int* pcount0 = count)
+			{
+				fixed (GLShadingRate* pshadingRates1 = shadingRates)
+				{
+					GetFragmentShadingRatesEXTNative(samples, maxCount, pcount0, pshadingRates1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_fragment_shading_rate</remarks>
+		public void GetFragmentShadingRatesEXT(int samples, int maxCount, ref int count, ref GLShadingRate shadingRates)
+		{
+			fixed (int* pcount0 = &count)
+			{
+				fixed (GLShadingRate* pshadingRates1 = &shadingRates)
+				{
+					GetFragmentShadingRatesEXTNative(samples, maxCount, pcount0, pshadingRates1);
+				}
 			}
 		}
 

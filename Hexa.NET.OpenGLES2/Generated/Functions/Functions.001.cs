@@ -17,6 +17,36 @@ namespace Hexa.NET.OpenGLES
 	public unsafe partial class GL
 	{
 
+		/// <summary>
+		/// Render multiple instances of a set of primitives from array data with a per-element offset
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
+		public void DrawElementsInstancedBaseVertex(GLPrimitiveType mode, int count, GLDrawElementsType type, void* indices, int instancecount, int basevertex)
+		{
+			DrawElementsInstancedBaseVertexNative(mode, count, type, indices, instancecount, basevertex);
+		}
+
+		/// <summary>
+		/// Render multiple instances of a set of primitives from array data with a per-element offset
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
+		public void DrawElementsInstancedBaseVertex(GLPrimitiveType mode, int count, GLDrawElementsType type, nint indices, int instancecount, int basevertex)
+		{
+			DrawElementsInstancedBaseVertexNative(mode, count, type, (void*)indices, instancecount, basevertex);
+		}
+
+		/// <summary>
+		/// Render multiple instances of a set of primitives from array data with a per-element offset
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_draw_elements_base_vertex</remarks>
+		public void DrawElementsInstancedBaseVertex<TIndices>(GLPrimitiveType mode, int count, GLDrawElementsType type, Span<TIndices> indices, int instancecount, int basevertex) where TIndices : unmanaged
+		{
+			fixed (TIndices* pindices0 = indices)
+			{
+				DrawElementsInstancedBaseVertexNative(mode, count, type, pindices0, instancecount, basevertex);
+			}
+		}
+
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		internal void DrawElementsInstancedBaseVertexBaseInstanceNative(GLPrimitiveType mode, int count, GLDrawElementsType type, void* indices, int instancecount, int basevertex, uint baseinstance)
 		{
@@ -1362,12 +1392,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetActiveAttribNative(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType type, byte* name)
+		internal void GetActiveAttribNative(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType* type, byte* name)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, int, int*, int*, GLAttributeType, byte*, void>)funcTable[203])(program, index, bufSize, length, size, type, name);
+			((delegate* unmanaged[Cdecl]<uint, uint, int, int*, int*, GLAttributeType*, byte*, void>)funcTable[203])(program, index, bufSize, length, size, type, name);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, int, nint, nint, GLAttributeType, nint, void>)funcTable[203])(program, index, bufSize, (nint)length, (nint)size, type, (nint)name);
+			((delegate* unmanaged[Cdecl]<uint, uint, int, nint, nint, nint, nint, void>)funcTable[203])(program, index, bufSize, (nint)length, (nint)size, (nint)type, (nint)name);
 			#endif
 		}
 
@@ -1375,7 +1405,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType type, byte* name)
+		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType* type, byte* name)
 		{
 			GetActiveAttribNative(program, index, bufSize, length, size, type, name);
 		}
@@ -1384,7 +1414,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, Span<int> length, int* size, GLAttributeType type, byte* name)
+		public void GetActiveAttrib(uint program, uint index, int bufSize, Span<int> length, int* size, GLAttributeType* type, byte* name)
 		{
 			fixed (int* plength0 = length)
 			{
@@ -1396,7 +1426,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, ref int length, int* size, GLAttributeType type, byte* name)
+		public void GetActiveAttrib(uint program, uint index, int bufSize, ref int length, int* size, GLAttributeType* type, byte* name)
 		{
 			fixed (int* plength0 = &length)
 			{
@@ -1408,7 +1438,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, Span<int> size, GLAttributeType type, byte* name)
+		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, Span<int> size, GLAttributeType* type, byte* name)
 		{
 			fixed (int* psize0 = size)
 			{
@@ -1420,7 +1450,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, ref int size, GLAttributeType type, byte* name)
+		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, ref int size, GLAttributeType* type, byte* name)
 		{
 			fixed (int* psize0 = &size)
 			{
@@ -1432,7 +1462,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, Span<int> length, Span<int> size, GLAttributeType type, byte* name)
+		public void GetActiveAttrib(uint program, uint index, int bufSize, Span<int> length, Span<int> size, GLAttributeType* type, byte* name)
 		{
 			fixed (int* plength0 = length)
 			{
@@ -1447,7 +1477,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, ref int length, ref int size, GLAttributeType type, byte* name)
+		public void GetActiveAttrib(uint program, uint index, int bufSize, ref int length, ref int size, GLAttributeType* type, byte* name)
 		{
 			fixed (int* plength0 = &length)
 			{
@@ -1462,7 +1492,127 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType type, string name)
+		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, int* size, Span<GLAttributeType> type, byte* name)
+		{
+			fixed (GLAttributeType* ptype0 = type)
+			{
+				GetActiveAttribNative(program, index, bufSize, length, size, ptype0, name);
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, int* size, ref GLAttributeType type, byte* name)
+		{
+			fixed (GLAttributeType* ptype0 = &type)
+			{
+				GetActiveAttribNative(program, index, bufSize, length, size, ptype0, name);
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, int bufSize, Span<int> length, int* size, Span<GLAttributeType> type, byte* name)
+		{
+			fixed (int* plength0 = length)
+			{
+				fixed (GLAttributeType* ptype1 = type)
+				{
+					GetActiveAttribNative(program, index, bufSize, plength0, size, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, int bufSize, ref int length, int* size, ref GLAttributeType type, byte* name)
+		{
+			fixed (int* plength0 = &length)
+			{
+				fixed (GLAttributeType* ptype1 = &type)
+				{
+					GetActiveAttribNative(program, index, bufSize, plength0, size, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, Span<int> size, Span<GLAttributeType> type, byte* name)
+		{
+			fixed (int* psize0 = size)
+			{
+				fixed (GLAttributeType* ptype1 = type)
+				{
+					GetActiveAttribNative(program, index, bufSize, length, psize0, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, ref int size, ref GLAttributeType type, byte* name)
+		{
+			fixed (int* psize0 = &size)
+			{
+				fixed (GLAttributeType* ptype1 = &type)
+				{
+					GetActiveAttribNative(program, index, bufSize, length, psize0, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, int bufSize, Span<int> length, Span<int> size, Span<GLAttributeType> type, byte* name)
+		{
+			fixed (int* plength0 = length)
+			{
+				fixed (int* psize1 = size)
+				{
+					fixed (GLAttributeType* ptype2 = type)
+					{
+						GetActiveAttribNative(program, index, bufSize, plength0, psize1, ptype2, name);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, int bufSize, ref int length, ref int size, ref GLAttributeType type, byte* name)
+		{
+			fixed (int* plength0 = &length)
+			{
+				fixed (int* psize1 = &size)
+				{
+					fixed (GLAttributeType* ptype2 = &type)
+					{
+						GetActiveAttribNative(program, index, bufSize, plength0, psize1, ptype2, name);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType* type, string name)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -1492,7 +1642,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType type, Span<byte> name)
+		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType* type, Span<byte> name)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -1504,7 +1654,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType type, ref byte name)
+		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, int* size, GLAttributeType* type, ref byte name)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -1516,7 +1666,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, Span<int> length, int* size, GLAttributeType type, Span<byte> name)
+		public void GetActiveAttrib(uint program, uint index, int bufSize, Span<int> length, int* size, GLAttributeType* type, Span<byte> name)
 		{
 			fixed (int* plength0 = length)
 			{
@@ -1531,7 +1681,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, ref int length, int* size, GLAttributeType type, ref byte name)
+		public void GetActiveAttrib(uint program, uint index, int bufSize, ref int length, int* size, GLAttributeType* type, ref byte name)
 		{
 			fixed (int* plength0 = &length)
 			{
@@ -1546,7 +1696,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, Span<int> size, GLAttributeType type, Span<byte> name)
+		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, Span<int> size, GLAttributeType* type, Span<byte> name)
 		{
 			fixed (int* psize0 = size)
 			{
@@ -1561,7 +1711,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, ref int size, GLAttributeType type, ref byte name)
+		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, ref int size, GLAttributeType* type, ref byte name)
 		{
 			fixed (int* psize0 = &size)
 			{
@@ -1576,7 +1726,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, Span<int> length, Span<int> size, GLAttributeType type, Span<byte> name)
+		public void GetActiveAttrib(uint program, uint index, int bufSize, Span<int> length, Span<int> size, GLAttributeType* type, Span<byte> name)
 		{
 			fixed (int* plength0 = length)
 			{
@@ -1594,7 +1744,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active attribute variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveAttrib(uint program, uint index, int bufSize, ref int length, ref int size, GLAttributeType type, ref byte name)
+		public void GetActiveAttrib(uint program, uint index, int bufSize, ref int length, ref int size, GLAttributeType* type, ref byte name)
 		{
 			fixed (int* plength0 = &length)
 			{
@@ -1603,6 +1753,150 @@ namespace Hexa.NET.OpenGLES
 					fixed (byte* pname2 = &name)
 					{
 						GetActiveAttribNative(program, index, bufSize, plength0, psize1, type, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, int* size, Span<GLAttributeType> type, Span<byte> name)
+		{
+			fixed (GLAttributeType* ptype0 = type)
+			{
+				fixed (byte* pname1 = name)
+				{
+					GetActiveAttribNative(program, index, bufSize, length, size, ptype0, pname1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, int* size, ref GLAttributeType type, ref byte name)
+		{
+			fixed (GLAttributeType* ptype0 = &type)
+			{
+				fixed (byte* pname1 = &name)
+				{
+					GetActiveAttribNative(program, index, bufSize, length, size, ptype0, pname1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, int bufSize, Span<int> length, int* size, Span<GLAttributeType> type, Span<byte> name)
+		{
+			fixed (int* plength0 = length)
+			{
+				fixed (GLAttributeType* ptype1 = type)
+				{
+					fixed (byte* pname2 = name)
+					{
+						GetActiveAttribNative(program, index, bufSize, plength0, size, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, int bufSize, ref int length, int* size, ref GLAttributeType type, ref byte name)
+		{
+			fixed (int* plength0 = &length)
+			{
+				fixed (GLAttributeType* ptype1 = &type)
+				{
+					fixed (byte* pname2 = &name)
+					{
+						GetActiveAttribNative(program, index, bufSize, plength0, size, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, Span<int> size, Span<GLAttributeType> type, Span<byte> name)
+		{
+			fixed (int* psize0 = size)
+			{
+				fixed (GLAttributeType* ptype1 = type)
+				{
+					fixed (byte* pname2 = name)
+					{
+						GetActiveAttribNative(program, index, bufSize, length, psize0, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, int bufSize, int* length, ref int size, ref GLAttributeType type, ref byte name)
+		{
+			fixed (int* psize0 = &size)
+			{
+				fixed (GLAttributeType* ptype1 = &type)
+				{
+					fixed (byte* pname2 = &name)
+					{
+						GetActiveAttribNative(program, index, bufSize, length, psize0, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, int bufSize, Span<int> length, Span<int> size, Span<GLAttributeType> type, Span<byte> name)
+		{
+			fixed (int* plength0 = length)
+			{
+				fixed (int* psize1 = size)
+				{
+					fixed (GLAttributeType* ptype2 = type)
+					{
+						fixed (byte* pname3 = name)
+						{
+							GetActiveAttribNative(program, index, bufSize, plength0, psize1, ptype2, pname3);
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active attribute variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveAttrib(uint program, uint index, int bufSize, ref int length, ref int size, ref GLAttributeType type, ref byte name)
+		{
+			fixed (int* plength0 = &length)
+			{
+				fixed (int* psize1 = &size)
+				{
+					fixed (GLAttributeType* ptype2 = &type)
+					{
+						fixed (byte* pname3 = &name)
+						{
+							GetActiveAttribNative(program, index, bufSize, plength0, psize1, ptype2, pname3);
+						}
 					}
 				}
 			}
@@ -1905,12 +2199,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetActiveUniformNative(uint program, uint index, int bufSize, int* length, int* size, GLUniformType type, byte* name)
+		internal void GetActiveUniformNative(uint program, uint index, int bufSize, int* length, int* size, GLUniformType* type, byte* name)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, int, int*, int*, GLUniformType, byte*, void>)funcTable[207])(program, index, bufSize, length, size, type, name);
+			((delegate* unmanaged[Cdecl]<uint, uint, int, int*, int*, GLUniformType*, byte*, void>)funcTable[207])(program, index, bufSize, length, size, type, name);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, int, nint, nint, GLUniformType, nint, void>)funcTable[207])(program, index, bufSize, (nint)length, (nint)size, type, (nint)name);
+			((delegate* unmanaged[Cdecl]<uint, uint, int, nint, nint, nint, nint, void>)funcTable[207])(program, index, bufSize, (nint)length, (nint)size, (nint)type, (nint)name);
 			#endif
 		}
 
@@ -1918,7 +2212,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, int* size, GLUniformType type, byte* name)
+		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, int* size, GLUniformType* type, byte* name)
 		{
 			GetActiveUniformNative(program, index, bufSize, length, size, type, name);
 		}
@@ -1927,7 +2221,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, Span<int> length, int* size, GLUniformType type, byte* name)
+		public void GetActiveUniform(uint program, uint index, int bufSize, Span<int> length, int* size, GLUniformType* type, byte* name)
 		{
 			fixed (int* plength0 = length)
 			{
@@ -1939,7 +2233,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, ref int length, int* size, GLUniformType type, byte* name)
+		public void GetActiveUniform(uint program, uint index, int bufSize, ref int length, int* size, GLUniformType* type, byte* name)
 		{
 			fixed (int* plength0 = &length)
 			{
@@ -1951,7 +2245,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, Span<int> size, GLUniformType type, byte* name)
+		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, Span<int> size, GLUniformType* type, byte* name)
 		{
 			fixed (int* psize0 = size)
 			{
@@ -1963,7 +2257,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, ref int size, GLUniformType type, byte* name)
+		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, ref int size, GLUniformType* type, byte* name)
 		{
 			fixed (int* psize0 = &size)
 			{
@@ -1975,7 +2269,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, Span<int> length, Span<int> size, GLUniformType type, byte* name)
+		public void GetActiveUniform(uint program, uint index, int bufSize, Span<int> length, Span<int> size, GLUniformType* type, byte* name)
 		{
 			fixed (int* plength0 = length)
 			{
@@ -1990,7 +2284,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, ref int length, ref int size, GLUniformType type, byte* name)
+		public void GetActiveUniform(uint program, uint index, int bufSize, ref int length, ref int size, GLUniformType* type, byte* name)
 		{
 			fixed (int* plength0 = &length)
 			{
@@ -2005,7 +2299,127 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, int* size, GLUniformType type, string name)
+		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, int* size, Span<GLUniformType> type, byte* name)
+		{
+			fixed (GLUniformType* ptype0 = type)
+			{
+				GetActiveUniformNative(program, index, bufSize, length, size, ptype0, name);
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, int* size, ref GLUniformType type, byte* name)
+		{
+			fixed (GLUniformType* ptype0 = &type)
+			{
+				GetActiveUniformNative(program, index, bufSize, length, size, ptype0, name);
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, int bufSize, Span<int> length, int* size, Span<GLUniformType> type, byte* name)
+		{
+			fixed (int* plength0 = length)
+			{
+				fixed (GLUniformType* ptype1 = type)
+				{
+					GetActiveUniformNative(program, index, bufSize, plength0, size, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, int bufSize, ref int length, int* size, ref GLUniformType type, byte* name)
+		{
+			fixed (int* plength0 = &length)
+			{
+				fixed (GLUniformType* ptype1 = &type)
+				{
+					GetActiveUniformNative(program, index, bufSize, plength0, size, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, Span<int> size, Span<GLUniformType> type, byte* name)
+		{
+			fixed (int* psize0 = size)
+			{
+				fixed (GLUniformType* ptype1 = type)
+				{
+					GetActiveUniformNative(program, index, bufSize, length, psize0, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, ref int size, ref GLUniformType type, byte* name)
+		{
+			fixed (int* psize0 = &size)
+			{
+				fixed (GLUniformType* ptype1 = &type)
+				{
+					GetActiveUniformNative(program, index, bufSize, length, psize0, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, int bufSize, Span<int> length, Span<int> size, Span<GLUniformType> type, byte* name)
+		{
+			fixed (int* plength0 = length)
+			{
+				fixed (int* psize1 = size)
+				{
+					fixed (GLUniformType* ptype2 = type)
+					{
+						GetActiveUniformNative(program, index, bufSize, plength0, psize1, ptype2, name);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, int bufSize, ref int length, ref int size, ref GLUniformType type, byte* name)
+		{
+			fixed (int* plength0 = &length)
+			{
+				fixed (int* psize1 = &size)
+				{
+					fixed (GLUniformType* ptype2 = &type)
+					{
+						GetActiveUniformNative(program, index, bufSize, plength0, psize1, ptype2, name);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, int* size, GLUniformType* type, string name)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -2035,7 +2449,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, int* size, GLUniformType type, Span<byte> name)
+		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, int* size, GLUniformType* type, Span<byte> name)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -2047,7 +2461,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, int* size, GLUniformType type, ref byte name)
+		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, int* size, GLUniformType* type, ref byte name)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -2059,7 +2473,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, Span<int> length, int* size, GLUniformType type, Span<byte> name)
+		public void GetActiveUniform(uint program, uint index, int bufSize, Span<int> length, int* size, GLUniformType* type, Span<byte> name)
 		{
 			fixed (int* plength0 = length)
 			{
@@ -2074,7 +2488,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, ref int length, int* size, GLUniformType type, ref byte name)
+		public void GetActiveUniform(uint program, uint index, int bufSize, ref int length, int* size, GLUniformType* type, ref byte name)
 		{
 			fixed (int* plength0 = &length)
 			{
@@ -2089,7 +2503,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, Span<int> size, GLUniformType type, Span<byte> name)
+		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, Span<int> size, GLUniformType* type, Span<byte> name)
 		{
 			fixed (int* psize0 = size)
 			{
@@ -2104,7 +2518,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, ref int size, GLUniformType type, ref byte name)
+		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, ref int size, GLUniformType* type, ref byte name)
 		{
 			fixed (int* psize0 = &size)
 			{
@@ -2119,7 +2533,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, Span<int> length, Span<int> size, GLUniformType type, Span<byte> name)
+		public void GetActiveUniform(uint program, uint index, int bufSize, Span<int> length, Span<int> size, GLUniformType* type, Span<byte> name)
 		{
 			fixed (int* plength0 = length)
 			{
@@ -2137,7 +2551,7 @@ namespace Hexa.NET.OpenGLES
 		/// Returns information about an active uniform variable for the specified program object
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetActiveUniform(uint program, uint index, int bufSize, ref int length, ref int size, GLUniformType type, ref byte name)
+		public void GetActiveUniform(uint program, uint index, int bufSize, ref int length, ref int size, GLUniformType* type, ref byte name)
 		{
 			fixed (int* plength0 = &length)
 			{
@@ -2146,6 +2560,150 @@ namespace Hexa.NET.OpenGLES
 					fixed (byte* pname2 = &name)
 					{
 						GetActiveUniformNative(program, index, bufSize, plength0, psize1, type, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, int* size, Span<GLUniformType> type, Span<byte> name)
+		{
+			fixed (GLUniformType* ptype0 = type)
+			{
+				fixed (byte* pname1 = name)
+				{
+					GetActiveUniformNative(program, index, bufSize, length, size, ptype0, pname1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, int* size, ref GLUniformType type, ref byte name)
+		{
+			fixed (GLUniformType* ptype0 = &type)
+			{
+				fixed (byte* pname1 = &name)
+				{
+					GetActiveUniformNative(program, index, bufSize, length, size, ptype0, pname1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, int bufSize, Span<int> length, int* size, Span<GLUniformType> type, Span<byte> name)
+		{
+			fixed (int* plength0 = length)
+			{
+				fixed (GLUniformType* ptype1 = type)
+				{
+					fixed (byte* pname2 = name)
+					{
+						GetActiveUniformNative(program, index, bufSize, plength0, size, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, int bufSize, ref int length, int* size, ref GLUniformType type, ref byte name)
+		{
+			fixed (int* plength0 = &length)
+			{
+				fixed (GLUniformType* ptype1 = &type)
+				{
+					fixed (byte* pname2 = &name)
+					{
+						GetActiveUniformNative(program, index, bufSize, plength0, size, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, Span<int> size, Span<GLUniformType> type, Span<byte> name)
+		{
+			fixed (int* psize0 = size)
+			{
+				fixed (GLUniformType* ptype1 = type)
+				{
+					fixed (byte* pname2 = name)
+					{
+						GetActiveUniformNative(program, index, bufSize, length, psize0, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, int bufSize, int* length, ref int size, ref GLUniformType type, ref byte name)
+		{
+			fixed (int* psize0 = &size)
+			{
+				fixed (GLUniformType* ptype1 = &type)
+				{
+					fixed (byte* pname2 = &name)
+					{
+						GetActiveUniformNative(program, index, bufSize, length, psize0, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, int bufSize, Span<int> length, Span<int> size, Span<GLUniformType> type, Span<byte> name)
+		{
+			fixed (int* plength0 = length)
+			{
+				fixed (int* psize1 = size)
+				{
+					fixed (GLUniformType* ptype2 = type)
+					{
+						fixed (byte* pname3 = name)
+						{
+							GetActiveUniformNative(program, index, bufSize, plength0, psize1, ptype2, pname3);
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Returns information about an active uniform variable for the specified program object
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.</remarks>
+		public void GetActiveUniform(uint program, uint index, int bufSize, ref int length, ref int size, ref GLUniformType type, ref byte name)
+		{
+			fixed (int* plength0 = &length)
+			{
+				fixed (int* psize1 = &size)
+				{
+					fixed (GLUniformType* ptype2 = &type)
+					{
+						fixed (byte* pname3 = &name)
+						{
+							GetActiveUniformNative(program, index, bufSize, plength0, psize1, ptype2, pname3);
+						}
 					}
 				}
 			}
@@ -3205,12 +3763,12 @@ namespace Hexa.NET.OpenGLES
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal uint GetDebugMessageLogNative(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, int* lengths, byte* messageLog)
+		internal uint GetDebugMessageLogNative(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
 		{
 			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<uint, int, GLDebugSource, GLDebugType, uint*, GLDebugSeverity, int*, byte*, uint>)funcTable[225])(count, bufSize, sources, types, ids, severities, lengths, messageLog);
+			return ((delegate* unmanaged[Cdecl]<uint, int, GLDebugSource*, GLDebugType*, uint*, GLDebugSeverity*, int*, byte*, uint>)funcTable[225])(count, bufSize, sources, types, ids, severities, lengths, messageLog);
 			#else
-			return (uint)((delegate* unmanaged[Cdecl]<uint, int, GLDebugSource, GLDebugType, nint, GLDebugSeverity, nint, nint, uint>)funcTable[225])(count, bufSize, sources, types, (nint)ids, severities, (nint)lengths, (nint)messageLog);
+			return (uint)((delegate* unmanaged[Cdecl]<uint, int, nint, nint, nint, nint, nint, nint, uint>)funcTable[225])(count, bufSize, (nint)sources, (nint)types, (nint)ids, (nint)severities, (nint)lengths, (nint)messageLog);
 			#endif
 		}
 
@@ -3218,7 +3776,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
 		{
 			uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, ids, severities, lengths, messageLog);
 			return ret;
@@ -3228,7 +3786,91 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, Span<uint> ids, GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, severities, lengths, messageLog);
+				return ret;
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, severities, lengths, messageLog);
+				return ret;
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, severities, lengths, messageLog);
+				return ret;
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, severities, lengths, messageLog);
+				return ret;
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, severities, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, severities, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -3241,7 +3883,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, ref uint ids, GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -3254,7 +3896,389 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, severities, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, severities, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, severities, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, severities, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (uint* pids2 = ids)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, severities, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, severities, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSeverity* pseverities0 = severities)
+			{
+				uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, ids, pseverities0, lengths, messageLog);
+				return ret;
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSeverity* pseverities0 = &severities)
+			{
+				uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, ids, pseverities0, lengths, messageLog);
+				return ret;
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, pseverities1, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, pseverities1, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, pseverities1, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, pseverities1, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, pseverities2, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, pseverities2, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		{
+			fixed (uint* pids0 = ids)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, pids0, pseverities1, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		{
+			fixed (uint* pids0 = &ids)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, pids0, pseverities1, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, pseverities2, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, pseverities2, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, pseverities2, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, pseverities2, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (uint* pids2 = ids)
+					{
+						fixed (GLDebugSeverity* pseverities3 = severities)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, lengths, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						fixed (GLDebugSeverity* pseverities3 = &severities)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, lengths, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
 		{
 			fixed (int* plengths0 = lengths)
 			{
@@ -3267,7 +4291,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
 		{
 			fixed (int* plengths0 = &lengths)
 			{
@@ -3280,7 +4304,109 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, Span<uint> ids, GLDebugSeverity severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (int* plengths1 = lengths)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, severities, plengths1, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (int* plengths1 = &lengths)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, severities, plengths1, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (int* plengths1 = lengths)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, severities, plengths1, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (int* plengths1 = &lengths)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, severities, plengths1, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (int* plengths2 = lengths)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, severities, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (int* plengths2 = &lengths)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, severities, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -3296,7 +4422,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, ref uint ids, GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -3312,7 +4438,455 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, int* lengths, string messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (int* plengths2 = lengths)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, severities, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (int* plengths2 = &lengths)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, severities, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (int* plengths2 = lengths)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, severities, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (int* plengths2 = &lengths)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, severities, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (uint* pids2 = ids)
+					{
+						fixed (int* plengths3 = lengths)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, severities, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						fixed (int* plengths3 = &lengths)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, severities, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSeverity* pseverities0 = severities)
+			{
+				fixed (int* plengths1 = lengths)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, ids, pseverities0, plengths1, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugSeverity* pseverities0 = &severities)
+			{
+				fixed (int* plengths1 = &lengths)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, ids, pseverities0, plengths1, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (int* plengths2 = lengths)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, pseverities1, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (int* plengths2 = &lengths)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, pseverities1, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (int* plengths2 = lengths)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, pseverities1, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (int* plengths2 = &lengths)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, pseverities1, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						fixed (int* plengths3 = lengths)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, pseverities2, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						fixed (int* plengths3 = &lengths)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, pseverities2, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (uint* pids0 = ids)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (int* plengths2 = lengths)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, pids0, pseverities1, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		{
+			fixed (uint* pids0 = &ids)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (int* plengths2 = &lengths)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, pids0, pseverities1, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						fixed (int* plengths3 = lengths)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, pseverities2, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						fixed (int* plengths3 = &lengths)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, pseverities2, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						fixed (int* plengths3 = lengths)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, pseverities2, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						fixed (int* plengths3 = &lengths)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, pseverities2, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (uint* pids2 = ids)
+					{
+						fixed (GLDebugSeverity* pseverities3 = severities)
+						{
+							fixed (int* plengths4 = lengths)
+							{
+								uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, plengths4, messageLog);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						fixed (GLDebugSeverity* pseverities3 = &severities)
+						{
+							fixed (int* plengths4 = &lengths)
+							{
+								uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, plengths4, messageLog);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, string messageLog)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -3343,7 +4917,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
 		{
 			fixed (byte* pmessageLog0 = messageLog)
 			{
@@ -3356,7 +4930,7 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
 		{
 			fixed (byte* pmessageLog0 = &messageLog)
 			{
@@ -3369,13 +4943,13 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, Span<uint> ids, GLDebugSeverity severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
 		{
-			fixed (uint* pids0 = ids)
+			fixed (GLDebugSource* psources0 = sources)
 			{
 				fixed (byte* pmessageLog1 = messageLog)
 				{
-					uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, pids0, severities, lengths, pmessageLog1);
+					uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, severities, lengths, pmessageLog1);
 					return ret;
 				}
 			}
@@ -3385,13 +4959,13 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, ref uint ids, GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
 		{
-			fixed (uint* pids0 = &ids)
+			fixed (GLDebugSource* psources0 = &sources)
 			{
 				fixed (byte* pmessageLog1 = &messageLog)
 				{
-					uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, pids0, severities, lengths, pmessageLog1);
+					uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, severities, lengths, pmessageLog1);
 					return ret;
 				}
 			}
@@ -3401,13 +4975,13 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
 		{
-			fixed (int* plengths0 = lengths)
+			fixed (GLDebugType* ptypes0 = types)
 			{
 				fixed (byte* pmessageLog1 = messageLog)
 				{
-					uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, ids, severities, plengths0, pmessageLog1);
+					uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, severities, lengths, pmessageLog1);
 					return ret;
 				}
 			}
@@ -3417,13 +4991,13 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
 		{
-			fixed (int* plengths0 = &lengths)
+			fixed (GLDebugType* ptypes0 = &types)
 			{
 				fixed (byte* pmessageLog1 = &messageLog)
 				{
-					uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, ids, severities, plengths0, pmessageLog1);
+					uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, severities, lengths, pmessageLog1);
 					return ret;
 				}
 			}
@@ -3433,1593 +5007,18 @@ namespace Hexa.NET.OpenGLES
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, Span<uint> ids, GLDebugSeverity severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
 		{
-			fixed (uint* pids0 = ids)
+			fixed (GLDebugSource* psources0 = sources)
 			{
-				fixed (int* plengths1 = lengths)
+				fixed (GLDebugType* ptypes1 = types)
 				{
 					fixed (byte* pmessageLog2 = messageLog)
 					{
-						uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, pids0, severities, plengths1, pmessageLog2);
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, severities, lengths, pmessageLog2);
 						return ret;
 					}
 				}
-			}
-		}
-
-		/// <summary>
-		/// Retrieve messages from the debug message log
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, ref uint ids, GLDebugSeverity severities, ref int lengths, ref byte messageLog)
-		{
-			fixed (uint* pids0 = &ids)
-			{
-				fixed (int* plengths1 = &lengths)
-				{
-					fixed (byte* pmessageLog2 = &messageLog)
-					{
-						uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, pids0, severities, plengths1, pmessageLog2);
-						return ret;
-					}
-				}
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetDoublei_vNative(GLGetPName target, uint index, double* data)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLGetPName, uint, double*, void>)funcTable[226])(target, index, data);
-			#else
-			((delegate* unmanaged[Cdecl]<GLGetPName, uint, nint, void>)funcTable[226])(target, index, (nint)data);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_viewport_array</remarks>
-		public void GetDoublei_v(GLGetPName target, uint index, double* data)
-		{
-			GetDoublei_vNative(target, index, data);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_viewport_array</remarks>
-		public void GetDoublei_v(GLGetPName target, uint index, out double data)
-		{
-			double pparam;
-			GetDoublei_vNative(target, index, &pparam);
-			data = pparam;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_viewport_array</remarks>
-		public void GetDoublei_v(GLGetPName target, uint index, Span<double> data)
-		{
-			fixed (double* pparams = data)
-			{
-				GetDoublei_vNative(target, index, pparams);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetDoublevNative(GLGetPName pname, double* data)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLGetPName, double*, void>)funcTable[227])(pname, data);
-			#else
-			((delegate* unmanaged[Cdecl]<GLGetPName, nint, void>)funcTable[227])(pname, (nint)data);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetDoublev(GLGetPName pname, double* data)
-		{
-			GetDoublevNative(pname, data);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetDoublev(GLGetPName pname, out double data)
-		{
-			double pparam;
-			GetDoublevNative(pname, &pparam);
-			data = pparam;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetDoublev(GLGetPName pname, Span<double> data)
-		{
-			fixed (double* pparams = data)
-			{
-				GetDoublevNative(pname, pparams);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal GLEnum GetErrorNative()
-		{
-			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<GLEnum>)funcTable[228])();
-			#else
-			return (GLEnum)((delegate* unmanaged[Cdecl]<GLEnum>)funcTable[228])();
-			#endif
-		}
-
-		/// <summary>
-		/// Return error information
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public GLEnum GetError()
-		{
-			GLEnum ret = GetErrorNative();
-			return ret;
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetFixedvNative(GLGetPName pname, int* @params)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLGetPName, int*, void>)funcTable[229])(pname, @params);
-			#else
-			((delegate* unmanaged[Cdecl]<GLGetPName, nint, void>)funcTable[229])(pname, (nint)@params);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetFixedv(GLGetPName pname, int* @params)
-		{
-			GetFixedvNative(pname, @params);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetFixedv(GLGetPName pname, out int @params)
-		{
-			int pparam;
-			GetFixedvNative(pname, &pparam);
-			@params = pparam;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetFixedv(GLGetPName pname, Span<int> @params)
-		{
-			fixed (int* pparams = @params)
-			{
-				GetFixedvNative(pname, pparams);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetFloati_vNative(GLGetPName target, uint index, float* data)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLGetPName, uint, float*, void>)funcTable[230])(target, index, data);
-			#else
-			((delegate* unmanaged[Cdecl]<GLGetPName, uint, nint, void>)funcTable[230])(target, index, (nint)data);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_viewport_array</remarks>
-		public void GetFloati_v(GLGetPName target, uint index, float* data)
-		{
-			GetFloati_vNative(target, index, data);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_viewport_array</remarks>
-		public void GetFloati_v(GLGetPName target, uint index, out float data)
-		{
-			float pparam;
-			GetFloati_vNative(target, index, &pparam);
-			data = pparam;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_viewport_array</remarks>
-		public void GetFloati_v(GLGetPName target, uint index, Span<float> data)
-		{
-			fixed (float* pparams = data)
-			{
-				GetFloati_vNative(target, index, pparams);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetFloatvNative(GLGetPName pname, float* data)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLGetPName, float*, void>)funcTable[231])(pname, data);
-			#else
-			((delegate* unmanaged[Cdecl]<GLGetPName, nint, void>)funcTable[231])(pname, (nint)data);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetFloatv(GLGetPName pname, float* data)
-		{
-			GetFloatvNative(pname, data);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetFloatv(GLGetPName pname, out float data)
-		{
-			float pparam;
-			GetFloatvNative(pname, &pparam);
-			data = pparam;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetFloatv(GLGetPName pname, Span<float> data)
-		{
-			fixed (float* pparams = data)
-			{
-				GetFloatvNative(pname, pparams);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal int GetFragDataIndexNative(uint program, byte* name)
-		{
-			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<uint, byte*, int>)funcTable[232])(program, name);
-			#else
-			return (int)((delegate* unmanaged[Cdecl]<uint, nint, int>)funcTable[232])(program, (nint)name);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_blend_func_extended</remarks>
-		public int GetFragDataIndex(uint program, byte* name)
-		{
-			int ret = GetFragDataIndexNative(program, name);
-			return ret;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_blend_func_extended</remarks>
-		public int GetFragDataIndex(uint program, string name)
-		{
-			byte* pStr0 = null;
-			int pStrSize0 = 0;
-			if (name != null)
-			{
-				pStrSize0 = Utils.GetByteCountUTF8(name);
-				if (pStrSize0 >= Utils.MaxStackallocSize)
-				{
-					pStr0 = Utils.Alloc<byte>(pStrSize0 + 1);
-				}
-				else
-				{
-					byte* pStrStack0 = stackalloc byte[pStrSize0 + 1];
-					pStr0 = pStrStack0;
-				}
-				int pStrOffset0 = Utils.EncodeStringUTF8(name, pStr0, pStrSize0);
-				pStr0[pStrOffset0] = 0;
-			}
-			int ret = GetFragDataIndexNative(program, pStr0);
-			if (pStrSize0 >= Utils.MaxStackallocSize)
-			{
-				Utils.Free(pStr0);
-			}
-			return ret;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_blend_func_extended</remarks>
-		public int GetFragDataIndex(uint program, Span<byte> name)
-		{
-			fixed (byte* pname0 = name)
-			{
-				int ret = GetFragDataIndexNative(program, pname0);
-				return ret;
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_blend_func_extended</remarks>
-		public int GetFragDataIndex(uint program, ref byte name)
-		{
-			fixed (byte* pname0 = &name)
-			{
-				int ret = GetFragDataIndexNative(program, pname0);
-				return ret;
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal int GetFragDataLocationNative(uint program, byte* name)
-		{
-			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<uint, byte*, int>)funcTable[233])(program, name);
-			#else
-			return (int)((delegate* unmanaged[Cdecl]<uint, nint, int>)funcTable[233])(program, (nint)name);
-			#endif
-		}
-
-		/// <summary>
-		/// Query the bindings of color numbers to user-defined varying out variables
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public int GetFragDataLocation(uint program, byte* name)
-		{
-			int ret = GetFragDataLocationNative(program, name);
-			return ret;
-		}
-
-		/// <summary>
-		/// Query the bindings of color numbers to user-defined varying out variables
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public int GetFragDataLocation(uint program, string name)
-		{
-			byte* pStr0 = null;
-			int pStrSize0 = 0;
-			if (name != null)
-			{
-				pStrSize0 = Utils.GetByteCountUTF8(name);
-				if (pStrSize0 >= Utils.MaxStackallocSize)
-				{
-					pStr0 = Utils.Alloc<byte>(pStrSize0 + 1);
-				}
-				else
-				{
-					byte* pStrStack0 = stackalloc byte[pStrSize0 + 1];
-					pStr0 = pStrStack0;
-				}
-				int pStrOffset0 = Utils.EncodeStringUTF8(name, pStr0, pStrSize0);
-				pStr0[pStrOffset0] = 0;
-			}
-			int ret = GetFragDataLocationNative(program, pStr0);
-			if (pStrSize0 >= Utils.MaxStackallocSize)
-			{
-				Utils.Free(pStr0);
-			}
-			return ret;
-		}
-
-		/// <summary>
-		/// Query the bindings of color numbers to user-defined varying out variables
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public int GetFragDataLocation(uint program, Span<byte> name)
-		{
-			fixed (byte* pname0 = name)
-			{
-				int ret = GetFragDataLocationNative(program, pname0);
-				return ret;
-			}
-		}
-
-		/// <summary>
-		/// Query the bindings of color numbers to user-defined varying out variables
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public int GetFragDataLocation(uint program, ref byte name)
-		{
-			fixed (byte* pname0 = &name)
-			{
-				int ret = GetFragDataLocationNative(program, pname0);
-				return ret;
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetFramebufferAttachmentParameterivNative(GLFramebufferTarget target, GLFramebufferAttachment attachment, GLFramebufferAttachmentParameterName pname, int* @params)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, GLFramebufferAttachment, GLFramebufferAttachmentParameterName, int*, void>)funcTable[234])(target, attachment, pname, @params);
-			#else
-			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, GLFramebufferAttachment, GLFramebufferAttachmentParameterName, nint, void>)funcTable[234])(target, attachment, pname, (nint)@params);
-			#endif
-		}
-
-		/// <summary>
-		/// Retrieve information about attachments of a framebuffer object
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
-		public void GetFramebufferAttachmentParameteriv(GLFramebufferTarget target, GLFramebufferAttachment attachment, GLFramebufferAttachmentParameterName pname, int* @params)
-		{
-			GetFramebufferAttachmentParameterivNative(target, attachment, pname, @params);
-		}
-
-		/// <summary>
-		/// Retrieve information about attachments of a framebuffer object
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
-		public void GetFramebufferAttachmentParameteriv(GLFramebufferTarget target, GLFramebufferAttachment attachment, GLFramebufferAttachmentParameterName pname, out int @params)
-		{
-			int pparam;
-			GetFramebufferAttachmentParameterivNative(target, attachment, pname, &pparam);
-			@params = pparam;
-		}
-
-		/// <summary>
-		/// Retrieve information about attachments of a framebuffer object
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_object</remarks>
-		public void GetFramebufferAttachmentParameteriv(GLFramebufferTarget target, GLFramebufferAttachment attachment, GLFramebufferAttachmentParameterName pname, Span<int> @params)
-		{
-			fixed (int* pparams = @params)
-			{
-				GetFramebufferAttachmentParameterivNative(target, attachment, pname, pparams);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetFramebufferParameterivNative(GLFramebufferTarget target, GLFramebufferAttachmentParameterName pname, int* @params)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, GLFramebufferAttachmentParameterName, int*, void>)funcTable[235])(target, pname, @params);
-			#else
-			((delegate* unmanaged[Cdecl]<GLFramebufferTarget, GLFramebufferAttachmentParameterName, nint, void>)funcTable[235])(target, pname, (nint)@params);
-			#endif
-		}
-
-		/// <summary>
-		/// Query a named parameter of a framebuffer object
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_no_attachments</remarks>
-		public void GetFramebufferParameteriv(GLFramebufferTarget target, GLFramebufferAttachmentParameterName pname, int* @params)
-		{
-			GetFramebufferParameterivNative(target, pname, @params);
-		}
-
-		/// <summary>
-		/// Query a named parameter of a framebuffer object
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_no_attachments</remarks>
-		public void GetFramebufferParameteriv(GLFramebufferTarget target, GLFramebufferAttachmentParameterName pname, out int @params)
-		{
-			int pparam;
-			GetFramebufferParameterivNative(target, pname, &pparam);
-			@params = pparam;
-		}
-
-		/// <summary>
-		/// Query a named parameter of a framebuffer object
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_framebuffer_no_attachments</remarks>
-		public void GetFramebufferParameteriv(GLFramebufferTarget target, GLFramebufferAttachmentParameterName pname, Span<int> @params)
-		{
-			fixed (int* pparams = @params)
-			{
-				GetFramebufferParameterivNative(target, pname, pparams);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal GLEnum GetGraphicsResetStatusNative()
-		{
-			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<GLEnum>)funcTable[236])();
-			#else
-			return (GLEnum)((delegate* unmanaged[Cdecl]<GLEnum>)funcTable[236])();
-			#endif
-		}
-
-		/// <summary>
-		/// Check if the rendering context has not been lost due to software or hardware issues
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_robustness</remarks>
-		public GLEnum GetGraphicsResetStatus()
-		{
-			GLEnum ret = GetGraphicsResetStatusNative();
-			return ret;
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetInteger64i_vNative(GLGetPName target, uint index, long* data)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLGetPName, uint, long*, void>)funcTable[237])(target, index, data);
-			#else
-			((delegate* unmanaged[Cdecl]<GLGetPName, uint, nint, void>)funcTable[237])(target, index, (nint)data);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetInteger64i_v(GLGetPName target, uint index, long* data)
-		{
-			GetInteger64i_vNative(target, index, data);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetInteger64i_v(GLGetPName target, uint index, out long data)
-		{
-			long pparam;
-			GetInteger64i_vNative(target, index, &pparam);
-			data = pparam;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetInteger64i_v(GLGetPName target, uint index, Span<long> data)
-		{
-			fixed (long* pparams = data)
-			{
-				GetInteger64i_vNative(target, index, pparams);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetInteger64vNative(GLGetPName pname, long* data)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLGetPName, long*, void>)funcTable[238])(pname, data);
-			#else
-			((delegate* unmanaged[Cdecl]<GLGetPName, nint, void>)funcTable[238])(pname, (nint)data);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_sync</remarks>
-		public void GetInteger64v(GLGetPName pname, long* data)
-		{
-			GetInteger64vNative(pname, data);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_sync</remarks>
-		public void GetInteger64v(GLGetPName pname, out long data)
-		{
-			long pparam;
-			GetInteger64vNative(pname, &pparam);
-			data = pparam;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_sync</remarks>
-		public void GetInteger64v(GLGetPName pname, Span<long> data)
-		{
-			fixed (long* pparams = data)
-			{
-				GetInteger64vNative(pname, pparams);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetIntegeri_vNative(GLGetPName target, uint index, int* data)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLGetPName, uint, int*, void>)funcTable[239])(target, index, data);
-			#else
-			((delegate* unmanaged[Cdecl]<GLGetPName, uint, nint, void>)funcTable[239])(target, index, (nint)data);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetIntegeri_v(GLGetPName target, uint index, int* data)
-		{
-			GetIntegeri_vNative(target, index, data);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetIntegeri_v(GLGetPName target, uint index, out int data)
-		{
-			int pparam;
-			GetIntegeri_vNative(target, index, &pparam);
-			data = pparam;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_uniform_buffer_object</remarks>
-		public void GetIntegeri_v(GLGetPName target, uint index, Span<int> data)
-		{
-			fixed (int* pparams = data)
-			{
-				GetIntegeri_vNative(target, index, pparams);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetIntegervNative(GLGetPName pname, int* data)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLGetPName, int*, void>)funcTable[240])(pname, data);
-			#else
-			((delegate* unmanaged[Cdecl]<GLGetPName, nint, void>)funcTable[240])(pname, (nint)data);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetIntegerv(GLGetPName pname, int* data)
-		{
-			GetIntegervNative(pname, data);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetIntegerv(GLGetPName pname, out int data)
-		{
-			int pparam;
-			GetIntegervNative(pname, &pparam);
-			data = pparam;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetIntegerv(GLGetPName pname, Span<int> data)
-		{
-			fixed (int* pparams = data)
-			{
-				GetIntegervNative(pname, pparams);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetInternalformati64vNative(GLTextureTarget target, GLInternalFormat internalformat, GLInternalFormatPName pname, int count, long* @params)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, GLInternalFormat, GLInternalFormatPName, int, long*, void>)funcTable[241])(target, internalformat, pname, count, @params);
-			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, GLInternalFormat, GLInternalFormatPName, int, nint, void>)funcTable[241])(target, internalformat, pname, count, (nint)@params);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_internalformat_query2</remarks>
-		public void GetInternalformati64v(GLTextureTarget target, GLInternalFormat internalformat, GLInternalFormatPName pname, int count, long* @params)
-		{
-			GetInternalformati64vNative(target, internalformat, pname, count, @params);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_internalformat_query2</remarks>
-		public void GetInternalformati64v(GLTextureTarget target, GLInternalFormat internalformat, GLInternalFormatPName pname, int count, out long @params)
-		{
-			long pparam;
-			GetInternalformati64vNative(target, internalformat, pname, count, &pparam);
-			@params = pparam;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_internalformat_query2</remarks>
-		public void GetInternalformati64v(GLTextureTarget target, GLInternalFormat internalformat, GLInternalFormatPName pname, int count, Span<long> @params)
-		{
-			fixed (long* pparams = @params)
-			{
-				GetInternalformati64vNative(target, internalformat, pname, count, pparams);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetInternalformativNative(GLTextureTarget target, GLInternalFormat internalformat, GLInternalFormatPName pname, int count, int* @params)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, GLInternalFormat, GLInternalFormatPName, int, int*, void>)funcTable[242])(target, internalformat, pname, count, @params);
-			#else
-			((delegate* unmanaged[Cdecl]<GLTextureTarget, GLInternalFormat, GLInternalFormatPName, int, nint, void>)funcTable[242])(target, internalformat, pname, count, (nint)@params);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_internalformat_query</remarks>
-		public void GetInternalformativ(GLTextureTarget target, GLInternalFormat internalformat, GLInternalFormatPName pname, int count, int* @params)
-		{
-			GetInternalformativNative(target, internalformat, pname, count, @params);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_internalformat_query</remarks>
-		public void GetInternalformativ(GLTextureTarget target, GLInternalFormat internalformat, GLInternalFormatPName pname, int count, out int @params)
-		{
-			int pparam;
-			GetInternalformativNative(target, internalformat, pname, count, &pparam);
-			@params = pparam;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_internalformat_query</remarks>
-		public void GetInternalformativ(GLTextureTarget target, GLInternalFormat internalformat, GLInternalFormatPName pname, int count, Span<int> @params)
-		{
-			fixed (int* pparams = @params)
-			{
-				GetInternalformativNative(target, internalformat, pname, count, pparams);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetLightfvNative(GLLightName light, GLLightParameter pname, float* @params)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLLightName, GLLightParameter, float*, void>)funcTable[243])(light, pname, @params);
-			#else
-			((delegate* unmanaged[Cdecl]<GLLightName, GLLightParameter, nint, void>)funcTable[243])(light, pname, (nint)@params);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetLightfv(GLLightName light, GLLightParameter pname, float* @params)
-		{
-			GetLightfvNative(light, pname, @params);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetLightfv(GLLightName light, GLLightParameter pname, out float @params)
-		{
-			float pparam;
-			GetLightfvNative(light, pname, &pparam);
-			@params = pparam;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetLightfv(GLLightName light, GLLightParameter pname, Span<float> @params)
-		{
-			fixed (float* pparams = @params)
-			{
-				GetLightfvNative(light, pname, pparams);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetLightxvNative(GLLightName light, GLLightParameter pname, int* @params)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLLightName, GLLightParameter, int*, void>)funcTable[244])(light, pname, @params);
-			#else
-			((delegate* unmanaged[Cdecl]<GLLightName, GLLightParameter, nint, void>)funcTable[244])(light, pname, (nint)@params);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetLightxv(GLLightName light, GLLightParameter pname, int* @params)
-		{
-			GetLightxvNative(light, pname, @params);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetLightxv(GLLightName light, GLLightParameter pname, out int @params)
-		{
-			int pparam;
-			GetLightxvNative(light, pname, &pparam);
-			@params = pparam;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetLightxv(GLLightName light, GLLightParameter pname, Span<int> @params)
-		{
-			fixed (int* pparams = @params)
-			{
-				GetLightxvNative(light, pname, pparams);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetMaterialfvNative(GLTriangleFace face, GLMaterialParameter pname, float* @params)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTriangleFace, GLMaterialParameter, float*, void>)funcTable[245])(face, pname, @params);
-			#else
-			((delegate* unmanaged[Cdecl]<GLTriangleFace, GLMaterialParameter, nint, void>)funcTable[245])(face, pname, (nint)@params);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetMaterialfv(GLTriangleFace face, GLMaterialParameter pname, float* @params)
-		{
-			GetMaterialfvNative(face, pname, @params);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetMaterialfv(GLTriangleFace face, GLMaterialParameter pname, out float @params)
-		{
-			float pparam;
-			GetMaterialfvNative(face, pname, &pparam);
-			@params = pparam;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetMaterialfv(GLTriangleFace face, GLMaterialParameter pname, Span<float> @params)
-		{
-			fixed (float* pparams = @params)
-			{
-				GetMaterialfvNative(face, pname, pparams);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetMaterialxvNative(GLTriangleFace face, GLMaterialParameter pname, int* @params)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLTriangleFace, GLMaterialParameter, int*, void>)funcTable[246])(face, pname, @params);
-			#else
-			((delegate* unmanaged[Cdecl]<GLTriangleFace, GLMaterialParameter, nint, void>)funcTable[246])(face, pname, (nint)@params);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetMaterialxv(GLTriangleFace face, GLMaterialParameter pname, int* @params)
-		{
-			GetMaterialxvNative(face, pname, @params);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetMaterialxv(GLTriangleFace face, GLMaterialParameter pname, out int @params)
-		{
-			int pparam;
-			GetMaterialxvNative(face, pname, &pparam);
-			@params = pparam;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.</remarks>
-		public void GetMaterialxv(GLTriangleFace face, GLMaterialParameter pname, Span<int> @params)
-		{
-			fixed (int* pparams = @params)
-			{
-				GetMaterialxvNative(face, pname, pparams);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetMultisamplefvNative(GLGetMultisamplePNameNV pname, uint index, float* val)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLGetMultisamplePNameNV, uint, float*, void>)funcTable[247])(pname, index, val);
-			#else
-			((delegate* unmanaged[Cdecl]<GLGetMultisamplePNameNV, uint, nint, void>)funcTable[247])(pname, index, (nint)val);
-			#endif
-		}
-
-		/// <summary>
-		/// Retrieve the location of a sample
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_texture_multisample</remarks>
-		public void GetMultisamplefv(GLGetMultisamplePNameNV pname, uint index, float* val)
-		{
-			GetMultisamplefvNative(pname, index, val);
-		}
-
-		/// <summary>
-		/// Retrieve the location of a sample
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_texture_multisample</remarks>
-		public void GetMultisamplefv(GLGetMultisamplePNameNV pname, uint index, out float val)
-		{
-			float pparam;
-			GetMultisamplefvNative(pname, index, &pparam);
-			val = pparam;
-		}
-
-		/// <summary>
-		/// Retrieve the location of a sample
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_texture_multisample</remarks>
-		public void GetMultisamplefv(GLGetMultisamplePNameNV pname, uint index, Span<float> val)
-		{
-			fixed (float* pparams = val)
-			{
-				GetMultisamplefvNative(pname, index, pparams);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetNamedBufferParameteri64vNative(uint buffer, GLBufferPNameARB pname, long* @params)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLBufferPNameARB, long*, void>)funcTable[248])(buffer, pname, @params);
-			#else
-			((delegate* unmanaged[Cdecl]<uint, GLBufferPNameARB, nint, void>)funcTable[248])(buffer, pname, (nint)@params);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetNamedBufferParameteri64v(uint buffer, GLBufferPNameARB pname, long* @params)
-		{
-			GetNamedBufferParameteri64vNative(buffer, pname, @params);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetNamedBufferParameteri64v(uint buffer, GLBufferPNameARB pname, out long @params)
-		{
-			long pparam;
-			GetNamedBufferParameteri64vNative(buffer, pname, &pparam);
-			@params = pparam;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetNamedBufferParameteri64v(uint buffer, GLBufferPNameARB pname, Span<long> @params)
-		{
-			fixed (long* pparams = @params)
-			{
-				GetNamedBufferParameteri64vNative(buffer, pname, pparams);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetNamedBufferParameterivNative(uint buffer, GLBufferPNameARB pname, int* @params)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLBufferPNameARB, int*, void>)funcTable[249])(buffer, pname, @params);
-			#else
-			((delegate* unmanaged[Cdecl]<uint, GLBufferPNameARB, nint, void>)funcTable[249])(buffer, pname, (nint)@params);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetNamedBufferParameteriv(uint buffer, GLBufferPNameARB pname, int* @params)
-		{
-			GetNamedBufferParameterivNative(buffer, pname, @params);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetNamedBufferParameteriv(uint buffer, GLBufferPNameARB pname, out int @params)
-		{
-			int pparam;
-			GetNamedBufferParameterivNative(buffer, pname, &pparam);
-			@params = pparam;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetNamedBufferParameteriv(uint buffer, GLBufferPNameARB pname, Span<int> @params)
-		{
-			fixed (int* pparams = @params)
-			{
-				GetNamedBufferParameterivNative(buffer, pname, pparams);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetNamedBufferPointervNative(uint buffer, GLBufferPointerNameARB pname, void** @params)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLBufferPointerNameARB, void**, void>)funcTable[250])(buffer, pname, @params);
-			#else
-			((delegate* unmanaged[Cdecl]<uint, GLBufferPointerNameARB, nint, void>)funcTable[250])(buffer, pname, (nint)@params);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetNamedBufferPointerv(uint buffer, GLBufferPointerNameARB pname, void** @params)
-		{
-			GetNamedBufferPointervNative(buffer, pname, @params);
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetNamedBufferSubDataNative(uint buffer, nint offset, nint size, void* data)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, void*, void>)funcTable[251])(buffer, offset, size, data);
-			#else
-			((delegate* unmanaged[Cdecl]<uint, nint, nint, nint, void>)funcTable[251])(buffer, offset, size, (nint)data);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetNamedBufferSubData(uint buffer, nint offset, nint size, void* data)
-		{
-			GetNamedBufferSubDataNative(buffer, offset, size, data);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetNamedBufferSubData(uint buffer, nint offset, nint size, nint data)
-		{
-			GetNamedBufferSubDataNative(buffer, offset, size, (void*)data);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetNamedBufferSubData<TData>(uint buffer, nint offset, nint size, Span<TData> data) where TData : unmanaged
-		{
-			fixed (TData* pdata0 = data)
-			{
-				GetNamedBufferSubDataNative(buffer, offset, size, pdata0);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetNamedFramebufferAttachmentParameterivNative(uint framebuffer, GLFramebufferAttachment attachment, GLFramebufferAttachmentParameterName pname, int* @params)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLFramebufferAttachment, GLFramebufferAttachmentParameterName, int*, void>)funcTable[252])(framebuffer, attachment, pname, @params);
-			#else
-			((delegate* unmanaged[Cdecl]<uint, GLFramebufferAttachment, GLFramebufferAttachmentParameterName, nint, void>)funcTable[252])(framebuffer, attachment, pname, (nint)@params);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetNamedFramebufferAttachmentParameteriv(uint framebuffer, GLFramebufferAttachment attachment, GLFramebufferAttachmentParameterName pname, int* @params)
-		{
-			GetNamedFramebufferAttachmentParameterivNative(framebuffer, attachment, pname, @params);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetNamedFramebufferAttachmentParameteriv(uint framebuffer, GLFramebufferAttachment attachment, GLFramebufferAttachmentParameterName pname, out int @params)
-		{
-			int pparam;
-			GetNamedFramebufferAttachmentParameterivNative(framebuffer, attachment, pname, &pparam);
-			@params = pparam;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetNamedFramebufferAttachmentParameteriv(uint framebuffer, GLFramebufferAttachment attachment, GLFramebufferAttachmentParameterName pname, Span<int> @params)
-		{
-			fixed (int* pparams = @params)
-			{
-				GetNamedFramebufferAttachmentParameterivNative(framebuffer, attachment, pname, pparams);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetNamedFramebufferParameterivNative(uint framebuffer, GLGetFramebufferParameter pname, int* param)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLGetFramebufferParameter, int*, void>)funcTable[253])(framebuffer, pname, param);
-			#else
-			((delegate* unmanaged[Cdecl]<uint, GLGetFramebufferParameter, nint, void>)funcTable[253])(framebuffer, pname, (nint)param);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetNamedFramebufferParameteriv(uint framebuffer, GLGetFramebufferParameter pname, int* param)
-		{
-			GetNamedFramebufferParameterivNative(framebuffer, pname, param);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetNamedFramebufferParameteriv(uint framebuffer, GLGetFramebufferParameter pname, out int param)
-		{
-			int pparam;
-			GetNamedFramebufferParameterivNative(framebuffer, pname, &pparam);
-			param = pparam;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetNamedFramebufferParameteriv(uint framebuffer, GLGetFramebufferParameter pname, Span<int> param)
-		{
-			fixed (int* pparams = param)
-			{
-				GetNamedFramebufferParameterivNative(framebuffer, pname, pparams);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetNamedRenderbufferParameterivNative(uint renderbuffer, GLRenderbufferParameterName pname, int* @params)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLRenderbufferParameterName, int*, void>)funcTable[254])(renderbuffer, pname, @params);
-			#else
-			((delegate* unmanaged[Cdecl]<uint, GLRenderbufferParameterName, nint, void>)funcTable[254])(renderbuffer, pname, (nint)@params);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetNamedRenderbufferParameteriv(uint renderbuffer, GLRenderbufferParameterName pname, int* @params)
-		{
-			GetNamedRenderbufferParameterivNative(renderbuffer, pname, @params);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetNamedRenderbufferParameteriv(uint renderbuffer, GLRenderbufferParameterName pname, out int @params)
-		{
-			int pparam;
-			GetNamedRenderbufferParameterivNative(renderbuffer, pname, &pparam);
-			@params = pparam;
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void GetNamedRenderbufferParameteriv(uint renderbuffer, GLRenderbufferParameterName pname, Span<int> @params)
-		{
-			fixed (int* pparams = @params)
-			{
-				GetNamedRenderbufferParameterivNative(renderbuffer, pname, pparams);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetObjectLabelNative(GLObjectIdentifier identifier, uint name, int bufSize, int* length, byte* label)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLObjectIdentifier, uint, int, int*, byte*, void>)funcTable[255])(identifier, name, bufSize, length, label);
-			#else
-			((delegate* unmanaged[Cdecl]<GLObjectIdentifier, uint, int, nint, nint, void>)funcTable[255])(identifier, name, bufSize, (nint)length, (nint)label);
-			#endif
-		}
-
-		/// <summary>
-		/// Retrieve the label of a named object identified within a namespace
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, int bufSize, int* length, byte* label)
-		{
-			GetObjectLabelNative(identifier, name, bufSize, length, label);
-		}
-
-		/// <summary>
-		/// Retrieve the label of a named object identified within a namespace
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, int bufSize, Span<int> length, byte* label)
-		{
-			fixed (int* plength0 = length)
-			{
-				GetObjectLabelNative(identifier, name, bufSize, plength0, label);
-			}
-		}
-
-		/// <summary>
-		/// Retrieve the label of a named object identified within a namespace
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, int bufSize, ref int length, byte* label)
-		{
-			fixed (int* plength0 = &length)
-			{
-				GetObjectLabelNative(identifier, name, bufSize, plength0, label);
-			}
-		}
-
-		/// <summary>
-		/// Retrieve the label of a named object identified within a namespace
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, int bufSize, int* length, string label)
-		{
-			byte* pStr0 = null;
-			int pStrSize0 = 0;
-			if (label != null)
-			{
-				pStrSize0 = Utils.GetByteCountUTF8(label);
-				if (pStrSize0 >= Utils.MaxStackallocSize)
-				{
-					pStr0 = Utils.Alloc<byte>(pStrSize0 + 1);
-				}
-				else
-				{
-					byte* pStrStack0 = stackalloc byte[pStrSize0 + 1];
-					pStr0 = pStrStack0;
-				}
-				int pStrOffset0 = Utils.EncodeStringUTF8(label, pStr0, pStrSize0);
-				pStr0[pStrOffset0] = 0;
-			}
-			GetObjectLabelNative(identifier, name, bufSize, length, pStr0);
-			if (pStrSize0 >= Utils.MaxStackallocSize)
-			{
-				Utils.Free(pStr0);
-			}
-		}
-
-		/// <summary>
-		/// Retrieve the label of a named object identified within a namespace
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, int bufSize, int* length, Span<byte> label)
-		{
-			fixed (byte* plabel0 = label)
-			{
-				GetObjectLabelNative(identifier, name, bufSize, length, plabel0);
-			}
-		}
-
-		/// <summary>
-		/// Retrieve the label of a named object identified within a namespace
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, int bufSize, int* length, ref byte label)
-		{
-			fixed (byte* plabel0 = &label)
-			{
-				GetObjectLabelNative(identifier, name, bufSize, length, plabel0);
-			}
-		}
-
-		/// <summary>
-		/// Retrieve the label of a named object identified within a namespace
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, int bufSize, Span<int> length, Span<byte> label)
-		{
-			fixed (int* plength0 = length)
-			{
-				fixed (byte* plabel1 = label)
-				{
-					GetObjectLabelNative(identifier, name, bufSize, plength0, plabel1);
-				}
-			}
-		}
-
-		/// <summary>
-		/// Retrieve the label of a named object identified within a namespace
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, int bufSize, ref int length, ref byte label)
-		{
-			fixed (int* plength0 = &length)
-			{
-				fixed (byte* plabel1 = &label)
-				{
-					GetObjectLabelNative(identifier, name, bufSize, plength0, plabel1);
-				}
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetObjectPtrLabelNative(void* ptr, int bufSize, int* length, byte* label)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<void*, int, int*, byte*, void>)funcTable[256])(ptr, bufSize, length, label);
-			#else
-			((delegate* unmanaged[Cdecl]<nint, int, nint, nint, void>)funcTable[256])((nint)ptr, bufSize, (nint)length, (nint)label);
-			#endif
-		}
-
-		/// <summary>
-		/// Retrieve the label of a sync object identified by a pointer
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel(void* ptr, int bufSize, int* length, byte* label)
-		{
-			GetObjectPtrLabelNative(ptr, bufSize, length, label);
-		}
-
-		/// <summary>
-		/// Retrieve the label of a sync object identified by a pointer
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel(nint ptr, int bufSize, int* length, byte* label)
-		{
-			GetObjectPtrLabelNative((void*)ptr, bufSize, length, label);
-		}
-
-		/// <summary>
-		/// Retrieve the label of a sync object identified by a pointer
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel<TPtr>(Span<TPtr> ptr, int bufSize, int* length, byte* label) where TPtr : unmanaged
-		{
-			fixed (TPtr* pptr0 = ptr)
-			{
-				GetObjectPtrLabelNative(pptr0, bufSize, length, label);
-			}
-		}
-
-		/// <summary>
-		/// Retrieve the label of a sync object identified by a pointer
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel(void* ptr, int bufSize, Span<int> length, byte* label)
-		{
-			fixed (int* plength0 = length)
-			{
-				GetObjectPtrLabelNative(ptr, bufSize, plength0, label);
-			}
-		}
-
-		/// <summary>
-		/// Retrieve the label of a sync object identified by a pointer
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel(void* ptr, int bufSize, ref int length, byte* label)
-		{
-			fixed (int* plength0 = &length)
-			{
-				GetObjectPtrLabelNative(ptr, bufSize, plength0, label);
-			}
-		}
-
-		/// <summary>
-		/// Retrieve the label of a sync object identified by a pointer
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel(void* ptr, int bufSize, int* length, string label)
-		{
-			byte* pStr0 = null;
-			int pStrSize0 = 0;
-			if (label != null)
-			{
-				pStrSize0 = Utils.GetByteCountUTF8(label);
-				if (pStrSize0 >= Utils.MaxStackallocSize)
-				{
-					pStr0 = Utils.Alloc<byte>(pStrSize0 + 1);
-				}
-				else
-				{
-					byte* pStrStack0 = stackalloc byte[pStrSize0 + 1];
-					pStr0 = pStrStack0;
-				}
-				int pStrOffset0 = Utils.EncodeStringUTF8(label, pStr0, pStrSize0);
-				pStr0[pStrOffset0] = 0;
-			}
-			GetObjectPtrLabelNative(ptr, bufSize, length, pStr0);
-			if (pStrSize0 >= Utils.MaxStackallocSize)
-			{
-				Utils.Free(pStr0);
-			}
-		}
-
-		/// <summary>
-		/// Retrieve the label of a sync object identified by a pointer
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel(void* ptr, int bufSize, int* length, Span<byte> label)
-		{
-			fixed (byte* plabel0 = label)
-			{
-				GetObjectPtrLabelNative(ptr, bufSize, length, plabel0);
-			}
-		}
-
-		/// <summary>
-		/// Retrieve the label of a sync object identified by a pointer
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel(void* ptr, int bufSize, int* length, ref byte label)
-		{
-			fixed (byte* plabel0 = &label)
-			{
-				GetObjectPtrLabelNative(ptr, bufSize, length, plabel0);
-			}
-		}
-
-		/// <summary>
-		/// Retrieve the label of a sync object identified by a pointer
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel(void* ptr, int bufSize, Span<int> length, Span<byte> label)
-		{
-			fixed (int* plength0 = length)
-			{
-				fixed (byte* plabel1 = label)
-				{
-					GetObjectPtrLabelNative(ptr, bufSize, plength0, plabel1);
-				}
-			}
-		}
-
-		/// <summary>
-		/// Retrieve the label of a sync object identified by a pointer
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel(void* ptr, int bufSize, ref int length, ref byte label)
-		{
-			fixed (int* plength0 = &length)
-			{
-				fixed (byte* plabel1 = &label)
-				{
-					GetObjectPtrLabelNative(ptr, bufSize, plength0, plabel1);
-				}
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetPointervNative(GLGetPointervPName pname, void** @params)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLGetPointervPName, void**, void>)funcTable[257])(pname, @params);
-			#else
-			((delegate* unmanaged[Cdecl]<GLGetPointervPName, nint, void>)funcTable[257])(pname, (nint)@params);
-			#endif
-		}
-
-		/// <summary>
-		/// Return the address of the specified pointer
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetPointerv(GLGetPointervPName pname, void** @params)
-		{
-			GetPointervNative(pname, @params);
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetProgramBinaryNative(uint program, int bufSize, int* length, GLEnum* binaryFormat, void* binary)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int*, GLEnum*, void*, void>)funcTable[258])(program, bufSize, length, binaryFormat, binary);
-			#else
-			((delegate* unmanaged[Cdecl]<uint, int, nint, nint, nint, void>)funcTable[258])(program, bufSize, (nint)length, (nint)binaryFormat, (nint)binary);
-			#endif
-		}
-
-		/// <summary>
-		/// Return a binary representation of a program object's compiled and linked executable source
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_get_program_binary</remarks>
-		public void GetProgramBinary(uint program, int bufSize, int* length, GLEnum* binaryFormat, void* binary)
-		{
-			GetProgramBinaryNative(program, bufSize, length, binaryFormat, binary);
-		}
-
-		/// <summary>
-		/// Return a binary representation of a program object's compiled and linked executable source
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_get_program_binary</remarks>
-		public void GetProgramBinary(uint program, int bufSize, Span<int> length, GLEnum* binaryFormat, void* binary)
-		{
-			fixed (int* plength0 = length)
-			{
-				GetProgramBinaryNative(program, bufSize, plength0, binaryFormat, binary);
-			}
-		}
-
-		/// <summary>
-		/// Return a binary representation of a program object's compiled and linked executable source
-		/// </summary>
-		/// <remarks>Supported Versions: All GL ES versions.<br/><br/>Used by Extensions:<br/>GL_ARB_get_program_binary</remarks>
-		public void GetProgramBinary(uint program, int bufSize, ref int length, GLEnum* binaryFormat, void* binary)
-		{
-			fixed (int* plength0 = &length)
-			{
-				GetProgramBinaryNative(program, bufSize, plength0, binaryFormat, binary);
 			}
 		}
 	}

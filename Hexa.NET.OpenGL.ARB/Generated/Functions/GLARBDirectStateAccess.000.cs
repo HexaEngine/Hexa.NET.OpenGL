@@ -1891,12 +1891,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void InvalidateNamedFramebufferDataNative(uint framebuffer, int numAttachments, GLFramebufferAttachment attachments)
+		internal void InvalidateNamedFramebufferDataNative(uint framebuffer, int numAttachments, GLFramebufferAttachment* attachments)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLFramebufferAttachment, void>)funcTable[54])(framebuffer, numAttachments, attachments);
+			((delegate* unmanaged[Cdecl]<uint, int, GLFramebufferAttachment*, void>)funcTable[54])(framebuffer, numAttachments, attachments);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLFramebufferAttachment, void>)funcTable[54])(framebuffer, numAttachments, attachments);
+			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[54])(framebuffer, numAttachments, (nint)attachments);
 			#endif
 		}
 
@@ -1904,18 +1904,42 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void InvalidateNamedFramebufferData(uint framebuffer, int numAttachments, GLFramebufferAttachment attachments)
+		public void InvalidateNamedFramebufferData(uint framebuffer, int numAttachments, GLFramebufferAttachment* attachments)
 		{
 			InvalidateNamedFramebufferDataNative(framebuffer, numAttachments, attachments);
 		}
 
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
+		public void InvalidateNamedFramebufferData(uint framebuffer, int numAttachments, Span<GLFramebufferAttachment> attachments)
+		{
+			fixed (GLFramebufferAttachment* pattachments0 = attachments)
+			{
+				InvalidateNamedFramebufferDataNative(framebuffer, numAttachments, pattachments0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
+		public void InvalidateNamedFramebufferData(uint framebuffer, int numAttachments, ref GLFramebufferAttachment attachments)
+		{
+			fixed (GLFramebufferAttachment* pattachments0 = &attachments)
+			{
+				InvalidateNamedFramebufferDataNative(framebuffer, numAttachments, pattachments0);
+			}
+		}
+
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void InvalidateNamedFramebufferSubDataNative(uint framebuffer, int numAttachments, GLFramebufferAttachment attachments, int x, int y, int width, int height)
+		internal void InvalidateNamedFramebufferSubDataNative(uint framebuffer, int numAttachments, GLFramebufferAttachment* attachments, int x, int y, int width, int height)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLFramebufferAttachment, int, int, int, int, void>)funcTable[55])(framebuffer, numAttachments, attachments, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<uint, int, GLFramebufferAttachment*, int, int, int, int, void>)funcTable[55])(framebuffer, numAttachments, attachments, x, y, width, height);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLFramebufferAttachment, int, int, int, int, void>)funcTable[55])(framebuffer, numAttachments, attachments, x, y, width, height);
+			((delegate* unmanaged[Cdecl]<uint, int, nint, int, int, int, int, void>)funcTable[55])(framebuffer, numAttachments, (nint)attachments, x, y, width, height);
 			#endif
 		}
 
@@ -1923,9 +1947,33 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void InvalidateNamedFramebufferSubData(uint framebuffer, int numAttachments, GLFramebufferAttachment attachments, int x, int y, int width, int height)
+		public void InvalidateNamedFramebufferSubData(uint framebuffer, int numAttachments, GLFramebufferAttachment* attachments, int x, int y, int width, int height)
 		{
 			InvalidateNamedFramebufferSubDataNative(framebuffer, numAttachments, attachments, x, y, width, height);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
+		public void InvalidateNamedFramebufferSubData(uint framebuffer, int numAttachments, Span<GLFramebufferAttachment> attachments, int x, int y, int width, int height)
+		{
+			fixed (GLFramebufferAttachment* pattachments0 = attachments)
+			{
+				InvalidateNamedFramebufferSubDataNative(framebuffer, numAttachments, pattachments0, x, y, width, height);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
+		public void InvalidateNamedFramebufferSubData(uint framebuffer, int numAttachments, ref GLFramebufferAttachment attachments, int x, int y, int width, int height)
+		{
+			fixed (GLFramebufferAttachment* pattachments0 = &attachments)
+			{
+				InvalidateNamedFramebufferSubDataNative(framebuffer, numAttachments, pattachments0, x, y, width, height);
+			}
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -2108,12 +2156,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void NamedFramebufferDrawBuffersNative(uint framebuffer, int n, GLColorBuffer bufs)
+		internal void NamedFramebufferDrawBuffersNative(uint framebuffer, int n, GLColorBuffer* bufs)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLColorBuffer, void>)funcTable[62])(framebuffer, n, bufs);
+			((delegate* unmanaged[Cdecl]<uint, int, GLColorBuffer*, void>)funcTable[62])(framebuffer, n, bufs);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLColorBuffer, void>)funcTable[62])(framebuffer, n, bufs);
+			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[62])(framebuffer, n, (nint)bufs);
 			#endif
 		}
 
@@ -2121,9 +2169,33 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
-		public void NamedFramebufferDrawBuffers(uint framebuffer, int n, GLColorBuffer bufs)
+		public void NamedFramebufferDrawBuffers(uint framebuffer, int n, GLColorBuffer* bufs)
 		{
 			NamedFramebufferDrawBuffersNative(framebuffer, n, bufs);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
+		public void NamedFramebufferDrawBuffers(uint framebuffer, int n, Span<GLColorBuffer> bufs)
+		{
+			fixed (GLColorBuffer* pbufs0 = bufs)
+			{
+				NamedFramebufferDrawBuffersNative(framebuffer, n, pbufs0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.5 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_ARB_direct_state_access</remarks>
+		public void NamedFramebufferDrawBuffers(uint framebuffer, int n, ref GLColorBuffer bufs)
+		{
+			fixed (GLColorBuffer* pbufs0 = &bufs)
+			{
+				NamedFramebufferDrawBuffersNative(framebuffer, n, pbufs0);
+			}
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]

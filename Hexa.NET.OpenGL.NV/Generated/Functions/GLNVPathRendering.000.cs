@@ -327,12 +327,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetPathCommandsNVNative(uint path, GLPathCoordType commands)
+		internal void GetPathCommandsNVNative(uint path, GLPathCoordType* commands)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, GLPathCoordType, void>)funcTable[9])(path, commands);
+			((delegate* unmanaged[Cdecl]<uint, GLPathCoordType*, void>)funcTable[9])(path, commands);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, GLPathCoordType, void>)funcTable[9])(path, commands);
+			((delegate* unmanaged[Cdecl]<uint, nint, void>)funcTable[9])(path, (nint)commands);
 			#endif
 		}
 
@@ -340,9 +340,33 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void GetPathCommandsNV(uint path, GLPathCoordType commands)
+		public void GetPathCommandsNV(uint path, GLPathCoordType* commands)
 		{
 			GetPathCommandsNVNative(path, commands);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
+		public void GetPathCommandsNV(uint path, Span<GLPathCoordType> commands)
+		{
+			fixed (GLPathCoordType* pcommands0 = commands)
+			{
+				GetPathCommandsNVNative(path, pcommands0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
+		public void GetPathCommandsNV(uint path, ref GLPathCoordType commands)
+		{
+			fixed (GLPathCoordType* pcommands0 = &commands)
+			{
+				GetPathCommandsNVNative(path, pcommands0);
+			}
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1945,12 +1969,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PathCommandsNVNative(uint path, int numCommands, GLPathCoordType commands, int numCoords, GLPathCoordType coordType, void* coords)
+		internal void PathCommandsNVNative(uint path, int numCommands, GLPathCoordType* commands, int numCoords, GLPathCoordType coordType, void* coords)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLPathCoordType, int, GLPathCoordType, void*, void>)funcTable[51])(path, numCommands, commands, numCoords, coordType, coords);
+			((delegate* unmanaged[Cdecl]<uint, int, GLPathCoordType*, int, GLPathCoordType, void*, void>)funcTable[51])(path, numCommands, commands, numCoords, coordType, coords);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLPathCoordType, int, GLPathCoordType, nint, void>)funcTable[51])(path, numCommands, commands, numCoords, coordType, (nint)coords);
+			((delegate* unmanaged[Cdecl]<uint, int, nint, int, GLPathCoordType, nint, void>)funcTable[51])(path, numCommands, (nint)commands, numCoords, coordType, (nint)coords);
 			#endif
 		}
 
@@ -1958,7 +1982,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathCommandsNV(uint path, int numCommands, GLPathCoordType commands, int numCoords, GLPathCoordType coordType, void* coords)
+		public void PathCommandsNV(uint path, int numCommands, GLPathCoordType* commands, int numCoords, GLPathCoordType coordType, void* coords)
 		{
 			PathCommandsNVNative(path, numCommands, commands, numCoords, coordType, coords);
 		}
@@ -1967,7 +1991,31 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathCommandsNV(uint path, int numCommands, GLPathCoordType commands, int numCoords, GLPathCoordType coordType, nint coords)
+		public void PathCommandsNV(uint path, int numCommands, Span<GLPathCoordType> commands, int numCoords, GLPathCoordType coordType, void* coords)
+		{
+			fixed (GLPathCoordType* pcommands0 = commands)
+			{
+				PathCommandsNVNative(path, numCommands, pcommands0, numCoords, coordType, coords);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
+		public void PathCommandsNV(uint path, int numCommands, ref GLPathCoordType commands, int numCoords, GLPathCoordType coordType, void* coords)
+		{
+			fixed (GLPathCoordType* pcommands0 = &commands)
+			{
+				PathCommandsNVNative(path, numCommands, pcommands0, numCoords, coordType, coords);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
+		public void PathCommandsNV(uint path, int numCommands, GLPathCoordType* commands, int numCoords, GLPathCoordType coordType, nint coords)
 		{
 			PathCommandsNVNative(path, numCommands, commands, numCoords, coordType, (void*)coords);
 		}
@@ -1976,7 +2024,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathCommandsNV<TCoords>(uint path, int numCommands, GLPathCoordType commands, int numCoords, GLPathCoordType coordType, Span<TCoords> coords) where TCoords : unmanaged
+		public void PathCommandsNV<TCoords>(uint path, int numCommands, GLPathCoordType* commands, int numCoords, GLPathCoordType coordType, Span<TCoords> coords) where TCoords : unmanaged
 		{
 			fixed (TCoords* pcoords0 = coords)
 			{
@@ -2588,12 +2636,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PathSubCommandsNVNative(uint path, int commandStart, int commandsToDelete, int numCommands, GLPathCoordType commands, int numCoords, GLPathCoordType coordType, void* coords)
+		internal void PathSubCommandsNVNative(uint path, int commandStart, int commandsToDelete, int numCommands, GLPathCoordType* commands, int numCoords, GLPathCoordType coordType, void* coords)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, GLPathCoordType, int, GLPathCoordType, void*, void>)funcTable[68])(path, commandStart, commandsToDelete, numCommands, commands, numCoords, coordType, coords);
+			((delegate* unmanaged[Cdecl]<uint, int, int, int, GLPathCoordType*, int, GLPathCoordType, void*, void>)funcTable[68])(path, commandStart, commandsToDelete, numCommands, commands, numCoords, coordType, coords);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, int, int, GLPathCoordType, int, GLPathCoordType, nint, void>)funcTable[68])(path, commandStart, commandsToDelete, numCommands, commands, numCoords, coordType, (nint)coords);
+			((delegate* unmanaged[Cdecl]<uint, int, int, int, nint, int, GLPathCoordType, nint, void>)funcTable[68])(path, commandStart, commandsToDelete, numCommands, (nint)commands, numCoords, coordType, (nint)coords);
 			#endif
 		}
 
@@ -2601,7 +2649,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathSubCommandsNV(uint path, int commandStart, int commandsToDelete, int numCommands, GLPathCoordType commands, int numCoords, GLPathCoordType coordType, void* coords)
+		public void PathSubCommandsNV(uint path, int commandStart, int commandsToDelete, int numCommands, GLPathCoordType* commands, int numCoords, GLPathCoordType coordType, void* coords)
 		{
 			PathSubCommandsNVNative(path, commandStart, commandsToDelete, numCommands, commands, numCoords, coordType, coords);
 		}
@@ -2610,7 +2658,31 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathSubCommandsNV(uint path, int commandStart, int commandsToDelete, int numCommands, GLPathCoordType commands, int numCoords, GLPathCoordType coordType, nint coords)
+		public void PathSubCommandsNV(uint path, int commandStart, int commandsToDelete, int numCommands, Span<GLPathCoordType> commands, int numCoords, GLPathCoordType coordType, void* coords)
+		{
+			fixed (GLPathCoordType* pcommands0 = commands)
+			{
+				PathSubCommandsNVNative(path, commandStart, commandsToDelete, numCommands, pcommands0, numCoords, coordType, coords);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
+		public void PathSubCommandsNV(uint path, int commandStart, int commandsToDelete, int numCommands, ref GLPathCoordType commands, int numCoords, GLPathCoordType coordType, void* coords)
+		{
+			fixed (GLPathCoordType* pcommands0 = &commands)
+			{
+				PathSubCommandsNVNative(path, commandStart, commandsToDelete, numCommands, pcommands0, numCoords, coordType, coords);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
+		public void PathSubCommandsNV(uint path, int commandStart, int commandsToDelete, int numCommands, GLPathCoordType* commands, int numCoords, GLPathCoordType coordType, nint coords)
 		{
 			PathSubCommandsNVNative(path, commandStart, commandsToDelete, numCommands, commands, numCoords, coordType, (void*)coords);
 		}
@@ -2619,7 +2691,7 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_path_rendering</remarks>
-		public void PathSubCommandsNV<TCoords>(uint path, int commandStart, int commandsToDelete, int numCommands, GLPathCoordType commands, int numCoords, GLPathCoordType coordType, Span<TCoords> coords) where TCoords : unmanaged
+		public void PathSubCommandsNV<TCoords>(uint path, int commandStart, int commandsToDelete, int numCommands, GLPathCoordType* commands, int numCoords, GLPathCoordType coordType, Span<TCoords> coords) where TCoords : unmanaged
 		{
 			fixed (TCoords* pcoords0 = coords)
 			{
