@@ -133,12 +133,12 @@ namespace Hexa.NET.OpenGL.ARB
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetActiveUniformARBNative(uint programObj, uint index, int maxLength, int* length, int* size, GLUniformType type, byte* name)
+		internal void GetActiveUniformARBNative(uint programObj, uint index, int maxLength, int* length, int* size, GLUniformType* type, byte* name)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, int, int*, int*, GLUniformType, byte*, void>)funcTable[6])(programObj, index, maxLength, length, size, type, name);
+			((delegate* unmanaged[Cdecl]<uint, uint, int, int*, int*, GLUniformType*, byte*, void>)funcTable[6])(programObj, index, maxLength, length, size, type, name);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, int, nint, nint, GLUniformType, nint, void>)funcTable[6])(programObj, index, maxLength, (nint)length, (nint)size, type, (nint)name);
+			((delegate* unmanaged[Cdecl]<uint, uint, int, nint, nint, nint, nint, void>)funcTable[6])(programObj, index, maxLength, (nint)length, (nint)size, (nint)type, (nint)name);
 			#endif
 		}
 
@@ -146,7 +146,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, int* size, GLUniformType type, byte* name)
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, int* size, GLUniformType* type, byte* name)
 		{
 			GetActiveUniformARBNative(programObj, index, maxLength, length, size, type, name);
 		}
@@ -155,7 +155,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, Span<int> length, int* size, GLUniformType type, byte* name)
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, Span<int> length, int* size, GLUniformType* type, byte* name)
 		{
 			fixed (int* plength0 = length)
 			{
@@ -167,7 +167,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, ref int length, int* size, GLUniformType type, byte* name)
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, ref int length, int* size, GLUniformType* type, byte* name)
 		{
 			fixed (int* plength0 = &length)
 			{
@@ -179,7 +179,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, Span<int> size, GLUniformType type, byte* name)
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, Span<int> size, GLUniformType* type, byte* name)
 		{
 			fixed (int* psize0 = size)
 			{
@@ -191,7 +191,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, ref int size, GLUniformType type, byte* name)
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, ref int size, GLUniformType* type, byte* name)
 		{
 			fixed (int* psize0 = &size)
 			{
@@ -203,7 +203,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, Span<int> length, Span<int> size, GLUniformType type, byte* name)
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, Span<int> length, Span<int> size, GLUniformType* type, byte* name)
 		{
 			fixed (int* plength0 = length)
 			{
@@ -218,7 +218,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, ref int length, ref int size, GLUniformType type, byte* name)
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, ref int length, ref int size, GLUniformType* type, byte* name)
 		{
 			fixed (int* plength0 = &length)
 			{
@@ -233,7 +233,127 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, int* size, GLUniformType type, string name)
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, int* size, Span<GLUniformType> type, byte* name)
+		{
+			fixed (GLUniformType* ptype0 = type)
+			{
+				GetActiveUniformARBNative(programObj, index, maxLength, length, size, ptype0, name);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, int* size, ref GLUniformType type, byte* name)
+		{
+			fixed (GLUniformType* ptype0 = &type)
+			{
+				GetActiveUniformARBNative(programObj, index, maxLength, length, size, ptype0, name);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, Span<int> length, int* size, Span<GLUniformType> type, byte* name)
+		{
+			fixed (int* plength0 = length)
+			{
+				fixed (GLUniformType* ptype1 = type)
+				{
+					GetActiveUniformARBNative(programObj, index, maxLength, plength0, size, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, ref int length, int* size, ref GLUniformType type, byte* name)
+		{
+			fixed (int* plength0 = &length)
+			{
+				fixed (GLUniformType* ptype1 = &type)
+				{
+					GetActiveUniformARBNative(programObj, index, maxLength, plength0, size, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, Span<int> size, Span<GLUniformType> type, byte* name)
+		{
+			fixed (int* psize0 = size)
+			{
+				fixed (GLUniformType* ptype1 = type)
+				{
+					GetActiveUniformARBNative(programObj, index, maxLength, length, psize0, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, ref int size, ref GLUniformType type, byte* name)
+		{
+			fixed (int* psize0 = &size)
+			{
+				fixed (GLUniformType* ptype1 = &type)
+				{
+					GetActiveUniformARBNative(programObj, index, maxLength, length, psize0, ptype1, name);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, Span<int> length, Span<int> size, Span<GLUniformType> type, byte* name)
+		{
+			fixed (int* plength0 = length)
+			{
+				fixed (int* psize1 = size)
+				{
+					fixed (GLUniformType* ptype2 = type)
+					{
+						GetActiveUniformARBNative(programObj, index, maxLength, plength0, psize1, ptype2, name);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, ref int length, ref int size, ref GLUniformType type, byte* name)
+		{
+			fixed (int* plength0 = &length)
+			{
+				fixed (int* psize1 = &size)
+				{
+					fixed (GLUniformType* ptype2 = &type)
+					{
+						GetActiveUniformARBNative(programObj, index, maxLength, plength0, psize1, ptype2, name);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, int* size, GLUniformType* type, string name)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -263,7 +383,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, int* size, GLUniformType type, Span<byte> name)
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, int* size, GLUniformType* type, Span<byte> name)
 		{
 			fixed (byte* pname0 = name)
 			{
@@ -275,7 +395,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, int* size, GLUniformType type, ref byte name)
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, int* size, GLUniformType* type, ref byte name)
 		{
 			fixed (byte* pname0 = &name)
 			{
@@ -287,7 +407,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, Span<int> length, int* size, GLUniformType type, Span<byte> name)
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, Span<int> length, int* size, GLUniformType* type, Span<byte> name)
 		{
 			fixed (int* plength0 = length)
 			{
@@ -302,7 +422,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, ref int length, int* size, GLUniformType type, ref byte name)
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, ref int length, int* size, GLUniformType* type, ref byte name)
 		{
 			fixed (int* plength0 = &length)
 			{
@@ -317,7 +437,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, Span<int> size, GLUniformType type, Span<byte> name)
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, Span<int> size, GLUniformType* type, Span<byte> name)
 		{
 			fixed (int* psize0 = size)
 			{
@@ -332,7 +452,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, ref int size, GLUniformType type, ref byte name)
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, ref int size, GLUniformType* type, ref byte name)
 		{
 			fixed (int* psize0 = &size)
 			{
@@ -347,7 +467,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, Span<int> length, Span<int> size, GLUniformType type, Span<byte> name)
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, Span<int> length, Span<int> size, GLUniformType* type, Span<byte> name)
 		{
 			fixed (int* plength0 = length)
 			{
@@ -365,7 +485,7 @@ namespace Hexa.NET.OpenGL.ARB
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
-		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, ref int length, ref int size, GLUniformType type, ref byte name)
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, ref int length, ref int size, GLUniformType* type, ref byte name)
 		{
 			fixed (int* plength0 = &length)
 			{
@@ -374,6 +494,150 @@ namespace Hexa.NET.OpenGL.ARB
 					fixed (byte* pname2 = &name)
 					{
 						GetActiveUniformARBNative(programObj, index, maxLength, plength0, psize1, type, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, int* size, Span<GLUniformType> type, Span<byte> name)
+		{
+			fixed (GLUniformType* ptype0 = type)
+			{
+				fixed (byte* pname1 = name)
+				{
+					GetActiveUniformARBNative(programObj, index, maxLength, length, size, ptype0, pname1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, int* size, ref GLUniformType type, ref byte name)
+		{
+			fixed (GLUniformType* ptype0 = &type)
+			{
+				fixed (byte* pname1 = &name)
+				{
+					GetActiveUniformARBNative(programObj, index, maxLength, length, size, ptype0, pname1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, Span<int> length, int* size, Span<GLUniformType> type, Span<byte> name)
+		{
+			fixed (int* plength0 = length)
+			{
+				fixed (GLUniformType* ptype1 = type)
+				{
+					fixed (byte* pname2 = name)
+					{
+						GetActiveUniformARBNative(programObj, index, maxLength, plength0, size, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, ref int length, int* size, ref GLUniformType type, ref byte name)
+		{
+			fixed (int* plength0 = &length)
+			{
+				fixed (GLUniformType* ptype1 = &type)
+				{
+					fixed (byte* pname2 = &name)
+					{
+						GetActiveUniformARBNative(programObj, index, maxLength, plength0, size, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, Span<int> size, Span<GLUniformType> type, Span<byte> name)
+		{
+			fixed (int* psize0 = size)
+			{
+				fixed (GLUniformType* ptype1 = type)
+				{
+					fixed (byte* pname2 = name)
+					{
+						GetActiveUniformARBNative(programObj, index, maxLength, length, psize0, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, int* length, ref int size, ref GLUniformType type, ref byte name)
+		{
+			fixed (int* psize0 = &size)
+			{
+				fixed (GLUniformType* ptype1 = &type)
+				{
+					fixed (byte* pname2 = &name)
+					{
+						GetActiveUniformARBNative(programObj, index, maxLength, length, psize0, ptype1, pname2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, Span<int> length, Span<int> size, Span<GLUniformType> type, Span<byte> name)
+		{
+			fixed (int* plength0 = length)
+			{
+				fixed (int* psize1 = size)
+				{
+					fixed (GLUniformType* ptype2 = type)
+					{
+						fixed (byte* pname3 = name)
+						{
+							GetActiveUniformARBNative(programObj, index, maxLength, plength0, psize1, ptype2, pname3);
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_ARB_shader_objects</remarks>
+		public void GetActiveUniformARB(uint programObj, uint index, int maxLength, ref int length, ref int size, ref GLUniformType type, ref byte name)
+		{
+			fixed (int* plength0 = &length)
+			{
+				fixed (int* psize1 = &size)
+				{
+					fixed (GLUniformType* ptype2 = &type)
+					{
+						fixed (byte* pname3 = &name)
+						{
+							GetActiveUniformARBNative(programObj, index, maxLength, plength0, psize1, ptype2, pname3);
+						}
 					}
 				}
 			}

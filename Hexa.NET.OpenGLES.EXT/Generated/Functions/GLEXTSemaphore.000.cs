@@ -375,12 +375,12 @@ namespace Hexa.NET.OpenGLES.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void SignalSemaphoreEXTNative(uint semaphore, uint numBufferBarriers, uint* buffers, uint numTextureBarriers, uint* textures, GLTextureLayout dstLayouts)
+		internal void SignalSemaphoreEXTNative(uint semaphore, uint numBufferBarriers, uint* buffers, uint numTextureBarriers, uint* textures, GLTextureLayout* dstLayouts)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, uint*, uint, uint*, GLTextureLayout, void>)funcTable[7])(semaphore, numBufferBarriers, buffers, numTextureBarriers, textures, dstLayouts);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint*, uint, uint*, GLTextureLayout*, void>)funcTable[7])(semaphore, numBufferBarriers, buffers, numTextureBarriers, textures, dstLayouts);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, nint, uint, nint, GLTextureLayout, void>)funcTable[7])(semaphore, numBufferBarriers, (nint)buffers, numTextureBarriers, (nint)textures, dstLayouts);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, uint, nint, nint, void>)funcTable[7])(semaphore, numBufferBarriers, (nint)buffers, numTextureBarriers, (nint)textures, (nint)dstLayouts);
 			#endif
 		}
 
@@ -388,7 +388,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
-		public void SignalSemaphoreEXT(uint semaphore, uint numBufferBarriers, uint* buffers, uint numTextureBarriers, uint* textures, GLTextureLayout dstLayouts)
+		public void SignalSemaphoreEXT(uint semaphore, uint numBufferBarriers, uint* buffers, uint numTextureBarriers, uint* textures, GLTextureLayout* dstLayouts)
 		{
 			SignalSemaphoreEXTNative(semaphore, numBufferBarriers, buffers, numTextureBarriers, textures, dstLayouts);
 		}
@@ -397,7 +397,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
-		public void SignalSemaphoreEXT(uint semaphore, uint numBufferBarriers, Span<uint> buffers, uint numTextureBarriers, uint* textures, GLTextureLayout dstLayouts)
+		public void SignalSemaphoreEXT(uint semaphore, uint numBufferBarriers, Span<uint> buffers, uint numTextureBarriers, uint* textures, GLTextureLayout* dstLayouts)
 		{
 			fixed (uint* pbuffers0 = buffers)
 			{
@@ -409,7 +409,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
-		public void SignalSemaphoreEXT(uint semaphore, uint numBufferBarriers, ref uint buffers, uint numTextureBarriers, uint* textures, GLTextureLayout dstLayouts)
+		public void SignalSemaphoreEXT(uint semaphore, uint numBufferBarriers, ref uint buffers, uint numTextureBarriers, uint* textures, GLTextureLayout* dstLayouts)
 		{
 			fixed (uint* pbuffers0 = &buffers)
 			{
@@ -421,7 +421,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
-		public void SignalSemaphoreEXT(uint semaphore, uint numBufferBarriers, uint* buffers, uint numTextureBarriers, Span<uint> textures, GLTextureLayout dstLayouts)
+		public void SignalSemaphoreEXT(uint semaphore, uint numBufferBarriers, uint* buffers, uint numTextureBarriers, Span<uint> textures, GLTextureLayout* dstLayouts)
 		{
 			fixed (uint* ptextures0 = textures)
 			{
@@ -433,7 +433,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
-		public void SignalSemaphoreEXT(uint semaphore, uint numBufferBarriers, uint* buffers, uint numTextureBarriers, ref uint textures, GLTextureLayout dstLayouts)
+		public void SignalSemaphoreEXT(uint semaphore, uint numBufferBarriers, uint* buffers, uint numTextureBarriers, ref uint textures, GLTextureLayout* dstLayouts)
 		{
 			fixed (uint* ptextures0 = &textures)
 			{
@@ -445,7 +445,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
-		public void SignalSemaphoreEXT(uint semaphore, uint numBufferBarriers, Span<uint> buffers, uint numTextureBarriers, Span<uint> textures, GLTextureLayout dstLayouts)
+		public void SignalSemaphoreEXT(uint semaphore, uint numBufferBarriers, Span<uint> buffers, uint numTextureBarriers, Span<uint> textures, GLTextureLayout* dstLayouts)
 		{
 			fixed (uint* pbuffers0 = buffers)
 			{
@@ -460,7 +460,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
-		public void SignalSemaphoreEXT(uint semaphore, uint numBufferBarriers, ref uint buffers, uint numTextureBarriers, ref uint textures, GLTextureLayout dstLayouts)
+		public void SignalSemaphoreEXT(uint semaphore, uint numBufferBarriers, ref uint buffers, uint numTextureBarriers, ref uint textures, GLTextureLayout* dstLayouts)
 		{
 			fixed (uint* pbuffers0 = &buffers)
 			{
@@ -471,13 +471,133 @@ namespace Hexa.NET.OpenGLES.EXT
 			}
 		}
 
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
+		public void SignalSemaphoreEXT(uint semaphore, uint numBufferBarriers, uint* buffers, uint numTextureBarriers, uint* textures, Span<GLTextureLayout> dstLayouts)
+		{
+			fixed (GLTextureLayout* pdstLayouts0 = dstLayouts)
+			{
+				SignalSemaphoreEXTNative(semaphore, numBufferBarriers, buffers, numTextureBarriers, textures, pdstLayouts0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
+		public void SignalSemaphoreEXT(uint semaphore, uint numBufferBarriers, uint* buffers, uint numTextureBarriers, uint* textures, ref GLTextureLayout dstLayouts)
+		{
+			fixed (GLTextureLayout* pdstLayouts0 = &dstLayouts)
+			{
+				SignalSemaphoreEXTNative(semaphore, numBufferBarriers, buffers, numTextureBarriers, textures, pdstLayouts0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
+		public void SignalSemaphoreEXT(uint semaphore, uint numBufferBarriers, Span<uint> buffers, uint numTextureBarriers, uint* textures, Span<GLTextureLayout> dstLayouts)
+		{
+			fixed (uint* pbuffers0 = buffers)
+			{
+				fixed (GLTextureLayout* pdstLayouts1 = dstLayouts)
+				{
+					SignalSemaphoreEXTNative(semaphore, numBufferBarriers, pbuffers0, numTextureBarriers, textures, pdstLayouts1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
+		public void SignalSemaphoreEXT(uint semaphore, uint numBufferBarriers, ref uint buffers, uint numTextureBarriers, uint* textures, ref GLTextureLayout dstLayouts)
+		{
+			fixed (uint* pbuffers0 = &buffers)
+			{
+				fixed (GLTextureLayout* pdstLayouts1 = &dstLayouts)
+				{
+					SignalSemaphoreEXTNative(semaphore, numBufferBarriers, pbuffers0, numTextureBarriers, textures, pdstLayouts1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
+		public void SignalSemaphoreEXT(uint semaphore, uint numBufferBarriers, uint* buffers, uint numTextureBarriers, Span<uint> textures, Span<GLTextureLayout> dstLayouts)
+		{
+			fixed (uint* ptextures0 = textures)
+			{
+				fixed (GLTextureLayout* pdstLayouts1 = dstLayouts)
+				{
+					SignalSemaphoreEXTNative(semaphore, numBufferBarriers, buffers, numTextureBarriers, ptextures0, pdstLayouts1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
+		public void SignalSemaphoreEXT(uint semaphore, uint numBufferBarriers, uint* buffers, uint numTextureBarriers, ref uint textures, ref GLTextureLayout dstLayouts)
+		{
+			fixed (uint* ptextures0 = &textures)
+			{
+				fixed (GLTextureLayout* pdstLayouts1 = &dstLayouts)
+				{
+					SignalSemaphoreEXTNative(semaphore, numBufferBarriers, buffers, numTextureBarriers, ptextures0, pdstLayouts1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
+		public void SignalSemaphoreEXT(uint semaphore, uint numBufferBarriers, Span<uint> buffers, uint numTextureBarriers, Span<uint> textures, Span<GLTextureLayout> dstLayouts)
+		{
+			fixed (uint* pbuffers0 = buffers)
+			{
+				fixed (uint* ptextures1 = textures)
+				{
+					fixed (GLTextureLayout* pdstLayouts2 = dstLayouts)
+					{
+						SignalSemaphoreEXTNative(semaphore, numBufferBarriers, pbuffers0, numTextureBarriers, ptextures1, pdstLayouts2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
+		public void SignalSemaphoreEXT(uint semaphore, uint numBufferBarriers, ref uint buffers, uint numTextureBarriers, ref uint textures, ref GLTextureLayout dstLayouts)
+		{
+			fixed (uint* pbuffers0 = &buffers)
+			{
+				fixed (uint* ptextures1 = &textures)
+				{
+					fixed (GLTextureLayout* pdstLayouts2 = &dstLayouts)
+					{
+						SignalSemaphoreEXTNative(semaphore, numBufferBarriers, pbuffers0, numTextureBarriers, ptextures1, pdstLayouts2);
+					}
+				}
+			}
+		}
+
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void WaitSemaphoreEXTNative(uint semaphore, uint numBufferBarriers, uint* buffers, uint numTextureBarriers, uint* textures, GLTextureLayout srcLayouts)
+		internal void WaitSemaphoreEXTNative(uint semaphore, uint numBufferBarriers, uint* buffers, uint numTextureBarriers, uint* textures, GLTextureLayout* srcLayouts)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, uint, uint*, uint, uint*, GLTextureLayout, void>)funcTable[8])(semaphore, numBufferBarriers, buffers, numTextureBarriers, textures, srcLayouts);
+			((delegate* unmanaged[Cdecl]<uint, uint, uint*, uint, uint*, GLTextureLayout*, void>)funcTable[8])(semaphore, numBufferBarriers, buffers, numTextureBarriers, textures, srcLayouts);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, uint, nint, uint, nint, GLTextureLayout, void>)funcTable[8])(semaphore, numBufferBarriers, (nint)buffers, numTextureBarriers, (nint)textures, srcLayouts);
+			((delegate* unmanaged[Cdecl]<uint, uint, nint, uint, nint, nint, void>)funcTable[8])(semaphore, numBufferBarriers, (nint)buffers, numTextureBarriers, (nint)textures, (nint)srcLayouts);
 			#endif
 		}
 
@@ -485,7 +605,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
-		public void WaitSemaphoreEXT(uint semaphore, uint numBufferBarriers, uint* buffers, uint numTextureBarriers, uint* textures, GLTextureLayout srcLayouts)
+		public void WaitSemaphoreEXT(uint semaphore, uint numBufferBarriers, uint* buffers, uint numTextureBarriers, uint* textures, GLTextureLayout* srcLayouts)
 		{
 			WaitSemaphoreEXTNative(semaphore, numBufferBarriers, buffers, numTextureBarriers, textures, srcLayouts);
 		}
@@ -494,7 +614,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
-		public void WaitSemaphoreEXT(uint semaphore, uint numBufferBarriers, Span<uint> buffers, uint numTextureBarriers, uint* textures, GLTextureLayout srcLayouts)
+		public void WaitSemaphoreEXT(uint semaphore, uint numBufferBarriers, Span<uint> buffers, uint numTextureBarriers, uint* textures, GLTextureLayout* srcLayouts)
 		{
 			fixed (uint* pbuffers0 = buffers)
 			{
@@ -506,7 +626,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
-		public void WaitSemaphoreEXT(uint semaphore, uint numBufferBarriers, ref uint buffers, uint numTextureBarriers, uint* textures, GLTextureLayout srcLayouts)
+		public void WaitSemaphoreEXT(uint semaphore, uint numBufferBarriers, ref uint buffers, uint numTextureBarriers, uint* textures, GLTextureLayout* srcLayouts)
 		{
 			fixed (uint* pbuffers0 = &buffers)
 			{
@@ -518,7 +638,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
-		public void WaitSemaphoreEXT(uint semaphore, uint numBufferBarriers, uint* buffers, uint numTextureBarriers, Span<uint> textures, GLTextureLayout srcLayouts)
+		public void WaitSemaphoreEXT(uint semaphore, uint numBufferBarriers, uint* buffers, uint numTextureBarriers, Span<uint> textures, GLTextureLayout* srcLayouts)
 		{
 			fixed (uint* ptextures0 = textures)
 			{
@@ -530,7 +650,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
-		public void WaitSemaphoreEXT(uint semaphore, uint numBufferBarriers, uint* buffers, uint numTextureBarriers, ref uint textures, GLTextureLayout srcLayouts)
+		public void WaitSemaphoreEXT(uint semaphore, uint numBufferBarriers, uint* buffers, uint numTextureBarriers, ref uint textures, GLTextureLayout* srcLayouts)
 		{
 			fixed (uint* ptextures0 = &textures)
 			{
@@ -542,7 +662,7 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
-		public void WaitSemaphoreEXT(uint semaphore, uint numBufferBarriers, Span<uint> buffers, uint numTextureBarriers, Span<uint> textures, GLTextureLayout srcLayouts)
+		public void WaitSemaphoreEXT(uint semaphore, uint numBufferBarriers, Span<uint> buffers, uint numTextureBarriers, Span<uint> textures, GLTextureLayout* srcLayouts)
 		{
 			fixed (uint* pbuffers0 = buffers)
 			{
@@ -557,13 +677,133 @@ namespace Hexa.NET.OpenGLES.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
-		public void WaitSemaphoreEXT(uint semaphore, uint numBufferBarriers, ref uint buffers, uint numTextureBarriers, ref uint textures, GLTextureLayout srcLayouts)
+		public void WaitSemaphoreEXT(uint semaphore, uint numBufferBarriers, ref uint buffers, uint numTextureBarriers, ref uint textures, GLTextureLayout* srcLayouts)
 		{
 			fixed (uint* pbuffers0 = &buffers)
 			{
 				fixed (uint* ptextures1 = &textures)
 				{
 					WaitSemaphoreEXTNative(semaphore, numBufferBarriers, pbuffers0, numTextureBarriers, ptextures1, srcLayouts);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
+		public void WaitSemaphoreEXT(uint semaphore, uint numBufferBarriers, uint* buffers, uint numTextureBarriers, uint* textures, Span<GLTextureLayout> srcLayouts)
+		{
+			fixed (GLTextureLayout* psrcLayouts0 = srcLayouts)
+			{
+				WaitSemaphoreEXTNative(semaphore, numBufferBarriers, buffers, numTextureBarriers, textures, psrcLayouts0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
+		public void WaitSemaphoreEXT(uint semaphore, uint numBufferBarriers, uint* buffers, uint numTextureBarriers, uint* textures, ref GLTextureLayout srcLayouts)
+		{
+			fixed (GLTextureLayout* psrcLayouts0 = &srcLayouts)
+			{
+				WaitSemaphoreEXTNative(semaphore, numBufferBarriers, buffers, numTextureBarriers, textures, psrcLayouts0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
+		public void WaitSemaphoreEXT(uint semaphore, uint numBufferBarriers, Span<uint> buffers, uint numTextureBarriers, uint* textures, Span<GLTextureLayout> srcLayouts)
+		{
+			fixed (uint* pbuffers0 = buffers)
+			{
+				fixed (GLTextureLayout* psrcLayouts1 = srcLayouts)
+				{
+					WaitSemaphoreEXTNative(semaphore, numBufferBarriers, pbuffers0, numTextureBarriers, textures, psrcLayouts1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
+		public void WaitSemaphoreEXT(uint semaphore, uint numBufferBarriers, ref uint buffers, uint numTextureBarriers, uint* textures, ref GLTextureLayout srcLayouts)
+		{
+			fixed (uint* pbuffers0 = &buffers)
+			{
+				fixed (GLTextureLayout* psrcLayouts1 = &srcLayouts)
+				{
+					WaitSemaphoreEXTNative(semaphore, numBufferBarriers, pbuffers0, numTextureBarriers, textures, psrcLayouts1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
+		public void WaitSemaphoreEXT(uint semaphore, uint numBufferBarriers, uint* buffers, uint numTextureBarriers, Span<uint> textures, Span<GLTextureLayout> srcLayouts)
+		{
+			fixed (uint* ptextures0 = textures)
+			{
+				fixed (GLTextureLayout* psrcLayouts1 = srcLayouts)
+				{
+					WaitSemaphoreEXTNative(semaphore, numBufferBarriers, buffers, numTextureBarriers, ptextures0, psrcLayouts1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
+		public void WaitSemaphoreEXT(uint semaphore, uint numBufferBarriers, uint* buffers, uint numTextureBarriers, ref uint textures, ref GLTextureLayout srcLayouts)
+		{
+			fixed (uint* ptextures0 = &textures)
+			{
+				fixed (GLTextureLayout* psrcLayouts1 = &srcLayouts)
+				{
+					WaitSemaphoreEXTNative(semaphore, numBufferBarriers, buffers, numTextureBarriers, ptextures0, psrcLayouts1);
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
+		public void WaitSemaphoreEXT(uint semaphore, uint numBufferBarriers, Span<uint> buffers, uint numTextureBarriers, Span<uint> textures, Span<GLTextureLayout> srcLayouts)
+		{
+			fixed (uint* pbuffers0 = buffers)
+			{
+				fixed (uint* ptextures1 = textures)
+				{
+					fixed (GLTextureLayout* psrcLayouts2 = srcLayouts)
+					{
+						WaitSemaphoreEXTNative(semaphore, numBufferBarriers, pbuffers0, numTextureBarriers, ptextures1, psrcLayouts2);
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_semaphore</remarks>
+		public void WaitSemaphoreEXT(uint semaphore, uint numBufferBarriers, ref uint buffers, uint numTextureBarriers, ref uint textures, ref GLTextureLayout srcLayouts)
+		{
+			fixed (uint* pbuffers0 = &buffers)
+			{
+				fixed (uint* ptextures1 = &textures)
+				{
+					fixed (GLTextureLayout* psrcLayouts2 = &srcLayouts)
+					{
+						WaitSemaphoreEXTNative(semaphore, numBufferBarriers, pbuffers0, numTextureBarriers, ptextures1, psrcLayouts2);
+					}
 				}
 			}
 		}

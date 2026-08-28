@@ -1053,12 +1053,12 @@ namespace Hexa.NET.OpenGL.EXT
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void FramebufferDrawBuffersEXTNative(uint framebuffer, int n, GLDrawBufferMode bufs)
+		internal void FramebufferDrawBuffersEXTNative(uint framebuffer, int n, GLDrawBufferMode* bufs)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLDrawBufferMode, void>)funcTable[39])(framebuffer, n, bufs);
+			((delegate* unmanaged[Cdecl]<uint, int, GLDrawBufferMode*, void>)funcTable[39])(framebuffer, n, bufs);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLDrawBufferMode, void>)funcTable[39])(framebuffer, n, bufs);
+			((delegate* unmanaged[Cdecl]<uint, int, nint, void>)funcTable[39])(framebuffer, n, (nint)bufs);
 			#endif
 		}
 
@@ -1066,9 +1066,33 @@ namespace Hexa.NET.OpenGL.EXT
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void FramebufferDrawBuffersEXT(uint framebuffer, int n, GLDrawBufferMode bufs)
+		public void FramebufferDrawBuffersEXT(uint framebuffer, int n, GLDrawBufferMode* bufs)
 		{
 			FramebufferDrawBuffersEXTNative(framebuffer, n, bufs);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
+		public void FramebufferDrawBuffersEXT(uint framebuffer, int n, Span<GLDrawBufferMode> bufs)
+		{
+			fixed (GLDrawBufferMode* pbufs0 = bufs)
+			{
+				FramebufferDrawBuffersEXTNative(framebuffer, n, pbufs0);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
+		public void FramebufferDrawBuffersEXT(uint framebuffer, int n, ref GLDrawBufferMode bufs)
+		{
+			fixed (GLDrawBufferMode* pbufs0 = &bufs)
+			{
+				FramebufferDrawBuffersEXTNative(framebuffer, n, pbufs0);
+			}
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -4996,27 +5020,6 @@ namespace Hexa.NET.OpenGL.EXT
 			#else
 			((delegate* unmanaged[Cdecl]<uint, GLProgramTarget, uint, int, nint, void>)funcTable[156])(program, target, index, count, (nint)@params);
 			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void NamedProgramLocalParameters4fvEXT(uint program, GLProgramTarget target, uint index, int count, float* @params)
-		{
-			NamedProgramLocalParameters4fvEXTNative(program, target, index, count, @params);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_EXT_direct_state_access</remarks>
-		public void NamedProgramLocalParameters4fvEXT(uint program, GLProgramTarget target, uint index, int count, Span<float> @params)
-		{
-			fixed (float* pparams0 = @params)
-			{
-				NamedProgramLocalParameters4fvEXTNative(program, target, index, count, pparams0);
-			}
 		}
 	}
 }

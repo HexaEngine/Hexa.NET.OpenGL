@@ -329,12 +329,12 @@ namespace Hexa.NET.OpenGL.KHR
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal uint GetDebugMessageLogNative(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, int* lengths, byte* messageLog)
+		internal uint GetDebugMessageLogNative(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
 		{
 			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<uint, int, GLDebugSource, GLDebugType, uint*, GLDebugSeverity, int*, byte*, uint>)funcTable[6])(count, bufSize, sources, types, ids, severities, lengths, messageLog);
+			return ((delegate* unmanaged[Cdecl]<uint, int, GLDebugSource*, GLDebugType*, uint*, GLDebugSeverity*, int*, byte*, uint>)funcTable[6])(count, bufSize, sources, types, ids, severities, lengths, messageLog);
 			#else
-			return (uint)((delegate* unmanaged[Cdecl]<uint, int, GLDebugSource, GLDebugType, nint, GLDebugSeverity, nint, nint, uint>)funcTable[6])(count, bufSize, sources, types, (nint)ids, severities, (nint)lengths, (nint)messageLog);
+			return (uint)((delegate* unmanaged[Cdecl]<uint, int, nint, nint, nint, nint, nint, nint, uint>)funcTable[6])(count, bufSize, (nint)sources, (nint)types, (nint)ids, (nint)severities, (nint)lengths, (nint)messageLog);
 			#endif
 		}
 
@@ -342,7 +342,7 @@ namespace Hexa.NET.OpenGL.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
 		{
 			uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, ids, severities, lengths, messageLog);
 			return ret;
@@ -352,7 +352,91 @@ namespace Hexa.NET.OpenGL.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, Span<uint> ids, GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, severities, lengths, messageLog);
+				return ret;
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, severities, lengths, messageLog);
+				return ret;
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, severities, lengths, messageLog);
+				return ret;
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, severities, lengths, messageLog);
+				return ret;
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, severities, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, severities, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -365,7 +449,7 @@ namespace Hexa.NET.OpenGL.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, ref uint ids, GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -378,7 +462,389 @@ namespace Hexa.NET.OpenGL.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, severities, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, severities, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, severities, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, severities, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (uint* pids2 = ids)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, severities, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, severities, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSeverity* pseverities0 = severities)
+			{
+				uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, ids, pseverities0, lengths, messageLog);
+				return ret;
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSeverity* pseverities0 = &severities)
+			{
+				uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, ids, pseverities0, lengths, messageLog);
+				return ret;
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, pseverities1, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, pseverities1, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, pseverities1, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, pseverities1, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, pseverities2, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, pseverities2, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		{
+			fixed (uint* pids0 = ids)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, pids0, pseverities1, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		{
+			fixed (uint* pids0 = &ids)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, pids0, pseverities1, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, pseverities2, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, pseverities2, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, pseverities2, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, pseverities2, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (uint* pids2 = ids)
+					{
+						fixed (GLDebugSeverity* pseverities3 = severities)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, lengths, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						fixed (GLDebugSeverity* pseverities3 = &severities)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, lengths, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
 		{
 			fixed (int* plengths0 = lengths)
 			{
@@ -391,7 +857,7 @@ namespace Hexa.NET.OpenGL.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
 		{
 			fixed (int* plengths0 = &lengths)
 			{
@@ -404,7 +870,109 @@ namespace Hexa.NET.OpenGL.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, Span<uint> ids, GLDebugSeverity severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (int* plengths1 = lengths)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, severities, plengths1, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (int* plengths1 = &lengths)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, severities, plengths1, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (int* plengths1 = lengths)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, severities, plengths1, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (int* plengths1 = &lengths)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, severities, plengths1, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (int* plengths2 = lengths)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, severities, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (int* plengths2 = &lengths)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, severities, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -420,7 +988,7 @@ namespace Hexa.NET.OpenGL.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, ref uint ids, GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -436,7 +1004,455 @@ namespace Hexa.NET.OpenGL.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, int* lengths, string messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (int* plengths2 = lengths)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, severities, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (int* plengths2 = &lengths)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, severities, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (int* plengths2 = lengths)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, severities, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (int* plengths2 = &lengths)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, severities, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (uint* pids2 = ids)
+					{
+						fixed (int* plengths3 = lengths)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, severities, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						fixed (int* plengths3 = &lengths)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, severities, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSeverity* pseverities0 = severities)
+			{
+				fixed (int* plengths1 = lengths)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, ids, pseverities0, plengths1, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugSeverity* pseverities0 = &severities)
+			{
+				fixed (int* plengths1 = &lengths)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, ids, pseverities0, plengths1, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (int* plengths2 = lengths)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, pseverities1, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (int* plengths2 = &lengths)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, pseverities1, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (int* plengths2 = lengths)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, pseverities1, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (int* plengths2 = &lengths)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, pseverities1, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						fixed (int* plengths3 = lengths)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, pseverities2, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						fixed (int* plengths3 = &lengths)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, pseverities2, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (uint* pids0 = ids)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (int* plengths2 = lengths)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, pids0, pseverities1, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		{
+			fixed (uint* pids0 = &ids)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (int* plengths2 = &lengths)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, pids0, pseverities1, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						fixed (int* plengths3 = lengths)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, pseverities2, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						fixed (int* plengths3 = &lengths)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, pseverities2, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						fixed (int* plengths3 = lengths)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, pseverities2, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						fixed (int* plengths3 = &lengths)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, pseverities2, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (uint* pids2 = ids)
+					{
+						fixed (GLDebugSeverity* pseverities3 = severities)
+						{
+							fixed (int* plengths4 = lengths)
+							{
+								uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, plengths4, messageLog);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						fixed (GLDebugSeverity* pseverities3 = &severities)
+						{
+							fixed (int* plengths4 = &lengths)
+							{
+								uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, plengths4, messageLog);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, string messageLog)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -467,7 +1483,7 @@ namespace Hexa.NET.OpenGL.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
 		{
 			fixed (byte* pmessageLog0 = messageLog)
 			{
@@ -480,7 +1496,7 @@ namespace Hexa.NET.OpenGL.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
 		{
 			fixed (byte* pmessageLog0 = &messageLog)
 			{
@@ -493,7 +1509,109 @@ namespace Hexa.NET.OpenGL.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, Span<uint> ids, GLDebugSeverity severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (byte* pmessageLog1 = messageLog)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, severities, lengths, pmessageLog1);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (byte* pmessageLog1 = &messageLog)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, severities, lengths, pmessageLog1);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (byte* pmessageLog1 = messageLog)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, severities, lengths, pmessageLog1);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (byte* pmessageLog1 = &messageLog)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, severities, lengths, pmessageLog1);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (byte* pmessageLog2 = messageLog)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, severities, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (byte* pmessageLog2 = &messageLog)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, severities, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -509,7 +1627,7 @@ namespace Hexa.NET.OpenGL.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, ref uint ids, GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -525,7 +1643,455 @@ namespace Hexa.NET.OpenGL.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (byte* pmessageLog2 = messageLog)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, severities, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (byte* pmessageLog2 = &messageLog)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, severities, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (byte* pmessageLog2 = messageLog)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, severities, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (byte* pmessageLog2 = &messageLog)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, severities, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (uint* pids2 = ids)
+					{
+						fixed (byte* pmessageLog3 = messageLog)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, severities, lengths, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						fixed (byte* pmessageLog3 = &messageLog)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, severities, lengths, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSeverity* pseverities0 = severities)
+			{
+				fixed (byte* pmessageLog1 = messageLog)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, ids, pseverities0, lengths, pmessageLog1);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSeverity* pseverities0 = &severities)
+			{
+				fixed (byte* pmessageLog1 = &messageLog)
+				{
+					uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, ids, pseverities0, lengths, pmessageLog1);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (byte* pmessageLog2 = messageLog)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, pseverities1, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (byte* pmessageLog2 = &messageLog)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, pseverities1, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (byte* pmessageLog2 = messageLog)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, pseverities1, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (byte* pmessageLog2 = &messageLog)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, pseverities1, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						fixed (byte* pmessageLog3 = messageLog)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, pseverities2, lengths, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						fixed (byte* pmessageLog3 = &messageLog)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, pseverities2, lengths, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		{
+			fixed (uint* pids0 = ids)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (byte* pmessageLog2 = messageLog)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, pids0, pseverities1, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		{
+			fixed (uint* pids0 = &ids)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (byte* pmessageLog2 = &messageLog)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, pids0, pseverities1, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						fixed (byte* pmessageLog3 = messageLog)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, pseverities2, lengths, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						fixed (byte* pmessageLog3 = &messageLog)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, pseverities2, lengths, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						fixed (byte* pmessageLog3 = messageLog)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, pseverities2, lengths, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						fixed (byte* pmessageLog3 = &messageLog)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, pseverities2, lengths, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (uint* pids2 = ids)
+					{
+						fixed (GLDebugSeverity* pseverities3 = severities)
+						{
+							fixed (byte* pmessageLog4 = messageLog)
+							{
+								uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, lengths, pmessageLog4);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						fixed (GLDebugSeverity* pseverities3 = &severities)
+						{
+							fixed (byte* pmessageLog4 = &messageLog)
+							{
+								uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, lengths, pmessageLog4);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
 		{
 			fixed (int* plengths0 = lengths)
 			{
@@ -541,7 +2107,7 @@ namespace Hexa.NET.OpenGL.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
 		{
 			fixed (int* plengths0 = &lengths)
 			{
@@ -557,7 +2123,127 @@ namespace Hexa.NET.OpenGL.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, Span<uint> ids, GLDebugSeverity severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (int* plengths1 = lengths)
+				{
+					fixed (byte* pmessageLog2 = messageLog)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, severities, plengths1, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (int* plengths1 = &lengths)
+				{
+					fixed (byte* pmessageLog2 = &messageLog)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, severities, plengths1, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (int* plengths1 = lengths)
+				{
+					fixed (byte* pmessageLog2 = messageLog)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, severities, plengths1, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (int* plengths1 = &lengths)
+				{
+					fixed (byte* pmessageLog2 = &messageLog)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, severities, plengths1, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (int* plengths2 = lengths)
+					{
+						fixed (byte* pmessageLog3 = messageLog)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, severities, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (int* plengths2 = &lengths)
+					{
+						fixed (byte* pmessageLog3 = &messageLog)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, severities, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -576,7 +2262,7 @@ namespace Hexa.NET.OpenGL.KHR
 		/// Retrieve messages from the debug message log
 		/// </summary>
 		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource sources, GLDebugType types, ref uint ids, GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -591,13 +2277,527 @@ namespace Hexa.NET.OpenGL.KHR
 			}
 		}
 
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (int* plengths2 = lengths)
+					{
+						fixed (byte* pmessageLog3 = messageLog)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, severities, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (int* plengths2 = &lengths)
+					{
+						fixed (byte* pmessageLog3 = &messageLog)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, severities, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (int* plengths2 = lengths)
+					{
+						fixed (byte* pmessageLog3 = messageLog)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, severities, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (int* plengths2 = &lengths)
+					{
+						fixed (byte* pmessageLog3 = &messageLog)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, severities, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (uint* pids2 = ids)
+					{
+						fixed (int* plengths3 = lengths)
+						{
+							fixed (byte* pmessageLog4 = messageLog)
+							{
+								uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, severities, plengths3, pmessageLog4);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						fixed (int* plengths3 = &lengths)
+						{
+							fixed (byte* pmessageLog4 = &messageLog)
+							{
+								uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, severities, plengths3, pmessageLog4);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSeverity* pseverities0 = severities)
+			{
+				fixed (int* plengths1 = lengths)
+				{
+					fixed (byte* pmessageLog2 = messageLog)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, ids, pseverities0, plengths1, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSeverity* pseverities0 = &severities)
+			{
+				fixed (int* plengths1 = &lengths)
+				{
+					fixed (byte* pmessageLog2 = &messageLog)
+					{
+						uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, ids, pseverities0, plengths1, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (int* plengths2 = lengths)
+					{
+						fixed (byte* pmessageLog3 = messageLog)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, pseverities1, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (int* plengths2 = &lengths)
+					{
+						fixed (byte* pmessageLog3 = &messageLog)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, ids, pseverities1, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (int* plengths2 = lengths)
+					{
+						fixed (byte* pmessageLog3 = messageLog)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, pseverities1, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (int* plengths2 = &lengths)
+					{
+						fixed (byte* pmessageLog3 = &messageLog)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, ids, pseverities1, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						fixed (int* plengths3 = lengths)
+						{
+							fixed (byte* pmessageLog4 = messageLog)
+							{
+								uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, pseverities2, plengths3, pmessageLog4);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						fixed (int* plengths3 = &lengths)
+						{
+							fixed (byte* pmessageLog4 = &messageLog)
+							{
+								uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, ids, pseverities2, plengths3, pmessageLog4);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, Span<byte> messageLog)
+		{
+			fixed (uint* pids0 = ids)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (int* plengths2 = lengths)
+					{
+						fixed (byte* pmessageLog3 = messageLog)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, pids0, pseverities1, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		{
+			fixed (uint* pids0 = &ids)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (int* plengths2 = &lengths)
+					{
+						fixed (byte* pmessageLog3 = &messageLog)
+						{
+							uint ret = GetDebugMessageLogNative(count, bufSize, sources, types, pids0, pseverities1, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						fixed (int* plengths3 = lengths)
+						{
+							fixed (byte* pmessageLog4 = messageLog)
+							{
+								uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, pseverities2, plengths3, pmessageLog4);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						fixed (int* plengths3 = &lengths)
+						{
+							fixed (byte* pmessageLog4 = &messageLog)
+							{
+								uint ret = GetDebugMessageLogNative(count, bufSize, psources0, types, pids1, pseverities2, plengths3, pmessageLog4);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						fixed (int* plengths3 = lengths)
+						{
+							fixed (byte* pmessageLog4 = messageLog)
+							{
+								uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, pseverities2, plengths3, pmessageLog4);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						fixed (int* plengths3 = &lengths)
+						{
+							fixed (byte* pmessageLog4 = &messageLog)
+							{
+								uint ret = GetDebugMessageLogNative(count, bufSize, sources, ptypes0, pids1, pseverities2, plengths3, pmessageLog4);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (uint* pids2 = ids)
+					{
+						fixed (GLDebugSeverity* pseverities3 = severities)
+						{
+							fixed (int* plengths4 = lengths)
+							{
+								fixed (byte* pmessageLog5 = messageLog)
+								{
+									uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, plengths4, pmessageLog5);
+									return ret;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Retrieve messages from the debug message log
+		/// </summary>
+		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLog(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						fixed (GLDebugSeverity* pseverities3 = &severities)
+						{
+							fixed (int* plengths4 = &lengths)
+							{
+								fixed (byte* pmessageLog5 = &messageLog)
+								{
+									uint ret = GetDebugMessageLogNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, plengths4, pmessageLog5);
+									return ret;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal uint GetDebugMessageLogKHRNative(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, int* lengths, byte* messageLog)
+		internal uint GetDebugMessageLogKHRNative(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
 		{
 			#if NET5_0_OR_GREATER
-			return ((delegate* unmanaged[Cdecl]<uint, int, GLDebugSource, GLDebugType, uint*, GLDebugSeverity, int*, byte*, uint>)funcTable[7])(count, bufSize, sources, types, ids, severities, lengths, messageLog);
+			return ((delegate* unmanaged[Cdecl]<uint, int, GLDebugSource*, GLDebugType*, uint*, GLDebugSeverity*, int*, byte*, uint>)funcTable[7])(count, bufSize, sources, types, ids, severities, lengths, messageLog);
 			#else
-			return (uint)((delegate* unmanaged[Cdecl]<uint, int, GLDebugSource, GLDebugType, nint, GLDebugSeverity, nint, nint, uint>)funcTable[7])(count, bufSize, sources, types, (nint)ids, severities, (nint)lengths, (nint)messageLog);
+			return (uint)((delegate* unmanaged[Cdecl]<uint, int, nint, nint, nint, nint, nint, nint, uint>)funcTable[7])(count, bufSize, (nint)sources, (nint)types, (nint)ids, (nint)severities, (nint)lengths, (nint)messageLog);
 			#endif
 		}
 
@@ -605,7 +2805,7 @@ namespace Hexa.NET.OpenGL.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
 		{
 			uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, types, ids, severities, lengths, messageLog);
 			return ret;
@@ -615,7 +2815,91 @@ namespace Hexa.NET.OpenGL.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource sources, GLDebugType types, Span<uint> ids, GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, ids, severities, lengths, messageLog);
+				return ret;
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, ids, severities, lengths, messageLog);
+				return ret;
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, ids, severities, lengths, messageLog);
+				return ret;
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, ids, severities, lengths, messageLog);
+				return ret;
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, ids, severities, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, ids, severities, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -628,7 +2912,7 @@ namespace Hexa.NET.OpenGL.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource sources, GLDebugType types, ref uint ids, GLDebugSeverity severities, int* lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -641,7 +2925,389 @@ namespace Hexa.NET.OpenGL.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, pids1, severities, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, pids1, severities, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, pids1, severities, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, pids1, severities, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (uint* pids2 = ids)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, pids2, severities, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, pids2, severities, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSeverity* pseverities0 = severities)
+			{
+				uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, types, ids, pseverities0, lengths, messageLog);
+				return ret;
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSeverity* pseverities0 = &severities)
+			{
+				uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, types, ids, pseverities0, lengths, messageLog);
+				return ret;
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, ids, pseverities1, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, ids, pseverities1, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, ids, pseverities1, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, ids, pseverities1, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, ids, pseverities2, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, ids, pseverities2, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		{
+			fixed (uint* pids0 = ids)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, types, pids0, pseverities1, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		{
+			fixed (uint* pids0 = &ids)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, types, pids0, pseverities1, lengths, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, pids1, pseverities2, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, pids1, pseverities2, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, pids1, pseverities2, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, pids1, pseverities2, lengths, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (uint* pids2 = ids)
+					{
+						fixed (GLDebugSeverity* pseverities3 = severities)
+						{
+							uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, lengths, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, int* lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						fixed (GLDebugSeverity* pseverities3 = &severities)
+						{
+							uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, lengths, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
 		{
 			fixed (int* plengths0 = lengths)
 			{
@@ -654,7 +3320,7 @@ namespace Hexa.NET.OpenGL.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
 		{
 			fixed (int* plengths0 = &lengths)
 			{
@@ -667,7 +3333,109 @@ namespace Hexa.NET.OpenGL.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource sources, GLDebugType types, Span<uint> ids, GLDebugSeverity severities, Span<int> lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (int* plengths1 = lengths)
+				{
+					uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, ids, severities, plengths1, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (int* plengths1 = &lengths)
+				{
+					uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, ids, severities, plengths1, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (int* plengths1 = lengths)
+				{
+					uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, ids, severities, plengths1, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (int* plengths1 = &lengths)
+				{
+					uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, ids, severities, plengths1, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (int* plengths2 = lengths)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, ids, severities, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (int* plengths2 = &lengths)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, ids, severities, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -683,7 +3451,7 @@ namespace Hexa.NET.OpenGL.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource sources, GLDebugType types, ref uint ids, GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -699,7 +3467,455 @@ namespace Hexa.NET.OpenGL.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, int* lengths, string messageLog)
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (int* plengths2 = lengths)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, pids1, severities, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (int* plengths2 = &lengths)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, pids1, severities, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (int* plengths2 = lengths)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, pids1, severities, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (int* plengths2 = &lengths)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, pids1, severities, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (uint* pids2 = ids)
+					{
+						fixed (int* plengths3 = lengths)
+						{
+							uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, pids2, severities, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						fixed (int* plengths3 = &lengths)
+						{
+							uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, pids2, severities, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSeverity* pseverities0 = severities)
+			{
+				fixed (int* plengths1 = lengths)
+				{
+					uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, types, ids, pseverities0, plengths1, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugSeverity* pseverities0 = &severities)
+			{
+				fixed (int* plengths1 = &lengths)
+				{
+					uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, types, ids, pseverities0, plengths1, messageLog);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (int* plengths2 = lengths)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, ids, pseverities1, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (int* plengths2 = &lengths)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, ids, pseverities1, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (int* plengths2 = lengths)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, ids, pseverities1, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (int* plengths2 = &lengths)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, ids, pseverities1, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						fixed (int* plengths3 = lengths)
+						{
+							uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, ids, pseverities2, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						fixed (int* plengths3 = &lengths)
+						{
+							uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, ids, pseverities2, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (uint* pids0 = ids)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (int* plengths2 = lengths)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, types, pids0, pseverities1, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		{
+			fixed (uint* pids0 = &ids)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (int* plengths2 = &lengths)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, types, pids0, pseverities1, plengths2, messageLog);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						fixed (int* plengths3 = lengths)
+						{
+							uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, pids1, pseverities2, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						fixed (int* plengths3 = &lengths)
+						{
+							uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, pids1, pseverities2, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						fixed (int* plengths3 = lengths)
+						{
+							uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, pids1, pseverities2, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						fixed (int* plengths3 = &lengths)
+						{
+							uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, pids1, pseverities2, plengths3, messageLog);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, Span<int> lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (uint* pids2 = ids)
+					{
+						fixed (GLDebugSeverity* pseverities3 = severities)
+						{
+							fixed (int* plengths4 = lengths)
+							{
+								uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, plengths4, messageLog);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, ref int lengths, byte* messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						fixed (GLDebugSeverity* pseverities3 = &severities)
+						{
+							fixed (int* plengths4 = &lengths)
+							{
+								uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, plengths4, messageLog);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, string messageLog)
 		{
 			byte* pStr0 = null;
 			int pStrSize0 = 0;
@@ -730,7 +3946,7 @@ namespace Hexa.NET.OpenGL.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
 		{
 			fixed (byte* pmessageLog0 = messageLog)
 			{
@@ -743,7 +3959,7 @@ namespace Hexa.NET.OpenGL.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
 		{
 			fixed (byte* pmessageLog0 = &messageLog)
 			{
@@ -756,7 +3972,109 @@ namespace Hexa.NET.OpenGL.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource sources, GLDebugType types, Span<uint> ids, GLDebugSeverity severities, int* lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (byte* pmessageLog1 = messageLog)
+				{
+					uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, ids, severities, lengths, pmessageLog1);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (byte* pmessageLog1 = &messageLog)
+				{
+					uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, ids, severities, lengths, pmessageLog1);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (byte* pmessageLog1 = messageLog)
+				{
+					uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, ids, severities, lengths, pmessageLog1);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (byte* pmessageLog1 = &messageLog)
+				{
+					uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, ids, severities, lengths, pmessageLog1);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (byte* pmessageLog2 = messageLog)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, ids, severities, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (byte* pmessageLog2 = &messageLog)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, ids, severities, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -772,7 +4090,7 @@ namespace Hexa.NET.OpenGL.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource sources, GLDebugType types, ref uint ids, GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -788,7 +4106,455 @@ namespace Hexa.NET.OpenGL.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (byte* pmessageLog2 = messageLog)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, pids1, severities, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (byte* pmessageLog2 = &messageLog)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, pids1, severities, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (byte* pmessageLog2 = messageLog)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, pids1, severities, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (byte* pmessageLog2 = &messageLog)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, pids1, severities, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, int* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (uint* pids2 = ids)
+					{
+						fixed (byte* pmessageLog3 = messageLog)
+						{
+							uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, pids2, severities, lengths, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, int* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						fixed (byte* pmessageLog3 = &messageLog)
+						{
+							uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, pids2, severities, lengths, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSeverity* pseverities0 = severities)
+			{
+				fixed (byte* pmessageLog1 = messageLog)
+				{
+					uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, types, ids, pseverities0, lengths, pmessageLog1);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSeverity* pseverities0 = &severities)
+			{
+				fixed (byte* pmessageLog1 = &messageLog)
+				{
+					uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, types, ids, pseverities0, lengths, pmessageLog1);
+					return ret;
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (byte* pmessageLog2 = messageLog)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, ids, pseverities1, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (byte* pmessageLog2 = &messageLog)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, ids, pseverities1, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (byte* pmessageLog2 = messageLog)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, ids, pseverities1, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (byte* pmessageLog2 = &messageLog)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, ids, pseverities1, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						fixed (byte* pmessageLog3 = messageLog)
+						{
+							uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, ids, pseverities2, lengths, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						fixed (byte* pmessageLog3 = &messageLog)
+						{
+							uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, ids, pseverities2, lengths, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		{
+			fixed (uint* pids0 = ids)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
+				{
+					fixed (byte* pmessageLog2 = messageLog)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, types, pids0, pseverities1, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		{
+			fixed (uint* pids0 = &ids)
+			{
+				fixed (GLDebugSeverity* pseverities1 = &severities)
+				{
+					fixed (byte* pmessageLog2 = &messageLog)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, types, pids0, pseverities1, lengths, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						fixed (byte* pmessageLog3 = messageLog)
+						{
+							uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, pids1, pseverities2, lengths, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						fixed (byte* pmessageLog3 = &messageLog)
+						{
+							uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, pids1, pseverities2, lengths, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (uint* pids1 = ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						fixed (byte* pmessageLog3 = messageLog)
+						{
+							uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, pids1, pseverities2, lengths, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (uint* pids1 = &ids)
+				{
+					fixed (GLDebugSeverity* pseverities2 = &severities)
+					{
+						fixed (byte* pmessageLog3 = &messageLog)
+						{
+							uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, pids1, pseverities2, lengths, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, Span<GLDebugSeverity> severities, int* lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (uint* pids2 = ids)
+					{
+						fixed (GLDebugSeverity* pseverities3 = severities)
+						{
+							fixed (byte* pmessageLog4 = messageLog)
+							{
+								uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, lengths, pmessageLog4);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, ref GLDebugSeverity severities, int* lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (uint* pids2 = &ids)
+					{
+						fixed (GLDebugSeverity* pseverities3 = &severities)
+						{
+							fixed (byte* pmessageLog4 = &messageLog)
+							{
+								uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, pids2, pseverities3, lengths, pmessageLog4);
+								return ret;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
 		{
 			fixed (int* plengths0 = lengths)
 			{
@@ -804,7 +4570,7 @@ namespace Hexa.NET.OpenGL.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource sources, GLDebugType types, uint* ids, GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
 		{
 			fixed (int* plengths0 = &lengths)
 			{
@@ -820,7 +4586,127 @@ namespace Hexa.NET.OpenGL.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource sources, GLDebugType types, Span<uint> ids, GLDebugSeverity severities, Span<int> lengths, Span<byte> messageLog)
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (int* plengths1 = lengths)
+				{
+					fixed (byte* pmessageLog2 = messageLog)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, ids, severities, plengths1, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (int* plengths1 = &lengths)
+				{
+					fixed (byte* pmessageLog2 = &messageLog)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, ids, severities, plengths1, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (int* plengths1 = lengths)
+				{
+					fixed (byte* pmessageLog2 = messageLog)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, ids, severities, plengths1, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = &types)
+			{
+				fixed (int* plengths1 = &lengths)
+				{
+					fixed (byte* pmessageLog2 = &messageLog)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, ids, severities, plengths1, pmessageLog2);
+						return ret;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
+				{
+					fixed (int* plengths2 = lengths)
+					{
+						fixed (byte* pmessageLog3 = messageLog)
+						{
+							uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, ids, severities, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, uint* ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
+		{
+			fixed (GLDebugSource* psources0 = &sources)
+			{
+				fixed (GLDebugType* ptypes1 = &types)
+				{
+					fixed (int* plengths2 = &lengths)
+					{
+						fixed (byte* pmessageLog3 = &messageLog)
+						{
+							uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, ids, severities, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
 		{
 			fixed (uint* pids0 = ids)
 			{
@@ -839,7 +4725,7 @@ namespace Hexa.NET.OpenGL.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource sources, GLDebugType types, ref uint ids, GLDebugSeverity severities, ref int lengths, ref byte messageLog)
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
 		{
 			fixed (uint* pids0 = &ids)
 			{
@@ -854,241 +4740,24 @@ namespace Hexa.NET.OpenGL.KHR
 			}
 		}
 
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetObjectLabelNative(GLObjectIdentifier identifier, uint name, int bufSize, int* length, byte* label)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLObjectIdentifier, uint, int, int*, byte*, void>)funcTable[8])(identifier, name, bufSize, length, label);
-			#else
-			((delegate* unmanaged[Cdecl]<GLObjectIdentifier, uint, int, nint, nint, void>)funcTable[8])(identifier, name, bufSize, (nint)length, (nint)label);
-			#endif
-		}
-
-		/// <summary>
-		/// Retrieve the label of a named object identified within a namespace
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, int bufSize, int* length, byte* label)
-		{
-			GetObjectLabelNative(identifier, name, bufSize, length, label);
-		}
-
-		/// <summary>
-		/// Retrieve the label of a named object identified within a namespace
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, int bufSize, Span<int> length, byte* label)
-		{
-			fixed (int* plength0 = length)
-			{
-				GetObjectLabelNative(identifier, name, bufSize, plength0, label);
-			}
-		}
-
-		/// <summary>
-		/// Retrieve the label of a named object identified within a namespace
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, int bufSize, ref int length, byte* label)
-		{
-			fixed (int* plength0 = &length)
-			{
-				GetObjectLabelNative(identifier, name, bufSize, plength0, label);
-			}
-		}
-
-		/// <summary>
-		/// Retrieve the label of a named object identified within a namespace
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, int bufSize, int* length, string label)
-		{
-			byte* pStr0 = null;
-			int pStrSize0 = 0;
-			if (label != null)
-			{
-				pStrSize0 = Utils.GetByteCountUTF8(label);
-				if (pStrSize0 >= Utils.MaxStackallocSize)
-				{
-					pStr0 = Utils.Alloc<byte>(pStrSize0 + 1);
-				}
-				else
-				{
-					byte* pStrStack0 = stackalloc byte[pStrSize0 + 1];
-					pStr0 = pStrStack0;
-				}
-				int pStrOffset0 = Utils.EncodeStringUTF8(label, pStr0, pStrSize0);
-				pStr0[pStrOffset0] = 0;
-			}
-			GetObjectLabelNative(identifier, name, bufSize, length, pStr0);
-			if (pStrSize0 >= Utils.MaxStackallocSize)
-			{
-				Utils.Free(pStr0);
-			}
-		}
-
-		/// <summary>
-		/// Retrieve the label of a named object identified within a namespace
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, int bufSize, int* length, Span<byte> label)
-		{
-			fixed (byte* plabel0 = label)
-			{
-				GetObjectLabelNative(identifier, name, bufSize, length, plabel0);
-			}
-		}
-
-		/// <summary>
-		/// Retrieve the label of a named object identified within a namespace
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, int bufSize, int* length, ref byte label)
-		{
-			fixed (byte* plabel0 = &label)
-			{
-				GetObjectLabelNative(identifier, name, bufSize, length, plabel0);
-			}
-		}
-
-		/// <summary>
-		/// Retrieve the label of a named object identified within a namespace
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, int bufSize, Span<int> length, Span<byte> label)
-		{
-			fixed (int* plength0 = length)
-			{
-				fixed (byte* plabel1 = label)
-				{
-					GetObjectLabelNative(identifier, name, bufSize, plength0, plabel1);
-				}
-			}
-		}
-
-		/// <summary>
-		/// Retrieve the label of a named object identified within a namespace
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabel(GLObjectIdentifier identifier, uint name, int bufSize, ref int length, ref byte label)
-		{
-			fixed (int* plength0 = &length)
-			{
-				fixed (byte* plabel1 = &label)
-				{
-					GetObjectLabelNative(identifier, name, bufSize, plength0, plabel1);
-				}
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetObjectLabelKHRNative(GLEnum identifier, uint name, int bufSize, int* length, byte* label)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLEnum, uint, int, int*, byte*, void>)funcTable[9])(identifier, name, bufSize, length, label);
-			#else
-			((delegate* unmanaged[Cdecl]<GLEnum, uint, int, nint, nint, void>)funcTable[9])(identifier, name, bufSize, (nint)length, (nint)label);
-			#endif
-		}
-
 		/// <summary>
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabelKHR(GLEnum identifier, uint name, int bufSize, int* length, byte* label)
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
 		{
-			GetObjectLabelKHRNative(identifier, name, bufSize, length, label);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabelKHR(GLEnum identifier, uint name, int bufSize, Span<int> length, byte* label)
-		{
-			fixed (int* plength0 = length)
+			fixed (GLDebugSource* psources0 = sources)
 			{
-				GetObjectLabelKHRNative(identifier, name, bufSize, plength0, label);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabelKHR(GLEnum identifier, uint name, int bufSize, ref int length, byte* label)
-		{
-			fixed (int* plength0 = &length)
-			{
-				GetObjectLabelKHRNative(identifier, name, bufSize, plength0, label);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabelKHR(GLEnum identifier, uint name, int bufSize, int* length, string label)
-		{
-			byte* pStr0 = null;
-			int pStrSize0 = 0;
-			if (label != null)
-			{
-				pStrSize0 = Utils.GetByteCountUTF8(label);
-				if (pStrSize0 >= Utils.MaxStackallocSize)
+				fixed (uint* pids1 = ids)
 				{
-					pStr0 = Utils.Alloc<byte>(pStrSize0 + 1);
-				}
-				else
-				{
-					byte* pStrStack0 = stackalloc byte[pStrSize0 + 1];
-					pStr0 = pStrStack0;
-				}
-				int pStrOffset0 = Utils.EncodeStringUTF8(label, pStr0, pStrSize0);
-				pStr0[pStrOffset0] = 0;
-			}
-			GetObjectLabelKHRNative(identifier, name, bufSize, length, pStr0);
-			if (pStrSize0 >= Utils.MaxStackallocSize)
-			{
-				Utils.Free(pStr0);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabelKHR(GLEnum identifier, uint name, int bufSize, int* length, Span<byte> label)
-		{
-			fixed (byte* plabel0 = label)
-			{
-				GetObjectLabelKHRNative(identifier, name, bufSize, length, plabel0);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabelKHR(GLEnum identifier, uint name, int bufSize, int* length, ref byte label)
-		{
-			fixed (byte* plabel0 = &label)
-			{
-				GetObjectLabelKHRNative(identifier, name, bufSize, length, plabel0);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabelKHR(GLEnum identifier, uint name, int bufSize, Span<int> length, Span<byte> label)
-		{
-			fixed (int* plength0 = length)
-			{
-				fixed (byte* plabel1 = label)
-				{
-					GetObjectLabelKHRNative(identifier, name, bufSize, plength0, plabel1);
+					fixed (int* plengths2 = lengths)
+					{
+						fixed (byte* pmessageLog3 = messageLog)
+						{
+							uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, pids1, severities, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
 				}
 			}
 		}
@@ -1097,294 +4766,20 @@ namespace Hexa.NET.OpenGL.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectLabelKHR(GLEnum identifier, uint name, int bufSize, ref int length, ref byte label)
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, ref uint ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
 		{
-			fixed (int* plength0 = &length)
+			fixed (GLDebugSource* psources0 = &sources)
 			{
-				fixed (byte* plabel1 = &label)
+				fixed (uint* pids1 = &ids)
 				{
-					GetObjectLabelKHRNative(identifier, name, bufSize, plength0, plabel1);
-				}
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetObjectPtrLabelNative(void* ptr, int bufSize, int* length, byte* label)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<void*, int, int*, byte*, void>)funcTable[10])(ptr, bufSize, length, label);
-			#else
-			((delegate* unmanaged[Cdecl]<nint, int, nint, nint, void>)funcTable[10])((nint)ptr, bufSize, (nint)length, (nint)label);
-			#endif
-		}
-
-		/// <summary>
-		/// Retrieve the label of a sync object identified by a pointer
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel(void* ptr, int bufSize, int* length, byte* label)
-		{
-			GetObjectPtrLabelNative(ptr, bufSize, length, label);
-		}
-
-		/// <summary>
-		/// Retrieve the label of a sync object identified by a pointer
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel(nint ptr, int bufSize, int* length, byte* label)
-		{
-			GetObjectPtrLabelNative((void*)ptr, bufSize, length, label);
-		}
-
-		/// <summary>
-		/// Retrieve the label of a sync object identified by a pointer
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel<TPtr>(Span<TPtr> ptr, int bufSize, int* length, byte* label) where TPtr : unmanaged
-		{
-			fixed (TPtr* pptr0 = ptr)
-			{
-				GetObjectPtrLabelNative(pptr0, bufSize, length, label);
-			}
-		}
-
-		/// <summary>
-		/// Retrieve the label of a sync object identified by a pointer
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel(void* ptr, int bufSize, Span<int> length, byte* label)
-		{
-			fixed (int* plength0 = length)
-			{
-				GetObjectPtrLabelNative(ptr, bufSize, plength0, label);
-			}
-		}
-
-		/// <summary>
-		/// Retrieve the label of a sync object identified by a pointer
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel(void* ptr, int bufSize, ref int length, byte* label)
-		{
-			fixed (int* plength0 = &length)
-			{
-				GetObjectPtrLabelNative(ptr, bufSize, plength0, label);
-			}
-		}
-
-		/// <summary>
-		/// Retrieve the label of a sync object identified by a pointer
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel(void* ptr, int bufSize, int* length, string label)
-		{
-			byte* pStr0 = null;
-			int pStrSize0 = 0;
-			if (label != null)
-			{
-				pStrSize0 = Utils.GetByteCountUTF8(label);
-				if (pStrSize0 >= Utils.MaxStackallocSize)
-				{
-					pStr0 = Utils.Alloc<byte>(pStrSize0 + 1);
-				}
-				else
-				{
-					byte* pStrStack0 = stackalloc byte[pStrSize0 + 1];
-					pStr0 = pStrStack0;
-				}
-				int pStrOffset0 = Utils.EncodeStringUTF8(label, pStr0, pStrSize0);
-				pStr0[pStrOffset0] = 0;
-			}
-			GetObjectPtrLabelNative(ptr, bufSize, length, pStr0);
-			if (pStrSize0 >= Utils.MaxStackallocSize)
-			{
-				Utils.Free(pStr0);
-			}
-		}
-
-		/// <summary>
-		/// Retrieve the label of a sync object identified by a pointer
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel(void* ptr, int bufSize, int* length, Span<byte> label)
-		{
-			fixed (byte* plabel0 = label)
-			{
-				GetObjectPtrLabelNative(ptr, bufSize, length, plabel0);
-			}
-		}
-
-		/// <summary>
-		/// Retrieve the label of a sync object identified by a pointer
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel(void* ptr, int bufSize, int* length, ref byte label)
-		{
-			fixed (byte* plabel0 = &label)
-			{
-				GetObjectPtrLabelNative(ptr, bufSize, length, plabel0);
-			}
-		}
-
-		/// <summary>
-		/// Retrieve the label of a sync object identified by a pointer
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel(void* ptr, int bufSize, Span<int> length, Span<byte> label)
-		{
-			fixed (int* plength0 = length)
-			{
-				fixed (byte* plabel1 = label)
-				{
-					GetObjectPtrLabelNative(ptr, bufSize, plength0, plabel1);
-				}
-			}
-		}
-
-		/// <summary>
-		/// Retrieve the label of a sync object identified by a pointer
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabel(void* ptr, int bufSize, ref int length, ref byte label)
-		{
-			fixed (int* plength0 = &length)
-			{
-				fixed (byte* plabel1 = &label)
-				{
-					GetObjectPtrLabelNative(ptr, bufSize, plength0, plabel1);
-				}
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetObjectPtrLabelKHRNative(void* ptr, int bufSize, int* length, byte* label)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<void*, int, int*, byte*, void>)funcTable[11])(ptr, bufSize, length, label);
-			#else
-			((delegate* unmanaged[Cdecl]<nint, int, nint, nint, void>)funcTable[11])((nint)ptr, bufSize, (nint)length, (nint)label);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabelKHR(void* ptr, int bufSize, int* length, byte* label)
-		{
-			GetObjectPtrLabelKHRNative(ptr, bufSize, length, label);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabelKHR(nint ptr, int bufSize, int* length, byte* label)
-		{
-			GetObjectPtrLabelKHRNative((void*)ptr, bufSize, length, label);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabelKHR<TPtr>(Span<TPtr> ptr, int bufSize, int* length, byte* label) where TPtr : unmanaged
-		{
-			fixed (TPtr* pptr0 = ptr)
-			{
-				GetObjectPtrLabelKHRNative(pptr0, bufSize, length, label);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabelKHR(void* ptr, int bufSize, Span<int> length, byte* label)
-		{
-			fixed (int* plength0 = length)
-			{
-				GetObjectPtrLabelKHRNative(ptr, bufSize, plength0, label);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabelKHR(void* ptr, int bufSize, ref int length, byte* label)
-		{
-			fixed (int* plength0 = &length)
-			{
-				GetObjectPtrLabelKHRNative(ptr, bufSize, plength0, label);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabelKHR(void* ptr, int bufSize, int* length, string label)
-		{
-			byte* pStr0 = null;
-			int pStrSize0 = 0;
-			if (label != null)
-			{
-				pStrSize0 = Utils.GetByteCountUTF8(label);
-				if (pStrSize0 >= Utils.MaxStackallocSize)
-				{
-					pStr0 = Utils.Alloc<byte>(pStrSize0 + 1);
-				}
-				else
-				{
-					byte* pStrStack0 = stackalloc byte[pStrSize0 + 1];
-					pStr0 = pStrStack0;
-				}
-				int pStrOffset0 = Utils.EncodeStringUTF8(label, pStr0, pStrSize0);
-				pStr0[pStrOffset0] = 0;
-			}
-			GetObjectPtrLabelKHRNative(ptr, bufSize, length, pStr0);
-			if (pStrSize0 >= Utils.MaxStackallocSize)
-			{
-				Utils.Free(pStr0);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabelKHR(void* ptr, int bufSize, int* length, Span<byte> label)
-		{
-			fixed (byte* plabel0 = label)
-			{
-				GetObjectPtrLabelKHRNative(ptr, bufSize, length, plabel0);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabelKHR(void* ptr, int bufSize, int* length, ref byte label)
-		{
-			fixed (byte* plabel0 = &label)
-			{
-				GetObjectPtrLabelKHRNative(ptr, bufSize, length, plabel0);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabelKHR(void* ptr, int bufSize, Span<int> length, Span<byte> label)
-		{
-			fixed (int* plength0 = length)
-			{
-				fixed (byte* plabel1 = label)
-				{
-					GetObjectPtrLabelKHRNative(ptr, bufSize, plength0, plabel1);
+					fixed (int* plengths2 = &lengths)
+					{
+						fixed (byte* pmessageLog3 = &messageLog)
+						{
+							uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, pids1, severities, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
 				}
 			}
 		}
@@ -1393,174 +4788,112 @@ namespace Hexa.NET.OpenGL.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetObjectPtrLabelKHR(void* ptr, int bufSize, ref int length, ref byte label)
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
 		{
-			fixed (int* plength0 = &length)
+			fixed (GLDebugType* ptypes0 = types)
 			{
-				fixed (byte* plabel1 = &label)
+				fixed (uint* pids1 = ids)
 				{
-					GetObjectPtrLabelKHRNative(ptr, bufSize, plength0, plabel1);
+					fixed (int* plengths2 = lengths)
+					{
+						fixed (byte* pmessageLog3 = messageLog)
+						{
+							uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, pids1, severities, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
 				}
 			}
 		}
 
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetPointervNative(GLGetPointervPName pname, void** @params)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLGetPointervPName, void**, void>)funcTable[12])(pname, @params);
-			#else
-			((delegate* unmanaged[Cdecl]<GLGetPointervPName, nint, void>)funcTable[12])(pname, (nint)@params);
-			#endif
-		}
-
-		/// <summary>
-		/// Return the address of the specified pointer
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 1.1 - GL 1.5<br/>GL 2.X<br/>GL 3.0 - GL 3.1<br/>GL 3.2 Compat - GL 3.3 Compat<br/>GL 4.3 - GL 4.6<br/>GL 4.0 Compat - GL 4.2 Compat<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetPointerv(GLGetPointervPName pname, void** @params)
-		{
-			GetPointervNative(pname, @params);
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void GetPointervKHRNative(GLEnum pname, void** @params)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLEnum, void**, void>)funcTable[13])(pname, @params);
-			#else
-			((delegate* unmanaged[Cdecl]<GLEnum, nint, void>)funcTable[13])(pname, (nint)@params);
-			#endif
-		}
-
 		/// <summary>
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void GetPointervKHR(GLEnum pname, void** @params)
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
 		{
-			GetPointervKHRNative(pname, @params);
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ObjectLabelNative(GLObjectIdentifier identifier, uint name, int length, byte* label)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLObjectIdentifier, uint, int, byte*, void>)funcTable[14])(identifier, name, length, label);
-			#else
-			((delegate* unmanaged[Cdecl]<GLObjectIdentifier, uint, int, nint, void>)funcTable[14])(identifier, name, length, (nint)label);
-			#endif
-		}
-
-		/// <summary>
-		/// Label a named object identified within a namespace
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectLabel(GLObjectIdentifier identifier, uint name, int length, byte* label)
-		{
-			ObjectLabelNative(identifier, name, length, label);
-		}
-
-		/// <summary>
-		/// Label a named object identified within a namespace
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectLabel(GLObjectIdentifier identifier, uint name, int length, string label)
-		{
-			byte* pStr0 = null;
-			int pStrSize0 = 0;
-			if (label != null)
+			fixed (GLDebugType* ptypes0 = &types)
 			{
-				pStrSize0 = Utils.GetByteCountUTF8(label);
-				if (pStrSize0 >= Utils.MaxStackallocSize)
+				fixed (uint* pids1 = &ids)
 				{
-					pStr0 = Utils.Alloc<byte>(pStrSize0 + 1);
+					fixed (int* plengths2 = &lengths)
+					{
+						fixed (byte* pmessageLog3 = &messageLog)
+						{
+							uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, pids1, severities, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
 				}
-				else
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, Span<uint> ids, GLDebugSeverity* severities, Span<int> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
 				{
-					byte* pStrStack0 = stackalloc byte[pStrSize0 + 1];
-					pStr0 = pStrStack0;
+					fixed (uint* pids2 = ids)
+					{
+						fixed (int* plengths3 = lengths)
+						{
+							fixed (byte* pmessageLog4 = messageLog)
+							{
+								uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, pids2, severities, plengths3, pmessageLog4);
+								return ret;
+							}
+						}
+					}
 				}
-				int pStrOffset0 = Utils.EncodeStringUTF8(label, pStr0, pStrSize0);
-				pStr0[pStrOffset0] = 0;
 			}
-			ObjectLabelNative(identifier, name, length, pStr0);
-			if (pStrSize0 >= Utils.MaxStackallocSize)
-			{
-				Utils.Free(pStr0);
-			}
-		}
-
-		/// <summary>
-		/// Label a named object identified within a namespace
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectLabel(GLObjectIdentifier identifier, uint name, int length, Span<byte> label)
-		{
-			fixed (byte* plabel0 = label)
-			{
-				ObjectLabelNative(identifier, name, length, plabel0);
-			}
-		}
-
-		/// <summary>
-		/// Label a named object identified within a namespace
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectLabel(GLObjectIdentifier identifier, uint name, int length, ref byte label)
-		{
-			fixed (byte* plabel0 = &label)
-			{
-				ObjectLabelNative(identifier, name, length, plabel0);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ObjectLabelKHRNative(GLObjectIdentifier identifier, uint name, int length, byte* label)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLObjectIdentifier, uint, int, byte*, void>)funcTable[15])(identifier, name, length, label);
-			#else
-			((delegate* unmanaged[Cdecl]<GLObjectIdentifier, uint, int, nint, void>)funcTable[15])(identifier, name, length, (nint)label);
-			#endif
 		}
 
 		/// <summary>
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectLabelKHR(GLObjectIdentifier identifier, uint name, int length, byte* label)
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, ref GLDebugType types, ref uint ids, GLDebugSeverity* severities, ref int lengths, ref byte messageLog)
 		{
-			ObjectLabelKHRNative(identifier, name, length, label);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectLabelKHR(GLObjectIdentifier identifier, uint name, int length, string label)
-		{
-			byte* pStr0 = null;
-			int pStrSize0 = 0;
-			if (label != null)
+			fixed (GLDebugSource* psources0 = &sources)
 			{
-				pStrSize0 = Utils.GetByteCountUTF8(label);
-				if (pStrSize0 >= Utils.MaxStackallocSize)
+				fixed (GLDebugType* ptypes1 = &types)
 				{
-					pStr0 = Utils.Alloc<byte>(pStrSize0 + 1);
+					fixed (uint* pids2 = &ids)
+					{
+						fixed (int* plengths3 = &lengths)
+						{
+							fixed (byte* pmessageLog4 = &messageLog)
+							{
+								uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, pids2, severities, plengths3, pmessageLog4);
+								return ret;
+							}
+						}
+					}
 				}
-				else
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSeverity* pseverities0 = severities)
+			{
+				fixed (int* plengths1 = lengths)
 				{
-					byte* pStrStack0 = stackalloc byte[pStrSize0 + 1];
-					pStr0 = pStrStack0;
+					fixed (byte* pmessageLog2 = messageLog)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, types, ids, pseverities0, plengths1, pmessageLog2);
+						return ret;
+					}
 				}
-				int pStrOffset0 = Utils.EncodeStringUTF8(label, pStr0, pStrSize0);
-				pStr0[pStrOffset0] = 0;
-			}
-			ObjectLabelKHRNative(identifier, name, length, pStr0);
-			if (pStrSize0 >= Utils.MaxStackallocSize)
-			{
-				Utils.Free(pStr0);
 			}
 		}
 
@@ -1568,157 +4901,40 @@ namespace Hexa.NET.OpenGL.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectLabelKHR(GLObjectIdentifier identifier, uint name, int length, Span<byte> label)
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref int lengths, ref byte messageLog)
 		{
-			fixed (byte* plabel0 = label)
+			fixed (GLDebugSeverity* pseverities0 = &severities)
 			{
-				ObjectLabelKHRNative(identifier, name, length, plabel0);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectLabelKHR(GLObjectIdentifier identifier, uint name, int length, ref byte label)
-		{
-			fixed (byte* plabel0 = &label)
-			{
-				ObjectLabelKHRNative(identifier, name, length, plabel0);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ObjectPtrLabelNative(void* ptr, int length, byte* label)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<void*, int, byte*, void>)funcTable[16])(ptr, length, label);
-			#else
-			((delegate* unmanaged[Cdecl]<nint, int, nint, void>)funcTable[16])((nint)ptr, length, (nint)label);
-			#endif
-		}
-
-		/// <summary>
-		/// Label a sync object identified by a pointer
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabel(void* ptr, int length, byte* label)
-		{
-			ObjectPtrLabelNative(ptr, length, label);
-		}
-
-		/// <summary>
-		/// Label a sync object identified by a pointer
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabel(nint ptr, int length, byte* label)
-		{
-			ObjectPtrLabelNative((void*)ptr, length, label);
-		}
-
-		/// <summary>
-		/// Label a sync object identified by a pointer
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabel<TPtr>(Span<TPtr> ptr, int length, byte* label) where TPtr : unmanaged
-		{
-			fixed (TPtr* pptr0 = ptr)
-			{
-				ObjectPtrLabelNative(pptr0, length, label);
-			}
-		}
-
-		/// <summary>
-		/// Label a sync object identified by a pointer
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabel(void* ptr, int length, string label)
-		{
-			byte* pStr0 = null;
-			int pStrSize0 = 0;
-			if (label != null)
-			{
-				pStrSize0 = Utils.GetByteCountUTF8(label);
-				if (pStrSize0 >= Utils.MaxStackallocSize)
+				fixed (int* plengths1 = &lengths)
 				{
-					pStr0 = Utils.Alloc<byte>(pStrSize0 + 1);
+					fixed (byte* pmessageLog2 = &messageLog)
+					{
+						uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, types, ids, pseverities0, plengths1, pmessageLog2);
+						return ret;
+					}
 				}
-				else
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, GLDebugType* types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
 				{
-					byte* pStrStack0 = stackalloc byte[pStrSize0 + 1];
-					pStr0 = pStrStack0;
+					fixed (int* plengths2 = lengths)
+					{
+						fixed (byte* pmessageLog3 = messageLog)
+						{
+							uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, ids, pseverities1, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
 				}
-				int pStrOffset0 = Utils.EncodeStringUTF8(label, pStr0, pStrSize0);
-				pStr0[pStrOffset0] = 0;
-			}
-			ObjectPtrLabelNative(ptr, length, pStr0);
-			if (pStrSize0 >= Utils.MaxStackallocSize)
-			{
-				Utils.Free(pStr0);
-			}
-		}
-
-		/// <summary>
-		/// Label a sync object identified by a pointer
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabel(void* ptr, int length, Span<byte> label)
-		{
-			fixed (byte* plabel0 = label)
-			{
-				ObjectPtrLabelNative(ptr, length, plabel0);
-			}
-		}
-
-		/// <summary>
-		/// Label a sync object identified by a pointer
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabel(void* ptr, int length, ref byte label)
-		{
-			fixed (byte* plabel0 = &label)
-			{
-				ObjectPtrLabelNative(ptr, length, plabel0);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void ObjectPtrLabelKHRNative(void* ptr, int length, byte* label)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<void*, int, byte*, void>)funcTable[17])(ptr, length, label);
-			#else
-			((delegate* unmanaged[Cdecl]<nint, int, nint, void>)funcTable[17])((nint)ptr, length, (nint)label);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabelKHR(void* ptr, int length, byte* label)
-		{
-			ObjectPtrLabelKHRNative(ptr, length, label);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabelKHR(nint ptr, int length, byte* label)
-		{
-			ObjectPtrLabelKHRNative((void*)ptr, length, label);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabelKHR<TPtr>(Span<TPtr> ptr, int length, byte* label) where TPtr : unmanaged
-		{
-			fixed (TPtr* pptr0 = ptr)
-			{
-				ObjectPtrLabelKHRNative(pptr0, length, label);
 			}
 		}
 
@@ -1726,29 +4942,43 @@ namespace Hexa.NET.OpenGL.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabelKHR(void* ptr, int length, string label)
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, ref GLDebugSource sources, GLDebugType* types, uint* ids, ref GLDebugSeverity severities, ref int lengths, ref byte messageLog)
 		{
-			byte* pStr0 = null;
-			int pStrSize0 = 0;
-			if (label != null)
+			fixed (GLDebugSource* psources0 = &sources)
 			{
-				pStrSize0 = Utils.GetByteCountUTF8(label);
-				if (pStrSize0 >= Utils.MaxStackallocSize)
+				fixed (GLDebugSeverity* pseverities1 = &severities)
 				{
-					pStr0 = Utils.Alloc<byte>(pStrSize0 + 1);
+					fixed (int* plengths2 = &lengths)
+					{
+						fixed (byte* pmessageLog3 = &messageLog)
+						{
+							uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, types, ids, pseverities1, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
 				}
-				else
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugType* ptypes0 = types)
+			{
+				fixed (GLDebugSeverity* pseverities1 = severities)
 				{
-					byte* pStrStack0 = stackalloc byte[pStrSize0 + 1];
-					pStr0 = pStrStack0;
+					fixed (int* plengths2 = lengths)
+					{
+						fixed (byte* pmessageLog3 = messageLog)
+						{
+							uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, ids, pseverities1, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
 				}
-				int pStrOffset0 = Utils.EncodeStringUTF8(label, pStr0, pStrSize0);
-				pStr0[pStrOffset0] = 0;
-			}
-			ObjectPtrLabelKHRNative(ptr, length, pStr0);
-			if (pStrSize0 >= Utils.MaxStackallocSize)
-			{
-				Utils.Free(pStr0);
 			}
 		}
 
@@ -1756,209 +4986,47 @@ namespace Hexa.NET.OpenGL.KHR
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabelKHR(void* ptr, int length, Span<byte> label)
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, GLDebugSource* sources, ref GLDebugType types, uint* ids, ref GLDebugSeverity severities, ref int lengths, ref byte messageLog)
 		{
-			fixed (byte* plabel0 = label)
+			fixed (GLDebugType* ptypes0 = &types)
 			{
-				ObjectPtrLabelKHRNative(ptr, length, plabel0);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void ObjectPtrLabelKHR(void* ptr, int length, ref byte label)
-		{
-			fixed (byte* plabel0 = &label)
-			{
-				ObjectPtrLabelKHRNative(ptr, length, plabel0);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PopDebugGroupNative()
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<void>)funcTable[18])();
-			#else
-			((delegate* unmanaged[Cdecl]<void>)funcTable[18])();
-			#endif
-		}
-
-		/// <summary>
-		/// Pop the active debug group
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void PopDebugGroup()
-		{
-			PopDebugGroupNative();
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PopDebugGroupKHRNative()
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<void>)funcTable[19])();
-			#else
-			((delegate* unmanaged[Cdecl]<void>)funcTable[19])();
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void PopDebugGroupKHR()
-		{
-			PopDebugGroupKHRNative();
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PushDebugGroupNative(GLDebugSource source, uint id, int length, byte* message)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLDebugSource, uint, int, byte*, void>)funcTable[20])(source, id, length, message);
-			#else
-			((delegate* unmanaged[Cdecl]<GLDebugSource, uint, int, nint, void>)funcTable[20])(source, id, length, (nint)message);
-			#endif
-		}
-
-		/// <summary>
-		/// Push a named debug group into the command stream
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void PushDebugGroup(GLDebugSource source, uint id, int length, byte* message)
-		{
-			PushDebugGroupNative(source, id, length, message);
-		}
-
-		/// <summary>
-		/// Push a named debug group into the command stream
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void PushDebugGroup(GLDebugSource source, uint id, int length, string message)
-		{
-			byte* pStr0 = null;
-			int pStrSize0 = 0;
-			if (message != null)
-			{
-				pStrSize0 = Utils.GetByteCountUTF8(message);
-				if (pStrSize0 >= Utils.MaxStackallocSize)
+				fixed (GLDebugSeverity* pseverities1 = &severities)
 				{
-					pStr0 = Utils.Alloc<byte>(pStrSize0 + 1);
+					fixed (int* plengths2 = &lengths)
+					{
+						fixed (byte* pmessageLog3 = &messageLog)
+						{
+							uint ret = GetDebugMessageLogKHRNative(count, bufSize, sources, ptypes0, ids, pseverities1, plengths2, pmessageLog3);
+							return ret;
+						}
+					}
 				}
-				else
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
+		public uint GetDebugMessageLogKHR(uint count, int bufSize, Span<GLDebugSource> sources, Span<GLDebugType> types, uint* ids, Span<GLDebugSeverity> severities, Span<int> lengths, Span<byte> messageLog)
+		{
+			fixed (GLDebugSource* psources0 = sources)
+			{
+				fixed (GLDebugType* ptypes1 = types)
 				{
-					byte* pStrStack0 = stackalloc byte[pStrSize0 + 1];
-					pStr0 = pStrStack0;
+					fixed (GLDebugSeverity* pseverities2 = severities)
+					{
+						fixed (int* plengths3 = lengths)
+						{
+							fixed (byte* pmessageLog4 = messageLog)
+							{
+								uint ret = GetDebugMessageLogKHRNative(count, bufSize, psources0, ptypes1, ids, pseverities2, plengths3, pmessageLog4);
+								return ret;
+							}
+						}
+					}
 				}
-				int pStrOffset0 = Utils.EncodeStringUTF8(message, pStr0, pStrSize0);
-				pStr0[pStrOffset0] = 0;
-			}
-			PushDebugGroupNative(source, id, length, pStr0);
-			if (pStrSize0 >= Utils.MaxStackallocSize)
-			{
-				Utils.Free(pStr0);
 			}
 		}
-
-		/// <summary>
-		/// Push a named debug group into the command stream
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void PushDebugGroup(GLDebugSource source, uint id, int length, Span<byte> message)
-		{
-			fixed (byte* pmessage0 = message)
-			{
-				PushDebugGroupNative(source, id, length, pmessage0);
-			}
-		}
-
-		/// <summary>
-		/// Push a named debug group into the command stream
-		/// </summary>
-		/// <remarks>Supported Versions:<br/>GL 4.3 - GL 4.6<br/><br/>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void PushDebugGroup(GLDebugSource source, uint id, int length, ref byte message)
-		{
-			fixed (byte* pmessage0 = &message)
-			{
-				PushDebugGroupNative(source, id, length, pmessage0);
-			}
-		}
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void PushDebugGroupKHRNative(GLDebugSource source, uint id, int length, byte* message)
-		{
-			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<GLDebugSource, uint, int, byte*, void>)funcTable[21])(source, id, length, message);
-			#else
-			((delegate* unmanaged[Cdecl]<GLDebugSource, uint, int, nint, void>)funcTable[21])(source, id, length, (nint)message);
-			#endif
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void PushDebugGroupKHR(GLDebugSource source, uint id, int length, byte* message)
-		{
-			PushDebugGroupKHRNative(source, id, length, message);
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void PushDebugGroupKHR(GLDebugSource source, uint id, int length, string message)
-		{
-			byte* pStr0 = null;
-			int pStrSize0 = 0;
-			if (message != null)
-			{
-				pStrSize0 = Utils.GetByteCountUTF8(message);
-				if (pStrSize0 >= Utils.MaxStackallocSize)
-				{
-					pStr0 = Utils.Alloc<byte>(pStrSize0 + 1);
-				}
-				else
-				{
-					byte* pStrStack0 = stackalloc byte[pStrSize0 + 1];
-					pStr0 = pStrStack0;
-				}
-				int pStrOffset0 = Utils.EncodeStringUTF8(message, pStr0, pStrSize0);
-				pStr0[pStrOffset0] = 0;
-			}
-			PushDebugGroupKHRNative(source, id, length, pStr0);
-			if (pStrSize0 >= Utils.MaxStackallocSize)
-			{
-				Utils.Free(pStr0);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void PushDebugGroupKHR(GLDebugSource source, uint id, int length, Span<byte> message)
-		{
-			fixed (byte* pmessage0 = message)
-			{
-				PushDebugGroupKHRNative(source, id, length, pmessage0);
-			}
-		}
-
-		/// <summary>
-		/// To be documented.
-		/// </summary>
-		/// <remarks>Used by Extensions:<br/>GL_KHR_debug</remarks>
-		public void PushDebugGroupKHR(GLDebugSource source, uint id, int length, ref byte message)
-		{
-			fixed (byte* pmessage0 = &message)
-			{
-				PushDebugGroupKHRNative(source, id, length, pmessage0);
-			}
-		}
-
 	}
 }

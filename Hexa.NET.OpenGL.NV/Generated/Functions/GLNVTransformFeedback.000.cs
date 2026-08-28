@@ -956,12 +956,12 @@ namespace Hexa.NET.OpenGL.NV
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		internal void TransformFeedbackVaryingsNVNative(uint program, int count, GLTransformFeedbackTokenNV locations, GLTransformFeedbackBufferMode bufferMode)
+		internal void TransformFeedbackVaryingsNVNative(uint program, int count, GLTransformFeedbackTokenNV* locations, GLTransformFeedbackBufferMode bufferMode)
 		{
 			#if NET5_0_OR_GREATER
-			((delegate* unmanaged[Cdecl]<uint, int, GLTransformFeedbackTokenNV, GLTransformFeedbackBufferMode, void>)funcTable[11])(program, count, locations, bufferMode);
+			((delegate* unmanaged[Cdecl]<uint, int, GLTransformFeedbackTokenNV*, GLTransformFeedbackBufferMode, void>)funcTable[11])(program, count, locations, bufferMode);
 			#else
-			((delegate* unmanaged[Cdecl]<uint, int, GLTransformFeedbackTokenNV, GLTransformFeedbackBufferMode, void>)funcTable[11])(program, count, locations, bufferMode);
+			((delegate* unmanaged[Cdecl]<uint, int, nint, GLTransformFeedbackBufferMode, void>)funcTable[11])(program, count, (nint)locations, bufferMode);
 			#endif
 		}
 
@@ -969,9 +969,33 @@ namespace Hexa.NET.OpenGL.NV
 		/// To be documented.
 		/// </summary>
 		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
-		public void TransformFeedbackVaryingsNV(uint program, int count, GLTransformFeedbackTokenNV locations, GLTransformFeedbackBufferMode bufferMode)
+		public void TransformFeedbackVaryingsNV(uint program, int count, GLTransformFeedbackTokenNV* locations, GLTransformFeedbackBufferMode bufferMode)
 		{
 			TransformFeedbackVaryingsNVNative(program, count, locations, bufferMode);
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
+		public void TransformFeedbackVaryingsNV(uint program, int count, Span<GLTransformFeedbackTokenNV> locations, GLTransformFeedbackBufferMode bufferMode)
+		{
+			fixed (GLTransformFeedbackTokenNV* plocations0 = locations)
+			{
+				TransformFeedbackVaryingsNVNative(program, count, plocations0, bufferMode);
+			}
+		}
+
+		/// <summary>
+		/// To be documented.
+		/// </summary>
+		/// <remarks>Used by Extensions:<br/>GL_NV_transform_feedback</remarks>
+		public void TransformFeedbackVaryingsNV(uint program, int count, ref GLTransformFeedbackTokenNV locations, GLTransformFeedbackBufferMode bufferMode)
+		{
+			fixed (GLTransformFeedbackTokenNV* plocations0 = &locations)
+			{
+				TransformFeedbackVaryingsNVNative(program, count, plocations0, bufferMode);
+			}
 		}
 
 	}
